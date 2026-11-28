@@ -1,7 +1,25 @@
 {
   "version": 2,
   "cleanUrls": true,
-  "trailingSlash": false,
+  "trailingSlash": true,
+  "rewrites": [
+    {
+      "source": "/algorithms/:slug",
+      "destination": "/algorithms/:slug/index.html"
+    },
+    {
+      "source": "/algorithms",
+      "destination": "/algorithms/index.html"
+    },
+    {
+      "source": "/compare",
+      "destination": "/compare/index.html"
+    },
+    {
+      "source": "/learn",
+      "destination": "/learn/index.html"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

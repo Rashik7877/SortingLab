@@ -34,9 +34,21 @@ export class InputManager {
       });
     }
 
-    if (elements.resetSampleBtn) {
-      elements.resetSampleBtn.addEventListener('click', () => {
-        this.resetToDefaultSample();
+    if (elements.patternSelect) {
+      elements.patternSelect.addEventListener('change', (e) => {
+        const pattern = e.target.value;
+        const size = this.sizeSliderEl ? parseInt(this.sizeSliderEl.value, 10) : 8;
+        this.generatePattern(pattern, size);
+      });
+    }
+
+    if (elements.patternButtons) {
+      elements.patternButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pattern = btn.getAttribute('data-pattern');
+          const size = this.sizeSliderEl ? parseInt(this.sizeSliderEl.value, 10) : 8;
+          this.generatePattern(pattern, size);
+        });
       });
     }
 
@@ -89,6 +101,110 @@ export class InputManager {
     }
     this.setArray(randomArr);
     this.showValidation(`Generated ${clampedSize} random integers between ${min} and ${max}.`, 'success');
+  }
+
+  generateSortedArray(size = 8) {
+    const clampedSize = Math.max(5, Math.min(100, size));
+    const step = Math.max(2, Math.floor(90 / clampedSize));
+    const arr = [];
+    let cur = Math.floor(Math.random() * 5) + 3;
+    for (let i = 0; i < clampedSize; i++) {
+      arr.push(cur);
+      cur += Math.floor(Math.random() * 3) + step;
+    }
+    this.setArray(arr);
+    this.showValidation(`Generated already-sorted array (${clampedSize} elements).`, 'success');
+  }
+
+  generateReverseSortedArray(size = 8) {
+    const clampedSize = Math.max(5, Math.min(100, size));
+    const step = Math.max(2, Math.floor(90 / clampedSize));
+    const arr = [];
+    let cur = 98 - (Math.floor(Math.random() * 4));
+    for (let i = 0; i < clampedSize; i++) {
+      arr.push(Math.max(1, cur));
+      cur -= Math.floor(Math.random() * 3) + step;
+    }
+    this.setArray(arr);
+    this.showValidation(`Generated reverse-sorted array (${clampedSize} elements).`, 'success');
+  }
+
+  generateNearlySortedArray(size = 8) {
+    const clampedSize = Math.max(5, Math.min(100, size));
+    const arr = [];
+    let cur = 5;
+    for (let i = 0; i < clampedSize; i++) {
+      arr.push(cur);
+      cur += Math.floor(Math.random() * 6) + 4;
+    }
+    // Swap 1 to 2 random adjacent or close pairs
+    const swaps = Math.max(1, Math.min(3, Math.floor(clampedSize / 8)));
+    for (let s = 0; s < swaps; s++) {
+      const idx = Math.floor(Math.random() * (clampedSize - 1));
+      const tmp = arr[idx];
+      arr[idx] = arr[idx + 1];
+      arr[idx + 1] = tmp;
+    }
+    this.setArray(arr);
+    this.showValidation(`Generated nearly-sorted array (${clampedSize} elements with minor inversions).`, 'success');
+  }
+
+  generateDuplicateHeavyArray(size = 8) {
+    const clampedSize = Math.max(5, Math.min(100, size));
+    const pool = [15, 42, 78];
+    const arr = [];
+    for (let i = 0; i < clampedSize; i++) {
+      arr.push(pool[Math.floor(Math.random() * pool.length)]);
+    }
+    this.setArray(arr);
+    this.showValidation(`Generated duplicate-heavy array (${clampedSize} elements with few unique keys).`, 'success');
+  }
+
+  generateFewUniqueArray(size = 8) {
+    const clampedSize = Math.max(5, Math.min(100, size));
+    const uniqueVals = [10, 25, 60, 85];
+    const arr = [];
+    for (let i = 0; i < clampedSize; i++) {
+      arr.push(uniqueVals[i % uniqueVals.length]);
+    }
+    // Shuffle slightly
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    this.setArray(arr);
+    this.showValidation(`Generated array with few unique values (${clampedSize} elements).`, 'success');
+  }
+
+  generateMixedSignedArray(size = 8) {
+    const clampedSize = Math.max(5, Math.min(100, size));
+    const arr = [];
+    for (let i = 0; i < clampedSize; i++) {
+      const sign = Math.random() < 0.5 ? -1 : 1;
+      arr.push(sign * (Math.floor(Math.random() * 80) + 1));
+    }
+    this.setArray(arr);
+    this.showValidation(`Generated mixed signed array with negative & positive numbers (${clampedSize} elements).`, 'success');
+  }
+
+  generatePattern(pattern, size = 8) {
+    switch (pattern) {
+      case 'sorted':
+        return this.generateSortedArray(size);
+      case 'reverse':
+        return this.generateReverseSortedArray(size);
+      case 'nearly-sorted':
+        return this.generateNearlySortedArray(size);
+      case 'duplicates':
+        return this.generateDuplicateHeavyArray(size);
+      case 'few-unique':
+        return this.generateFewUniqueArray(size);
+      case 'mixed-signed':
+        return this.generateMixedSignedArray(size);
+      case 'random':
+      default:
+        return this.generateRandomArray(size);
+    }
   }
 
   resetToDefaultSample() {

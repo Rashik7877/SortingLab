@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Sorting Algorithms Directory — SortingLab</title>
+  <meta name="description" content="Explore and filter 12 interactive sorting algorithms with complexity analysis, stability indicators, difficulty ratings, and visualizers.">
+  <meta name="theme-color" content="#090909">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%236366F1%22/><rect x=%2220%22 y=%2250%22 width=%2214%22 height=%2235%22 rx=%224%22 fill=%22%23FFFFFF%22/><rect x=%2243%22 y=%2230%22 width=%2214%22 height=%2255%22 rx=%224%22 fill=%22%23FFFFFF%22/><rect x=%2266%22 y=%2215%22 width=%2214%22 height=%2270%22 rx=%224%22 fill=%22%23FFFFFF%22/></svg>">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/directory.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <div class="brand-group">
+        <a href="../" style="display: flex; align-items: center; gap: 12px;">
+          <div class="brand-logo-icon">S</div>
+          <div class="brand-wordmark">Sorting<span>Lab</span></div>
+        </a>
+      </div>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="../" class="nav-link">Home</a></li>
+          <li><a href="./" class="nav-link" style="color: var(--color-accent);">Algorithms</a></li>
+          <li><a href="../compare/" class="nav-link">Compare</a></li>
+          <li><a href="../learn/" class="nav-link">Learn</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right-actions">
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-github" title="View Source on GitHub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <a href="../compare/" class="btn-cta">Compare Labs</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <!-- Header -->
+    <section class="directory-page-header">
+      <h1 class="directory-title">Explore Sorting Algorithms</h1>
+      <p class="directory-subtitle">Choose an algorithm to visualize its execution, understand step-by-step comparisons, and study verified implementations.</p>
+    </section>
+
+    <!-- Filter & Search Toolbar -->
+    <div class="directory-toolbar">
+      <div class="toolbar-top-row">
+        <!-- Search Box -->
+        <div class="search-box-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-input" class="directory-search-input" placeholder="Search algorithms by name or category (e.g., Quick, Divide, Exchange)..." autocomplete="off" spellcheck="false">
+        </div>
+
+        <!-- Filter Selects -->
+        <div class="toolbar-filters-row">
+          <select id="filter-difficulty" class="filter-select" aria-label="Filter by Difficulty">
+            <option value="all">Difficulty: All</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+
+          <select id="filter-complexity" class="filter-select" aria-label="Filter by Time Complexity">
+            <option value="all">Complexity: All</option>
+            <option value="n">Linear O(n / n+k)</option>
+            <option value="nlogn">Log-Linear O(n log n)</option>
+            <option value="n2">Quadratic O(n²)</option>
+          </select>
+
+          <select id="filter-stability" class="filter-select" aria-label="Filter by Stability">
+            <option value="all">Stability: All</option>
+            <option value="stable">Stable Only</option>
+            <option value="unstable">Unstable Only</option>
+          </select>
+
+          <select id="sort-by-select" class="filter-select" aria-label="Sort Algorithms">
+            <option value="default">Sort: Recommended</option>
+            <option value="name-asc">Name: A to Z</option>
+            <option value="name-desc">Name: Z to A</option>
+            <option value="difficulty-asc">Difficulty: Easy to Hard</option>
+            <option value="difficulty-desc">Difficulty: Hard to Easy</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="toolbar-status-row">
+        <span id="results-count">12 of 12 Algorithms</span>
+        <button type="button" id="btn-reset-filters" class="btn-link-reset">Reset Filters</button>
+      </div>
+    </div>
+
+    <!-- Cards Grid -->
+    <div id="directory-cards-grid" class="directory-grid">
+      <!-- Populated dynamically by directory.js -->
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>SortingLab</strong> — Understand Sorting. Visualize Every Step.
+      </div>
+      <div class="footer-links">
+        <a href="../">Home</a>
+        <a href="./">Algorithms</a>
+        <a href="../compare/">Compare</a>
+        <a href="../learn/">Learn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../assets/js/directory.js"></script>
+</body>
+</html>

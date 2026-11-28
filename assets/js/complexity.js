@@ -3,9 +3,58 @@
  * Static, rigorously verified theoretical complexities and properties.
  */
 
+export const ALGO_SLUGS = {
+  'bubble-sort': 'bubble',
+  'selection-sort': 'selection',
+  'insertion-sort': 'insertion',
+  'merge-sort': 'merge',
+  'quick-sort': 'quick',
+  'heap-sort': 'heap',
+  'shell-sort': 'shell',
+  'counting-sort': 'counting',
+  'radix-sort': 'radix',
+  'bucket-sort': 'bucket',
+  'cocktail-sort': 'cocktail',
+  'tim-sort': 'tim'
+};
+
+export const ID_TO_SLUG = {
+  'bubble': 'bubble-sort',
+  'selection': 'selection-sort',
+  'insertion': 'insertion-sort',
+  'merge': 'merge-sort',
+  'quick': 'quick-sort',
+  'heap': 'heap-sort',
+  'shell': 'shell-sort',
+  'counting': 'counting-sort',
+  'radix': 'radix-sort',
+  'bucket': 'bucket-sort',
+  'cocktail': 'cocktail-sort',
+  'tim': 'tim-sort'
+};
+
+export const ALGORITHM_ORDER = [
+  'bubble-sort',
+  'selection-sort',
+  'insertion-sort',
+  'merge-sort',
+  'quick-sort',
+  'heap-sort',
+  'shell-sort',
+  'counting-sort',
+  'radix-sort',
+  'bucket-sort',
+  'cocktail-sort',
+  'tim-sort'
+];
+
 export const COMPLEXITY_DATA = {
   bubble: {
+    id: 'bubble',
+    slug: 'bubble-sort',
     name: 'Bubble Sort',
+    difficulty: 'Easy',
+    shortDesc: 'Repeatedly steps through the list, compares adjacent elements, and swaps them if they are in the wrong order.',
     category: 'Comparison / Exchange Sort',
     timeBest: 'O(n)',
     timeAverage: 'O(n²)',
@@ -22,7 +71,11 @@ export const COMPLEXITY_DATA = {
     assumptions: 'Assumes standard adjacent bubbling with early-exit flag. Without early-exit, best case would remain O(n²).'
   },
   selection: {
+    id: 'selection',
+    slug: 'selection-sort',
     name: 'Selection Sort',
+    difficulty: 'Easy',
+    shortDesc: 'Divides the array into sorted and unsorted regions, repeatedly finding the minimum element to place at the sorted boundary.',
     category: 'Comparison / Selection Sort',
     timeBest: 'O(n²)',
     timeAverage: 'O(n²)',
@@ -39,7 +92,11 @@ export const COMPLEXITY_DATA = {
     assumptions: 'Standard array implementation. Stable variant requires linked lists or element shifting O(n²) writes.'
   },
   insertion: {
+    id: 'insertion',
+    slug: 'insertion-sort',
     name: 'Insertion Sort',
+    difficulty: 'Easy',
+    shortDesc: 'Builds the sorted array one element at a time by shifting greater elements to the right and inserting the key.',
     category: 'Comparison / Insertion Sort',
     timeBest: 'O(n)',
     timeAverage: 'O(n²)',
@@ -56,7 +113,11 @@ export const COMPLEXITY_DATA = {
     assumptions: 'Ideal for nearly-sorted data or small partitions (used as the base case in TimSort and IntroSort).'
   },
   merge: {
+    id: 'merge',
+    slug: 'merge-sort',
     name: 'Merge Sort',
+    difficulty: 'Medium',
+    shortDesc: 'Divide-and-conquer algorithm that recursively halves the array, sorts subarrays, and merges them stably.',
     category: 'Comparison / Divide and Conquer',
     timeBest: 'O(n log n)',
     timeAverage: 'O(n log n)',
@@ -73,7 +134,11 @@ export const COMPLEXITY_DATA = {
     assumptions: 'Standard 2-way top-down merge sort. In-place merge variants exist but sacrifice runtime speed or stability.'
   },
   quick: {
+    id: 'quick',
+    slug: 'quick-sort',
     name: 'Quick Sort',
+    difficulty: 'Medium',
+    shortDesc: 'Selects a pivot element and partitions the array into values smaller and greater than the pivot, then recurses.',
     category: 'Comparison / Divide and Conquer',
     timeBest: 'O(n log n)',
     timeAverage: 'O(n log n)',
@@ -90,7 +155,11 @@ export const COMPLEXITY_DATA = {
     assumptions: 'Uses Lomuto partition scheme with rightmost element as pivot. Randomized or median-of-three pivots mitigate worst case.'
   },
   heap: {
+    id: 'heap',
+    slug: 'heap-sort',
     name: 'Heap Sort',
+    difficulty: 'Medium',
+    shortDesc: 'Builds a binary heap structure, repeatedly extracts the maximum/minimum root element, and sifts down.',
     category: 'Comparison / Selection via Binary Heap',
     timeBest: 'O(n log n)',
     timeAverage: 'O(n log n)',
@@ -107,7 +176,11 @@ export const COMPLEXITY_DATA = {
     assumptions: 'Array-backed binary max-heap. All nodes follow 2i + 1 (left) and 2i + 2 (right) indexing.'
   },
   shell: {
+    id: 'shell',
+    slug: 'shell-sort',
     name: 'Shell Sort',
+    difficulty: 'Medium',
+    shortDesc: 'Generalization of insertion sort that sorts elements at decreasing gap intervals (Knuth sequence).',
     category: 'Comparison / Diminishing Increment Sort',
     timeBest: 'O(n log n)',
     timeAverage: 'O(n^(4/3)) - O(n^(3/2))',
@@ -124,7 +197,10 @@ export const COMPLEXITY_DATA = {
     assumptions: 'Implements Donald Knuth’s gap sequence h = (3^k - 1) / 2. Shell’s original n/2 sequence yields worse O(n²) bound.'
   },
   counting: {
-    name: 'Counting Sort',
+    id: 'counting',
+    slug: 'counting-sort',
+    difficulty: 'Medium',
+    shortDesc: 'Non-comparison integer sort that tallies key frequencies and uses cumulative sums for direct linear placement.',
     category: 'Non-Comparison / Integer Key Distribution',
     timeBest: 'O(n + k)',
     timeAverage: 'O(n + k)',
@@ -141,7 +217,10 @@ export const COMPLEXITY_DATA = {
     assumptions: 'Handles negative values via offset mapping: key = val - min. Applicable only to discrete integer keys.'
   },
   radix: {
-    name: 'Radix Sort',
+    id: 'radix',
+    slug: 'radix-sort',
+    difficulty: 'Medium',
+    shortDesc: 'Non-comparison integer sort that distributes values into 10 buckets digit-by-digit from least to most significant (LSD).',
     category: 'Non-Comparison / Digit-by-Digit Distribution',
     timeBest: 'O(d · (n + b))',
     timeAverage: 'O(d · (n + b))',
@@ -158,7 +237,10 @@ export const COMPLEXITY_DATA = {
     assumptions: 'LSD (Least Significant Digit) base-10 variant. Negative numbers handled via separate negative/positive partitions.'
   },
   bucket: {
-    name: 'Bucket Sort',
+    id: 'bucket',
+    slug: 'bucket-sort',
+    difficulty: 'Medium',
+    shortDesc: 'Partitions values into normalized interval buckets, sorts individual buckets, and concatenates the results.',
     category: 'Distribution / Scatter-Gather Partitioning',
     timeBest: 'O(n + k)',
     timeAverage: 'O(n + k)',
@@ -175,7 +257,10 @@ export const COMPLEXITY_DATA = {
     assumptions: 'Assumes uniform value distribution between min and max. Negative numbers supported via min-max normalization.'
   },
   cocktail: {
-    name: 'Cocktail Sort',
+    id: 'cocktail',
+    slug: 'cocktail-sort',
+    difficulty: 'Easy',
+    shortDesc: 'Bidirectional variation of Bubble Sort that traverses forward and backward alternately to eliminate small-element turtles.',
     category: 'Comparison / Bidirectional Exchange Sort',
     timeBest: 'O(n)',
     timeAverage: 'O(n²)',
@@ -192,7 +277,10 @@ export const COMPLEXITY_DATA = {
     assumptions: 'Bidirectional variant of Bubble Sort with early-exit flag and shrinking double-ended boundary markers.'
   },
   tim: {
-    name: 'Tim Sort',
+    id: 'tim',
+    slug: 'tim-sort',
+    difficulty: 'Hard',
+    shortDesc: 'Industrial hybrid algorithm combining natural run detection, insertion sort extension, and balanced stack merging.',
     category: 'Hybrid / Adaptive Natural Run Merge Sort',
     timeBest: 'O(n)',
     timeAverage: 'O(n log n)',
@@ -210,6 +298,18 @@ export const COMPLEXITY_DATA = {
   }
 };
 
-export function getComplexity(algoId) {
-  return COMPLEXITY_DATA[algoId] || COMPLEXITY_DATA.bubble;
+export function getComplexity(algoIdOrSlug) {
+  const id = ALGO_SLUGS[algoIdOrSlug] || algoIdOrSlug;
+  return COMPLEXITY_DATA[id] || COMPLEXITY_DATA.bubble;
 }
+
+export function getAlgorithmNav(currentSlug) {
+  const idx = ALGORITHM_ORDER.indexOf(currentSlug);
+  const prevSlug = idx > 0 ? ALGORITHM_ORDER[idx - 1] : ALGORITHM_ORDER[ALGORITHM_ORDER.length - 1];
+  const nextSlug = idx < ALGORITHM_ORDER.length - 1 ? ALGORITHM_ORDER[idx + 1] : ALGORITHM_ORDER[0];
+  return {
+    prev: { slug: prevSlug, name: getComplexity(prevSlug).name },
+    next: { slug: nextSlug, name: getComplexity(nextSlug).name }
+  };
+}
+

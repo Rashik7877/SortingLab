@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Algorithm Comparison Laboratory — SortingLab</title>
+  <meta name="description" content="Compare multiple sorting algorithms side-by-side using identical inputs. Analyze comparisons, swaps, writes, and real-time execution benchmarks.">
+  <meta name="theme-color" content="#090909">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%236366F1%22/><rect x=%2220%22 y=%2250%22 width=%2214%22 height=%2235%22 rx=%224%22 fill=%22%23FFFFFF%22/><rect x=%2243%22 y=%2230%22 width=%2214%22 height=%2255%22 rx=%224%22 fill=%22%23FFFFFF%22/><rect x=%2266%22 y=%2215%22 width=%2214%22 height=%2270%22 rx=%224%22 fill=%22%23FFFFFF%22/></svg>">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/comparison.css">
+  <link rel="stylesheet" href="../assets/css/algorithm-page.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+
+  <style>
+    .comp-chip-bar {
+      margin-bottom: 24px;
+    }
+    .comp-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .comp-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 9999px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .comp-chip:hover {
+      border-color: var(--border-focus);
+      color: var(--text-primary);
+    }
+    .comp-chip.active {
+      background-color: var(--color-accent-subtle);
+      border-color: var(--color-accent);
+      color: #A5B4FC;
+      font-weight: 600;
+    }
+    .chip-status {
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .summary-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--color-accent);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      margin-bottom: 24px;
+    }
+    .summary-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .summary-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .summary-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+  </style>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <div class="brand-group">
+        <a href="../" style="display: flex; align-items: center; gap: 12px;">
+          <div class="brand-logo-icon">S</div>
+          <div class="brand-wordmark">Sorting<span>Lab</span></div>
+        </a>
+      </div>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="../" class="nav-link">Home</a></li>
+          <li><a href="../algorithms/" class="nav-link">Algorithms</a></li>
+          <li><a href="./" class="nav-link" style="color: var(--color-accent);">Compare</a></li>
+          <li><a href="../learn/" class="nav-link">Learn</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right-actions">
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-github" title="View Source on GitHub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <a href="../algorithms/" class="btn-cta">All Algorithms</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <!-- Page Header -->
+    <section class="algo-header-section" style="padding-top: 48px;">
+      <h1 class="algo-page-title">Sorting Algorithm Comparison Laboratory</h1>
+      <p class="algo-page-desc">
+        Execute 2 to 6 algorithms side-by-side using an identical input array. Observe live differences in comparisons, swaps, memory writes, and measured CPU benchmark speed.
+      </p>
+    </section>
+
+    <!-- Shared Input Configuration & Pattern Laboratory -->
+    <section class="input-config-panel">
+      <div class="section-header" style="margin-bottom: 16px;">
+        <h2 class="section-title">Shared Input Array & Pattern Selection</h2>
+        <p class="section-subtitle">Every compared algorithm receives an exact, independent copy of this input data.</p>
+      </div>
+
+      <div class="config-grid">
+        <div class="field-group full-width-on-tablet">
+          <label class="field-label" for="custom-array-input">
+            <span>Custom Values (comma-separated):</span>
+            <span style="color: var(--text-muted); font-size: 11px;">Supports negative numbers & duplicates</span>
+          </label>
+          <div class="input-with-button">
+            <input type="text" id="custom-array-input" class="text-input" placeholder="e.g. 45, 12, 89, 2, 33, 10, 56, 21" spellcheck="false" autocomplete="off">
+            <button type="button" id="btn-apply-custom" class="btn-small">Apply</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="array-size-slider">
+            <span>Array Size:</span>
+            <span id="array-size-val" class="range-val-badge">8</span>
+          </label>
+          <div class="range-slider-wrap">
+            <input type="range" id="array-size-slider" class="range-slider" min="5" max="100" value="8">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Sort Direction:</label>
+          <div class="quick-actions-row">
+            <label class="order-toggle-label" title="Toggle Ascending or Descending Order">
+              <span>Asc</span>
+              <div class="switch">
+                <input type="checkbox" id="sort-order-toggle">
+                <span class="slider-round"></span>
+              </div>
+              <span>Desc</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pattern Laboratory Buttons -->
+      <div class="pattern-lab-row">
+        <span class="pattern-lab-label">Input Patterns:</span>
+        <button type="button" class="pattern-chip" data-pattern="random">🎲 Random</button>
+        <button type="button" class="pattern-chip" data-pattern="sorted">↗ Sorted</button>
+        <button type="button" class="pattern-chip" data-pattern="reverse">↘ Reverse</button>
+        <button type="button" class="pattern-chip" data-pattern="nearly-sorted">〰 Nearly Sorted</button>
+        <button type="button" class="pattern-chip" data-pattern="duplicates">➿ Duplicates</button>
+        <button type="button" class="pattern-chip" data-pattern="few-unique">🔢 Few Unique</button>
+        <button type="button" class="pattern-chip" data-pattern="mixed-signed">∓ Mixed (±)</button>
+        <button type="button" id="btn-reset-sample" class="pattern-chip" style="margin-left: auto;">↺ Reset</button>
+      </div>
+
+      <div id="input-validation-msg" class="input-validation-msg" role="alert"></div>
+    </section>
+
+    <!-- Algorithm Selection Chips -->
+    <section class="comp-chip-bar">
+      <span class="picker-label">Select Algorithms to Compare (Choose 2 to 6):</span>
+      <div id="comparison-algo-chips" class="comp-chip-row">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- Comparison Toolbar -->
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+      <div>
+        <h2 class="section-title">Concurrent Visual Execution</h2>
+      </div>
+
+      <div class="comparison-controls-row">
+        <button type="button" id="btn-comp-start" class="ctrl-btn primary">▶ Start Comparison</button>
+        <button type="button" id="btn-comp-pause" class="ctrl-btn">❚❚ Pause</button>
+        <button type="button" id="btn-comp-reset" class="ctrl-btn">↺ Reset</button>
+      </div>
+    </div>
+
+    <!-- Executive Summary Card -->
+    <div id="comparison-summary-container"></div>
+
+    <!-- Side-by-Side Mini Visualizer Cards Grid -->
+    <div id="comparison-cards-grid" class="comparison-grid">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Chart.js Comparison Graph -->
+    <div class="chart-container-card">
+      <div class="chart-header">Relative Operations Comparison (Comparisons, Swaps & Writes)</div>
+      <div class="chart-wrapper">
+        <canvas id="comparison-chart"></canvas>
+      </div>
+    </div>
+
+    <!-- Fairness Methodology Note -->
+    <div class="benchmark-methodology-note" style="margin-bottom: 48px;">
+      <strong>Fairness & Methodology Note:</strong> Each algorithm operates on an independent, identical copy of the current original array. Measured runtime is determined via median CPU execution time using high-precision <code>performance.now()</code> timers across repeated runs. For small inputs (N &lt; 20), CPU measurements reflect browser scheduling noise, whereas logical operation counters (comparisons, swaps, writes) provide mathematically exact comparisons.
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>SortingLab</strong> — Understand Sorting. Visualize Every Step.
+      </div>
+      <div class="footer-links">
+        <a href="../">Home</a>
+        <a href="../algorithms/">Algorithms</a>
+        <a href="./">Compare</a>
+        <a href="../learn/">Learn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../assets/js/compare-page.js"></script>
+</body>
+</html>
