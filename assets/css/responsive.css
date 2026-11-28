@@ -1,0 +1,131 @@
+/**
+ * SortingLab — Responsive Breakpoints & Accessibility
+ */
+
+@media (max-width: 1200px) {
+  .algorithm-tabs {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .algorithm-tabs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .stats-and-controls-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .complexity-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .complexity-properties-row {
+    grid-template-columns: 1fr;
+  }
+
+  .config-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .field-group.full-width-on-tablet {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none; /* Can be accessed via sticky section links or compact menu */
+  }
+
+  .hero-heading {
+    font-size: 32px;
+  }
+
+  .hero-description {
+    font-size: 15px;
+  }
+
+  .algorithm-tabs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .config-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field-group.full-width-on-tablet {
+    grid-column: span 1;
+  }
+
+  .stats-card-group {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .visualizer-stage {
+    height: 250px;
+    padding: 12px 10px 4px;
+  }
+
+  .radix-buckets-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .merge-partitions-container, .tim-runs-container {
+    grid-template-columns: 1fr;
+  }
+
+  .edu-grid-two {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .algorithm-tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stats-card-group {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .controls-button-row {
+    flex-wrap: wrap;
+  }
+
+  .ctrl-btn {
+    flex: 1;
+    min-width: 70px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-actions a, .hero-actions button {
+    width: 100%;
+    text-align: center;
+  }
+
+  .comparison-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Reduced Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

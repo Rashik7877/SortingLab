@@ -1,0 +1,235 @@
+/**
+ * SortingLab — Inline Algorithm Comparison Styling
+ */
+
+.comparison-section {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  margin-bottom: 36px;
+}
+
+.comparison-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.comparison-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.comparison-picker-bar {
+  margin-bottom: 24px;
+}
+
+.picker-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.algo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.algo-chip {
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 9999px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.algo-chip:hover {
+  color: var(--text-primary);
+  border-color: var(--border-focus);
+}
+
+.algo-chip.active {
+  background-color: var(--color-accent-subtle);
+  border-color: var(--color-accent);
+  color: #A5B4FC;
+  font-weight: 600;
+}
+
+/* Comparison Cards Grid */
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.comparison-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.comp-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.comp-card-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.comp-card-category {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.comp-remove-btn {
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 4px;
+  line-height: 1;
+  transition: color var(--transition-fast);
+}
+
+.comp-remove-btn:hover {
+  color: var(--color-error);
+}
+
+/* Mini Visualizer Canvas */
+.comp-visualizer-canvas {
+  height: 120px;
+  background-color: #0c0c0c;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: flex-end;
+  padding: 8px 10px 4px;
+  overflow: hidden;
+}
+
+.comp-bars-wrapper {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 100%;
+  gap: 2px;
+}
+
+.comp-bar {
+  flex: 1;
+  border-radius: 2px 2px 0 0;
+  min-height: 4px;
+  transition: height 60ms linear;
+}
+
+/* Metrics Table */
+.comp-metrics-table {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 10px;
+}
+
+.metric-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text-secondary);
+}
+
+.metric-row.highlight {
+  color: var(--color-accent);
+}
+
+.metric-val {
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+}
+
+.metric-row.highlight .metric-val {
+  color: var(--color-accent);
+}
+
+.badge-pill {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.comp-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.comp-status-badge {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-card);
+  color: var(--text-muted);
+}
+
+.comp-status-badge.running {
+  background-color: rgba(99, 102, 241, 0.15);
+  color: #A5B4FC;
+}
+
+.comp-status-badge.completed {
+  background-color: rgba(34, 197, 94, 0.15);
+  color: var(--color-success);
+}
+
+/* Comparison Chart Area */
+.chart-container-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.chart-header {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.chart-wrapper {
+  position: relative;
+  height: 260px;
+  width: 100%;
+}
+
+.benchmark-methodology-note {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  background-color: var(--bg-secondary);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--border-subtle);
+}

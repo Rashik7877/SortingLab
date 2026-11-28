@@ -1,0 +1,12 @@
+{
+  "name": "sortinglab",
+  "version": "1.0.0",
+  "description": "SortingLab — Complete Interactive Sorting Algorithm Laboratory",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/sorting-tests.js && node tests/operation-tests.js && node tests/comparison-tests.js"
+  },
+  "keywords": ["sorting", "algorithms", "visualizer", "education", "dsa", "javascript"],
+  "author": "SortingLab Team",
+  "license": "MIT"
+}

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SortingLab — Interactive Sorting Algorithm Visualizer & Laboratory</title>
+  <meta name="description" content="Learn sorting algorithms through interactive animations, real-time operation tracking, complexity analysis, and side-by-side comparisons.">
+  <meta name="theme-color" content="#090909">
+  <meta property="og:title" content="SortingLab — Interactive Sorting Algorithm Visualizer">
+  <meta property="og:description" content="Understand Every Comparison. Visualize Every Move. Complete interactive educational laboratory for sorting algorithms.">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%236366F1%22/><rect x=%2220%22 y=%2250%22 width=%2214%22 height=%2235%22 rx=%224%22 fill=%22%23FFFFFF%22/><rect x=%2243%22 y=%2230%22 width=%2214%22 height=%2255%22 rx=%224%22 fill=%22%23FFFFFF%22/><rect x=%2266%22 y=%2215%22 width=%2214%22 height=%2270%22 rx=%224%22 fill=%22%23FFFFFF%22/></svg>">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/visualizer.css">
+  <link rel="stylesheet" href="assets/css/comparison.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+
+  <!-- Chart.js for Inline Comparisons -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <div class="brand-group">
+        <div class="brand-logo-icon">S</div>
+        <div class="brand-wordmark">Sorting<span>Lab</span></div>
+      </div>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link">Home</a></li>
+          <li><a href="#algorithms" class="nav-link">Algorithms</a></li>
+          <li><a href="#visualizer" class="nav-link">Visualizer</a></li>
+          <li><a href="#compare" class="nav-link">Compare</a></li>
+          <li><a href="#learn" class="nav-link">Learn</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right-actions">
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-github" title="View Source on GitHub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <a href="#visualizer" class="btn-cta">Start Exploring</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+      <div class="container">
+        <div class="hero-pill">✨ Interactive Algorithm Engineering</div>
+        <h1 class="hero-heading">Explore the Science Behind <span>Sorting.</span></h1>
+        <p class="hero-description">
+          Watch algorithms work. Understand every comparison. Discover how different approaches transform the same data.
+        </p>
+        <div class="hero-actions">
+          <a href="#visualizer" class="btn-primary">Start Visualizing</a>
+          <a href="#algorithms" class="btn-secondary">Explore Algorithms</a>
+        </div>
+
+        <!-- Subtle interactive wave illustration -->
+        <div class="hero-illustration" aria-hidden="true">
+          <div class="hero-bar sorted" style="height: 35%;"></div>
+          <div class="hero-bar sorted" style="height: 48%;"></div>
+          <div class="hero-bar comparing" style="height: 72%;"></div>
+          <div class="hero-bar comparing" style="height: 25%;"></div>
+          <div class="hero-bar active" style="height: 90%;"></div>
+          <div class="hero-bar active" style="height: 60%;"></div>
+          <div class="hero-bar" style="height: 82%;"></div>
+          <div class="hero-bar" style="height: 40%;"></div>
+          <div class="hero-bar" style="height: 95%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visualizer Workspace & Core Controls Section -->
+    <section id="visualizer" class="container">
+      
+      <!-- Input Configuration Engine -->
+      <div class="input-config-panel">
+        <div class="section-header" style="margin-bottom: 16px;">
+          <h2 class="section-title">Input Configuration</h2>
+          <p class="section-subtitle">Customize array elements, adjust sample size, or generate random data.</p>
+        </div>
+
+        <div class="config-grid">
+          <!-- Custom Input -->
+          <div class="field-group full-width-on-tablet">
+            <label class="field-label" for="custom-array-input">
+              <span>Custom Array (comma-separated):</span>
+              <span style="color: var(--text-muted); font-size: 11px;">Supports negative numbers & duplicates</span>
+            </label>
+            <div class="input-with-button">
+              <input type="text" id="custom-array-input" class="text-input" placeholder="e.g. 45, 12, 89, 2, 33, 10, 56, 21" spellcheck="false" autocomplete="off">
+              <button type="button" id="btn-apply-custom" class="btn-small">Apply</button>
+            </div>
+          </div>
+
+          <!-- Size Selector -->
+          <div class="field-group">
+            <label class="field-label" for="array-size-slider">
+              <span>Array Size:</span>
+              <span id="array-size-val" class="range-val-badge">8</span>
+            </label>
+            <div class="range-slider-wrap">
+              <input type="range" id="array-size-slider" class="range-slider" min="5" max="100" value="8">
+            </div>
+          </div>
+
+          <!-- Quick Actions & Order Toggle -->
+          <div class="field-group">
+            <label class="field-label">Order & Presets:</label>
+            <div class="quick-actions-row">
+              <label class="order-toggle-label" title="Toggle Ascending or Descending Order">
+                <span>Asc</span>
+                <div class="switch">
+                  <input type="checkbox" id="sort-order-toggle">
+                  <span class="slider-round"></span>
+                </div>
+                <span>Desc</span>
+              </label>
+
+              <button type="button" id="btn-random-array" class="btn-small" title="Generate a fresh random array">🎲 Random</button>
+              <button type="button" id="btn-reset-sample" class="btn-small" title="Reset to default 8-element sample">↺ Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Validation Notification Banner -->
+        <div id="input-validation-msg" class="input-validation-msg" role="alert"></div>
+      </div>
+
+      <!-- Algorithm Selector Tabs -->
+      <div id="algorithms" class="algo-selector-wrap">
+        <div class="section-header" style="margin-bottom: 12px;">
+          <h2 class="section-title">Select Sorting Algorithm</h2>
+          <p class="section-subtitle">Choose from 12 distinct algorithm implementations across various paradigm families.</p>
+        </div>
+        <div id="algorithm-tabs" class="algorithm-tabs">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Live Statistics & Playback Controls -->
+      <div class="stats-and-controls-grid">
+        <!-- Live Statistics Group -->
+        <div class="stats-card-group">
+          <div class="stat-box">
+            <span class="stat-label">Comparisons</span>
+            <span id="stat-comparisons" class="stat-value">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Swaps</span>
+            <span id="stat-swaps" class="stat-value">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Array Writes</span>
+            <span id="stat-writes" class="stat-value">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Measured Runtime</span>
+            <span id="stat-runtime" class="stat-value highlight-runtime">0.00 ms</span>
+          </div>
+        </div>
+
+        <!-- Controls Toolbar -->
+        <div class="controls-card">
+          <div class="controls-button-row">
+            <button type="button" id="btn-play-pause" class="ctrl-btn primary" title="Play or Pause Animation (Space)">
+              <span class="btn-icon">▶</span>
+              <span class="btn-text">Play</span>
+            </button>
+            <button type="button" id="btn-prev-step" class="ctrl-btn" title="Previous Step (Left Arrow)">⏮ Prev</button>
+            <button type="button" id="btn-next-step" class="ctrl-btn" title="Next Step (Right Arrow)">Next ⏭</button>
+            <button type="button" id="btn-reset-vis" class="ctrl-btn" title="Reset Animation (R)">↺ Reset</button>
+
+            <select id="playback-speed-select" class="speed-select" title="Playback Speed">
+              <option value="0.5">0.5x</option>
+              <option value="1" selected>1.0x</option>
+              <option value="2">2.0x</option>
+              <option value="4">4.0x</option>
+            </select>
+          </div>
+
+          <div class="scrubber-row">
+            <input type="range" id="progress-scrubber" class="scrubber-slider" min="0" max="100" value="0" title="Scrub through animation steps">
+            <span id="step-counter-label" class="step-label">Step 0 / 0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Current Operation Explanation Panel -->
+      <div class="explanation-panel">
+        <div class="exp-header">
+          <div class="exp-badge-group">
+            <span id="exp-badge" class="exp-badge">READY</span>
+            <h3 id="exp-title" class="exp-title">INITIAL STATE</h3>
+          </div>
+          <span id="exp-step" class="exp-step-indicator">Step 0 of 0</span>
+        </div>
+        <p id="exp-desc" class="exp-desc">Select an algorithm and press Play or Next Step to begin visualization.</p>
+        <p id="exp-detail" class="exp-detail">The array is currently in its initial input state.</p>
+      </div>
+
+      <!-- Main Visualizer Workspace -->
+      <div class="visualizer-card">
+        <div class="visualizer-top-bar">
+          <div class="visualizer-heading">
+            <span>Array Elements Visualization</span>
+          </div>
+
+          <div class="legend-row">
+            <div class="legend-item"><span class="legend-dot dot-blue"></span> Unprocessed</div>
+            <div class="legend-item"><span class="legend-dot dot-yellow"></span> Comparing</div>
+            <div class="legend-item"><span class="legend-dot dot-red"></span> Swap / Write</div>
+            <div class="legend-item"><span class="legend-dot dot-purple"></span> Pivot / Special</div>
+            <div class="legend-item"><span class="legend-dot dot-green"></span> Sorted</div>
+            <div class="legend-item"><span class="legend-dot dot-grey"></span> Auxiliary</div>
+          </div>
+        </div>
+
+        <div id="visualizer-workspace" class="visualizer-stage">
+          <!-- Populated by JavaScript Visualizer -->
+        </div>
+
+        <!-- Auxiliary Workspace (Merge Partitions, Counting Array, Radix Buckets, Heap Tree) -->
+        <div id="auxiliary-workspace" class="auxiliary-workspace" style="display: none;"></div>
+      </div>
+
+      <!-- Complexity Analysis Section -->
+      <div class="complexity-section">
+        <div class="complexity-header">
+          <div>
+            <span class="complexity-header-title">Complexity Analysis: <span id="complexity-algo-title" style="color: var(--color-accent);">Bubble Sort</span></span>
+          </div>
+          <span style="font-size: 12px; color: var(--text-muted);">Theoretical Algorithmic Bounds</span>
+        </div>
+
+        <div class="complexity-cards-grid">
+          <div class="comp-data-card">
+            <span class="comp-card-label">Best-Case Time</span>
+            <span id="comp-best" class="comp-card-val green">O(n)</span>
+          </div>
+          <div class="comp-data-card">
+            <span class="comp-card-label">Average-Case Time</span>
+            <span id="comp-avg" class="comp-card-val yellow">O(n²)</span>
+          </div>
+          <div class="comp-data-card">
+            <span class="comp-card-label">Worst-Case Time</span>
+            <span id="comp-worst" class="comp-card-val">O(n²)</span>
+          </div>
+          <div class="comp-data-card">
+            <span class="comp-card-label">Auxiliary Space</span>
+            <span id="comp-space" class="comp-card-val">O(1)</span>
+          </div>
+        </div>
+
+        <div class="complexity-properties-row">
+          <div class="prop-box">
+            <span class="prop-label">Stability</span>
+            <span id="comp-stable" class="prop-value">Yes (Preserves relative order)</span>
+          </div>
+          <div class="prop-box">
+            <span class="prop-label">In-Place</span>
+            <span id="comp-inplace" class="prop-value">Yes (O(1) auxiliary)</span>
+          </div>
+          <div class="prop-box">
+            <span class="prop-label">Adaptive</span>
+            <span id="comp-adaptive" class="prop-value">Yes (Runs faster on pre-sorted data)</span>
+          </div>
+        </div>
+
+        <div id="comp-notes" class="complexity-notes">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Inline Algorithm Comparison Section -->
+      <div id="compare" class="comparison-section">
+        <div class="comparison-header-row">
+          <div>
+            <h2 class="section-title">Compare Sorting Algorithms</h2>
+            <p class="section-subtitle">Side-by-side execution on identical independent inputs.</p>
+          </div>
+
+          <div class="comparison-controls-row">
+            <button type="button" id="btn-comp-start" class="ctrl-btn primary">▶ Start Comparison</button>
+            <button type="button" id="btn-comp-pause" class="ctrl-btn">❚❚ Pause</button>
+            <button type="button" id="btn-comp-reset" class="ctrl-btn">↺ Reset</button>
+          </div>
+        </div>
+
+        <!-- Algorithm Selection Chips -->
+        <div id="comparison-selectors">
+          <!-- Populated by JavaScript -->
+        </div>
+
+        <!-- Side-by-Side Mini Visualizer Cards Grid -->
+        <div id="comparison-grid" class="comparison-grid">
+          <!-- Populated by JavaScript -->
+        </div>
+
+        <!-- Comparison Bar Chart (Chart.js) -->
+        <div class="chart-container-card">
+          <div class="chart-header">Relative Operations Comparison (Comparisons, Swaps & Writes)</div>
+          <div class="chart-wrapper">
+            <canvas id="comparison-chart"></canvas>
+          </div>
+        </div>
+
+        <div class="benchmark-methodology-note">
+          <strong>Fairness & Methodology Note:</strong> Each algorithm operates on an independent, identical copy of the current original array. Measured runtime is determined via median CPU execution time using high-precision <code>performance.now()</code> timers across repeated runs. For small inputs (N &lt; 20), CPU measurements reflect browser scheduling noise, whereas logical operation counters (comparisons, swaps, writes) provide mathematically exact comparisons.
+        </div>
+      </div>
+
+      <!-- Educational Section -->
+      <div id="learn" class="educational-section">
+        <div class="section-header">
+          <h2 class="section-title">Algorithmic Reference & Implementation Guide</h2>
+          <p class="section-subtitle">In-depth technical guides, step-by-step breakdowns, pseudocode, and production-quality Java implementations.</p>
+        </div>
+
+        <div id="educational-accordion-container" class="edu-cards-container">
+          <!-- Populated by JavaScript Accordion -->
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>SortingLab</strong> — Understand Every Comparison. Visualize Every Move.
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#algorithms">Algorithms</a>
+        <a href="#visualizer">Visualizer</a>
+        <a href="#compare">Compare</a>
+        <a href="#learn">Educational Guide</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application Entrypoint Module -->
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
