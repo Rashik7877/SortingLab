@@ -2,9 +2,18 @@
  * SortingLab — Global Application State Store
  */
 
+export function generateRandomArray6() {
+  const arr = [];
+  while (arr.length < 6) {
+    const val = Math.floor(Math.random() * 88) + 10;
+    if (!arr.includes(val)) arr.push(val);
+  }
+  return arr;
+}
+
 export const AppState = {
-  // Current immutable input array
-  originalArray: [45, 12, 89, 2, 33, 10, 56, 21],
+  // Current immutable input array (defaults to 6 random values)
+  originalArray: generateRandomArray6(),
   
   // Sort order: 'asc' or 'desc'
   sortOrder: 'asc',

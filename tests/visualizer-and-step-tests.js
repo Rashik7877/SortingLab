@@ -84,15 +84,15 @@ const visEl = new MockElement('div');
 const auxEl = new MockElement('div');
 const vis = new Visualizer(visEl, auxEl);
 
-// Test 1: Verify all 5 bird species exist
+// Test 1: Verify all NatureView bird species exist
 console.log('Test 1: Bird species definition...');
-const expectedBirds = ['duck', 'dove', 'bird', 'swan', 'parrot'];
-const expectedEmojis = ['🦆', '🕊️', '🐦', '🦢', '🦜'];
+const expectedBirds = ['duck', 'dove', 'eagle', 'owl', 'parrot', 'penguin', 'flamingo'];
+const expectedEmojis = ['🦆', '🕊️', '🦅', '🦉', '🦜', '🐧', '🦩'];
 expectedBirds.forEach((b, idx) => {
   assert.ok(BIRD_SPECIES[b], `Bird species ${b} should exist`);
   assert.strictEqual(BIRD_SPECIES[b].emoji, expectedEmojis[idx], `Emoji for ${b} should match`);
 });
-console.log('✓ All 5 bird species verified (Duck, Dove, Bird, Swan, Parrot)');
+console.log('✓ All 7 NatureView bird species verified (Duck, Dove, Eagle, Owl, Parrot, Penguin, Flamingo)');
 
 // Test 2: Event generation & manual stepping
 console.log('Test 2: Event generation & manual stepping...');
@@ -100,16 +100,14 @@ const tracker = bubbleSort([7, 3, 9, 1, 5], 'asc');
 const events = tracker.getEvents();
 assert.ok(events.length > 5, 'BubbleSort should generate events');
 
-// Render initial state in Bar Mode
-vis.setMode('bar');
+// Render initial state in NatureView Mode
 vis.render(events[0], 'bubble');
 let barSlots = visEl.querySelectorAll('.bar-slot');
-assert.strictEqual(barSlots.length, 5, 'Should render 5 bar slots');
-console.log('✓ Bar mode renders 5 bars correctly');
+assert.strictEqual(barSlots.length, 5, 'Should render 5 element slots');
+console.log('✓ NatureView renders 5 elements correctly');
 
-// Test 3: Bird Mode renders UNIFORM bird species for the whole array
-console.log('Test 3: Bird mode uniform species check...');
-vis.setMode('bird');
+// Test 3: NatureView Mode renders UNIFORM bird species for the whole array
+console.log('Test 3: NatureView uniform species check...');
 for (const species of expectedBirds) {
   vis.setBirdSpecies(species);
   vis.render(events[2], 'bubble'); // intermediate event with comparing highlights
@@ -129,7 +127,7 @@ for (const species of expectedBirds) {
     }
   }
 }
-console.log('✓ Uniform bird species strictly enforced across all 5 bird species without mixing');
+console.log('✓ Uniform bird species strictly enforced across all 7 NatureView bird species without mixing');
 
 // Test 4: Dynamic explanations quality check
 console.log('Test 4: Dynamic explanation check across algorithms...');

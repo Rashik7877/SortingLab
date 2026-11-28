@@ -144,10 +144,10 @@
     </div>
   </header>
 
-  <main class="container">
-    
-    <!-- 1. Header & Compact Metadata -->
-    <header class="algo-editorial-header">
+  <main class="container workspace-container">
+
+    <!-- Breadcrumb & Navigation Shortcuts -->
+    <div class="workspace-top-bar">
       <nav class="breadcrumb-nav" aria-label="Breadcrumb">
         <a href="/">Home</a>
         <span class="breadcrumb-sep">/</span>
@@ -156,134 +156,121 @@
         <span id="breadcrumb-current-algo" class="breadcrumb-current">Shell Sort</span>
       </nav>
 
-      <div class="algo-title-row">
-        <h1 id="page-algo-title" class="algo-page-title">Shell Sort</h1>
-        
-        <div class="algo-quick-switch">
-          <label for="header-algo-select" class="sr-only">Switch Algorithm</label>
-          <select id="header-algo-select" class="algo-select-dropdown" aria-label="Select Sorting Algorithm">
-            <!-- Populated dynamically -->
-          </select>
-        </div>
-      </div>
-
-      <p id="page-algo-desc" class="algo-editorial-subtitle">Generalization of insertion sort that sorts elements at decreasing gap intervals (Knuth sequence).</p>
-
-      <!-- 2. Compact Complexity Information Strip -->
-      <div class="compact-meta-strip">
-        <div class="meta-item">
-          <span class="meta-label">Time (Avg):</span>
-          <span id="badge-time" class="meta-val highlight-amber">Avg: O(n^(4/3)) - O(n^(3/2))</span>
-        </div>
-        <div class="meta-sep">·</div>
-        <div class="meta-item">
-          <span class="meta-label">Time (Worst):</span>
-          <span id="comp-worst" class="meta-val">O(n^(3/2))</span>
-        </div>
-        <div class="meta-sep">·</div>
-        <div class="meta-item">
-          <span class="meta-label">Space:</span>
-          <span id="badge-space" class="meta-val">O(1)</span>
-        </div>
-        <div class="meta-sep">·</div>
-        <div class="meta-item">
-          <span class="meta-label">Stability:</span>
-          <span id="badge-stability" class="meta-val">Unstable</span>
-        </div>
-        <div class="meta-sep">·</div>
-        <div class="meta-item">
-          <span class="meta-label">In-Place:</span>
-          <span id="badge-inplace" class="meta-val">Yes</span>
-        </div>
-        <div class="meta-sep">·</div>
-        <div class="meta-item">
-          <span class="meta-label">Difficulty:</span>
-          <span id="badge-difficulty" class="meta-val">Medium</span>
-        </div>
-        <div class="meta-sep">·</div>
-        <div class="meta-item">
-          <span class="meta-label">Category:</span>
-          <span id="badge-category" class="meta-val">Comparison / Diminishing Increment Sort</span>
-        </div>
-      </div>
-
-      <!-- Quick Section Jump Shortcuts -->
       <nav class="algo-jump-bar" aria-label="Page section navigation">
-        <span class="jump-label">Jump to:</span>
         <a href="#visualizer-section" class="jump-link">Visualizer</a>
         <span class="jump-sep">·</span>
-        <a href="#explanation-section" class="jump-link">Step Explanation</a>
+        <a href="#implementation-section" class="jump-link">Reference Code</a>
         <span class="jump-sep">·</span>
-        <a href="#overview-section" class="jump-link">Overview</a>
+        <a href="#overview-section" class="jump-link">Editorial Guide</a>
         <span class="jump-sep">·</span>
-        <a href="#walkthrough-section" class="jump-link">Walkthrough</a>
-        <span class="jump-sep">·</span>
-        <a href="#implementation-section" class="jump-link">Java Code</a>
-        <span class="jump-sep">·</span>
-        <a href="#tradeoffs-section" class="jump-link">Trade-offs</a>
-        <span class="jump-sep">·</span>
-        <a href="#challenge-section" class="jump-link">Challenge Mode</a>
+        <a href="#challenge-section" class="jump-link">Assessment</a>
       </nav>
-    </header>
+    </div>
 
-    <!-- 3. Main Interactive Visualization Section (Two-Column Layout) -->
-    <section id="visualizer-section" class="vis-stage-section" aria-label="Interactive Visualizer">
-      <div class="vis-two-col-layout">
-        <!-- Left Column: Visualizer Stage & Controls -->
-        <div class="vis-column-left">
-          <!-- Visualization Mode Toolbar & Bird Species Selector -->
-          <div class="vis-mode-toolbar">
-            <div class="mode-toggle-group">
-              <button type="button" class="mode-btn active" data-mode="bar" title="Switch to Bar Mode">
-                <span class="mode-icon">📊</span>
-                <span>Bar Mode</span>
-              </button>
-              <button type="button" class="mode-btn" data-mode="bird" title="Switch to Bird Mode">
-                <span class="mode-icon">🕊️</span>
-                <span>Bird Mode</span>
-              </button>
-            </div>
+    <!-- Interactive Learning Workspace (Centered Balanced 2-Column Layout) -->
+    <section id="visualizer-section" class="workspace-stage-section" aria-label="Algorithm Learning Workspace">
+      <div class="workspace-grid">
 
-            <!-- Bird Species Selector (Visible in Bird Mode) -->
-            <div id="bird-species-selector" class="bird-species-selector" style="display: none;">
-              <span class="bird-selector-label">Bird Species:</span>
-              <div class="bird-chips-group">
-                <button type="button" class="bird-chip" data-bird="duck" title="Duck">🦆 Duck</button>
-                <button type="button" class="bird-chip active" data-bird="dove" title="Dove">🕊️ Dove</button>
-                <button type="button" class="bird-chip" data-bird="bird" title="Bird">🐦 Bird</button>
-                <button type="button" class="bird-chip" data-bird="swan" title="Swan">🦢 Swan</button>
-                <button type="button" class="bird-chip" data-bird="parrot" title="Parrot">🦜 Parrot</button>
+        <!-- MAIN AREA -->
+        <div class="workspace-main-area">
+          <!-- Algorithm Title, Description & Quick Switcher -->
+          <div class="workspace-header-card">
+            <div class="workspace-title-row">
+              <div class="title-text-group">
+                <span class="workspace-kicker">Interactive Sorting Laboratory</span>
+                <h1 id="page-algo-title" class="algo-main-title">Shell Sort</h1>
+              </div>
+              <div class="algo-quick-switch">
+                <label for="header-algo-select" class="sr-only">Switch Algorithm</label>
+                <select id="header-algo-select" class="algo-select-dropdown" aria-label="Select Sorting Algorithm">
+                  <!-- Populated dynamically -->
+                </select>
               </div>
             </div>
-
-            <!-- Legend Indicator -->
-            <div class="legend-row">
-              <div class="legend-item"><span class="legend-dot dot-blue"></span> Unprocessed</div>
-              <div class="legend-item"><span class="legend-dot dot-yellow"></span> Comparing</div>
-              <div class="legend-item"><span class="legend-dot dot-red"></span> Swap/Write</div>
-              <div class="legend-item"><span class="legend-dot dot-purple"></span> Pivot</div>
-              <div class="legend-item"><span class="legend-dot dot-green"></span> Sorted</div>
-            </div>
+            <p id="page-algo-desc" class="algo-main-desc">Generalization of insertion sort that sorts elements at decreasing gap intervals (Knuth sequence).</p>
           </div>
 
-          <!-- Canvas / Visualizer Stage -->
+          <!-- Sorting Visualization Canvas (NatureView) -->
           <div class="vis-canvas-frame">
+            <div class="natureview-bar">
+              <div class="natureview-tag">
+                <span class="nature-leaf">🌿</span>
+                <span class="nature-name">NatureView</span>
+                <span id="natureview-species-badge" class="nature-species-badge">Loading species...</span>
+              </div>
+              <button type="button" id="btn-new-bird" class="btn-new-nature" title="Generate New Array & Random Bird">
+                <span>🎲 New Array & Bird</span>
+              </button>
+            </div>
+
             <div id="visualizer-workspace" class="visualizer-stage">
               <!-- Rendered dynamically by Visualizer engine -->
             </div>
             <div id="auxiliary-workspace" class="auxiliary-workspace" style="display: none;"></div>
           </div>
 
-          <!-- Quick Array Config Bar -->
-          <div class="vis-quick-config">
-            <div class="config-left-actions">
-              <div class="config-field">
-                <label for="array-size-slider" class="config-label">Size: <span id="array-size-val">8</span></label>
-                <input type="range" id="array-size-slider" class="range-slider-compact" min="4" max="64" value="8">
+          <!-- Step Navigation (Prioritized Next Step & Previous Step Controls) -->
+          <div class="step-nav-card" aria-label="Step Navigation Controls">
+            <div class="step-nav-btn-cluster">
+              <button type="button" id="btn-prev-step" class="btn-nav-step btn-step-previous" title="Previous Step (Left Arrow)" disabled>
+                <span class="nav-btn-arrow">←</span>
+                <span>Previous Step</span>
+              </button>
+              <button type="button" id="btn-next-step" class="btn-nav-step btn-step-next primary" title="Next Step (Right Arrow)">
+                <span>Next Step</span>
+                <span class="nav-btn-arrow">→</span>
+              </button>
+              <button type="button" id="btn-reset-vis" class="btn-step-restart" title="Restart to Step 0">
+                <span>↺ Restart</span>
+              </button>
+            </div>
+            <div class="step-progress-badge">
+              <span class="step-progress-title">Current Step:</span>
+              <span id="step-counter-label" class="step-counter-text">Step 0 of 0</span>
+            </div>
+          </div>
+
+          <!-- Current Step Explanation -->
+          <div class="explanation-card" id="explanation-section" aria-label="Current Step Explanation">
+            <div class="exp-header-row">
+              <div class="exp-status-cluster">
+                <span id="exp-badge" class="exp-status-pill">READY</span>
+                <h2 id="exp-title" class="exp-title">Initial Ready State</h2>
+              </div>
+              <span id="exp-step" class="exp-step-indicator">Step 0 of 0</span>
+            </div>
+            <div class="exp-body">
+              <div class="exp-row">
+                <span class="exp-label">What Happened:</span>
+                <p id="exp-desc" class="exp-text">Array loaded and ready for execution. You are in manual step-by-step mode.</p>
+              </div>
+              <div class="exp-row">
+                <span class="exp-label">Why This Operation Happens:</span>
+                <p id="exp-reason" class="exp-text">Click "Next Step" to advance exactly one logical algorithm operation and view its reasoning.</p>
+              </div>
+              <div class="exp-sub-grid">
+                <div class="exp-sub-cell">
+                  <span class="exp-sub-label">Process Meaning:</span>
+                  <p id="exp-meaning" class="exp-sub-text">Each step represents a true algorithmic event (comparison, swap, partition, write).</p>
+                </div>
+                <div class="exp-sub-cell">
+                  <span class="exp-sub-label">Next Action:</span>
+                  <p id="exp-next" class="exp-sub-text">The algorithm will inspect the initial elements.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Array Controls -->
+          <div class="array-controls-card">
+            <div class="controls-top-row">
+              <div class="control-item">
+                <label for="array-size-slider" class="control-label">Array Size: <strong id="array-size-val">6</strong></label>
+                <input type="range" id="array-size-slider" class="range-slider-modern" min="3" max="24" value="6">
               </div>
 
-              <div class="config-field">
-                <label class="config-label">Order:</label>
+              <div class="control-item">
+                <label class="control-label">Sort Order:</label>
                 <label class="order-toggle-compact" title="Toggle Ascending or Descending">
                   <span>Asc</span>
                   <input type="checkbox" id="sort-order-toggle">
@@ -292,109 +279,194 @@
                 </label>
               </div>
 
-              <div class="config-field custom-val-group">
-                <input type="text" id="custom-array-input" class="compact-text-input" placeholder="e.g. 45, 12, 89, 2, 33" spellcheck="false" autocomplete="off">
-                <button type="button" id="btn-apply-custom" class="btn-compact">Apply</button>
+              <div class="control-item custom-input-cluster">
+                <input type="text" id="custom-array-input" class="modern-input" placeholder="Custom: e.g. 45, 12, 89, 23, 67, 34" spellcheck="false" autocomplete="off">
+                <button type="button" id="btn-apply-custom" class="btn-apply-custom">Apply</button>
               </div>
             </div>
 
-            <div class="config-patterns-row">
-              <span class="config-patterns-label">Patterns:</span>
-              <button type="button" class="pattern-pill" data-pattern="random">🎲 Random</button>
-              <button type="button" class="pattern-pill" data-pattern="sorted">↗ Sorted</button>
-              <button type="button" class="pattern-pill" data-pattern="reverse">↘ Reverse</button>
-              <button type="button" class="pattern-pill" data-pattern="nearly-sorted">〰 Nearly Sorted</button>
-              <button type="button" class="pattern-pill" data-pattern="duplicates">➿ Duplicates</button>
-              <button type="button" id="btn-reset-sample" class="pattern-pill pill-reset">↺ Reset</button>
-            </div>
-          </div>
-          <div id="input-validation-msg" class="input-validation-msg" role="alert"></div>
-
-          <!-- Dedicated Playback Control Panel Below Visualization -->
-          <div class="playback-control-bar" aria-label="Playback Controls">
-            <div class="playback-buttons-cluster">
-              <button type="button" id="btn-prev-step" class="step-btn" title="Previous Step (Left Arrow)" disabled>
-                <span class="btn-arrow">⏮</span>
-                <span>Prev Step</span>
-              </button>
-              <button type="button" id="btn-play-pause" class="play-btn primary" title="Play or Pause (Space)">
-                <span class="btn-icon">▶</span>
-                <span class="btn-text">Play</span>
-              </button>
-              <button type="button" id="btn-next-step" class="step-btn" title="Next Step (Right Arrow)">
-                <span>Next Step</span>
-                <span class="btn-arrow">⏭</span>
-              </button>
-              <button type="button" id="btn-reset-vis" class="step-btn reset-btn" title="Restart (R)">
-                <span>↺ Restart</span>
-              </button>
-            </div>
-
-            <div class="playback-scrubber-cluster">
-              <div class="step-progress-indicator">
-                <span id="step-counter-label" class="step-progress-text">Step 0 of 0</span>
+            <div class="controls-patterns-row">
+              <span class="patterns-title">Array Patterns:</span>
+              <div class="patterns-group">
+                <button type="button" class="pattern-pill" data-pattern="random">🎲 Random</button>
+                <button type="button" class="pattern-pill" data-pattern="sorted">↗ Sorted</button>
+                <button type="button" class="pattern-pill" data-pattern="reverse">↘ Reverse</button>
+                <button type="button" class="pattern-pill" data-pattern="nearly-sorted">〰 Nearly Sorted</button>
+                <button type="button" class="pattern-pill" data-pattern="duplicates">➿ Duplicates</button>
+                <button type="button" id="btn-reset-sample" class="pattern-pill pill-reset">↺ Reset (6)</button>
               </div>
-              <input type="range" id="progress-scrubber" class="scrubber-track" min="0" max="100" value="0" title="Scrub steps">
             </div>
-
-            <div class="playback-speed-cluster">
-              <label for="playback-speed-select" class="speed-label">Speed:</label>
-              <select id="playback-speed-select" class="speed-select-compact">
-                <option value="0.25">0.25x</option>
-                <option value="0.5">0.5x</option>
-                <option value="1" selected>1.0x</option>
-                <option value="2">2.0x</option>
-                <option value="4">4.0x</option>
-              </select>
-            </div>
-
-            <!-- Real-time Metrics Pill Strip -->
-            <div class="realtime-metrics-strip">
-              <span class="metric-pill">Cmp: <strong id="stat-comparisons">0</strong></span>
-              <span class="metric-pill">Swp: <strong id="stat-swaps">0</strong></span>
-              <span class="metric-pill">Wrt: <strong id="stat-writes">0</strong></span>
-              <span class="metric-pill">Time: <strong id="stat-runtime">0.00 ms</strong></span>
-            </div>
+            <div id="input-validation-msg" class="input-validation-msg" role="alert"></div>
           </div>
         </div>
 
-        <!-- Right Column: Sticky Live Step Explanation Panel -->
-        <aside class="vis-column-right" id="explanation-section" aria-label="Live Step Explanation">
-          <section class="explanation-editorial-block sticky-explanation">
-            <div class="exp-editorial-header">
-              <div class="exp-badge-title">
-                <span id="exp-badge" class="exp-status-pill">READY</span>
-                <h2 id="exp-title" class="exp-editorial-title">Initial Ready State</h2>
-              </div>
-              <span id="exp-step" class="exp-counter-badge">Step 0 of 0</span>
+        <!-- SECONDARY AREA -->
+        <aside class="workspace-secondary-area" aria-label="Algorithm Metrics and Complexity">
+          <!-- 1. Algorithm Complexity Card -->
+          <div class="sidebar-panel-card">
+            <div class="sidebar-panel-header">
+              <h3 class="sidebar-panel-title">Complexity Profile</h3>
+              <span id="badge-category" class="badge-category">Comparison / Diminishing Increment Sort</span>
             </div>
 
-            <div class="exp-editorial-body">
-              <div class="exp-narrative-item">
-                <span class="exp-narrative-label">What Happened:</span>
-                <p id="exp-desc" class="exp-narrative-text">Array loaded and ready for execution. You are in manual step-by-step mode.</p>
+            <div class="complexity-table">
+              <div class="complexity-row">
+                <span class="c-label">Best Case</span>
+                <span id="badge-time-best" class="c-val green">O(n log n)</span>
               </div>
-              <div class="exp-narrative-item">
-                <span class="exp-narrative-label">Algorithmic Reason:</span>
-                <p id="exp-reason" class="exp-narrative-text">Click "Next Step" to advance exactly one logical algorithm operation and view its reasoning.</p>
+              <div class="complexity-row">
+                <span class="c-label">Average Case</span>
+                <span id="badge-time" class="c-val amber">O(n^(4/3)) - O(n^(3/2))</span>
               </div>
-              <div class="exp-narrative-grid">
-                <div class="exp-narrative-subitem">
-                  <span class="exp-narrative-label">Process Meaning:</span>
-                  <p id="exp-meaning" class="exp-narrative-subtext">Each step represents a true algorithmic event (comparison, swap, partition, write).</p>
+              <div class="complexity-row">
+                <span class="c-label">Worst Case</span>
+                <span id="comp-worst" class="c-val red">O(n^(3/2))</span>
+              </div>
+              <div class="complexity-row">
+                <span class="c-label">Space Complexity</span>
+                <span id="badge-space" class="c-val">O(1)</span>
+              </div>
+            </div>
+
+            <div class="sidebar-tags-row">
+              <span id="badge-stability" class="prop-tag tag-muted">✕ Unstable</span>
+              <span id="badge-inplace" class="prop-tag tag-blue">In-Place</span>
+              <span id="badge-difficulty" class="prop-tag tag-purple">Medium</span>
+            </div>
+          </div>
+
+          <!-- 2. Current Progress & Execution Metrics Card -->
+          <div class="sidebar-panel-card">
+            <div class="sidebar-panel-header">
+              <h3 class="sidebar-panel-title">Execution Metrics</h3>
+              <span id="status-live-pill" class="status-live-pill">READY</span>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-cell">
+                <span class="m-val" id="stat-comparisons">0</span>
+                <span class="m-label">Comparisons</span>
+              </div>
+              <div class="metric-cell">
+                <span class="m-val" id="stat-swaps">0</span>
+                <span class="m-label">Swaps / Writes</span>
+              </div>
+              <div class="metric-cell">
+                <span class="m-val" id="stat-writes">0</span>
+                <span class="m-label">Aux Writes</span>
+              </div>
+              <div class="metric-cell">
+                <span class="m-val" id="stat-runtime">0.00 ms</span>
+                <span class="m-label">Measured CPU</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Compact Visual Legend Card -->
+          <div class="sidebar-panel-card">
+            <div class="sidebar-panel-header">
+              <h3 class="sidebar-panel-title">NatureView Legend</h3>
+            </div>
+            <div class="legend-vertical-list">
+              <div class="legend-row-item">
+                <span class="legend-dot dot-blue"></span>
+                <div class="legend-desc">
+                  <strong>Unprocessed</strong>
+                  <span>Elements awaiting evaluation</span>
                 </div>
-                <div class="exp-narrative-subitem">
-                  <span class="exp-narrative-label">What Happens Next:</span>
-                  <p id="exp-next" class="exp-narrative-subtext">The algorithm will inspect the initial elements.</p>
+              </div>
+              <div class="legend-row-item">
+                <span class="legend-dot dot-yellow"></span>
+                <div class="legend-desc">
+                  <strong>Comparing</strong>
+                  <span>Active comparison in progress</span>
+                </div>
+              </div>
+              <div class="legend-row-item">
+                <span class="legend-dot dot-red"></span>
+                <div class="legend-desc">
+                  <strong>Swap / Write</strong>
+                  <span>Position transposed or overwritten</span>
+                </div>
+              </div>
+              <div class="legend-row-item">
+                <span class="legend-dot dot-purple"></span>
+                <div class="legend-desc">
+                  <strong>Pivot / Range</strong>
+                  <span>Partition boundary or active pivot</span>
+                </div>
+              </div>
+              <div class="legend-row-item">
+                <span class="legend-dot dot-green"></span>
+                <div class="legend-desc">
+                  <strong>Sorted</strong>
+                  <span>Confirmed in final sorted position</span>
                 </div>
               </div>
             </div>
-          </section>
+          </div>
         </aside>
+
       </div>
     </section>
 
-    <!-- 4. Editorial Algorithm Reference & Implementation Guide -->
+    <!-- Verified Reference Implementations (5 Languages) -->
+    <section id="implementation-section" class="reference-impl-section" aria-label="Verified Reference Implementations">
+      <div class="impl-header-card">
+        <div class="impl-title-block">
+          <span class="impl-kicker">Multi-Language Code Repository</span>
+          <h2 class="impl-heading">Verified Reference Implementations</h2>
+          <p class="impl-desc">Explore syntax-verified, production-ready reference implementations in five major programming languages.</p>
+        </div>
+
+        <div class="impl-actions-row">
+          <div class="language-tabs" role="tablist" aria-label="Programming Language">
+            <button type="button" class="lang-tab active" data-lang="java" role="tab" aria-selected="true">Java</button>
+            <button type="button" class="lang-tab" data-lang="c" role="tab" aria-selected="false">C</button>
+            <button type="button" class="lang-tab" data-lang="cpp" role="tab" aria-selected="false">C++</button>
+            <button type="button" class="lang-tab" data-lang="python" role="tab" aria-selected="false">Python</button>
+            <button type="button" class="lang-tab" data-lang="javascript" role="tab" aria-selected="false">JavaScript</button>
+          </div>
+
+          <button type="button" id="btn-copy-code" class="btn-copy-code" title="Copy code to clipboard">
+            <span class="copy-icon">📋</span>
+            <span class="copy-label">Copy Code</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="editorial-code-box">
+        <div class="editorial-code-header">
+          <span id="impl-lang-label">Java Reference Implementation</span>
+          <span class="editorial-code-badge" id="impl-lang-badge">Java 17+</span>
+        </div>
+        <pre class="editorial-code-pre"><code id="code-display" class="language-java">public class ShellSort {
+    public static void shellSort(int[] arr) {
+        int n = arr.length;
+        // Knuth&#039;s gap sequence: 1, 4, 13, 40...
+        int gap = 1;
+        while (gap &lt;= n / 3) {
+            gap = gap * 3 + 1;
+        }
+
+        while (gap &gt; 0) {
+            for (int i = gap; i &lt; n; i++) {
+                int temp = arr[i];
+                int j = i;
+                while (j &gt;= gap &amp;&amp; arr[j - gap] &gt; temp) {
+                    arr[j] = arr[j - gap];
+                    j -= gap;
+                }
+                arr[j] = temp;
+            }
+            gap = (gap - 1) / 3;
+        }
+    }
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- Editorial Algorithm Guide & Deep Dive -->
     <section class="algo-editorial-guide">
       <div id="learning-content-container">
       <!-- 1. Algorithm Overview & How It Works -->
@@ -442,42 +514,9 @@
         </div>
       </section>
 
-      <!-- 4. Verified Java Implementation -->
-      <section id="implementation-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Verified Java Reference Implementation</h2>
-        <div class="editorial-code-box">
-          <div class="editorial-code-header">
-            <span>Production Java Reference</span>
-            <span class="editorial-code-badge">Java 17+</span>
-          </div>
-          <pre class="editorial-code-pre"><code class="language-java">public class ShellSort {
-    public static void shellSort(int[] arr) {
-        int n = arr.length;
-        // Knuth&#039;s gap formula: h = 3*h + 1
-        int gap = 1;
-        while (gap &lt;= n / 3) {
-            gap = gap * 3 + 1;
-        }
-        while (gap &gt;= 1) {
-            for (int i = gap; i &lt; n; i++) {
-                int temp = arr[i];
-                int j = i;
-                while (j &gt;= gap &amp;&amp; arr[j - gap] &gt; temp) {
-                    arr[j] = arr[j - gap];
-                    j -= gap;
-                }
-                arr[j] = temp;
-            }
-            gap /= 3;
-        }
-    }
-}</code></pre>
-        </div>
-      </section>
-
-      <!-- 5. Advantages & Disadvantages -->
+      <!-- 4. Trade-offs & Engineering Considerations -->
       <section id="tradeoffs-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> Trade-offs & Engineering Considerations</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Trade-offs & Engineering Considerations</h2>
         <div class="editorial-tradeoffs-grid">
           <div class="tradeoff-col tradeoff-pros">
             <h3 class="tradeoff-title">✓ Advantages</h3>
@@ -497,9 +536,9 @@
         </div>
       </section>
 
-      <!-- 6. Real-World Applications & When To Use -->
+      <!-- 5. Real-World Applications & When To Use -->
       <section id="applications-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> When Should You Use Shell Sort?</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> When Should You Use Shell Sort?</h2>
         <ul class="editorial-list">
           <li>In embedded systems where call-stack memory for recursion is non-existent or dangerous.</li>
           <li>For medium-sized arrays (n < 5,000) where its simple non-recursive loops run fast.</li>
@@ -507,9 +546,9 @@
         </ul>
       </section>
 
-      <!-- 7. Common Pitfalls -->
+      <!-- 6. Common Pitfalls -->
       <section id="pitfalls-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Common Pitfalls & Edge Cases</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> Common Pitfalls & Edge Cases</h2>
         <ul class="editorial-list">
           <li>Using the original Shell gap sequence (n/2, n/4...) which can degrade to O(n²) on certain inputs.</li>
           <li>Off-by-one errors in gapped index stepping (j -= gap).</li>
@@ -520,14 +559,14 @@
       </div>
     </section>
 
-    <!-- 5. Interactive Challenge Section -->
+    <!-- Interactive Challenge Assessment Section -->
     <section id="challenge-section" class="editorial-section challenge-editorial-section" aria-label="Algorithm Assessment">
       <div id="challenge-container">
         <!-- Rendered dynamically by ChallengeEngine -->
       </div>
     </section>
 
-    <!-- 6. Previous / Next Algorithm Navigation -->
+    <!-- Previous / Next Algorithm Navigation -->
     <nav id="algorithm-prev-next-nav" class="editorial-nav-bar" aria-label="Algorithm sequence navigation">
       <a href="/algorithms/heap-sort/" class="nav-prev-card" id="prev-algo-link">
           <span class="nav-dir-label">← Previous Algorithm</span>
@@ -544,8 +583,6 @@
           <span class="nav-algo-title">Counting Sort</span>
         </a>
   
-    </nav>
-      <!-- Populated dynamically -->
     </nav>
 
   </main>

@@ -1,21 +1,31 @@
 /**
- * SortingLab — Algorithm-Aware Dynamic Visualization Engine
+ * SortingLab — NatureView Dynamic Visualization Engine
  * 
- * Supports two distinct, high-fidelity rendering modes:
- * 1. Traditional Bar Mode: Proportional bars with semantic color highlights.
- * 2. Bird Mode: Uniform bird species across the entire array (Duck, Dove, Bird, Swan, Parrot)
- *    perched on proportional pedestals with distinct state animations and readable values.
+ * NatureView is the premier visualization mode:
+ * Uniform bird species (Duck, Dove, Eagle, Owl, Parrot, Penguin, Flamingo)
+ * perched on proportional pedestals with distinct state animations and readable values.
  * 
- * Changing bird species or switching modes preserves exact algorithm state, steps, and highlights.
+ * One bird species is randomly selected for each new visualization session or fresh array.
+ * Every element in that visualization uses the exact same bird without mixing.
+ * The bird remains consistent throughout step-by-step navigation (Next / Previous Step).
  */
 
-export const BIRD_SPECIES = {
+export const NATURE_BIRDS = {
   duck: { id: 'duck', name: 'Duck', emoji: '🦆' },
   dove: { id: 'dove', name: 'Dove', emoji: '🕊️' },
+  eagle: { id: 'eagle', name: 'Eagle', emoji: '🦅' },
+  owl: { id: 'owl', name: 'Owl', emoji: '🦉' },
+  parrot: { id: 'parrot', name: 'Parrot', emoji: '🦜' },
+  penguin: { id: 'penguin', name: 'Penguin', emoji: '🐧' },
+  flamingo: { id: 'flamingo', name: 'Flamingo', emoji: '🦩' },
+  // Backward compatibility aliases
   bird: { id: 'bird', name: 'Bird', emoji: '🐦' },
-  swan: { id: 'swan', name: 'Swan', emoji: '🦢' },
-  parrot: { id: 'parrot', name: 'Parrot', emoji: '🦜' }
+  swan: { id: 'swan', name: 'Swan', emoji: '🦢' }
 };
+
+export const BIRD_SPECIES = NATURE_BIRDS;
+
+export const PRIMARY_BIRD_KEYS = ['duck', 'dove', 'eagle', 'owl', 'parrot', 'penguin', 'flamingo'];
 
 export class Visualizer {
   constructor(containerEl, auxiliaryContainerEl) {
@@ -23,43 +33,56 @@ export class Visualizer {
     this.auxContainer = auxiliaryContainerEl;
     this.currentBars = [];
 
-    // Visualization mode: 'bar' or 'bird' (persisted in localStorage)
-    const savedMode = localStorage.getItem('sortinglab_vis_mode');
-    this.mode = savedMode === 'bird' ? 'bird' : 'bar';
+    // NatureView is the exclusive visualization mode
+    this.mode = 'natureview';
 
-    // Bird species: 'duck', 'dove', 'bird', 'swan', 'parrot'
-    const savedBird = localStorage.getItem('sortinglab_bird_species');
-    this.selectedBird = BIRD_SPECIES[savedBird] ? savedBird : 'dove';
+    // Random bird selection for new visualization session
+    this.selectedBird = this.selectRandomBird();
 
-    // Cache last rendered event for instantaneous mode/bird toggling
+    // Cache last rendered event for re-renders
     this.lastEvent = null;
     this.lastAlgoId = 'bubble';
   }
 
+  /**
+   * Selects a random bird species from the 7 NatureView birds
+   * @returns {string}
+   */
+  selectRandomBird() {
+    const chosen = PRIMARY_BIRD_KEYS[Math.floor(Math.random() * PRIMARY_BIRD_KEYS.length)];
+    this.selectedBird = chosen;
+    return chosen;
+  }
+
+  /**
+   * Generates a new random bird selection for a fresh array or new run
+   */
+  selectNewRandomBird() {
+    return this.selectRandomBird();
+  }
+
   setMode(mode) {
-    if (mode !== 'bar' && mode !== 'bird') return;
-    this.mode = mode;
-    try {
-      localStorage.setItem('sortinglab_vis_mode', mode);
-    } catch (_) {}
+    // NatureView is the only mode, accept calls gracefully
+    this.mode = 'natureview';
     this.reRender();
   }
 
   getMode() {
-    return this.mode;
+    return 'natureview';
   }
 
   setBirdSpecies(speciesId) {
-    if (!BIRD_SPECIES[speciesId]) return;
+    if (!NATURE_BIRDS[speciesId]) return;
     this.selectedBird = speciesId;
-    try {
-      localStorage.setItem('sortinglab_bird_species', speciesId);
-    } catch (_) {}
     this.reRender();
   }
 
   getBirdSpecies() {
     return this.selectedBird;
+  }
+
+  getBirdInfo() {
+    return NATURE_BIRDS[this.selectedBird] || NATURE_BIRDS.duck;
   }
 
   reRender() {
@@ -69,7 +92,7 @@ export class Visualizer {
   }
 
   /**
-   * Main render dispatch: chooses Bar Mode or Bird Mode
+   * Main render dispatch — renders NatureView and auxiliary workspace
    */
   render(event, algorithmId = 'bubble') {
     if (!event || !this.container) return;
@@ -77,117 +100,34 @@ export class Visualizer {
     this.lastEvent = event;
     this.lastAlgoId = algorithmId;
 
-    if (this.mode === 'bird') {
-      this.renderBirdMode(event, algorithmId);
-    } else {
-      this.renderBarMode(event, algorithmId);
-    }
-
-    // Render auxiliary data structures (merge partitions, count array, radix buckets, etc.)
+    this.renderNatureView(event, algorithmId);
     this.renderAuxiliaryWorkspace(event, algorithmId);
   }
 
   /**
-   * Traditional Bar Visualization Mode
+   * Backwards-compatible alias for tests that call renderBarMode
    */
-  renderBarMode(event, algorithmId) {
-    const arr = event.arraySnapshot;
-    const n = arr.length;
-    const highlights = event.highlights || {};
-    const sortedSet = new Set(event.sortedIndices || []);
-
-    let minVal = Math.min(...arr);
-    let maxVal = Math.max(...arr);
-
-    if (minVal === maxVal) {
-      minVal = minVal > 0 ? 0 : minVal - 10;
-      maxVal = maxVal + 10;
-    }
-
-    const range = maxVal - minVal;
-
-    this.container.innerHTML = '';
-    this.currentBars = [];
-
-    const showValues = n <= 32;
-    const showIndices = n <= 36;
-
-    const barsWrapper = document.createElement('div');
-    barsWrapper.className = 'visualizer-bars-wrapper';
-
-    for (let i = 0; i < n; i++) {
-      const val = arr[i];
-      const normalizedRatio = (val - minVal) / range;
-      const heightPercent = Math.max(10, Math.round(normalizedRatio * 86 + 10));
-
-      const barSlot = document.createElement('div');
-      barSlot.className = 'bar-slot';
-      barSlot.setAttribute('data-index', i);
-      barSlot.setAttribute('title', `Index ${i}: Value ${val}`);
-
-      const bar = document.createElement('div');
-      bar.className = 'bar';
-      bar.style.height = `${heightPercent}%`;
-
-      // Determine semantic color class
-      let colorClass = 'bar-unprocessed';
-
-      if (highlights[i]) {
-        const hType = highlights[i];
-        if (hType === 'comparing') {
-          colorClass = 'bar-comparing';
-        } else if (hType === 'swap') {
-          colorClass = 'bar-swap';
-        } else if (hType === 'write') {
-          colorClass = 'bar-write';
-        } else if (hType === 'pivot') {
-          colorClass = 'bar-pivot';
-        } else if (hType === 'sorted') {
-          colorClass = 'bar-sorted';
-        } else if (hType === 'auxiliary') {
-          colorClass = 'bar-auxiliary';
-        } else if (hType === 'range') {
-          colorClass = 'bar-range';
-        }
-      } else if (sortedSet.has(i)) {
-        colorClass = 'bar-sorted';
-      }
-
-      bar.classList.add(colorClass);
-
-      if (showValues) {
-        const valLabel = document.createElement('span');
-        valLabel.className = 'bar-value';
-        valLabel.textContent = val;
-        bar.appendChild(valLabel);
-      }
-
-      barSlot.appendChild(bar);
-
-      if (showIndices) {
-        const idxLabel = document.createElement('span');
-        idxLabel.className = 'bar-index';
-        idxLabel.textContent = i;
-        barSlot.appendChild(idxLabel);
-      }
-
-      barsWrapper.appendChild(barSlot);
-      this.currentBars.push(bar);
-    }
-
-    this.container.appendChild(barsWrapper);
+  renderBarMode(event, algorithmId = 'bubble') {
+    this.renderNatureView(event, algorithmId);
   }
 
   /**
-   * Bird Visualization Mode — Uniform Species Across the Entire Array
+   * Backwards-compatible alias for tests that call renderBirdMode
    */
-  renderBirdMode(event, algorithmId) {
+  renderBirdMode(event, algorithmId = 'bubble') {
+    this.renderNatureView(event, algorithmId);
+  }
+
+  /**
+   * NatureView Visualization Mode — Uniform Species Across the Entire Array
+   */
+  renderNatureView(event, algorithmId) {
     const arr = event.arraySnapshot;
     const n = arr.length;
     const highlights = event.highlights || {};
     const sortedSet = new Set(event.sortedIndices || []);
 
-    const birdObj = BIRD_SPECIES[this.selectedBird] || BIRD_SPECIES.dove;
+    const birdObj = NATURE_BIRDS[this.selectedBird] || NATURE_BIRDS.duck;
     const birdEmoji = birdObj.emoji;
     const birdName = birdObj.name;
 
@@ -209,22 +149,25 @@ export class Visualizer {
     const wrapper = document.createElement('div');
     wrapper.className = 'visualizer-birds-wrapper';
 
-    // Scale emoji size dynamically with count
-    let birdFontSize = '36px';
-    let slotMaxWidth = '58px';
+    // Scale emoji and pedestal size dynamically with count
+    let birdFontSize = '38px';
+    let slotMaxWidth = '68px';
     if (n > 24) {
       birdFontSize = '22px';
       slotMaxWidth = '32px';
     } else if (n > 14) {
       birdFontSize = '28px';
-      slotMaxWidth = '42px';
+      slotMaxWidth = '44px';
+    } else if (n <= 8) {
+      birdFontSize = '42px';
+      slotMaxWidth = '78px';
     }
 
     for (let i = 0; i < n; i++) {
       const val = arr[i];
       const normalizedRatio = (val - minVal) / range;
-      // Proportional pedestal height: 10% to 75%
-      const pedestalHeight = Math.max(8, Math.round(normalizedRatio * 65 + 8));
+      // Proportional pedestal height: 12% to 75%
+      const pedestalHeight = Math.max(10, Math.round(normalizedRatio * 65 + 10));
 
       let stateClass = 'bird-state-unprocessed';
       let pedestalColorClass = 'bar-unprocessed';
@@ -256,7 +199,7 @@ export class Visualizer {
       }
 
       const slot = document.createElement('div');
-      slot.className = `bird-slot ${stateClass}`;
+      slot.className = `bird-slot ${stateClass} bar-slot`;
       slot.setAttribute('data-index', i);
       slot.setAttribute('title', `Index ${i}: ${birdName} [Value: ${val}]`);
       slot.style.maxWidth = slotMaxWidth;

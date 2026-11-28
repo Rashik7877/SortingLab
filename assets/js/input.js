@@ -4,7 +4,7 @@
 
 import { AppState, setOriginalArray, setSortOrder } from './state.js';
 
-export const DEFAULT_SAMPLE = [45, 12, 89, 2, 33, 10, 56, 21];
+export const DEFAULT_SAMPLE = [45, 12, 89, 23, 67, 34];
 
 export class InputManager {
   constructor() {
@@ -29,7 +29,7 @@ export class InputManager {
   bindEvents(elements) {
     if (elements.generateRandomBtn) {
       elements.generateRandomBtn.addEventListener('click', () => {
-        const size = this.sizeSliderEl ? parseInt(this.sizeSliderEl.value, 10) : 8;
+        const size = this.sizeSliderEl ? parseInt(this.sizeSliderEl.value, 10) : 6;
         this.generateRandomArray(size);
       });
     }
@@ -37,7 +37,7 @@ export class InputManager {
     if (elements.patternSelect) {
       elements.patternSelect.addEventListener('change', (e) => {
         const pattern = e.target.value;
-        const size = this.sizeSliderEl ? parseInt(this.sizeSliderEl.value, 10) : 8;
+        const size = this.sizeSliderEl ? parseInt(this.sizeSliderEl.value, 10) : 6;
         this.generatePattern(pattern, size);
       });
     }
@@ -46,7 +46,7 @@ export class InputManager {
       elements.patternButtons.forEach(btn => {
         btn.addEventListener('click', () => {
           const pattern = btn.getAttribute('data-pattern');
-          const size = this.sizeSliderEl ? parseInt(this.sizeSliderEl.value, 10) : 8;
+          const size = this.sizeSliderEl ? parseInt(this.sizeSliderEl.value, 10) : 6;
           this.generatePattern(pattern, size);
         });
       });
@@ -93,8 +93,8 @@ export class InputManager {
     }
   }
 
-  generateRandomArray(size = 8, min = 1, max = 100) {
-    const clampedSize = Math.max(5, Math.min(100, size));
+  generateRandomArray(size = 6, min = 10, max = 99) {
+    const clampedSize = Math.max(3, Math.min(64, size));
     const randomArr = [];
     for (let i = 0; i < clampedSize; i++) {
       randomArr.push(Math.floor(Math.random() * (max - min + 1)) + min);
@@ -103,8 +103,8 @@ export class InputManager {
     this.showValidation(`Generated ${clampedSize} random integers between ${min} and ${max}.`, 'success');
   }
 
-  generateSortedArray(size = 8) {
-    const clampedSize = Math.max(5, Math.min(100, size));
+  generateSortedArray(size = 6) {
+    const clampedSize = Math.max(3, Math.min(64, size));
     const step = Math.max(2, Math.floor(90 / clampedSize));
     const arr = [];
     let cur = Math.floor(Math.random() * 5) + 3;
@@ -116,8 +116,8 @@ export class InputManager {
     this.showValidation(`Generated already-sorted array (${clampedSize} elements).`, 'success');
   }
 
-  generateReverseSortedArray(size = 8) {
-    const clampedSize = Math.max(5, Math.min(100, size));
+  generateReverseSortedArray(size = 6) {
+    const clampedSize = Math.max(3, Math.min(64, size));
     const step = Math.max(2, Math.floor(90 / clampedSize));
     const arr = [];
     let cur = 98 - (Math.floor(Math.random() * 4));
@@ -209,7 +209,7 @@ export class InputManager {
 
   resetToDefaultSample() {
     this.setArray([...DEFAULT_SAMPLE]);
-    this.showValidation('Reset to default sample array (8 elements).', 'info');
+    this.showValidation('Reset to default sample array (6 elements).', 'info');
   }
 
   parseInputString(str) {
@@ -222,12 +222,12 @@ export class InputManager {
       return { valid: false, error: 'Please enter valid numbers separated by commas.' };
     }
 
-    if (tokens.length < 5) {
-      return { valid: false, error: 'Array must contain at least 5 numbers (current: ' + tokens.length + ').' };
+    if (tokens.length < 3) {
+      return { valid: false, error: 'Array must contain at least 3 numbers (current: ' + tokens.length + ').' };
     }
 
-    if (tokens.length > 100) {
-      return { valid: false, error: 'Array can have at most 100 numbers (current: ' + tokens.length + ').' };
+    if (tokens.length > 64) {
+      return { valid: false, error: 'Array can have at most 64 numbers (current: ' + tokens.length + ').' };
     }
 
     const numbers = [];

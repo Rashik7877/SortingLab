@@ -147,21 +147,9 @@ for (const slug of ALGORITHM_ORDER) {
         </div>
       </section>
 
-      <!-- 4. Verified Java Implementation -->
-      <section id="implementation-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Verified Java Reference Implementation</h2>
-        <div class="editorial-code-box">
-          <div class="editorial-code-header">
-            <span>Production Java Reference</span>
-            <span class="editorial-code-badge">Java 17+</span>
-          </div>
-          <pre class="editorial-code-pre"><code class="language-java">${escapeHTML(edu.javaCode || '')}</code></pre>
-        </div>
-      </section>
-
-      <!-- 5. Advantages & Disadvantages -->
+      <!-- 4. Trade-offs & Engineering Considerations -->
       <section id="tradeoffs-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> Trade-offs & Engineering Considerations</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Trade-offs & Engineering Considerations</h2>
         <div class="editorial-tradeoffs-grid">
           <div class="tradeoff-col tradeoff-pros">
             <h3 class="tradeoff-title">✓ Advantages</h3>
@@ -178,17 +166,17 @@ for (const slug of ALGORITHM_ORDER) {
         </div>
       </section>
 
-      <!-- 6. Real-World Applications & When To Use -->
+      <!-- 5. Real-World Applications & When To Use -->
       <section id="applications-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> When Should You Use ${data.name}?</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> When Should You Use ${data.name}?</h2>
         <ul class="editorial-list">
           ${(edu.whenToUse || []).map(use => `<li>${use}</li>`).join('\n          ')}
         </ul>
       </section>
 
-      <!-- 7. Common Pitfalls -->
+      <!-- 6. Common Pitfalls -->
       <section id="pitfalls-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Common Pitfalls & Edge Cases</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> Common Pitfalls & Edge Cases</h2>
         <ul class="editorial-list">
           ${(edu.commonMistakes || []).map(m => `<li>${m}</li>`).join('\n          ')}
         </ul>
@@ -202,16 +190,19 @@ for (const slug of ALGORITHM_ORDER) {
     .replaceAll('__ALGO_NAME__', data.name)
     .replaceAll('__ALGO_DESC__', data.shortDesc)
     .replace('__ALGO_JSON_LD__', jsonLd)
-    // Metadata strip
-    .replace('<span id="badge-time" class="meta-val highlight-amber">Avg: O(n log n)</span>', `<span id="badge-time" class="meta-val highlight-amber">Avg: ${data.timeAverage}</span>`)
-    .replace('<span id="comp-worst" class="meta-val">O(n²)</span>', `<span id="comp-worst" class="meta-val">${data.timeWorst}</span>`)
-    .replace('<span id="badge-space" class="meta-val">O(1)</span>', `<span id="badge-space" class="meta-val">${data.spaceComplexity}</span>`)
-    .replace('<span id="badge-stability" class="meta-val">Stable</span>', `<span id="badge-stability" class="meta-val">${data.stable ? 'Stable' : 'Unstable'}</span>`)
-    .replace('<span id="badge-inplace" class="meta-val">Yes</span>', `<span id="badge-inplace" class="meta-val">${data.inPlace ? 'Yes' : 'No'}</span>`)
-    .replace('<span id="badge-difficulty" class="meta-val">Easy</span>', `<span id="badge-difficulty" class="meta-val">${data.difficulty}</span>`)
-    .replace('<span id="badge-category" class="meta-val">Comparison Sort</span>', `<span id="badge-category" class="meta-val">${data.category}</span>`)
+    // Metadata replacements
+    .replace('<span id="badge-time-best" class="c-val green">O(n)</span>', `<span id="badge-time-best" class="c-val green">${data.timeBest}</span>`)
+    .replace('<span id="badge-time" class="c-val amber">O(n log n)</span>', `<span id="badge-time" class="c-val amber">${data.timeAverage}</span>`)
+    .replace('<span id="comp-worst" class="c-val red">O(n²)</span>', `<span id="comp-worst" class="c-val red">${data.timeWorst}</span>`)
+    .replace('<span id="badge-space" class="c-val">O(1)</span>', `<span id="badge-space" class="c-val">${data.spaceComplexity}</span>`)
+    .replace('<span id="badge-stability" class="prop-tag tag-green">✓ Stable</span>', `<span id="badge-stability" class="prop-tag ${data.stable ? 'tag-green' : 'tag-muted'}">${data.stable ? '✓ Stable' : '✕ Unstable'}</span>`)
+    .replace('<span id="badge-inplace" class="prop-tag tag-blue">In-Place</span>', `<span id="badge-inplace" class="prop-tag ${data.inPlace ? 'tag-blue' : 'tag-muted'}">${data.inPlace ? 'In-Place' : 'Out-of-Place'}</span>`)
+    .replace('<span id="badge-difficulty" class="prop-tag tag-purple">Easy</span>', `<span id="badge-difficulty" class="prop-tag tag-purple">${data.difficulty}</span>`)
+    .replace('<span id="badge-category" class="badge-category">Comparison Sort</span>', `<span id="badge-category" class="badge-category">${data.category}</span>`)
+    // Pre-render code in Java
+    .replace('<code id="code-display" class="language-java"><!-- Populated dynamically --></code>', `<code id="code-display" class="language-java">${escapeHTML(edu.javaCode || '')}</code>`)
     // Content containers
-    .replace('<div id="learning-content-container">\n        <!-- Populated cleanly without repetitive boxed cards -->\n      </div>', `<div id="learning-content-container">${eduContentHtml}\n      </div>`)
+    .replace('<div id="learning-content-container">\n        <!-- Populated cleanly by generator -->\n      </div>', `<div id="learning-content-container">${eduContentHtml}\n      </div>`)
     .replace('<nav id="algorithm-prev-next-nav" class="editorial-nav-bar" aria-label="Algorithm sequence navigation">\n      <!-- Populated dynamically -->\n    </nav>', `<nav id="algorithm-prev-next-nav" class="editorial-nav-bar" aria-label="Algorithm sequence navigation">${prevNextHtml}\n    </nav>`);
 
   const destPath = path.join(targetDir, 'index.html');
@@ -274,14 +265,25 @@ const directoryCardsHtml = ALGORITHM_ORDER.map(slug => {
       </div>`;
 }).join('\n');
 
-const directoryGridRegex = /<div id="directory-cards-grid" class="directory-grid">[\s\S]*?<\/div>/;
-if (directoryGridRegex.test(directoryHtml)) {
-  directoryHtml = directoryHtml.replace(
-    directoryGridRegex,
-    `<div id="directory-cards-grid" class="directory-grid">\n${directoryCardsHtml}\n    </div>`
-  );
+const startMarker = '<!-- START_DIRECTORY_GRID -->';
+const endMarker = '<!-- END_DIRECTORY_GRID -->';
+const newGridContent = `${startMarker}\n    <div id="directory-cards-grid" class="directory-grid">\n${directoryCardsHtml}\n    </div>\n    ${endMarker}`;
+
+if (directoryHtml.includes(startMarker) && directoryHtml.includes(endMarker)) {
+  const markerRegex = new RegExp(`${startMarker}[\\s\\S]*?${endMarker}`);
+  directoryHtml = directoryHtml.replace(markerRegex, newGridContent);
   fs.writeFileSync(directoryIndexPath, directoryHtml, 'utf8');
-  console.log('Updated: algorithms/index.html with 12 pre-rendered static directory cards.');
+  console.log('Updated: algorithms/index.html with 12 pre-rendered static directory cards (using markers).');
+} else {
+  const directoryGridRegex = /<div id="directory-cards-grid" class="directory-grid">[\s\S]*?<\/main>/;
+  if (directoryGridRegex.test(directoryHtml)) {
+    directoryHtml = directoryHtml.replace(
+      directoryGridRegex,
+      `${newGridContent}\n  </main>`
+    );
+    fs.writeFileSync(directoryIndexPath, directoryHtml, 'utf8');
+    console.log('Updated: algorithms/index.html with 12 pre-rendered static directory cards (cleared duplicates before </main>).');
+  }
 }
 
 console.log('All algorithm pages and directory cards pre-rendered successfully.');

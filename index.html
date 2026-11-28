@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SortingLab – Interactive Sorting Algorithm Visualizer</title>
-  <meta name="description" content="Learn sorting algorithms visually with SortingLab. Explore Bubble, Selection, Insertion, Merge, Quick and Heap Sort through interactive visualizations and step-by-step explanations.">
+  <title>SortingLab – Interactive Sorting Algorithm Visualizer & Learning Laboratory</title>
+  <meta name="description" content="Master sorting algorithms visually with SortingLab. Explore Bubble, Selection, Insertion, Merge, Quick, Heap, Shell, Counting, Radix, Bucket, Cocktail, and Tim Sort with NatureView animations, step-by-step reasoning, verified 5-language code, and interactive assessments.">
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/">
 
@@ -16,8 +16,8 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.sortinglab.in/">
   <meta property="og:site_name" content="SortingLab">
-  <meta property="og:title" content="SortingLab – Interactive Sorting Algorithm Visualizer">
-  <meta property="og:description" content="Learn sorting algorithms visually with SortingLab. Explore Bubble, Selection, Insertion, Merge, Quick and Heap Sort through interactive visualizations and step-by-step explanations.">
+  <meta property="og:title" content="SortingLab – Interactive Sorting Algorithm Visualizer & Learning Laboratory">
+  <meta property="og:description" content="Master sorting algorithms visually with SortingLab. Explore Bubble, Selection, Insertion, Merge, Quick, Heap, and more with NatureView animations, verified code in 5 languages, and interactive assessments.">
   <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -26,8 +26,8 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.sortinglab.in/">
-  <meta name="twitter:title" content="SortingLab – Interactive Sorting Algorithm Visualizer">
-  <meta name="twitter:description" content="Learn sorting algorithms visually with SortingLab. Explore Bubble, Selection, Insertion, Merge, Quick and Heap Sort through interactive visualizations and step-by-step explanations.">
+  <meta name="twitter:title" content="SortingLab – Interactive Sorting Algorithm Visualizer & Learning Laboratory">
+  <meta name="twitter:description" content="Master sorting algorithms visually with SortingLab. Explore Bubble, Selection, Insertion, Merge, Quick, Heap, and more with NatureView animations, verified code in 5 languages, and interactive assessments.">
   <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
 
   <!-- Structured Data (JSON-LD) -->
@@ -40,7 +40,7 @@
         "@id": "https://www.sortinglab.in/#website",
         "url": "https://www.sortinglab.in/",
         "name": "SortingLab",
-        "description": "Interactive Sorting Algorithm Visualizer",
+        "description": "Interactive Sorting Algorithm Visualizer & Learning Laboratory",
         "publisher": {
           "@id": "https://www.sortinglab.in/#organization"
         }
@@ -59,7 +59,7 @@
         "url": "https://www.sortinglab.in/",
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "All",
-        "description": "Interactive sorting algorithm visualizer with step-by-step execution, Big-O complexity analysis, and side-by-side benchmarking.",
+        "description": "Interactive sorting algorithm visualizer with step-by-step execution, NatureView animations, Big-O complexity analysis, and multi-language verified reference implementations.",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -80,43 +80,48 @@
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/visualizer.css">
   <link rel="stylesheet" href="/assets/css/responsive.css">
 
   <style>
-    /* Home Hero Layout */
+    /* Home Layout & Aesthetic Enhancements */
     .home-hero {
       padding: 72px 0 54px;
       text-align: center;
       position: relative;
     }
     .home-hero-brand {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       color: var(--color-accent);
       text-transform: uppercase;
-      margin-bottom: 16px;
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
       display: inline-block;
     }
     .home-hero-title {
-      font-size: 52px;
+      font-size: 54px;
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.12;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
       color: #FFFFFF;
     }
     .home-hero-title span {
-      background: linear-gradient(135deg, #FFFFFF 20%, #A1A1AA 100%);
+      background: linear-gradient(135deg, #A5B4FC 0%, #6366F1 50%, #4F46E5 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .home-hero-subtitle {
-      max-width: 660px;
-      margin: 0 auto 32px;
+      max-width: 680px;
+      margin: 0 auto 36px;
       font-size: 17px;
       color: var(--text-secondary);
-      line-height: 1.55;
+      line-height: 1.6;
     }
     .home-hero-actions {
       display: flex;
@@ -126,135 +131,222 @@
       margin-bottom: 48px;
       flex-wrap: wrap;
     }
+    .btn-hero-primary {
+      background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 13px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.4);
+      transition: all 160ms ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-hero-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.5);
+    }
+    .btn-hero-secondary {
+      background: #18181b;
+      border: 1px solid #3f3f46;
+      color: #e4e4e7;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 13px 26px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 160ms ease;
+    }
+    .btn-hero-secondary:hover {
+      background: #27272a;
+      color: #FFFFFF;
+      border-color: #71717a;
+    }
 
-    /* Interactive Bar Preview in Hero */
+    /* Hero NatureView Interactive Showcase */
     .hero-interactive-preview {
-      max-width: 540px;
+      max-width: 620px;
       margin: 0 auto;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
+      background: #0d0d10;
+      border: 1px solid #27272a;
       border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
     }
-    .preview-bars-row {
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      gap: 10px;
-      height: 80px;
-      padding-top: 10px;
-    }
-    .p-bar {
-      width: 14px;
-      border-radius: 3px 3px 0 0;
-      transition: height 300ms ease, background-color 300ms ease;
-    }
-    .preview-caption {
-      margin-top: 14px;
-      font-size: 12px;
-      font-family: var(--font-mono);
-      color: var(--text-muted);
+    .hero-preview-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding: 10px 16px;
+      background: #141418;
+      border-bottom: 1px solid #222226;
+      font-size: 12px;
+    }
+    .hero-preview-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #34D399;
+      font-weight: 700;
+    }
+    .hero-bird-species {
+      font-size: 11px;
+      color: #A5B4FC;
+      background: rgba(99, 102, 241, 0.15);
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+    .hero-stage-wrap {
+      min-height: 200px;
+      height: 220px;
+      padding: 10px 14px;
+      background: #09090b;
+      display: flex;
+      align-items: flex-end;
+    }
+    .hero-preview-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: #121215;
+      border-top: 1px solid #222226;
+    }
+    .hero-step-cluster {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-hero-step {
+      background: var(--color-accent);
+      color: #FFFFFF;
+      border: none;
+      padding: 7px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 140ms ease;
+    }
+    .btn-hero-step:hover:not(:disabled) {
+      background: #4F46E5;
+    }
+    .btn-hero-step:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .btn-hero-reset {
+      background: transparent;
+      border: 1px solid #3f3f46;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      font-size: 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-hero-reset:hover {
+      color: #FFFFFF;
+      background: #27272a;
+    }
+    .hero-step-counter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
     }
 
-    /* Section Styles */
+    /* Section Global Headers */
     .home-section {
-      padding: 56px 0;
+      padding: 64px 0;
       border-top: 1px solid var(--border-subtle);
     }
     .home-section-header {
       text-align: center;
-      margin-bottom: 40px;
+      margin-bottom: 44px;
     }
-    .home-section-badge {
+    .home-section-kicker {
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--color-accent);
       margin-bottom: 8px;
       display: block;
     }
     .home-section-title {
-      font-size: 30px;
-      font-weight: 700;
+      font-size: 34px;
+      font-weight: 800;
       letter-spacing: -0.02em;
-      color: var(--text-primary);
-      margin-bottom: 10px;
+      color: #FFFFFF;
+      margin-bottom: 12px;
     }
     .home-section-desc {
       font-size: 15px;
       color: var(--text-secondary);
-      max-width: 540px;
+      max-width: 620px;
       margin: 0 auto;
-      line-height: 1.5;
+      line-height: 1.6;
     }
 
-    /* Featured Algorithms Grid */
-    .featured-grid {
+    /* Algorithm Showcase Grid (12 Algorithms) */
+    .showcase-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 20px;
-      margin-bottom: 32px;
+      margin-bottom: 36px;
     }
-    .featured-card {
-      background-color: var(--bg-card);
+    .showcase-card {
+      background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 24px;
+      border-radius: var(--radius-md);
+      padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: all var(--transition-fast);
-      cursor: pointer;
       text-decoration: none;
+      transition: all var(--transition-fast);
+      position: relative;
     }
-    .featured-card:hover {
+    .showcase-card:hover {
       border-color: var(--color-accent);
       transform: translateY(-3px);
       background-color: var(--bg-card-hover);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     }
-    .featured-card-header {
+    .showcase-card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
-    .featured-card-title {
-      font-size: 19px;
+    .showcase-card-title {
+      font-size: 18px;
       font-weight: 700;
-      color: var(--text-primary);
+      color: #FFFFFF;
+      margin: 0;
     }
-    .featured-badge {
-      font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 4px;
-      background-color: var(--bg-secondary);
-      color: var(--text-secondary);
-      border: 1px solid var(--border-subtle);
-      font-weight: 600;
-    }
-    .featured-card-desc {
-      font-size: 14px;
+    .showcase-card-desc {
+      font-size: 13px;
       color: var(--text-secondary);
       line-height: 1.5;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       flex: 1;
     }
-    .featured-card-meta {
+    .showcase-card-metrics {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 14px;
+      padding-top: 12px;
       border-top: 1px solid var(--border-subtle);
       font-size: 12px;
       color: var(--text-muted);
     }
-    .featured-card-link {
-      font-size: 13px;
+    .showcase-card-link {
       font-weight: 600;
       color: var(--color-accent);
       display: inline-flex;
@@ -262,45 +354,118 @@
       gap: 4px;
     }
 
-    /* Platform Overview Grid */
-    .overview-grid {
+    /* Interactive Assessment Priority Section */
+    .home-assessment-wrap {
+      background: #0d0d10;
+      border: 1px solid #27272a;
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+    }
+    .assessment-selector-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #222226;
+    }
+    .assessment-selector-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-right: 6px;
+    }
+    .assessment-algo-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .assessment-algo-chip {
+      background: #18181b;
+      border: 1px solid #2f2f35;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .assessment-algo-chip:hover {
+      color: #FFFFFF;
+      border-color: #52525b;
+      background: #27272a;
+    }
+    .assessment-algo-chip.active {
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);
+    }
+    .home-assessment-mount {
+      min-height: 280px;
+    }
+
+    /* Learning Features Grid */
+    .features-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 20px;
     }
-    .overview-card {
+    .feature-card {
       background-color: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 24px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
-    .overview-icon {
-      font-size: 24px;
-      margin-bottom: 4px;
+    .feature-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
     }
-    .overview-title {
-      font-size: 17px;
-      font-weight: 600;
-      color: var(--text-primary);
+    .feature-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin: 0;
     }
-    .overview-desc {
+    .feature-desc {
       font-size: 14px;
       color: var(--text-secondary);
       line-height: 1.55;
+      margin: 0;
     }
 
     @media (max-width: 768px) {
       .home-hero-title {
-        font-size: 34px;
+        font-size: 36px;
       }
       .home-hero-subtitle {
         font-size: 15px;
       }
       .home-section-title {
-        font-size: 24px;
+        font-size: 26px;
+      }
+      .home-assessment-wrap {
+        padding: 20px 14px;
+      }
+      .assessment-selector-bar {
+        flex-direction: column;
+        align-items: flex-start;
       }
     }
   </style>
@@ -333,7 +498,7 @@
           </svg>
           <span>GitHub</span>
         </a>
-        <a href="/algorithms/" class="btn-cta">Explore Algorithms</a>
+        <a href="/algorithms/" class="btn-cta">Start Learning</a>
 
         <!-- Mobile Hamburger Button -->
         <button type="button" class="btn-mobile-menu" id="btn-mobile-menu" aria-label="Toggle Navigation Menu" aria-expanded="false">
@@ -358,96 +523,206 @@
 
   <main class="container">
     
-    <!-- Hero Section -->
+    <!-- 1. Hero Section -->
     <section class="home-hero">
-      <span class="home-hero-brand">SORTINGLAB</span>
-      <h1 class="home-hero-title">Understand Sorting.<br><span>Visualize Every Step.</span></h1>
+      <span class="home-hero-brand">SORTINGLAB V2</span>
+      <h1 class="home-hero-title">Understand Sorting.<br><span>Master Algorithms Visually.</span></h1>
       <p class="home-hero-subtitle">
-        An interactive laboratory for computer science students and developers. Visualize sorting algorithms, analyze operation metrics, and compare theoretical behavior with real-world execution.
+        An interactive learning platform for computer science students and engineers. Explore 12 sorting algorithms with NatureView animations, exact operation counters, verified code in 5 languages, and interactive assessments.
       </p>
 
       <div class="home-hero-actions">
-        <a href="/algorithms/" class="btn-primary" style="padding: 13px 26px; font-size: 15px;">Explore Algorithms →</a>
-        <a href="/compare/" class="btn-secondary" style="padding: 13px 26px; font-size: 15px;">Compare Algorithms</a>
+        <a href="/algorithms/bubble-sort/" class="btn-hero-primary">Start Learning →</a>
+        <a href="/algorithms/" class="btn-hero-secondary">Explore Algorithms</a>
       </div>
 
-      <!-- Hero Visual Preview -->
-      <div class="hero-interactive-preview" aria-hidden="true">
-        <div class="preview-bars-row">
-          <div class="p-bar" style="height: 30%; background-color: var(--color-success);"></div>
-          <div class="p-bar" style="height: 45%; background-color: var(--color-success);"></div>
-          <div class="p-bar" style="height: 60%; background-color: var(--color-warning);"></div>
-          <div class="p-bar" style="height: 25%; background-color: var(--color-error);"></div>
-          <div class="p-bar" style="height: 85%; background-color: var(--color-purple);"></div>
-          <div class="p-bar" style="height: 50%; background-color: var(--color-blue);"></div>
-          <div class="p-bar" style="height: 92%; background-color: var(--color-blue);"></div>
-          <div class="p-bar" style="height: 38%; background-color: var(--color-blue);"></div>
+      <!-- Live Interactive NatureView Hero Preview -->
+      <div class="hero-interactive-preview" aria-label="Interactive NatureView Preview">
+        <div class="hero-preview-header">
+          <div class="hero-preview-badge">
+            <span>🌿</span>
+            <span>Live NatureView Preview</span>
+          </div>
+          <span id="hero-bird-label" class="hero-bird-species">🦆 Duck</span>
         </div>
-        <div class="preview-caption">
-          <span>Comparing & Swapping in Action</span>
-          <span style="color: var(--color-accent);">Interactive Operation History</span>
+        <div id="hero-vis-stage" class="hero-stage-wrap">
+          <!-- Rendered by HomeController using NatureView engine -->
+        </div>
+        <div class="hero-preview-footer">
+          <div class="hero-step-cluster">
+            <button type="button" id="btn-hero-step" class="btn-hero-step">
+              <span>Next Step</span>
+              <span>→</span>
+            </button>
+            <button type="button" id="btn-hero-reset" class="btn-hero-reset">↺ Shuffle</button>
+          </div>
+          <span id="hero-step-counter" class="hero-step-counter">Step 0 of 0</span>
         </div>
       </div>
     </section>
 
-    <!-- Featured Algorithms Section -->
-    <section class="home-section">
+    <!-- 2. Algorithm Showcase -->
+    <section class="home-section" id="showcase-section">
       <div class="home-section-header">
-        <span class="home-section-badge">POPULAR CHOICES</span>
-        <h2 class="home-section-title">Featured Sorting Algorithms</h2>
-        <p class="home-section-desc">Get started with four foundational algorithms that demonstrate core exchange, insertion, and divide-and-conquer principles.</p>
+        <span class="home-section-kicker">ALGORITHM SHOWCASE</span>
+        <h2 class="home-section-title">Explore 12 Interactive Sorting Algorithms</h2>
+        <p class="home-section-desc">From elementary pairwise exchange to advanced industrial divide-and-conquer and hybrid algorithms.</p>
       </div>
 
-      <div class="featured-grid">
-        <!-- Bubble Sort Card -->
-        <a href="/algorithms/bubble-sort/" class="featured-card">
-          <div class="featured-card-header">
-            <h3 class="featured-card-title">Bubble Sort</h3>
-            <span class="featured-badge" style="color: var(--color-success);">Easy</span>
+      <div class="showcase-grid">
+        <!-- 1. Bubble Sort -->
+        <a href="/algorithms/bubble-sort/" class="showcase-card">
+          <div class="showcase-card-header">
+            <h3 class="showcase-card-title">Bubble Sort</h3>
+            <span class="badge difficulty-easy">Easy</span>
           </div>
-          <p class="featured-card-desc">The classic adjacent exchange sort. Ideal for understanding pairwise comparisons and early termination optimizations.</p>
-          <div class="featured-card-meta">
-            <span>Time: O(n) – O(n²)</span>
-            <span class="featured-card-link">Launch Visualizer →</span>
-          </div>
-        </a>
-
-        <!-- Insertion Sort Card -->
-        <a href="/algorithms/insertion-sort/" class="featured-card">
-          <div class="featured-card-header">
-            <h3 class="featured-card-title">Insertion Sort</h3>
-            <span class="featured-badge" style="color: var(--color-success);">Easy</span>
-          </div>
-          <p class="featured-card-desc">Highly efficient for small and nearly-sorted inputs. Powers the base case of real-world hybrid algorithms like TimSort.</p>
-          <div class="featured-card-meta">
-            <span>Time: O(n) – O(n²)</span>
-            <span class="featured-card-link">Launch Visualizer →</span>
+          <p class="showcase-card-desc">Repeatedly steps through the array, compares adjacent pairs, and swaps out-of-order elements with early-exit optimization.</p>
+          <div class="showcase-card-metrics">
+            <span>Avg: O(n²)</span>
+            <span class="showcase-card-link">Launch Visualizer →</span>
           </div>
         </a>
 
-        <!-- Merge Sort Card -->
-        <a href="/algorithms/merge-sort/" class="featured-card">
-          <div class="featured-card-header">
-            <h3 class="featured-card-title">Merge Sort</h3>
-            <span class="featured-badge" style="color: var(--color-warning);">Medium</span>
+        <!-- 2. Selection Sort -->
+        <a href="/algorithms/selection-sort/" class="showcase-card">
+          <div class="showcase-card-header">
+            <h3 class="showcase-card-title">Selection Sort</h3>
+            <span class="badge difficulty-easy">Easy</span>
           </div>
-          <p class="featured-card-desc">Guaranteed O(n log n) divide-and-conquer sorting. Features real-time left/right subarray merging visualization.</p>
-          <div class="featured-card-meta">
-            <span>Time: O(n log n)</span>
-            <span class="featured-card-link">Launch Visualizer →</span>
+          <p class="showcase-card-desc">Divides the array into sorted and unsorted regions, repeatedly finding the minimum element to place at the boundary.</p>
+          <div class="showcase-card-metrics">
+            <span>Avg: O(n²)</span>
+            <span class="showcase-card-link">Launch Visualizer →</span>
           </div>
         </a>
 
-        <!-- Quick Sort Card -->
-        <a href="/algorithms/quick-sort/" class="featured-card">
-          <div class="featured-card-header">
-            <h3 class="featured-card-title">Quick Sort</h3>
-            <span class="featured-badge" style="color: var(--color-warning);">Medium</span>
+        <!-- 3. Insertion Sort -->
+        <a href="/algorithms/insertion-sort/" class="showcase-card">
+          <div class="showcase-card-header">
+            <h3 class="showcase-card-title">Insertion Sort</h3>
+            <span class="badge difficulty-easy">Easy</span>
           </div>
-          <p class="featured-card-desc">The industry workhorse. Observe explicit pivot selection, Lomuto boundary partitioning, and recursive subarrays.</p>
-          <div class="featured-card-meta">
-            <span>Time: O(n log n)</span>
-            <span class="featured-card-link">Launch Visualizer →</span>
+          <p class="showcase-card-desc">Builds the sorted array one element at a time by shifting larger elements right and inserting keys into sorted prefixes.</p>
+          <div class="showcase-card-metrics">
+            <span>Avg: O(n²) · Best: O(n)</span>
+            <span class="showcase-card-link">Launch Visualizer →</span>
+          </div>
+        </a>
+
+        <!-- 4. Merge Sort -->
+        <a href="/algorithms/merge-sort/" class="showcase-card">
+          <div class="showcase-card-header">
+            <h3 class="showcase-card-title">Merge Sort</h3>
+            <span class="badge difficulty-medium">Medium</span>
+          </div>
+          <p class="showcase-card-desc">Divide-and-conquer algorithm that recursively halves the array and stably merges sorted subarrays in guaranteed O(n log n).</p>
+          <div class="showcase-card-metrics">
+            <span>Avg: O(n log n)</span>
+            <span class="showcase-card-link">Launch Visualizer →</span>
+          </div>
+        </a>
+
+        <!-- 5. Quick Sort -->
+        <a href="/algorithms/quick-sort/" class="showcase-card">
+          <div class="showcase-card-header">
+            <h3 class="showcase-card-title">Quick Sort</h3>
+            <span class="badge difficulty-medium">Medium</span>
+          </div>
+          <p class="showcase-card-desc">The high-performance industry workhorse. Partitions arrays around pivot elements and sorts partitions in-place.</p>
+          <div class="showcase-card-metrics">
+            <span>Avg: O(n log n)</span>
+            <span class="showcase-card-link">Launch Visualizer →</span>
+          </div>
+        </a>
+
+        <!-- 6. Heap Sort -->
+        <a href="/algorithms/heap-sort/" class="showcase-card">
+          <div class="showcase-card-header">
+            <h3 class="showcase-card-title">Heap Sort</h3>
+            <span class="badge difficulty-medium">Medium</span>
+          </div>
+          <p class="showcase-card-desc">Transforms the array into a binary max heap and repeatedly extracts the root to achieve in-place guaranteed O(n log n).</p>
+          <div class="showcase-card-metrics">
+            <span>Avg: O(n log n)</span>
+            <span class="showcase-card-link">Launch Visualizer →</span>
+          </div>
+        </a>
+
+        <!-- 7. Shell Sort -->
+        <a href="/algorithms/shell-sort/" class="showcase-card">
+          <div class="showcase-card-header">
+            <h3 class="showcase-card-title">Shell Sort</h3>
+            <span class="badge difficulty-medium">Medium</span>
+          </div>
+          <p class="showcase-card-desc">Generalization of Insertion Sort that compares distant elements using diminishing gap sequences to resolve inversions rapidly.</p>
+          <div class="showcase-card-metrics">
+            <span>Avg: O(n log² n)</span>
+            <span class="showcase-card-link">Launch Visualizer →</span>
+          </div>
+        </a>
+
+        <!-- 8. Counting Sort -->
+        <a href="/algorithms/counting-sort/" class="showcase-card">
+          <div class="showcase-card-header">
+            <h3 class="showcase-card-title">Counting Sort</h3>
+            <span class="badge difficulty-medium">Medium</span>
+          </div>
+          <p class="showcase-card-desc">Non-comparison integer sort operating in linear O(n + k) time by tallying item frequencies within discrete ranges.</p>
+          <div class="showcase-card-metrics">
+            <span>Avg: O(n + k)</span>
+            <span class="showcase-card-link">Launch Visualizer →</span>
+          </div>
+        </a>
+
+        <!-- 9. Radix Sort -->
+        <a href="/algorithms/radix-sort/" class="showcase-card">
+          <div class="showcase-card-header">
+            <h3 class="showcase-card-title">Radix Sort</h3>
+            <span class="badge difficulty-medium">Medium</span>
+          </div>
+          <p class="showcase-card-desc">Non-comparison distribution sort processing integer keys digit-by-digit from least-significant to most-significant.</p>
+          <div class="showcase-card-metrics">
+            <span>Avg: O(nk)</span>
+            <span class="showcase-card-link">Launch Visualizer →</span>
+          </div>
+        </a>
+
+        <!-- 10. Bucket Sort -->
+        <a href="/algorithms/bucket-sort/" class="showcase-card">
+          <div class="showcase-card-header">
+            <h3 class="showcase-card-title">Bucket Sort</h3>
+            <span class="badge difficulty-medium">Medium</span>
+          </div>
+          <p class="showcase-card-desc">Distributes array elements into discrete buckets, sorts each bucket individually, and concatenates the results.</p>
+          <div class="showcase-card-metrics">
+            <span>Avg: O(n + k)</span>
+            <span class="showcase-card-link">Launch Visualizer →</span>
+          </div>
+        </a>
+
+        <!-- 11. Cocktail Sort -->
+        <a href="/algorithms/cocktail-sort/" class="showcase-card">
+          <div class="showcase-card-header">
+            <h3 class="showcase-card-title">Cocktail Sort</h3>
+            <span class="badge difficulty-easy">Easy</span>
+          </div>
+          <p class="showcase-card-desc">Bidirectional variation of Bubble Sort that traverses arrays alternatively left-to-right and right-to-left.</p>
+          <div class="showcase-card-metrics">
+            <span>Avg: O(n²)</span>
+            <span class="showcase-card-link">Launch Visualizer →</span>
+          </div>
+        </a>
+
+        <!-- 12. Tim Sort -->
+        <a href="/algorithms/tim-sort/" class="showcase-card">
+          <div class="showcase-card-header">
+            <h3 class="showcase-card-title">Tim Sort</h3>
+            <span class="badge difficulty-hard">Hard</span>
+          </div>
+          <p class="showcase-card-desc">Production-grade hybrid combining Insertion Sort on natural runs with Merge Sort. Standard in Python and Java.</p>
+          <div class="showcase-card-metrics">
+            <span>Avg: O(n log n)</span>
+            <span class="showcase-card-link">Launch Visualizer →</span>
           </div>
         </a>
       </div>
@@ -457,38 +732,89 @@
       </div>
     </section>
 
-    <!-- Short Platform Explanation -->
-    <section class="home-section">
+    <!-- 3. Interactive Assessment Priority Section (Placed Directly After Algorithm Showcase) -->
+    <section class="home-section" id="assessment-section">
       <div class="home-section-header">
-        <span class="home-section-badge">ABOUT SORTINGLAB</span>
-        <h2 class="home-section-title">How the Platform Works</h2>
-        <p class="home-section-desc">Designed as a high-precision developer tool to make algorithmic complexity intuitive and transparent.</p>
+        <span class="home-section-kicker">KNOWLEDGE EVALUATION</span>
+        <h2 class="home-section-title">Test Your Sorting Skills</h2>
+        <p class="home-section-desc">Think you understand sorting algorithms? Put your knowledge to the test with interactive challenges designed to strengthen your problem-solving skills.</p>
       </div>
 
-      <div class="overview-grid">
-        <div class="overview-card">
-          <span class="overview-icon">⚡</span>
-          <h3 class="overview-title">Deterministic Step Engine</h3>
-          <p class="overview-desc">Every algorithm generates structured, immutable operation logs. Step forward, pause, and scrub backward with exact state reconstruction.</p>
+      <div class="home-assessment-wrap">
+        <div class="assessment-selector-bar">
+          <span class="assessment-selector-label">Select Algorithm Challenge:</span>
+          <div class="assessment-algo-chips" role="tablist">
+            <button type="button" class="assessment-algo-chip active" data-algo="bubble">Bubble Sort</button>
+            <button type="button" class="assessment-algo-chip" data-algo="selection">Selection Sort</button>
+            <button type="button" class="assessment-algo-chip" data-algo="insertion">Insertion Sort</button>
+            <button type="button" class="assessment-algo-chip" data-algo="merge">Merge Sort</button>
+            <button type="button" class="assessment-algo-chip" data-algo="quick">Quick Sort</button>
+            <button type="button" class="assessment-algo-chip" data-algo="heap">Heap Sort</button>
+            <button type="button" class="assessment-algo-chip" data-algo="shell">Shell Sort</button>
+            <button type="button" class="assessment-algo-chip" data-algo="counting">Counting Sort</button>
+            <button type="button" class="assessment-algo-chip" data-algo="radix">Radix Sort</button>
+            <button type="button" class="assessment-algo-chip" data-algo="bucket">Bucket Sort</button>
+            <button type="button" class="assessment-algo-chip" data-algo="cocktail">Cocktail Sort</button>
+            <button type="button" class="assessment-algo-chip" data-algo="tim">Tim Sort</button>
+          </div>
         </div>
 
-        <div class="overview-card">
-          <span class="overview-icon">💬</span>
-          <h3 class="overview-title">Step-by-Step Explanations</h3>
-          <p class="overview-desc">Understand why each action occurs. Natural-language annotations translate array pointers, comparisons, and swaps into plain English.</p>
+        <div id="home-assessment-mount" class="home-assessment-mount">
+          <!-- Rendered dynamically by ChallengeEngine -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Remaining Learning Features -->
+    <section class="home-section" id="features-section">
+      <div class="home-section-header">
+        <span class="home-section-kicker">EDUCATIONAL ARCHITECTURE</span>
+        <h2 class="home-section-title">Engineered for Deeper Algorithmic Understanding</h2>
+        <p class="home-section-desc">Designed as a high-precision developer tool to make complex algorithmic mechanics intuitive and transparent.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon-box">🌿</div>
+          <h3 class="feature-title">NatureView Animations</h3>
+          <p class="feature-desc">Perched animal avatars (Ducks, Doves, Eagles, Owls, Parrots, Penguins, Flamingos) animate comparisons, swaps, and pivots with zero distraction.</p>
         </div>
 
-        <div class="overview-card">
-          <span class="overview-icon">⚖️</span>
-          <h3 class="overview-title">Side-by-Side Comparisons</h3>
-          <p class="overview-desc">Run up to 6 algorithms concurrently on identical input arrays to inspect relative comparisons, swaps, writes, and CPU runtime benchmarks.</p>
+        <div class="feature-card">
+          <div class="feature-icon-box">⏭</div>
+          <h3 class="feature-title">Manual Step Control</h3>
+          <p class="feature-desc">No video progression or confusing autoplay. Navigate operations at your own pace with prominent Next Step and Previous Step controls.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">💻</div>
+          <h3 class="feature-title">5-Language Verified Code</h3>
+          <p class="feature-desc">Explore syntax-verified reference implementations in Java, C, C++, Python, and JavaScript with instant tab switching and one-click copy.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">💬</div>
+          <h3 class="feature-title">Plain English Reasoning</h3>
+          <p class="feature-desc">Every step explains what happened, why the algorithm performed it, and what happens next based on formal invariants.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">⚖️</div>
+          <h3 class="feature-title">Side-by-Side Comparison</h3>
+          <p class="feature-desc">Execute multiple algorithms simultaneously on identical input configurations to contrast comparisons, memory writes, and CPU benchmarks.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">🏆</div>
+          <h3 class="feature-title">10-Question Assessments</h3>
+          <p class="feature-desc">Master theoretical concepts, trace edge cases, and evaluate asymptotic bounds with 10 technically verified challenge questions per algorithm.</p>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Footer -->
+  <!-- 5. Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
@@ -499,10 +825,11 @@
         <a href="/algorithms/">Algorithms</a>
         <a href="/compare/">Compare</a>
         <a href="/learn/">Learn</a>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
   </footer>
 
-  <script type="module" src="/assets/js/nav.js"></script>
+  <script type="module" src="/assets/js/home.js"></script>
 </body>
 </html>

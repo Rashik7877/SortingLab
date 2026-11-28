@@ -4,6 +4,10 @@
  * clean and verified Java implementations, pseudocode, pros/cons, and real-world use cases.
  */
 
+import { CODE_IMPLEMENTATIONS } from './code-implementations.js';
+
+export { CODE_IMPLEMENTATIONS };
+
 export const EDUCATIONAL_CONTENT = {
   bubble: {
     title: 'Bubble Sort',
@@ -1064,3 +1068,15 @@ function partition(arr, low, high):
     ]
   }
 };
+
+// Augment each educational content item with all 5 verified language implementations
+for (const [id, impls] of Object.entries(CODE_IMPLEMENTATIONS)) {
+  if (EDUCATIONAL_CONTENT[id]) {
+    EDUCATIONAL_CONTENT[id].implementations = impls;
+    EDUCATIONAL_CONTENT[id].javaCode = impls.java;
+    EDUCATIONAL_CONTENT[id].cCode = impls.c;
+    EDUCATIONAL_CONTENT[id].cppCode = impls.cpp;
+    EDUCATIONAL_CONTENT[id].pythonCode = impls.python;
+    EDUCATIONAL_CONTENT[id].jsCode = impls.javascript;
+  }
+}

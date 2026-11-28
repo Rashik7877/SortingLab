@@ -1,20 +1,23 @@
 /**
  * SortingLab — Shared Reusable Algorithm Visualization Page Engine
  * Powers all 12 individual algorithm routes dynamically from route metadata.
- * Controls manual step-by-step stepping, Bird Mode vs Bar Mode, playback, and explanations.
+ * Controls manual step-by-step navigation (Next/Prev Step), NatureView visualization,
+ * 5-language reference implementations, complexity sidebar, and interactive assessment.
  */
 
 import { ALGORITHMS, getAlgorithm, getAllAlgorithms } from '../algorithms/index.js';
 import { ALGO_SLUGS, ID_TO_SLUG, ALGORITHM_ORDER, getComplexity, getAlgorithmNav } from './complexity.js';
 import { EDUCATIONAL_CONTENT } from './educational.js';
-import { AppState, setOriginalArray, setSortOrder, subscribe } from './state.js';
+import { AppState, setOriginalArray, setSortOrder, subscribe, generateRandomArray6 } from './state.js';
 import { InputManager } from './input.js';
-import { Visualizer, BIRD_SPECIES } from './visualizer.js';
+import { Visualizer, NATURE_BIRDS } from './visualizer.js';
 import { AnimationEngine } from './animation.js';
 import { StatisticsManager } from './statistics.js';
 import { generateExplanation } from './explanations.js';
 import { initMobileNav } from './nav.js';
 import { ChallengeEngine } from './challenge.js';
+import { CODE_IMPLEMENTATIONS, LANG_META } from './code-implementations.js';
+import { highlightCode } from './syntax-highlighter.js';
 
 export class AlgorithmPageController {
   constructor() {
@@ -30,6 +33,9 @@ export class AlgorithmPageController {
     this.statsManager = new StatisticsManager();
     this.currentTracker = null;
     this.challengeEngine = null;
+
+    // Active reference implementation language tab (defaults to Java)
+    this.selectedLanguage = 'java';
   }
 
   detectSlugFromURL() {
@@ -57,21 +63,34 @@ export class AlgorithmPageController {
     // 1. Update Document Title & Meta
     document.title = `${this.algo.name} — Interactive Visualization & Complexity Guide | SortingLab`;
 
-    // 2. Render Page Header & Dropdown
+    // 2. Generate 6 initial random values on page open
+    const initialArray = generateRandomArray6();
+    setOriginalArray(initialArray);
+
+    // 3. Render Page Header & Dropdown
     this.renderHeader();
 
-    // 3. Initialize Input Configuration & Pattern Laboratory
+    // 4. Initialize Input Configuration & Pattern Laboratory
     this.initInputControls();
 
-    // 4. Initialize Visualizer
+    // 5. Initialize Visualizer (NatureView mode with random bird)
     const visArea = document.getElementById('visualizer-workspace');
     const auxArea = document.getElementById('auxiliary-workspace');
     this.visualizer = new Visualizer(visArea, auxArea);
+    this.updateBirdBadge();
 
-    // 5. Initialize Mode Switcher & Bird Species Selector
-    this.bindModeControls();
+    // 6. Bind Randomize Array & New Bird Button
+    const newBirdBtn = document.getElementById('btn-new-bird');
+    if (newBirdBtn) {
+      newBirdBtn.addEventListener('click', () => {
+        this.visualizer.selectNewRandomBird();
+        this.updateBirdBadge();
+        const fresh = generateRandomArray6();
+        setOriginalArray(fresh);
+      });
+    }
 
-    // 6. Initialize Statistics Manager
+    // 7. Initialize Statistics Manager
     this.statsManager.init({
       comparisons: document.getElementById('stat-comparisons'),
       swaps: document.getElementById('stat-swaps'),
@@ -79,48 +98,56 @@ export class AlgorithmPageController {
       runtime: document.getElementById('stat-runtime')
     });
 
-    // 7. Initialize Animation Engine (defaults to paused manual mode)
+    // 8. Initialize Animation Engine (pure manual step controller)
     this.animator = new AnimationEngine({
       onStepChange: (stepIndex, event, totalSteps) => {
         this.handleStepChange(stepIndex, event, totalSteps);
       },
       onComplete: () => {
-        this.updatePlayBtnIcon(false);
-      },
-      onPlayStateChange: (isPlaying) => {
-        this.updatePlayBtnIcon(isPlaying);
+        this.updateStatusBadge('SORTED');
       }
     });
 
-    // 8. Bind Playback Toolbar Controls
-    this.bindPlaybackControls();
+    // 9. Bind Step Navigation Controls (Next Step, Previous Step, Restart)
+    this.bindStepControls();
 
-    // 9. Bind Section Quick Jump Shortcuts
+    // 10. Bind Section Quick Jump Shortcuts
     this.bindQuickJumpShortcuts();
 
-    // 10. Render Complexity Metadata
+    // 11. Render Complexity Metadata & Sidebar
     this.renderComplexitySection();
 
-    // 11. Initialize Interactive Challenge Mode
+    // 12. Bind Verified Reference Implementations (5 Languages)
+    this.bindCodeImplementationTabs();
+
+    // 13. Initialize Interactive Challenge Mode
     this.initChallengeSection();
 
-    // 12. Render Previous & Next Navigation
+    // 14. Render Previous & Next Navigation
     this.renderPrevNextNav();
 
-    // 13. Subscribe to State Changes (array updates, order changes)
+    // 15. Subscribe to State Changes (array updates, order changes)
     subscribe((key) => {
       if (key === 'originalArray' || key === 'sortOrder') {
         this.prepareRun();
       }
     });
 
-    // 14. Bind Keyboard Shortcuts
+    // 16. Bind Keyboard Shortcuts (Left/Right arrow, R to restart)
     this.bindKeyboardShortcuts();
 
-    // 15. Prepare Initial Visualization Run (paused at Step 0)
+    // 17. Prepare Initial Visualization Run (paused at Step 0, NatureView immediately visible)
     this.prepareRun();
 
-    console.log(`${this.algo.name} page ready in manual mode.`);
+    console.log(`${this.algo.name} page ready in manual NatureView mode.`);
+  }
+
+  updateBirdBadge() {
+    const badge = document.getElementById('natureview-species-badge');
+    if (badge && this.visualizer) {
+      const bird = this.visualizer.getBirdInfo();
+      badge.textContent = `${bird.emoji} ${bird.name} (Uniform Array)`;
+    }
   }
 
   renderHeader() {
@@ -130,6 +157,7 @@ export class AlgorithmPageController {
     const badgeDifficulty = document.getElementById('badge-difficulty');
     const badgeStability = document.getElementById('badge-stability');
     const badgeInplace = document.getElementById('badge-inplace');
+    const badgeTimeBest = document.getElementById('badge-time-best');
     const badgeTime = document.getElementById('badge-time');
     const compWorst = document.getElementById('comp-worst');
     const badgeSpace = document.getElementById('badge-space');
@@ -138,9 +166,10 @@ export class AlgorithmPageController {
     if (descEl) descEl.textContent = this.complexity.shortDesc;
     if (badgeCategory) badgeCategory.textContent = this.algo.category;
     if (badgeDifficulty) badgeDifficulty.textContent = this.complexity.difficulty;
-    if (badgeStability) badgeStability.textContent = this.complexity.stable ? 'Stable' : 'Unstable';
-    if (badgeInplace) badgeInplace.textContent = this.complexity.inPlace ? 'Yes' : 'No';
-    if (badgeTime) badgeTime.textContent = `Avg: ${this.complexity.timeAverage}`;
+    if (badgeStability) badgeStability.textContent = this.complexity.stable ? '✓ Stable' : '✕ Unstable';
+    if (badgeInplace) badgeInplace.textContent = this.complexity.inPlace ? 'In-Place' : 'Out-of-Place';
+    if (badgeTimeBest) badgeTimeBest.textContent = this.complexity.timeBest;
+    if (badgeTime) badgeTime.textContent = this.complexity.timeAverage;
     if (compWorst) compWorst.textContent = this.complexity.timeWorst;
     if (badgeSpace) badgeSpace.textContent = this.complexity.spaceComplexity;
 
@@ -161,50 +190,6 @@ export class AlgorithmPageController {
         }
       });
     }
-  }
-
-  bindModeControls() {
-    const modeBtns = document.querySelectorAll('.mode-btn');
-    const birdSelector = document.getElementById('bird-species-selector');
-    const birdChips = document.querySelectorAll('.bird-chip');
-
-    const currentMode = this.visualizer.getMode();
-    const currentBird = this.visualizer.getBirdSpecies();
-
-    modeBtns.forEach(btn => {
-      const mode = btn.getAttribute('data-mode');
-      btn.classList.toggle('active', mode === currentMode);
-    });
-
-    if (birdSelector) {
-      birdSelector.style.display = currentMode === 'bird' ? 'flex' : 'none';
-    }
-
-    birdChips.forEach(chip => {
-      const bird = chip.getAttribute('data-bird');
-      chip.classList.toggle('active', bird === currentBird);
-    });
-
-    modeBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const targetMode = btn.getAttribute('data-mode');
-        this.visualizer.setMode(targetMode);
-
-        modeBtns.forEach(b => b.classList.toggle('active', b === btn));
-        if (birdSelector) {
-          birdSelector.style.display = targetMode === 'bird' ? 'flex' : 'none';
-        }
-      });
-    });
-
-    birdChips.forEach(chip => {
-      chip.addEventListener('click', () => {
-        const targetBird = chip.getAttribute('data-bird');
-        this.visualizer.setBirdSpecies(targetBird);
-
-        birdChips.forEach(c => c.classList.toggle('active', c === chip));
-      });
-    });
   }
 
   initInputControls() {
@@ -238,22 +223,15 @@ export class AlgorithmPageController {
     this.currentTracker = this.algo.sort([...rawCopy], order);
     const events = this.currentTracker.getEvents();
 
-    // Load into animation engine (defaults to step 0, paused)
+    // Load into animation engine (defaults to step 0)
     this.animator.loadEvents(events);
-
-    // Update scrubber slider bounds
-    const scrubber = document.getElementById('progress-scrubber');
-    if (scrubber) {
-      scrubber.min = 0;
-      scrubber.max = Math.max(0, events.length - 1);
-      scrubber.value = 0;
-    }
+    this.updateStatusBadge('READY');
   }
 
   handleStepChange(stepIndex, event, totalSteps) {
     if (!event) return;
 
-    // 1. Render bars or birds and auxiliary views
+    // 1. Render NatureView birds and auxiliary views
     this.visualizer.render(event, this.algo.id);
 
     // 2. Update real-time statistics counters
@@ -262,10 +240,8 @@ export class AlgorithmPageController {
     // 3. Update Natural Language Explanation Panel
     this.updateExplanationPanel(event, totalSteps);
 
-    // 4. Update scrubber slider and label
-    const scrubber = document.getElementById('progress-scrubber');
+    // 4. Update step progress counter label
     const stepLabel = document.getElementById('step-counter-label');
-    if (scrubber) scrubber.value = stepIndex;
     if (stepLabel) {
       stepLabel.textContent = `Step ${stepIndex} of ${Math.max(0, totalSteps - 1)}`;
     }
@@ -284,6 +260,26 @@ export class AlgorithmPageController {
       nextBtn.disabled = isLast;
       nextBtn.classList.toggle('disabled', isLast);
     }
+
+    // 6. Update Live Status Pill
+    if (isLast) {
+      this.updateStatusBadge('SORTED');
+    } else if (event.type === 'compare') {
+      this.updateStatusBadge('COMPARING');
+    } else if (event.type === 'swap' || event.type === 'write') {
+      this.updateStatusBadge('SWAPPING');
+    } else if (event.type === 'partition' || event.type === 'pivot') {
+      this.updateStatusBadge('PARTITIONING');
+    } else {
+      this.updateStatusBadge('ACTIVE');
+    }
+  }
+
+  updateStatusBadge(status) {
+    const pill = document.getElementById('status-live-pill');
+    if (!pill) return;
+    pill.textContent = status;
+    pill.className = `status-live-pill status-${status.toLowerCase()}`;
   }
 
   updateExplanationPanel(event, totalSteps) {
@@ -306,19 +302,10 @@ export class AlgorithmPageController {
     if (nextEl) nextEl.textContent = exp.nextStep;
   }
 
-  bindPlaybackControls() {
-    const playBtn = document.getElementById('btn-play-pause');
+  bindStepControls() {
     const prevBtn = document.getElementById('btn-prev-step');
     const nextBtn = document.getElementById('btn-next-step');
     const resetBtn = document.getElementById('btn-reset-vis');
-    const scrubber = document.getElementById('progress-scrubber');
-    const speedSelect = document.getElementById('playback-speed-select');
-
-    if (playBtn) {
-      playBtn.addEventListener('click', () => {
-        this.animator.togglePlay();
-      });
-    }
 
     if (prevBtn) {
       prevBtn.addEventListener('click', () => {
@@ -338,36 +325,64 @@ export class AlgorithmPageController {
         this.animator.reset();
       });
     }
-
-    if (scrubber) {
-      scrubber.addEventListener('input', (e) => {
-        const val = parseInt(e.target.value, 10);
-        this.animator.jumpToStep(val);
-      });
-    }
-
-    if (speedSelect) {
-      speedSelect.addEventListener('change', (e) => {
-        const speed = parseFloat(e.target.value);
-        this.animator.setSpeed(speed);
-      });
-    }
   }
 
-  updatePlayBtnIcon(isPlaying) {
-    const playBtn = document.getElementById('btn-play-pause');
-    if (!playBtn) return;
-    const icon = playBtn.querySelector('.btn-icon');
-    const text = playBtn.querySelector('.btn-text');
-    if (isPlaying) {
-      if (icon) icon.innerHTML = '❚❚';
-      if (text) text.textContent = 'Pause';
-      playBtn.classList.add('playing');
-    } else {
-      if (icon) icon.innerHTML = '▶';
-      if (text) text.textContent = 'Play';
-      playBtn.classList.remove('playing');
+  bindCodeImplementationTabs() {
+    const tabs = document.querySelectorAll('.lang-tab');
+    const codePre = document.getElementById('code-display');
+    const labelEl = document.getElementById('impl-lang-label');
+    const badgeEl = document.getElementById('impl-lang-badge');
+    const copyBtn = document.getElementById('btn-copy-code');
+
+    const updateDisplay = (lang) => {
+      this.selectedLanguage = lang;
+      tabs.forEach(t => {
+        const isSelected = t.getAttribute('data-lang') === lang;
+        t.classList.toggle('active', isSelected);
+        t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+      });
+
+      const meta = LANG_META[lang] || LANG_META.java;
+      const impls = CODE_IMPLEMENTATIONS[this.currentAlgoId] || {};
+      const rawCode = impls[lang] || '// Reference implementation not found.';
+
+      if (labelEl) labelEl.textContent = `${meta.name} Reference Implementation`;
+      if (badgeEl) badgeEl.textContent = meta.badge;
+      if (codePre) {
+        codePre.className = `language-${lang}`;
+        codePre.innerHTML = highlightCode(rawCode, lang);
+      }
+    };
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const lang = tab.getAttribute('data-lang');
+        updateDisplay(lang);
+      });
+    });
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        const impls = CODE_IMPLEMENTATIONS[this.currentAlgoId] || {};
+        const rawCode = impls[this.selectedLanguage] || '';
+        try {
+          await navigator.clipboard.writeText(rawCode);
+          const copyLabel = copyBtn.querySelector('.copy-label') || copyBtn;
+          const origText = copyLabel.textContent;
+          copyLabel.textContent = '✓ Copied!';
+          copyBtn.classList.add('copied');
+          setTimeout(() => {
+            copyLabel.textContent = origText;
+            copyBtn.classList.remove('copied');
+          }, 2000);
+        } catch (e) {
+          console.error('Failed to copy code to clipboard', e);
+        }
+      });
     }
+
+    // Initialize with Java
+    updateDisplay('java');
   }
 
   renderComplexitySection() {
@@ -376,15 +391,17 @@ export class AlgorithmPageController {
     const badgeDifficulty = document.getElementById('badge-difficulty');
     const badgeStability = document.getElementById('badge-stability');
     const badgeInplace = document.getElementById('badge-inplace');
+    const badgeTimeBest = document.getElementById('badge-time-best');
     const badgeTime = document.getElementById('badge-time');
     const compWorst = document.getElementById('comp-worst');
     const badgeSpace = document.getElementById('badge-space');
 
     if (badgeCategory) badgeCategory.textContent = this.algo.category;
     if (badgeDifficulty) badgeDifficulty.textContent = c.difficulty;
-    if (badgeStability) badgeStability.textContent = c.stable ? 'Stable' : 'Unstable';
-    if (badgeInplace) badgeInplace.textContent = c.inPlace ? 'Yes' : 'No';
-    if (badgeTime) badgeTime.textContent = `Avg: ${c.timeAverage}`;
+    if (badgeStability) badgeStability.textContent = c.stable ? '✓ Stable' : '✕ Unstable';
+    if (badgeInplace) badgeInplace.textContent = c.inPlace ? 'In-Place' : 'Out-of-Place';
+    if (badgeTimeBest) badgeTimeBest.textContent = c.timeBest;
+    if (badgeTime) badgeTime.textContent = c.timeAverage;
     if (compWorst) compWorst.textContent = c.timeWorst;
     if (badgeSpace) badgeSpace.textContent = c.spaceComplexity;
   }
@@ -422,7 +439,7 @@ export class AlgorithmPageController {
 
   ensureExplanationVisibleOnMobile() {
     if (window.innerWidth < 1024) {
-      const expEl = document.getElementById('explanation-section') || document.querySelector('.explanation-editorial-block');
+      const expEl = document.getElementById('explanation-section') || document.querySelector('.explanation-card');
       if (expEl) {
         const rect = expEl.getBoundingClientRect();
         const vh = window.innerHeight || document.documentElement.clientHeight;
@@ -477,14 +494,11 @@ export class AlgorithmPageController {
         return;
       }
 
-      if (e.code === 'Space') {
-        e.preventDefault();
-        this.animator.togglePlay();
-      } else if (e.code === 'ArrowRight') {
+      if (e.code === 'ArrowRight' || e.code === 'KeyN') {
         e.preventDefault();
         this.animator.stepForward();
         this.ensureExplanationVisibleOnMobile();
-      } else if (e.code === 'ArrowLeft') {
+      } else if (e.code === 'ArrowLeft' || e.code === 'KeyP') {
         e.preventDefault();
         this.animator.stepBackward();
       } else if (e.code === 'KeyR') {
@@ -492,16 +506,6 @@ export class AlgorithmPageController {
         this.animator.reset();
       }
     });
-  }
-
-  escapeHTML(str) {
-    if (!str) return '';
-    return str
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#039;');
   }
 }
 
