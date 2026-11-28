@@ -4,19 +4,35 @@
   "trailingSlash": true,
   "rewrites": [
     {
+      "source": "/algorithms",
+      "destination": "/algorithms/index.html"
+    },
+    {
+      "source": "/algorithms/",
+      "destination": "/algorithms/index.html"
+    },
+    {
       "source": "/algorithms/:slug",
       "destination": "/algorithms/:slug/index.html"
     },
     {
-      "source": "/algorithms",
-      "destination": "/algorithms/index.html"
+      "source": "/algorithms/:slug/",
+      "destination": "/algorithms/:slug/index.html"
     },
     {
       "source": "/compare",
       "destination": "/compare/index.html"
     },
     {
+      "source": "/compare/",
+      "destination": "/compare/index.html"
+    },
+    {
       "source": "/learn",
+      "destination": "/learn/index.html"
+    },
+    {
+      "source": "/learn/",
       "destination": "/learn/index.html"
     }
   ],

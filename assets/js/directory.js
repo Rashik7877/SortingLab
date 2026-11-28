@@ -166,7 +166,7 @@ class DirectoryController {
     }
 
     this.cardsContainer.innerHTML = items.map(algo => `
-      <div class="directory-card" onclick="window.location.href='${algo.slug}/'">
+      <div class="directory-card" onclick="window.location.href='/algorithms/${algo.slug}/'">
         <div class="dir-card-header">
           <div>
             <span class="dir-category">${algo.category}</span>
@@ -201,7 +201,7 @@ class DirectoryController {
             <span class="dir-tag ${algo.stable ? 'tag-green' : 'tag-muted'}">${algo.stable ? '✓ Stable' : '✕ Unstable'}</span>
             <span class="dir-tag ${algo.inPlace ? 'tag-blue' : 'tag-muted'}">${algo.inPlace ? 'In-Place' : 'Out-of-Place'}</span>
           </div>
-          <a href="${algo.slug}/" class="dir-explore-link">
+          <a href="/algorithms/${algo.slug}/" class="dir-explore-link">
             <span>Explore</span>
             <span>→</span>
           </a>

@@ -157,10 +157,7 @@ export class AlgorithmPageController {
       selectEl.addEventListener('change', (e) => {
         const targetSlug = e.target.value;
         if (targetSlug !== this.currentSlug) {
-          // Detect whether we are in a subfolder or root
-          const isInAlgorithmsDir = window.location.pathname.includes('/algorithms/');
-          const targetUrl = isInAlgorithmsDir ? `../${targetSlug}/` : `/algorithms/${targetSlug}/`;
-          window.location.href = targetUrl;
+          window.location.href = `/algorithms/${targetSlug}/`;
         }
       });
     }
@@ -444,11 +441,8 @@ export class AlgorithmPageController {
     const container = document.getElementById('algorithm-prev-next-nav');
     if (!container) return;
 
-    const isInAlgorithmsDir = window.location.pathname.includes('/algorithms/');
-    const prefix = isInAlgorithmsDir ? '../' : '/algorithms/';
-
     const prevCard = nav.prev
-      ? `<a href="${prefix}${nav.prev.slug}/" class="nav-prev-card" id="prev-algo-link">
+      ? `<a href="/algorithms/${nav.prev.slug}/" class="nav-prev-card" id="prev-algo-link">
           <span class="nav-dir-label">← Previous Algorithm</span>
           <span class="nav-algo-title">${nav.prev.name}</span>
         </a>`
@@ -458,7 +452,7 @@ export class AlgorithmPageController {
         </div>`;
 
     const nextCard = nav.next
-      ? `<a href="${prefix}${nav.next.slug}/" class="nav-next-card" id="next-algo-link">
+      ? `<a href="/algorithms/${nav.next.slug}/" class="nav-next-card" id="next-algo-link">
           <span class="nav-dir-label">Next Algorithm →</span>
           <span class="nav-algo-title">${nav.next.name}</span>
         </a>`
@@ -470,7 +464,7 @@ export class AlgorithmPageController {
     container.innerHTML = `
       ${prevCard}
 
-      <a href="${isInAlgorithmsDir ? '../' : '/algorithms/'}" class="nav-dir-all">
+      <a href="/algorithms/" class="nav-dir-all">
         <span class="nav-dir-icon">☰</span>
         <span>All Algorithms Directory</span>
       </a>
