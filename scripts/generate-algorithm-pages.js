@@ -121,14 +121,14 @@ for (const slug of ALGORITHM_ORDER) {
   // Pre-render editorial learning content
   const eduContentHtml = `
       <!-- 1. Algorithm Overview & How It Works -->
-      <section class="editorial-section">
+      <section id="overview-section" class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Algorithm Overview & How It Works</h2>
         <p class="editorial-prose">${edu.intro || ''}</p>
         <p class="editorial-prose">${edu.howItWorks || ''}</p>
       </section>
 
       <!-- 2. Step-by-Step Execution Walkthrough -->
-      <section class="editorial-section">
+      <section id="walkthrough-section" class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">2</span> Step-by-Step Execution Walkthrough</h2>
         <ol class="editorial-list">
           ${(edu.stepByStep || []).map(step => `<li>${step}</li>`).join('\n          ')}
@@ -136,7 +136,7 @@ for (const slug of ALGORITHM_ORDER) {
       </section>
 
       <!-- 3. Pseudocode Reference -->
-      <section class="editorial-section">
+      <section id="pseudocode-section" class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Pseudocode Reference</h2>
         <div class="editorial-code-box">
           <div class="editorial-code-header">
@@ -148,7 +148,7 @@ for (const slug of ALGORITHM_ORDER) {
       </section>
 
       <!-- 4. Verified Java Implementation -->
-      <section class="editorial-section">
+      <section id="implementation-section" class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Verified Java Reference Implementation</h2>
         <div class="editorial-code-box">
           <div class="editorial-code-header">
@@ -160,7 +160,7 @@ for (const slug of ALGORITHM_ORDER) {
       </section>
 
       <!-- 5. Advantages & Disadvantages -->
-      <section class="editorial-section">
+      <section id="tradeoffs-section" class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> Trade-offs & Engineering Considerations</h2>
         <div class="editorial-tradeoffs-grid">
           <div class="tradeoff-col tradeoff-pros">
@@ -179,7 +179,7 @@ for (const slug of ALGORITHM_ORDER) {
       </section>
 
       <!-- 6. Real-World Applications & When To Use -->
-      <section class="editorial-section">
+      <section id="applications-section" class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> When Should You Use ${data.name}?</h2>
         <ul class="editorial-list">
           ${(edu.whenToUse || []).map(use => `<li>${use}</li>`).join('\n          ')}
@@ -187,24 +187,11 @@ for (const slug of ALGORITHM_ORDER) {
       </section>
 
       <!-- 7. Common Pitfalls -->
-      <section class="editorial-section">
+      <section id="pitfalls-section" class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Common Pitfalls & Edge Cases</h2>
         <ul class="editorial-list">
           ${(edu.commonMistakes || []).map(m => `<li>${m}</li>`).join('\n          ')}
         </ul>
-      </section>
-
-      <!-- 8. Technical Interview & Exam Questions -->
-      <section class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Technical Interview & Examination Questions</h2>
-        <div class="editorial-faq-stack">
-          ${(edu.interviewQuestions || []).map(faq => `
-            <div class="editorial-faq-item">
-              <div class="editorial-faq-q">Q: ${faq.q}</div>
-              <div class="editorial-faq-a">A: ${faq.a}</div>
-            </div>
-          `).join('\n          ')}
-        </div>
       </section>
   `;
 
@@ -248,7 +235,9 @@ const directoryCardsHtml = ALGORITHM_ORDER.map(slug => {
             <span class="dir-category">${data.category}</span>
             <h3 class="dir-title">${data.name}</h3>
           </div>
-          <span class="badge difficulty-${data.difficulty.toLowerCase()}">${data.difficulty}</span>
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <span class="badge difficulty-${data.difficulty.toLowerCase()}">${data.difficulty}</span>
+          </div>
         </div>
 
         <p class="dir-desc">${data.shortDesc}</p>

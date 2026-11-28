@@ -206,182 +206,206 @@
           <span id="badge-category" class="meta-val">Comparison / Diminishing Increment Sort</span>
         </div>
       </div>
+
+      <!-- Quick Section Jump Shortcuts -->
+      <nav class="algo-jump-bar" aria-label="Page section navigation">
+        <span class="jump-label">Jump to:</span>
+        <a href="#visualizer-section" class="jump-link">Visualizer</a>
+        <span class="jump-sep">·</span>
+        <a href="#explanation-section" class="jump-link">Step Explanation</a>
+        <span class="jump-sep">·</span>
+        <a href="#overview-section" class="jump-link">Overview</a>
+        <span class="jump-sep">·</span>
+        <a href="#walkthrough-section" class="jump-link">Walkthrough</a>
+        <span class="jump-sep">·</span>
+        <a href="#implementation-section" class="jump-link">Java Code</a>
+        <span class="jump-sep">·</span>
+        <a href="#tradeoffs-section" class="jump-link">Trade-offs</a>
+        <span class="jump-sep">·</span>
+        <a href="#challenge-section" class="jump-link">Challenge Mode</a>
+      </nav>
     </header>
 
-    <!-- 3. Main Interactive Visualization Section -->
-    <section class="vis-stage-section" aria-label="Interactive Visualizer">
-      
-      <!-- Visualization Mode Toolbar & Bird Species Selector -->
-      <div class="vis-mode-toolbar">
-        <div class="mode-toggle-group">
-          <button type="button" class="mode-btn active" data-mode="bar" title="Switch to Bar Mode">
-            <span class="mode-icon">📊</span>
-            <span>Bar Mode</span>
-          </button>
-          <button type="button" class="mode-btn" data-mode="bird" title="Switch to Bird Mode">
-            <span class="mode-icon">🕊️</span>
-            <span>Bird Mode</span>
-          </button>
-        </div>
+    <!-- 3. Main Interactive Visualization Section (Two-Column Layout) -->
+    <section id="visualizer-section" class="vis-stage-section" aria-label="Interactive Visualizer">
+      <div class="vis-two-col-layout">
+        <!-- Left Column: Visualizer Stage & Controls -->
+        <div class="vis-column-left">
+          <!-- Visualization Mode Toolbar & Bird Species Selector -->
+          <div class="vis-mode-toolbar">
+            <div class="mode-toggle-group">
+              <button type="button" class="mode-btn active" data-mode="bar" title="Switch to Bar Mode">
+                <span class="mode-icon">📊</span>
+                <span>Bar Mode</span>
+              </button>
+              <button type="button" class="mode-btn" data-mode="bird" title="Switch to Bird Mode">
+                <span class="mode-icon">🕊️</span>
+                <span>Bird Mode</span>
+              </button>
+            </div>
 
-        <!-- Bird Species Selector (Visible in Bird Mode) -->
-        <div id="bird-species-selector" class="bird-species-selector" style="display: none;">
-          <span class="bird-selector-label">Bird Species:</span>
-          <div class="bird-chips-group">
-            <button type="button" class="bird-chip" data-bird="duck" title="Duck">🦆 Duck</button>
-            <button type="button" class="bird-chip active" data-bird="dove" title="Dove">🕊️ Dove</button>
-            <button type="button" class="bird-chip" data-bird="bird" title="Bird">🐦 Bird</button>
-            <button type="button" class="bird-chip" data-bird="swan" title="Swan">🦢 Swan</button>
-            <button type="button" class="bird-chip" data-bird="parrot" title="Parrot">🦜 Parrot</button>
+            <!-- Bird Species Selector (Visible in Bird Mode) -->
+            <div id="bird-species-selector" class="bird-species-selector" style="display: none;">
+              <span class="bird-selector-label">Bird Species:</span>
+              <div class="bird-chips-group">
+                <button type="button" class="bird-chip" data-bird="duck" title="Duck">🦆 Duck</button>
+                <button type="button" class="bird-chip active" data-bird="dove" title="Dove">🕊️ Dove</button>
+                <button type="button" class="bird-chip" data-bird="bird" title="Bird">🐦 Bird</button>
+                <button type="button" class="bird-chip" data-bird="swan" title="Swan">🦢 Swan</button>
+                <button type="button" class="bird-chip" data-bird="parrot" title="Parrot">🦜 Parrot</button>
+              </div>
+            </div>
+
+            <!-- Legend Indicator -->
+            <div class="legend-row">
+              <div class="legend-item"><span class="legend-dot dot-blue"></span> Unprocessed</div>
+              <div class="legend-item"><span class="legend-dot dot-yellow"></span> Comparing</div>
+              <div class="legend-item"><span class="legend-dot dot-red"></span> Swap/Write</div>
+              <div class="legend-item"><span class="legend-dot dot-purple"></span> Pivot</div>
+              <div class="legend-item"><span class="legend-dot dot-green"></span> Sorted</div>
+            </div>
+          </div>
+
+          <!-- Canvas / Visualizer Stage -->
+          <div class="vis-canvas-frame">
+            <div id="visualizer-workspace" class="visualizer-stage">
+              <!-- Rendered dynamically by Visualizer engine -->
+            </div>
+            <div id="auxiliary-workspace" class="auxiliary-workspace" style="display: none;"></div>
+          </div>
+
+          <!-- Quick Array Config Bar -->
+          <div class="vis-quick-config">
+            <div class="config-left-actions">
+              <div class="config-field">
+                <label for="array-size-slider" class="config-label">Size: <span id="array-size-val">8</span></label>
+                <input type="range" id="array-size-slider" class="range-slider-compact" min="4" max="64" value="8">
+              </div>
+
+              <div class="config-field">
+                <label class="config-label">Order:</label>
+                <label class="order-toggle-compact" title="Toggle Ascending or Descending">
+                  <span>Asc</span>
+                  <input type="checkbox" id="sort-order-toggle">
+                  <span class="toggle-slider"></span>
+                  <span>Desc</span>
+                </label>
+              </div>
+
+              <div class="config-field custom-val-group">
+                <input type="text" id="custom-array-input" class="compact-text-input" placeholder="e.g. 45, 12, 89, 2, 33" spellcheck="false" autocomplete="off">
+                <button type="button" id="btn-apply-custom" class="btn-compact">Apply</button>
+              </div>
+            </div>
+
+            <div class="config-patterns-row">
+              <span class="config-patterns-label">Patterns:</span>
+              <button type="button" class="pattern-pill" data-pattern="random">🎲 Random</button>
+              <button type="button" class="pattern-pill" data-pattern="sorted">↗ Sorted</button>
+              <button type="button" class="pattern-pill" data-pattern="reverse">↘ Reverse</button>
+              <button type="button" class="pattern-pill" data-pattern="nearly-sorted">〰 Nearly Sorted</button>
+              <button type="button" class="pattern-pill" data-pattern="duplicates">➿ Duplicates</button>
+              <button type="button" id="btn-reset-sample" class="pattern-pill pill-reset">↺ Reset</button>
+            </div>
+          </div>
+          <div id="input-validation-msg" class="input-validation-msg" role="alert"></div>
+
+          <!-- Dedicated Playback Control Panel Below Visualization -->
+          <div class="playback-control-bar" aria-label="Playback Controls">
+            <div class="playback-buttons-cluster">
+              <button type="button" id="btn-prev-step" class="step-btn" title="Previous Step (Left Arrow)" disabled>
+                <span class="btn-arrow">⏮</span>
+                <span>Prev Step</span>
+              </button>
+              <button type="button" id="btn-play-pause" class="play-btn primary" title="Play or Pause (Space)">
+                <span class="btn-icon">▶</span>
+                <span class="btn-text">Play</span>
+              </button>
+              <button type="button" id="btn-next-step" class="step-btn" title="Next Step (Right Arrow)">
+                <span>Next Step</span>
+                <span class="btn-arrow">⏭</span>
+              </button>
+              <button type="button" id="btn-reset-vis" class="step-btn reset-btn" title="Restart (R)">
+                <span>↺ Restart</span>
+              </button>
+            </div>
+
+            <div class="playback-scrubber-cluster">
+              <div class="step-progress-indicator">
+                <span id="step-counter-label" class="step-progress-text">Step 0 of 0</span>
+              </div>
+              <input type="range" id="progress-scrubber" class="scrubber-track" min="0" max="100" value="0" title="Scrub steps">
+            </div>
+
+            <div class="playback-speed-cluster">
+              <label for="playback-speed-select" class="speed-label">Speed:</label>
+              <select id="playback-speed-select" class="speed-select-compact">
+                <option value="0.25">0.25x</option>
+                <option value="0.5">0.5x</option>
+                <option value="1" selected>1.0x</option>
+                <option value="2">2.0x</option>
+                <option value="4">4.0x</option>
+              </select>
+            </div>
+
+            <!-- Real-time Metrics Pill Strip -->
+            <div class="realtime-metrics-strip">
+              <span class="metric-pill">Cmp: <strong id="stat-comparisons">0</strong></span>
+              <span class="metric-pill">Swp: <strong id="stat-swaps">0</strong></span>
+              <span class="metric-pill">Wrt: <strong id="stat-writes">0</strong></span>
+              <span class="metric-pill">Time: <strong id="stat-runtime">0.00 ms</strong></span>
+            </div>
           </div>
         </div>
 
-        <!-- Legend Indicator -->
-        <div class="legend-row">
-          <div class="legend-item"><span class="legend-dot dot-blue"></span> Unprocessed</div>
-          <div class="legend-item"><span class="legend-dot dot-yellow"></span> Comparing</div>
-          <div class="legend-item"><span class="legend-dot dot-red"></span> Swap/Write</div>
-          <div class="legend-item"><span class="legend-dot dot-purple"></span> Pivot</div>
-          <div class="legend-item"><span class="legend-dot dot-green"></span> Sorted</div>
-        </div>
-      </div>
+        <!-- Right Column: Sticky Live Step Explanation Panel -->
+        <aside class="vis-column-right" id="explanation-section" aria-label="Live Step Explanation">
+          <section class="explanation-editorial-block sticky-explanation">
+            <div class="exp-editorial-header">
+              <div class="exp-badge-title">
+                <span id="exp-badge" class="exp-status-pill">READY</span>
+                <h2 id="exp-title" class="exp-editorial-title">Initial Ready State</h2>
+              </div>
+              <span id="exp-step" class="exp-counter-badge">Step 0 of 0</span>
+            </div>
 
-      <!-- Canvas / Visualizer Stage -->
-      <div class="vis-canvas-frame">
-        <div id="visualizer-workspace" class="visualizer-stage">
-          <!-- Rendered dynamically by Visualizer engine -->
-        </div>
-        <div id="auxiliary-workspace" class="auxiliary-workspace" style="display: none;"></div>
-      </div>
-
-      <!-- Quick Array Config Bar -->
-      <div class="vis-quick-config">
-        <div class="config-left-actions">
-          <div class="config-field">
-            <label for="array-size-slider" class="config-label">Size: <span id="array-size-val">8</span></label>
-            <input type="range" id="array-size-slider" class="range-slider-compact" min="4" max="64" value="8">
-          </div>
-
-          <div class="config-field">
-            <label class="config-label">Order:</label>
-            <label class="order-toggle-compact" title="Toggle Ascending or Descending">
-              <span>Asc</span>
-              <input type="checkbox" id="sort-order-toggle">
-              <span class="toggle-slider"></span>
-              <span>Desc</span>
-            </label>
-          </div>
-
-          <div class="config-field custom-val-group">
-            <input type="text" id="custom-array-input" class="compact-text-input" placeholder="e.g. 45, 12, 89, 2, 33" spellcheck="false" autocomplete="off">
-            <button type="button" id="btn-apply-custom" class="btn-compact">Apply</button>
-          </div>
-        </div>
-
-        <div class="config-patterns-row">
-          <span class="config-patterns-label">Patterns:</span>
-          <button type="button" class="pattern-pill" data-pattern="random">🎲 Random</button>
-          <button type="button" class="pattern-pill" data-pattern="sorted">↗ Sorted</button>
-          <button type="button" class="pattern-pill" data-pattern="reverse">↘ Reverse</button>
-          <button type="button" class="pattern-pill" data-pattern="nearly-sorted">〰 Nearly Sorted</button>
-          <button type="button" class="pattern-pill" data-pattern="duplicates">➿ Duplicates</button>
-          <button type="button" id="btn-reset-sample" class="pattern-pill pill-reset">↺ Reset</button>
-        </div>
-      </div>
-      <div id="input-validation-msg" class="input-validation-msg" role="alert"></div>
-
-      <!-- Dedicated Playback Control Panel Below Visualization -->
-      <div class="playback-control-bar" aria-label="Playback Controls">
-        <div class="playback-buttons-cluster">
-          <button type="button" id="btn-prev-step" class="step-btn" title="Previous Step (Left Arrow)" disabled>
-            <span class="btn-arrow">⏮</span>
-            <span>Prev Step</span>
-          </button>
-          <button type="button" id="btn-play-pause" class="play-btn primary" title="Play or Pause (Space)">
-            <span class="btn-icon">▶</span>
-            <span class="btn-text">Play</span>
-          </button>
-          <button type="button" id="btn-next-step" class="step-btn" title="Next Step (Right Arrow)">
-            <span>Next Step</span>
-            <span class="btn-arrow">⏭</span>
-          </button>
-          <button type="button" id="btn-reset-vis" class="step-btn reset-btn" title="Restart (R)">
-            <span>↺ Restart</span>
-          </button>
-        </div>
-
-        <div class="playback-scrubber-cluster">
-          <div class="step-progress-indicator">
-            <span id="step-counter-label" class="step-progress-text">Step 0 of 0</span>
-          </div>
-          <input type="range" id="progress-scrubber" class="scrubber-track" min="0" max="100" value="0" title="Scrub steps">
-        </div>
-
-        <div class="playback-speed-cluster">
-          <label for="playback-speed-select" class="speed-label">Speed:</label>
-          <select id="playback-speed-select" class="speed-select-compact">
-            <option value="0.25">0.25x</option>
-            <option value="0.5">0.5x</option>
-            <option value="1" selected>1.0x</option>
-            <option value="2">2.0x</option>
-            <option value="4">4.0x</option>
-          </select>
-        </div>
-
-        <!-- Real-time Metrics Pill Strip -->
-        <div class="realtime-metrics-strip">
-          <span class="metric-pill">Cmp: <strong id="stat-comparisons">0</strong></span>
-          <span class="metric-pill">Swp: <strong id="stat-swaps">0</strong></span>
-          <span class="metric-pill">Wrt: <strong id="stat-writes">0</strong></span>
-          <span class="metric-pill">Time: <strong id="stat-runtime">0.00 ms</strong></span>
-        </div>
+            <div class="exp-editorial-body">
+              <div class="exp-narrative-item">
+                <span class="exp-narrative-label">What Happened:</span>
+                <p id="exp-desc" class="exp-narrative-text">Array loaded and ready for execution. You are in manual step-by-step mode.</p>
+              </div>
+              <div class="exp-narrative-item">
+                <span class="exp-narrative-label">Algorithmic Reason:</span>
+                <p id="exp-reason" class="exp-narrative-text">Click "Next Step" to advance exactly one logical algorithm operation and view its reasoning.</p>
+              </div>
+              <div class="exp-narrative-grid">
+                <div class="exp-narrative-subitem">
+                  <span class="exp-narrative-label">Process Meaning:</span>
+                  <p id="exp-meaning" class="exp-narrative-subtext">Each step represents a true algorithmic event (comparison, swap, partition, write).</p>
+                </div>
+                <div class="exp-narrative-subitem">
+                  <span class="exp-narrative-label">What Happens Next:</span>
+                  <p id="exp-next" class="exp-narrative-subtext">The algorithm will inspect the initial elements.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </aside>
       </div>
     </section>
 
-    <!-- 4. Dynamic Step Explanation Panel -->
-    <section class="explanation-editorial-block" aria-label="Step Explanation">
-      <div class="exp-editorial-header">
-        <div class="exp-badge-title">
-          <span id="exp-badge" class="exp-status-pill">READY</span>
-          <h2 id="exp-title" class="exp-editorial-title">Initial Ready State</h2>
-        </div>
-        <span id="exp-step" class="exp-counter-badge">Step 0 of 0</span>
-      </div>
-
-      <div class="exp-editorial-body">
-        <div class="exp-narrative-item">
-          <span class="exp-narrative-label">What Happened:</span>
-          <p id="exp-desc" class="exp-narrative-text">Array loaded and ready for execution. You are in manual step-by-step mode.</p>
-        </div>
-        <div class="exp-narrative-item">
-          <span class="exp-narrative-label">Algorithmic Reason:</span>
-          <p id="exp-reason" class="exp-narrative-text">Click "Next Step" to advance exactly one logical algorithm operation and view its reasoning.</p>
-        </div>
-        <div class="exp-narrative-grid">
-          <div class="exp-narrative-subitem">
-            <span class="exp-narrative-label">Process Meaning:</span>
-            <p id="exp-meaning" class="exp-narrative-subtext">Each step represents a true algorithmic event (comparison, swap, partition, write).</p>
-          </div>
-          <div class="exp-narrative-subitem">
-            <span class="exp-narrative-label">What Happens Next:</span>
-            <p id="exp-next" class="exp-narrative-subtext">The algorithm will inspect the initial elements.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Editorial Algorithm Reference & Implementation Guide -->
+    <!-- 4. Editorial Algorithm Reference & Implementation Guide -->
     <section class="algo-editorial-guide">
       <div id="learning-content-container">
       <!-- 1. Algorithm Overview & How It Works -->
-      <section class="editorial-section">
+      <section id="overview-section" class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Algorithm Overview & How It Works</h2>
         <p class="editorial-prose">Invented by Donald Shell in 1959, Shell Sort is a generalization of Insertion Sort that eliminates the quadratic bottleneck of moving elements only one position at a time.</p>
         <p class="editorial-prose">It sorts pairs of elements separated by a gap h. The gap decreases in successive passes according to a chosen gap sequence (such as Knuth’s h = 3h + 1). By the time the gap reduces to 1, the array is nearly sorted, enabling the final Insertion Sort pass to finish in linear time.</p>
       </section>
 
       <!-- 2. Step-by-Step Execution Walkthrough -->
-      <section class="editorial-section">
+      <section id="walkthrough-section" class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">2</span> Step-by-Step Execution Walkthrough</h2>
         <ol class="editorial-list">
           <li>Determine the initial gap h using a defined sequence (e.g. Knuth: 1, 4, 13, 40...).</li>
@@ -393,7 +417,7 @@
       </section>
 
       <!-- 3. Pseudocode Reference -->
-      <section class="editorial-section">
+      <section id="pseudocode-section" class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Pseudocode Reference</h2>
         <div class="editorial-code-box">
           <div class="editorial-code-header">
@@ -419,7 +443,7 @@
       </section>
 
       <!-- 4. Verified Java Implementation -->
-      <section class="editorial-section">
+      <section id="implementation-section" class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Verified Java Reference Implementation</h2>
         <div class="editorial-code-box">
           <div class="editorial-code-header">
@@ -452,7 +476,7 @@
       </section>
 
       <!-- 5. Advantages & Disadvantages -->
-      <section class="editorial-section">
+      <section id="tradeoffs-section" class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> Trade-offs & Engineering Considerations</h2>
         <div class="editorial-tradeoffs-grid">
           <div class="tradeoff-col tradeoff-pros">
@@ -474,7 +498,7 @@
       </section>
 
       <!-- 6. Real-World Applications & When To Use -->
-      <section class="editorial-section">
+      <section id="applications-section" class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> When Should You Use Shell Sort?</h2>
         <ul class="editorial-list">
           <li>In embedded systems where call-stack memory for recursion is non-existent or dangerous.</li>
@@ -484,7 +508,7 @@
       </section>
 
       <!-- 7. Common Pitfalls -->
-      <section class="editorial-section">
+      <section id="pitfalls-section" class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Common Pitfalls & Edge Cases</h2>
         <ul class="editorial-list">
           <li>Using the original Shell gap sequence (n/2, n/4...) which can degrade to O(n²) on certain inputs.</li>
@@ -492,26 +516,14 @@
           <li>Forgetting that the final pass MUST be gap = 1.</li>
         </ul>
       </section>
-
-      <!-- 8. Technical Interview & Exam Questions -->
-      <section class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Technical Interview & Examination Questions</h2>
-        <div class="editorial-faq-stack">
-          
-            <div class="editorial-faq-item">
-              <div class="editorial-faq-q">Q: How does Shell Sort achieve sub-quadratic complexity?</div>
-              <div class="editorial-faq-a">A: By performing insertion sort over gapped sublists, elements take long leaps toward their sorted positions. When the gap becomes 1, the array is already almost sorted, allowing insertion sort to finish in near-linear time.</div>
-            </div>
-          
-          
-            <div class="editorial-faq-item">
-              <div class="editorial-faq-q">Q: Why is Knuth’s gap sequence preferred over n / 2?</div>
-              <div class="editorial-faq-a">A: Knuth’s sequence h = (3^k - 1) / 2 ensures that elements at odd and even positions mix across passes, preventing worst-case parity separation that causes O(n²) behavior.</div>
-            </div>
-          
-        </div>
-      </section>
   
+      </div>
+    </section>
+
+    <!-- 5. Interactive Challenge Section -->
+    <section id="challenge-section" class="editorial-section challenge-editorial-section" aria-label="Algorithm Assessment">
+      <div id="challenge-container">
+        <!-- Rendered dynamically by ChallengeEngine -->
       </div>
     </section>
 
@@ -532,6 +544,8 @@
           <span class="nav-algo-title">Counting Sort</span>
         </a>
   
+    </nav>
+      <!-- Populated dynamically -->
     </nav>
 
   </main>

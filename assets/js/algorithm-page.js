@@ -14,6 +14,7 @@ import { AnimationEngine } from './animation.js';
 import { StatisticsManager } from './statistics.js';
 import { generateExplanation } from './explanations.js';
 import { initMobileNav } from './nav.js';
+import { ChallengeEngine } from './challenge.js';
 
 export class AlgorithmPageController {
   constructor() {
@@ -28,6 +29,7 @@ export class AlgorithmPageController {
     this.animator = null;
     this.statsManager = new StatisticsManager();
     this.currentTracker = null;
+    this.challengeEngine = null;
   }
 
   detectSlugFromURL() {
@@ -93,26 +95,29 @@ export class AlgorithmPageController {
     // 8. Bind Playback Toolbar Controls
     this.bindPlaybackControls();
 
-    // 9. Render Complexity Metadata
+    // 9. Bind Section Quick Jump Shortcuts
+    this.bindQuickJumpShortcuts();
+
+    // 10. Render Complexity Metadata
     this.renderComplexitySection();
 
-    // 10. Render Editorial Learning Section
-    this.renderLearningSection();
+    // 11. Initialize Interactive Challenge Mode
+    this.initChallengeSection();
 
-    // 11. Render Previous & Next Navigation
+    // 12. Render Previous & Next Navigation
     this.renderPrevNextNav();
 
-    // 12. Subscribe to State Changes (array updates, order changes)
+    // 13. Subscribe to State Changes (array updates, order changes)
     subscribe((key) => {
       if (key === 'originalArray' || key === 'sortOrder') {
         this.prepareRun();
       }
     });
 
-    // 13. Bind Keyboard Shortcuts
+    // 14. Bind Keyboard Shortcuts
     this.bindKeyboardShortcuts();
 
-    // 14. Prepare Initial Visualization Run (paused at Step 0)
+    // 15. Prepare Initial Visualization Run (paused at Step 0)
     this.prepareRun();
 
     console.log(`${this.algo.name} page ready in manual mode.`);
@@ -324,6 +329,7 @@ export class AlgorithmPageController {
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
         this.animator.stepForward();
+        this.ensureExplanationVisibleOnMobile();
       });
     }
 
@@ -383,99 +389,48 @@ export class AlgorithmPageController {
     if (badgeSpace) badgeSpace.textContent = c.spaceComplexity;
   }
 
-  renderLearningSection() {
-    const edu = this.edu;
-    const container = document.getElementById('learning-content-container');
+  initChallengeSection() {
+    const container = document.getElementById('challenge-container');
     if (!container) return;
 
-    container.innerHTML = `
-      <!-- 1. Algorithm Overview & How It Works -->
-      <section class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Algorithm Overview & How It Works</h2>
-        <p class="editorial-prose">${edu.intro || ''}</p>
-        <p class="editorial-prose">${edu.howItWorks || ''}</p>
-      </section>
+    const nav = getAlgorithmNav(this.currentSlug);
+    const nextUrl = nav.next ? `/algorithms/${nav.next.slug}/` : '/algorithms/';
 
-      <!-- 2. Step-by-Step Execution Walkthrough -->
-      <section class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">2</span> Step-by-Step Execution Walkthrough</h2>
-        <ol class="editorial-list">
-          ${(edu.stepByStep || []).map(step => `<li>${step}</li>`).join('')}
-        </ol>
-      </section>
+    this.challengeEngine = new ChallengeEngine(this.currentAlgoId, container, {
+      algoName: this.algo.name,
+      nextAlgoUrl: nextUrl
+    });
+    this.challengeEngine.init();
+  }
 
-      <!-- 3. Pseudocode Reference -->
-      <section class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Pseudocode Reference</h2>
-        <div class="editorial-code-box">
-          <div class="editorial-code-header">
-            <span>Algorithmic Pseudocode</span>
-            <span class="editorial-code-badge">Formal Logic</span>
-          </div>
-          <pre class="editorial-code-pre"><code>${this.escapeHTML(edu.pseudocode || '')}</code></pre>
-        </div>
-      </section>
+  bindQuickJumpShortcuts() {
+    const jumpLinks = document.querySelectorAll('.algo-jump-bar .jump-link');
+    jumpLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            history.pushState(null, null, href);
+          }
+        }
+      });
+    });
+  }
 
-      <!-- 4. Verified Java Implementation -->
-      <section class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Verified Java Reference Implementation</h2>
-        <div class="editorial-code-box">
-          <div class="editorial-code-header">
-            <span>Production Java Reference</span>
-            <span class="editorial-code-badge">Java 17+</span>
-          </div>
-          <pre class="editorial-code-pre"><code class="language-java">${this.escapeHTML(edu.javaCode || '')}</code></pre>
-        </div>
-      </section>
-
-      <!-- 5. Advantages & Disadvantages -->
-      <section class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> Trade-offs & Engineering Considerations</h2>
-        <div class="editorial-tradeoffs-grid">
-          <div class="tradeoff-col tradeoff-pros">
-            <h3 class="tradeoff-title">✓ Advantages</h3>
-            <ul class="editorial-list">
-              ${(edu.advantages || []).map(adv => `<li>${adv}</li>`).join('')}
-            </ul>
-          </div>
-          <div class="tradeoff-col tradeoff-cons">
-            <h3 class="tradeoff-title">✕ Disadvantages</h3>
-            <ul class="editorial-list">
-              ${(edu.disadvantages || []).map(dis => `<li>${dis}</li>`).join('')}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6. Real-World Applications & When To Use -->
-      <section class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> When Should You Use ${this.algo.name}?</h2>
-        <ul class="editorial-list">
-          ${(edu.whenToUse || []).map(use => `<li>${use}</li>`).join('')}
-        </ul>
-      </section>
-
-      <!-- 7. Common Pitfalls -->
-      <section class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Common Pitfalls & Edge Cases</h2>
-        <ul class="editorial-list">
-          ${(edu.commonMistakes || []).map(m => `<li>${m}</li>`).join('')}
-        </ul>
-      </section>
-
-      <!-- 8. Technical Interview & Exam Questions -->
-      <section class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Technical Interview & Examination Questions</h2>
-        <div class="editorial-faq-stack">
-          ${(edu.interviewQuestions || []).map(faq => `
-            <div class="editorial-faq-item">
-              <div class="editorial-faq-q">Q: ${faq.q}</div>
-              <div class="editorial-faq-a">A: ${faq.a}</div>
-            </div>
-          `).join('')}
-        </div>
-      </section>
-    `;
+  ensureExplanationVisibleOnMobile() {
+    if (window.innerWidth < 1024) {
+      const expEl = document.getElementById('explanation-section') || document.querySelector('.explanation-editorial-block');
+      if (expEl) {
+        const rect = expEl.getBoundingClientRect();
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        if (rect.top > vh - 60) {
+          expEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+    }
   }
 
   renderPrevNextNav() {
@@ -528,6 +483,7 @@ export class AlgorithmPageController {
       } else if (e.code === 'ArrowRight') {
         e.preventDefault();
         this.animator.stepForward();
+        this.ensureExplanationVisibleOnMobile();
       } else if (e.code === 'ArrowLeft') {
         e.preventDefault();
         this.animator.stepBackward();

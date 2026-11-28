@@ -147,6 +147,15 @@ class DirectoryController {
     this.renderCards(list);
   }
 
+  getSavedChallenges() {
+    try {
+      const raw = localStorage.getItem('sortinglab_challenges');
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  }
+
   renderCards(items) {
     if (this.countEl) {
       this.countEl.textContent = `${items.length} of ${this.algorithms.length} Algorithms`;
@@ -165,14 +174,27 @@ class DirectoryController {
       return;
     }
 
-    this.cardsContainer.innerHTML = items.map(algo => `
+    const savedChallenges = this.getSavedChallenges();
+
+    this.cardsContainer.innerHTML = items.map(algo => {
+      const ch = savedChallenges[algo.id];
+      const challengeBadge = ch ? `
+        <span class="badge-challenge-done" title="Assessment Score: ${ch.bestScore}/${ch.totalQuestions || 10}">
+          🏆 ${ch.bestScore}/${ch.totalQuestions || 10}
+        </span>
+      ` : '';
+
+      return `
       <div class="directory-card" onclick="window.location.href='/algorithms/${algo.slug}/'">
         <div class="dir-card-header">
           <div>
             <span class="dir-category">${algo.category}</span>
             <h3 class="dir-title">${algo.name}</h3>
           </div>
-          <span class="badge difficulty-${algo.difficulty.toLowerCase()}">${algo.difficulty}</span>
+          <div style="display: flex; align-items: center; gap: 6px;">
+            ${challengeBadge}
+            <span class="badge difficulty-${algo.difficulty.toLowerCase()}">${algo.difficulty}</span>
+          </div>
         </div>
 
         <p class="dir-desc">${algo.shortDesc}</p>
@@ -207,7 +229,8 @@ class DirectoryController {
           </a>
         </div>
       </div>
-    `).join('');
+    `;
+    }).join('');
   }
 }
 
