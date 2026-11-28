@@ -363,6 +363,17 @@
   color: var(--color-accent);
 }
 
+.nav-card-disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+  border-style: dashed;
+}
+
+.nav-card-disabled .nav-algo-title {
+  color: var(--text-muted);
+}
+
 .nav-dir-all {
   display: inline-flex;
   align-items: center;

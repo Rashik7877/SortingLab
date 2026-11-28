@@ -17,6 +17,7 @@
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/visualizer.css">
   <link rel="stylesheet" href="../assets/css/comparison.css">
   <link rel="stylesheet" href="../assets/css/algorithm-page.css">
   <link rel="stylesheet" href="../assets/css/responsive.css">
@@ -100,7 +101,7 @@
         </a>
       </div>
 
-      <nav>
+      <nav class="desktop-nav">
         <ul class="nav-links">
           <li><a href="../" class="nav-link">Home</a></li>
           <li><a href="../algorithms/" class="nav-link">Algorithms</a></li>
@@ -117,7 +118,25 @@
           <span>GitHub</span>
         </a>
         <a href="../algorithms/" class="btn-cta">All Algorithms</a>
+
+        <!-- Mobile Hamburger Button -->
+        <button type="button" class="btn-mobile-menu" id="btn-mobile-menu" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
       </div>
+    </div>
+
+    <!-- Mobile Drawer Navigation -->
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+      <ul class="mobile-nav-links">
+        <li><a href="../" class="mobile-nav-link">Home</a></li>
+        <li><a href="../algorithms/" class="mobile-nav-link">Algorithms Directory</a></li>
+        <li><a href="./" class="mobile-nav-link">Compare Laboratory</a></li>
+        <li><a href="../learn/" class="mobile-nav-link">Learn DSA</a></li>
+        <li><a href="https://github.com" target="_blank" rel="noopener noreferrer" class="mobile-nav-link">GitHub Source ↗</a></li>
+      </ul>
     </div>
   </header>
 
@@ -220,10 +239,18 @@
       <!-- Populated dynamically -->
     </div>
 
-    <!-- Chart.js Comparison Graph -->
+    <!-- Chart Comparison Graph -->
     <div class="chart-container-card">
-      <div class="chart-header">Relative Operations Comparison (Comparisons, Swaps & Writes)</div>
-      <div class="chart-wrapper">
+      <div class="chart-header-row" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+        <div class="chart-header" style="margin-bottom: 0;">Relative Operations Comparison (Comparisons, Swaps & Writes)</div>
+        <div id="chart-engine-badge" class="badge" style="font-size: 11px;">Operations Graph</div>
+      </div>
+      <div id="chart-empty-state" class="chart-empty-state" style="display: none; padding: 48px 24px; text-align: center; color: var(--text-muted);">
+        <span style="font-size: 32px; display: block; margin-bottom: 8px;">📊</span>
+        <p style="font-size: 14px; font-weight: 500;">Run a comparison to see performance graphs.</p>
+        <span style="font-size: 12px; color: var(--text-secondary);">Select at least 2 algorithms to view operation counts.</span>
+      </div>
+      <div class="chart-wrapper" id="chart-wrapper">
         <canvas id="comparison-chart"></canvas>
       </div>
     </div>

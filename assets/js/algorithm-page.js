@@ -12,6 +12,7 @@ import { Visualizer } from './visualizer.js';
 import { AnimationEngine } from './animation.js';
 import { StatisticsManager } from './statistics.js';
 import { generateExplanation } from './explanations.js';
+import { initMobileNav } from './nav.js';
 
 export class AlgorithmPageController {
   constructor() {
@@ -49,6 +50,7 @@ export class AlgorithmPageController {
 
   init() {
     console.log(`Initializing Algorithm Page for [${this.algo.name}] (${this.currentSlug})...`);
+    initMobileNav();
 
     // 1. Update Document Title & Meta
     document.title = `${this.algo.name} — Interactive Visualization & Guide | SortingLab`;
@@ -445,21 +447,35 @@ export class AlgorithmPageController {
     const isInAlgorithmsDir = window.location.pathname.includes('/algorithms/');
     const prefix = isInAlgorithmsDir ? '../' : '/algorithms/';
 
+    const prevCard = nav.prev
+      ? `<a href="${prefix}${nav.prev.slug}/" class="nav-prev-card" id="prev-algo-link">
+          <span class="nav-dir-label">← Previous Algorithm</span>
+          <span class="nav-algo-title">${nav.prev.name}</span>
+        </a>`
+      : `<div class="nav-prev-card nav-card-disabled" id="prev-algo-link" aria-disabled="true">
+          <span class="nav-dir-label">First Algorithm</span>
+          <span class="nav-algo-title">No Previous Algorithm</span>
+        </div>`;
+
+    const nextCard = nav.next
+      ? `<a href="${prefix}${nav.next.slug}/" class="nav-next-card" id="next-algo-link">
+          <span class="nav-dir-label">Next Algorithm →</span>
+          <span class="nav-algo-title">${nav.next.name}</span>
+        </a>`
+      : `<div class="nav-next-card nav-card-disabled" id="next-algo-link" aria-disabled="true">
+          <span class="nav-dir-label">Last Algorithm</span>
+          <span class="nav-algo-title">No Next Algorithm</span>
+        </div>`;
+
     container.innerHTML = `
-      <a href="${prefix}${nav.prev.slug}/" class="nav-prev-card">
-        <span class="nav-dir-label">← Previous Algorithm</span>
-        <span class="nav-algo-title">${nav.prev.name}</span>
-      </a>
+      ${prevCard}
 
       <a href="${isInAlgorithmsDir ? '../' : '/algorithms/'}" class="nav-dir-all">
         <span class="nav-dir-icon">☰</span>
         <span>All Algorithms Directory</span>
       </a>
 
-      <a href="${prefix}${nav.next.slug}/" class="nav-next-card">
-        <span class="nav-dir-label">Next Algorithm →</span>
-        <span class="nav-algo-title">${nav.next.name}</span>
-      </a>
+      ${nextCard}
     `;
   }
 

@@ -239,6 +239,7 @@ export const COMPLEXITY_DATA = {
   bucket: {
     id: 'bucket',
     slug: 'bucket-sort',
+    name: 'Bucket Sort',
     difficulty: 'Medium',
     shortDesc: 'Partitions values into normalized interval buckets, sorts individual buckets, and concatenates the results.',
     category: 'Distribution / Scatter-Gather Partitioning',
@@ -259,6 +260,7 @@ export const COMPLEXITY_DATA = {
   cocktail: {
     id: 'cocktail',
     slug: 'cocktail-sort',
+    name: 'Cocktail Sort',
     difficulty: 'Easy',
     shortDesc: 'Bidirectional variation of Bubble Sort that traverses forward and backward alternately to eliminate small-element turtles.',
     category: 'Comparison / Bidirectional Exchange Sort',
@@ -279,6 +281,7 @@ export const COMPLEXITY_DATA = {
   tim: {
     id: 'tim',
     slug: 'tim-sort',
+    name: 'Tim Sort',
     difficulty: 'Hard',
     shortDesc: 'Industrial hybrid algorithm combining natural run detection, insertion sort extension, and balanced stack merging.',
     category: 'Hybrid / Adaptive Natural Run Merge Sort',
@@ -300,16 +303,20 @@ export const COMPLEXITY_DATA = {
 
 export function getComplexity(algoIdOrSlug) {
   const id = ALGO_SLUGS[algoIdOrSlug] || algoIdOrSlug;
-  return COMPLEXITY_DATA[id] || COMPLEXITY_DATA.bubble;
+  const data = COMPLEXITY_DATA[id] || COMPLEXITY_DATA.bubble;
+  return {
+    ...data,
+    name: data.name || (data.id ? data.id.charAt(0).toUpperCase() + data.id.slice(1) + ' Sort' : 'Sorting Algorithm')
+  };
 }
 
 export function getAlgorithmNav(currentSlug) {
   const idx = ALGORITHM_ORDER.indexOf(currentSlug);
-  const prevSlug = idx > 0 ? ALGORITHM_ORDER[idx - 1] : ALGORITHM_ORDER[ALGORITHM_ORDER.length - 1];
-  const nextSlug = idx < ALGORITHM_ORDER.length - 1 ? ALGORITHM_ORDER[idx + 1] : ALGORITHM_ORDER[0];
+  const prevSlug = idx > 0 ? ALGORITHM_ORDER[idx - 1] : null;
+  const nextSlug = (idx >= 0 && idx < ALGORITHM_ORDER.length - 1) ? ALGORITHM_ORDER[idx + 1] : null;
   return {
-    prev: { slug: prevSlug, name: getComplexity(prevSlug).name },
-    next: { slug: nextSlug, name: getComplexity(nextSlug).name }
+    prev: prevSlug ? { slug: prevSlug, name: getComplexity(prevSlug).name } : null,
+    next: nextSlug ? { slug: nextSlug, name: getComplexity(nextSlug).name } : null
   };
 }
 

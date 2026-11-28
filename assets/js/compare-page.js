@@ -8,6 +8,7 @@ import { ALGORITHMS, getAllAlgorithms } from '../algorithms/index.js';
 import { getComplexity } from './complexity.js';
 import { AppState, setOriginalArray, setSortOrder, subscribe } from './state.js';
 import { InputManager } from './input.js';
+import { initMobileNav } from './nav.js';
 
 export class ComparePageController {
   constructor() {
@@ -23,6 +24,7 @@ export class ComparePageController {
 
   init() {
     console.log('Initializing Dedicated Comparison Laboratory...');
+    initMobileNav();
 
     // 1. Initialize Input Manager
     const inputElements = {
@@ -54,6 +56,14 @@ export class ComparePageController {
       if (key === 'originalArray' || key === 'sortOrder') {
         this.setupComparisonRun();
       }
+    });
+
+    // 6. Handle Window Resize for responsive charts
+    window.addEventListener('resize', () => {
+      if (this._resizeTimeout) clearTimeout(this._resizeTimeout);
+      this._resizeTimeout = setTimeout(() => {
+        this.renderComparisonChart();
+      }, 150);
     });
 
     console.log('Comparison Laboratory ready.');
@@ -365,76 +375,226 @@ export class ComparePageController {
 
   renderComparisonChart() {
     const canvas = document.getElementById('comparison-chart');
+    const emptyState = document.getElementById('chart-empty-state');
+    const chartWrapper = document.getElementById('chart-wrapper');
+    const badge = document.getElementById('chart-engine-badge');
+
     if (!canvas) return;
 
+    if (!this.benchmarkData || this.benchmarkData.length < 2) {
+      if (emptyState) emptyState.style.display = 'block';
+      if (chartWrapper) chartWrapper.style.display = 'none';
+      return;
+    }
+
+    if (emptyState) emptyState.style.display = 'none';
+    if (chartWrapper) chartWrapper.style.display = 'block';
+
+    if (window.Chart) {
+      if (badge) badge.textContent = 'Chart.js Interactive';
+      this.renderWithChartJs(canvas);
+    } else {
+      if (badge) badge.textContent = 'Native Canvas Engine';
+      this.renderWithNativeCanvas(canvas);
+
+      // Poll briefly if Chart.js is loading via CDN
+      if (!this._chartPollStarted) {
+        this._chartPollStarted = true;
+        let attempts = 0;
+        const interval = setInterval(() => {
+          attempts++;
+          if (window.Chart) {
+            clearInterval(interval);
+            this.renderComparisonChart();
+          } else if (attempts >= 10) {
+            clearInterval(interval);
+          }
+        }, 500);
+      }
+    }
+  }
+
+  renderWithChartJs(canvas) {
     const labels = this.benchmarkData.map(d => d.name);
     const comparisons = this.benchmarkData.map(d => d.comparisons);
     const swaps = this.benchmarkData.map(d => d.swaps);
     const writes = this.benchmarkData.map(d => d.writes);
 
-    if (window.Chart) {
-      if (this.chartInstance) {
-        this.chartInstance.destroy();
-      }
+    if (this.chartInstance) {
+      this.chartInstance.destroy();
+      this.chartInstance = null;
+    }
 
-      const ctx = canvas.getContext('2d');
-      this.chartInstance = new window.Chart(ctx, {
-        type: 'bar',
-        data: {
-          labels,
-          datasets: [
-            {
-              label: 'Comparisons',
-              data: comparisons,
-              backgroundColor: '#EAB308',
-              borderRadius: 4
-            },
-            {
-              label: 'Swaps',
-              data: swaps,
-              backgroundColor: '#EF4444',
-              borderRadius: 4
-            },
-            {
-              label: 'Writes',
-              data: writes,
-              backgroundColor: '#6366F1',
-              borderRadius: 4
-            }
-          ]
+    const ctx = canvas.getContext('2d');
+    this.chartInstance = new window.Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: 'Comparisons',
+            data: comparisons,
+            backgroundColor: '#EAB308',
+            borderRadius: 4
+          },
+          {
+            label: 'Swaps',
+            data: swaps,
+            backgroundColor: '#EF4444',
+            borderRadius: 4
+          },
+          {
+            label: 'Writes',
+            data: writes,
+            backgroundColor: '#6366F1',
+            borderRadius: 4
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: {
+          duration: 300
         },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: {
-              labels: {
-                color: '#A1A1AA',
-                font: { family: 'Inter, system-ui, sans-serif', size: 12 }
-              }
-            },
-            tooltip: {
-              backgroundColor: '#161616',
-              titleColor: '#FFFFFF',
-              bodyColor: '#A1A1AA',
-              borderColor: '#262626',
-              borderWidth: 1
+        plugins: {
+          legend: {
+            labels: {
+              color: '#A1A1AA',
+              font: { family: 'Inter, system-ui, sans-serif', size: 12 }
             }
           },
-          scales: {
-            x: {
-              ticks: { color: '#A1A1AA' },
-              grid: { color: '#1E1E1E' }
-            },
-            y: {
-              beginAtZero: true,
-              ticks: { color: '#A1A1AA' },
-              grid: { color: '#1E1E1E' }
-            }
+          tooltip: {
+            backgroundColor: '#161616',
+            titleColor: '#FFFFFF',
+            bodyColor: '#A1A1AA',
+            borderColor: '#262626',
+            borderWidth: 1
+          }
+        },
+        scales: {
+          x: {
+            ticks: { color: '#A1A1AA' },
+            grid: { color: '#1E1E1E' }
+          },
+          y: {
+            beginAtZero: true,
+            ticks: { color: '#A1A1AA' },
+            grid: { color: '#1E1E1E' }
           }
         }
-      });
+      }
+    });
+  }
+
+  renderWithNativeCanvas(canvas) {
+    const ctx = canvas.getContext('2d');
+    const wrapper = canvas.parentElement;
+    const width = (wrapper && wrapper.clientWidth) ? wrapper.clientWidth : 600;
+    const height = 260;
+
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, width, height);
+
+    // Find max value
+    const maxVal = Math.max(
+      ...this.benchmarkData.map(d => Math.max(d.comparisons, d.swaps, d.writes, 1))
+    );
+
+    const paddingTop = 40;
+    const paddingBottom = 40;
+    const paddingLeft = 45;
+    const paddingRight = 20;
+    const plotWidth = Math.max(100, width - paddingLeft - paddingRight);
+    const plotHeight = Math.max(60, height - paddingTop - paddingBottom);
+
+    // Background grid lines
+    ctx.strokeStyle = '#262626';
+    ctx.lineWidth = 1;
+    const gridLines = 4;
+    for (let i = 0; i <= gridLines; i++) {
+      const y = paddingTop + (plotHeight / gridLines) * i;
+      ctx.beginPath();
+      ctx.moveTo(paddingLeft, y);
+      ctx.lineTo(width - paddingRight, y);
+      ctx.stroke();
+
+      const val = Math.round(maxVal - (maxVal / gridLines) * i);
+      ctx.fillStyle = '#71717A';
+      ctx.font = '11px Inter, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(val.toString(), paddingLeft - 8, y);
     }
+
+    // Legend
+    const legends = [
+      { label: 'Comparisons', color: '#EAB308' },
+      { label: 'Swaps', color: '#EF4444' },
+      { label: 'Writes', color: '#6366F1' }
+    ];
+    let legendX = paddingLeft;
+    for (const leg of legends) {
+      ctx.fillStyle = leg.color;
+      ctx.fillRect(legendX, 12, 10, 10);
+      ctx.fillStyle = '#A1A1AA';
+      ctx.font = '12px Inter, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(leg.label, legendX + 14, 17);
+      legendX += ctx.measureText(leg.label).width + 24;
+    }
+
+    // Bars per algorithm group
+    const n = this.benchmarkData.length;
+    const groupWidth = plotWidth / n;
+    const barWidth = Math.max(4, Math.min(22, (groupWidth - 24) / 3));
+
+    this.benchmarkData.forEach((d, groupIdx) => {
+      const groupCenterX = paddingLeft + groupIdx * groupWidth + groupWidth / 2;
+      const groupStartX = groupCenterX - (barWidth * 3 + 6) / 2;
+
+      const series = [
+        { val: d.comparisons, color: '#EAB308' },
+        { val: d.swaps, color: '#EF4444' },
+        { val: d.writes, color: '#6366F1' }
+      ];
+
+      series.forEach((s, barIdx) => {
+        const barX = groupStartX + barIdx * (barWidth + 3);
+        const barH = Math.max(2, (s.val / maxVal) * plotHeight);
+        const barY = paddingTop + plotHeight - barH;
+
+        ctx.fillStyle = s.color;
+        ctx.fillRect(barX, barY, barWidth, barH);
+
+        // Numeric value label if bar is wide enough
+        if (barWidth >= 12 && barH > 14) {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '10px JetBrains Mono, monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          ctx.fillText(s.val > 999 ? `${(s.val / 1000).toFixed(1)}k` : s.val.toString(), barX + barWidth / 2, barY - 2);
+        }
+      });
+
+      // Algorithm Label
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '12px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      const shortName = d.name.replace(' Sort', '');
+      ctx.fillText(shortName, groupCenterX, paddingTop + plotHeight + 10);
+    });
+
+    ctx.restore();
   }
 
   renderComparisonSummary() {

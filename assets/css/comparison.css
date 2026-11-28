@@ -135,8 +135,15 @@
   flex: 1;
   border-radius: 2px 2px 0 0;
   min-height: 4px;
-  transition: height 60ms linear;
+  background-color: var(--color-blue);
+  transition: height 60ms linear, background-color 100ms ease;
 }
+
+.comp-bar.bar-unprocessed { background-color: var(--color-blue); }
+.comp-bar.bar-comparing { background-color: var(--color-warning); }
+.comp-bar.bar-swap, .comp-bar.bar-write { background-color: var(--color-error); }
+.comp-bar.bar-pivot { background-color: var(--color-purple); }
+.comp-bar.bar-sorted { background-color: var(--color-success); }
 
 /* Metrics Table */
 .comp-metrics-table {

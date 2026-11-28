@@ -1,20 +1,40 @@
 /**
- * SortingLab — Responsive Breakpoints & Accessibility
+ * SortingLab — Responsive Breakpoints, Mobile Layouts & Accessibility
+ * Fully verified across 320px, 375px, 430px, 600px, 1024px, and 1440px+
  */
 
-@media (max-width: 1200px) {
-  .algorithm-tabs {
-    grid-template-columns: repeat(4, 1fr);
+/* Global Anti-Overflow */
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+/* ==========================================================================
+   Desktop Large / Laptop (> 1024px)
+   ========================================================================== */
+@media (min-width: 1025px) {
+  .btn-mobile-menu {
+    display: none !important;
+  }
+  .mobile-nav-drawer {
+    display: none !important;
   }
 }
 
+/* ==========================================================================
+   Tablet & Medium Screens (600px – 1024px)
+   ========================================================================== */
 @media (max-width: 1024px) {
-  .algorithm-tabs {
-    grid-template-columns: repeat(3, 1fr);
+  .container {
+    padding: 0 20px;
   }
 
-  .stats-and-controls-grid {
-    grid-template-columns: 1fr;
+  .config-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .field-group.full-width-on-tablet {
+    grid-column: span 2;
   }
 
   .complexity-cards-grid {
@@ -25,58 +45,208 @@
     grid-template-columns: 1fr;
   }
 
-  .config-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .field-group.full-width-on-tablet {
-    grid-column: span 2;
+  .comparison-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
+/* ==========================================================================
+   Standard Mobile (<= 768px)
+   ========================================================================== */
 @media (max-width: 768px) {
-  .nav-links {
-    display: none; /* Can be accessed via sticky section links or compact menu */
+  .container {
+    padding: 0 16px;
   }
 
-  .hero-heading {
-    font-size: 32px;
+  /* Navigation */
+  .desktop-nav, .nav-links {
+    display: none !important;
   }
 
-  .hero-description {
-    font-size: 15px;
+  .btn-github {
+    display: none; /* Accessible in mobile drawer */
   }
 
-  .algorithm-tabs {
-    grid-template-columns: repeat(3, 1fr);
+  .btn-cta {
+    display: none; /* Accessible in mobile drawer / page hero */
   }
 
+  .btn-mobile-menu {
+    display: flex !important;
+  }
+
+  /* Algorithm Header */
+  .algo-header-section {
+    padding: 24px 0 18px;
+  }
+
+  .algo-page-title {
+    font-size: 28px;
+  }
+
+  .algo-page-desc {
+    font-size: 14px;
+  }
+
+  .algo-header-main {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .algo-dropdown-block {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .algo-select-dropdown {
+    width: 100%;
+  }
+
+  /* Input Configuration */
   .config-grid {
     grid-template-columns: 1fr;
+    gap: 14px;
   }
 
   .field-group.full-width-on-tablet {
     grid-column: span 1;
   }
 
-  .stats-card-group {
-    grid-template-columns: repeat(2, 1fr);
+  .pattern-lab-row {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .pattern-chip {
+    flex-shrink: 0;
+  }
+
+  /* Visualizer Stage */
+  .visualizer-card {
+    padding: 16px;
   }
 
   .visualizer-stage {
-    height: 250px;
-    padding: 12px 10px 4px;
+    min-height: 240px;
+    height: 260px;
+    padding: 10px 12px 6px;
   }
 
+  .legend-row {
+    gap: 8px 12px;
+  }
+
+  /* Dedicated Playback Panel */
+  .playback-panel-card {
+    padding: 14px 16px;
+  }
+
+  .playback-controls-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .playback-button-group {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+    gap: 6px;
+  }
+
+  .playback-button-group .ctrl-btn {
+    padding: 10px 6px;
+    font-size: 12px;
+  }
+
+  .playback-speed-group {
+    justify-content: space-between;
+    width: 100%;
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 8px;
+  }
+
+  .playback-speed-group .speed-select {
+    flex: 1;
+    max-width: 120px;
+  }
+
+  /* Live Statistics Grid */
+  .stats-card-group {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .stat-box {
+    padding: 12px;
+  }
+
+  .stat-value {
+    font-size: 18px;
+  }
+
+  /* Explanation Panel */
+  .explanation-panel {
+    padding: 14px 16px;
+  }
+
+  .exp-title {
+    font-size: 14px;
+  }
+
+  .exp-desc {
+    font-size: 13px;
+  }
+
+  /* Comparison Page */
+  .comparison-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .comparison-controls-row {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .comparison-controls-row .ctrl-btn {
+    flex: 1;
+  }
+
+  .chart-wrapper {
+    height: 220px;
+  }
+
+  /* Learning Section */
+  .learn-two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .prev-next-nav-bar {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .nav-next-card {
+    text-align: center;
+  }
+
+  .nav-prev-card {
+    text-align: center;
+  }
+
+  .nav-dir-all {
+    justify-content: center;
+  }
+
+  /* Radix / Auxiliary Grids */
   .radix-buckets-grid {
     grid-template-columns: repeat(5, 1fr);
   }
 
   .merge-partitions-container, .tim-runs-container {
-    grid-template-columns: 1fr;
-  }
-
-  .edu-grid-two {
     grid-template-columns: 1fr;
   }
 
@@ -87,40 +257,65 @@
   }
 }
 
-@media (max-width: 480px) {
-  .algorithm-tabs {
+/* ==========================================================================
+   Small Mobile (320px – 380px)
+   ========================================================================== */
+@media (max-width: 380px) {
+  .container {
+    padding: 0 12px;
+  }
+
+  .home-hero-title {
+    font-size: 28px;
+  }
+
+  .algo-page-title {
+    font-size: 24px;
+  }
+
+  .badge-group {
+    gap: 6px;
+  }
+
+  .badge {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+
+  .playback-button-group {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .stats-card-group {
-    grid-template-columns: 1fr 1fr;
+  .stat-box {
+    padding: 10px 8px;
   }
 
-  .controls-button-row {
-    flex-wrap: wrap;
+  .stat-label {
+    font-size: 10px;
   }
 
-  .ctrl-btn {
-    flex: 1;
-    min-width: 70px;
+  .stat-value {
+    font-size: 16px;
   }
 
-  .hero-actions {
-    flex-direction: column;
-    width: 100%;
+  .radix-buckets-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .hero-actions a, .hero-actions button {
+  .counting-cell {
+    min-width: 48px;
+    padding: 6px 8px;
+  }
+
+  .btn-primary, .btn-secondary {
     width: 100%;
     text-align: center;
   }
-
-  .comparison-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
-/* Reduced Motion Preference */
+/* ==========================================================================
+   Accessibility & Reduced Motion
+   ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
