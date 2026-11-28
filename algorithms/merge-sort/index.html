@@ -8,6 +8,10 @@
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/algorithms/merge-sort/">
 
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8449670486875205"
+     crossorigin="anonymous"></script>
+
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.sortinglab.in/algorithms/merge-sort/">
@@ -160,12 +164,12 @@
           <p id="page-algo-desc" class="algo-page-desc">Divide-and-conquer algorithm that recursively halves the array, sorts subarrays, and merges them stably.</p>
 
           <div class="badge-group">
-            <span id="badge-category" class="badge">Category</span>
-            <span id="badge-difficulty" class="badge difficulty-easy">Easy</span>
+            <span id="badge-category" class="badge">Comparison / Divide and Conquer</span>
+            <span id="badge-difficulty" class="badge difficulty-medium">Medium</span>
             <span id="badge-stability" class="badge stable-yes">Stable</span>
-            <span id="badge-inplace" class="badge">In-Place</span>
+            <span id="badge-inplace" class="badge">Out-of-Place</span>
             <span id="badge-time" class="badge">Avg: O(n log n)</span>
-            <span id="badge-space" class="badge">Space: O(1)</span>
+            <span id="badge-space" class="badge">Space: O(n)</span>
           </div>
         </div>
 
@@ -341,19 +345,19 @@
       <div class="complexity-cards-grid">
         <div class="comp-data-card">
           <span class="comp-card-label">Best-Case Time</span>
-          <span id="comp-best" class="comp-card-val green">O(n)</span>
+          <span id="comp-best" class="comp-card-val green">O(n log n)</span>
         </div>
         <div class="comp-data-card">
           <span class="comp-card-label">Average-Case Time</span>
-          <span id="comp-avg" class="comp-card-val yellow">O(n²)</span>
+          <span id="comp-avg" class="comp-card-val yellow">O(n log n)</span>
         </div>
         <div class="comp-data-card">
           <span class="comp-card-label">Worst-Case Time</span>
-          <span id="comp-worst" class="comp-card-val">O(n²)</span>
+          <span id="comp-worst" class="comp-card-val">O(n log n)</span>
         </div>
         <div class="comp-data-card">
           <span class="comp-card-label">Auxiliary Space</span>
-          <span id="comp-space" class="comp-card-val">O(1)</span>
+          <span id="comp-space" class="comp-card-val">O(n)</span>
         </div>
       </div>
 
@@ -364,16 +368,31 @@
         </div>
         <div class="prop-box">
           <span class="prop-label">In-Place</span>
-          <span id="comp-inplace" class="prop-value">Yes</span>
+          <span id="comp-inplace" class="prop-value">No</span>
         </div>
         <div class="prop-box">
           <span class="prop-label">Adaptive</span>
-          <span id="comp-adaptive" class="prop-value">Yes</span>
+          <span id="comp-adaptive" class="prop-value">No</span>
         </div>
       </div>
 
       <div id="comp-notes" class="complexity-notes">
-        <!-- Populated dynamically -->
+        <div class="comp-desc-item">
+          <strong>Best Case (O(n log n)):</strong> <span>Recursion tree always divides array in halves (log n levels) and performs linear merging at each level regardless of initial order.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Average Case (O(n log n)):</strong> <span>Uniform O(n log n) comparisons across all inputs. Guaranteed predictable worst-case upper bound.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Worst Case (O(n log n)):</strong> <span>Guaranteed O(n log n). No adversarial input can degrade time complexity beyond this bound.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Space Overhead (O(n)):</strong> <span>Requires O(n) auxiliary memory for buffer allocations during merge operations in array-based implementations.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Theoretical Assumptions:</strong> <span>Standard 2-way top-down merge sort. In-place merge variants exist but sacrifice runtime speed or stability.</span>
+        </div>
+  
       </div>
     </div>
 
@@ -385,13 +404,173 @@
       </div>
 
       <div id="learning-content-container">
-        <!-- Populated dynamically -->
+      <!-- 1. What is this algorithm? -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">1</span> What is Merge Sort?</h3>
+        <p class="learn-text">Merge Sort is an archetype of the divide-and-conquer algorithmic design pattern. Invented by John von Neumann in 1945, it provides guaranteed O(n log n) time complexity across all inputs.</p>
+      </article>
+
+      <!-- 2. How does it work? -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">2</span> How Does it Work?</h3>
+        <p class="learn-text">Merge Sort recursively halves the input array until single-element subproblems remain (which are trivially sorted). It then systematically merges pairs of sorted subarrays into larger sorted subarrays using an auxiliary buffer.</p>
+      </article>
+
+      <!-- 3. Step-by-Step Working Example -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">3</span> Step-by-Step Execution</h3>
+        <ol class="learn-ordered-list">
+          <li>Divide: Find the midpoint mid = floor((left + right) / 2).</li>
+          <li>Conquer: Recursively sort left subarray [left..mid] and right subarray [mid+1..right].</li>
+          <li>Combine: Allocate temporary storage and step two pointers through the sorted halves.</li>
+          <li>Compare elements at both pointers; copy the smaller element into the target array.</li>
+          <li>Flush any remaining elements once one half is exhausted.</li>
+        </ol>
+      </article>
+
+      <!-- 4. Pseudocode -->
+      <article class="learn-article code-article">
+        <div class="code-card-header">
+          <span>4. Pseudocode Reference</span>
+        </div>
+        <pre class="code-block"><code>function mergeSort(arr, left, right):
+    if left &lt; right:
+        mid = floor((left + right) / 2)
+        mergeSort(arr, left, mid)
+        mergeSort(arr, mid + 1, right)
+        merge(arr, left, mid, right)
+
+function merge(arr, left, mid, right):
+    create leftCopy from arr[left..mid]
+    create rightCopy from arr[mid+1..right]
+    i = 0, j = 0, k = left
+    while i &lt; len(leftCopy) and j &lt; len(rightCopy):
+        if leftCopy[i] &lt;= rightCopy[j]:
+            arr[k] = leftCopy[i]; i++
+        else:
+            arr[k] = rightCopy[j]; j++
+        k++
+    copy remaining elements into arr</code></pre>
+      </article>
+
+      <!-- 5. Verified Java Implementation -->
+      <article class="learn-article code-article">
+        <div class="code-card-header">
+          <span>5. Verified Java Implementation</span>
+          <span class="code-badge">Production Reference</span>
+        </div>
+        <pre class="code-block"><code class="language-java">public class MergeSort {
+    public static void mergeSort(int[] arr, int left, int right) {
+        if (left &lt; right) {
+            int mid = left + (right - left) / 2;
+            mergeSort(arr, left, mid);
+            mergeSort(arr, mid + 1, right);
+            merge(arr, left, mid, right);
+        }
+    }
+
+    private static void merge(int[] arr, int left, int mid, int right) {
+        int n1 = mid - left + 1;
+        int n2 = right - mid;
+        int[] L = new int[n1];
+        int[] R = new int[n2];
+
+        System.arraycopy(arr, left, L, 0, n1);
+        System.arraycopy(arr, mid + 1, R, 0, n2);
+
+        int i = 0, j = 0, k = left;
+        while (i &lt; n1 &amp;&amp; j &lt; n2) {
+            if (L[i] &lt;= R[j]) {
+                arr[k++] = L[i++];
+            } else {
+                arr[k++] = R[j++];
+            }
+        }
+        while (i &lt; n1) arr[k++] = L[i++];
+        while (j &lt; n2) arr[k++] = R[j++];
+    }
+}</code></pre>
+      </article>
+
+      <!-- 6 & 7. Advantages & Disadvantages -->
+      <div class="learn-two-col">
+        <article class="learn-article card-pro">
+          <h3 class="learn-heading">6. Advantages</h3>
+          <ul class="learn-bullet-list">
+            <li>Guaranteed O(n log n) runtime with no degenerate cases.</li>
+            <li>Stable sorting: preserves original relative order.</li>
+            <li>Excellent for external sorting and linked list sorting.</li>
+          </ul>
+        </article>
+
+        <article class="learn-article card-con">
+          <h3 class="learn-heading">7. Disadvantages</h3>
+          <ul class="learn-bullet-list">
+            <li>Requires O(n) auxiliary memory space.</li>
+            <li>High constant factor compared to Quick Sort on standard memory architectures.</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- 8. When should you use it? -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">8</span> When Should You Use Merge Sort?</h3>
+        <ul class="learn-bullet-list">
+          <li>When guaranteed O(n log n) worst-case performance is required without risk of degradation.</li>
+          <li>When stability is strictly mandatory for composite or multi-keyed records.</li>
+          <li>For external sorting of huge files on disk or distributed storage.</li>
+        </ul>
+      </article>
+
+      <!-- 9. Common Mistakes -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">9</span> Common Pitfalls & Mistakes</h3>
+        <ul class="learn-bullet-list">
+          <li>Using (left + right) / 2 which can integer-overflow for massive arrays instead of left + (right - left) / 2.</li>
+          <li>Copying arrays at every recursive invocation rather than allocating one reusable auxiliary buffer.</li>
+          <li>Breaking stability by writing leftCopy[i] < rightCopy[j] instead of <=.</li>
+        </ul>
+      </article>
+
+      <!-- 10. Frequently Asked Questions -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">10</span> Interview & Exam Questions</h3>
+        <div class="faq-list">
+          
+            <div class="faq-item">
+              <div class="faq-question">Q: Why is Merge Sort preferred for Linked Lists instead of Quick Sort?</div>
+              <div class="faq-answer">A: Linked lists allow O(1) node pointer rewiring during the merge step without requiring O(n) auxiliary arrays. Furthermore, sequential traversal matches linked list properties, whereas Quick Sort requires random access.</div>
+            </div>
+          
+          
+            <div class="faq-item">
+              <div class="faq-question">Q: Can Merge Sort be made in-place for arrays?</div>
+              <div class="faq-answer">A: Yes, in-place merge sort algorithms exist (e.g. block merge sort), but they either increase the runtime complexity or carry significantly complex code overhead.</div>
+            </div>
+          
+        </div>
+      </article>
+  
       </div>
     </div>
 
     <!-- Previous / Next Algorithm Navigation -->
     <nav id="algorithm-prev-next-nav" class="prev-next-nav-bar" aria-label="Algorithm sequence navigation">
-      <!-- Populated dynamically -->
+      <a href="/algorithms/insertion-sort/" class="nav-prev-card" id="prev-algo-link">
+          <span class="nav-dir-label">← Previous Algorithm</span>
+          <span class="nav-algo-title">Insertion Sort</span>
+        </a>
+
+      <a href="/algorithms/" class="nav-dir-all">
+        <span class="nav-dir-icon">☰</span>
+        <span>All Algorithms Directory</span>
+      </a>
+
+      <a href="/algorithms/quick-sort/" class="nav-next-card" id="next-algo-link">
+          <span class="nav-dir-label">Next Algorithm →</span>
+          <span class="nav-algo-title">Quick Sort</span>
+        </a>
+  
     </nav>
 
   </main>

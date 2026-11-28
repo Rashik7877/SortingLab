@@ -8,6 +8,10 @@
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/algorithms/tim-sort/">
 
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8449670486875205"
+     crossorigin="anonymous"></script>
+
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.sortinglab.in/algorithms/tim-sort/">
@@ -160,12 +164,12 @@
           <p id="page-algo-desc" class="algo-page-desc">Industrial hybrid algorithm combining natural run detection, insertion sort extension, and balanced stack merging.</p>
 
           <div class="badge-group">
-            <span id="badge-category" class="badge">Category</span>
-            <span id="badge-difficulty" class="badge difficulty-easy">Easy</span>
+            <span id="badge-category" class="badge">Hybrid / Adaptive Natural Run Merge Sort</span>
+            <span id="badge-difficulty" class="badge difficulty-hard">Hard</span>
             <span id="badge-stability" class="badge stable-yes">Stable</span>
-            <span id="badge-inplace" class="badge">In-Place</span>
+            <span id="badge-inplace" class="badge">Out-of-Place</span>
             <span id="badge-time" class="badge">Avg: O(n log n)</span>
-            <span id="badge-space" class="badge">Space: O(1)</span>
+            <span id="badge-space" class="badge">Space: O(n)</span>
           </div>
         </div>
 
@@ -345,15 +349,15 @@
         </div>
         <div class="comp-data-card">
           <span class="comp-card-label">Average-Case Time</span>
-          <span id="comp-avg" class="comp-card-val yellow">O(n²)</span>
+          <span id="comp-avg" class="comp-card-val yellow">O(n log n)</span>
         </div>
         <div class="comp-data-card">
           <span class="comp-card-label">Worst-Case Time</span>
-          <span id="comp-worst" class="comp-card-val">O(n²)</span>
+          <span id="comp-worst" class="comp-card-val">O(n log n)</span>
         </div>
         <div class="comp-data-card">
           <span class="comp-card-label">Auxiliary Space</span>
-          <span id="comp-space" class="comp-card-val">O(1)</span>
+          <span id="comp-space" class="comp-card-val">O(n)</span>
         </div>
       </div>
 
@@ -364,7 +368,7 @@
         </div>
         <div class="prop-box">
           <span class="prop-label">In-Place</span>
-          <span id="comp-inplace" class="prop-value">Yes</span>
+          <span id="comp-inplace" class="prop-value">No</span>
         </div>
         <div class="prop-box">
           <span class="prop-label">Adaptive</span>
@@ -373,7 +377,22 @@
       </div>
 
       <div id="comp-notes" class="complexity-notes">
-        <!-- Populated dynamically -->
+        <div class="comp-desc-item">
+          <strong>Best Case (O(n)):</strong> <span>Already sorted or reverse-sorted array is recognized as one natural run (reversed in O(n) if descending) with 0 merges needed.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Average Case (O(n log n)):</strong> <span>Takes massive advantage of real-world partially sorted sublists ("runs"), consistently beating Quick and Merge Sort.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Worst Case (O(n log n)):</strong> <span>Strictly O(n log n). The run stack maintains balanced merge invariants similar to an AVL tree.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Space Overhead (O(n)):</strong> <span>Requires O(n) auxiliary memory for temporary run buffers during merge phases.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Theoretical Assumptions:</strong> <span>Standard default sorting algorithm in Python, Java (Arrays.sort for objects), and Android. Uses adaptive minRun calculation.</span>
+        </div>
+  
       </div>
     </div>
 
@@ -385,13 +404,197 @@
       </div>
 
       <div id="learning-content-container">
-        <!-- Populated dynamically -->
+      <!-- 1. What is this algorithm? -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">1</span> What is Tim Sort?</h3>
+        <p class="learn-text">Invented by Tim Peters in 2002 for the Python programming language, Tim Sort is a high-performance, adaptive hybrid sorting algorithm derived from Merge Sort and Insertion Sort.</p>
+      </article>
+
+      <!-- 2. How does it work? -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">2</span> How Does it Work?</h3>
+        <p class="learn-text">Real-world data often contains pre-existing ascending or descending segments ("natural runs"). TimSort identifies these runs, reverses strictly descending runs to ascending in linear time, extends short runs to a threshold minRun using Insertion Sort, and pushes runs onto a stack where they are merged using balanced invariants.</p>
+      </article>
+
+      <!-- 3. Step-by-Step Working Example -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">3</span> Step-by-Step Execution</h3>
+        <ol class="learn-ordered-list">
+          <li>Calculate minRun based on array size (typically 32 to 64).</li>
+          <li>Scan array to identify natural runs (monotonically increasing or strictly decreasing).</li>
+          <li>Reverse strictly decreasing runs in-place.</li>
+          <li>If a run is shorter than minRun, extend it using Insertion Sort.</li>
+          <li>Push run boundaries onto a stack.</li>
+          <li>Merge adjacent runs on the stack maintaining stability and balanced run lengths.</li>
+          <li>Repeat until all runs are consolidated into one sorted array.</li>
+        </ol>
+      </article>
+
+      <!-- 4. Pseudocode -->
+      <article class="learn-article code-article">
+        <div class="code-card-header">
+          <span>4. Pseudocode Reference</span>
+        </div>
+        <pre class="code-block"><code>function timSort(arr):
+    minRun = calculateMinRun(length(arr))
+    runs = []
+    i = 0
+    while i &lt; length(arr):
+        run = findNaturalRun(arr, i)
+        if length(run) &lt; minRun:
+            extendWithInsertionSort(arr, i, minRun)
+        runs.push(run)
+        collapseRunsOnStack(runs)
+    mergeRemainingRuns(runs)</code></pre>
+      </article>
+
+      <!-- 5. Verified Java Implementation -->
+      <article class="learn-article code-article">
+        <div class="code-card-header">
+          <span>5. Verified Java Implementation</span>
+          <span class="code-badge">Production Reference</span>
+        </div>
+        <pre class="code-block"><code class="language-java">public class TimSort {
+    private static final int MIN_MERGE = 32;
+
+    public static void timSort(int[] arr) {
+        int n = arr.length;
+        int minRun = minRunLength(n);
+
+        // Sort individual subarrays of size minRun with Insertion Sort
+        for (int i = 0; i &lt; n; i += minRun) {
+            insertionSort(arr, i, Math.min(i + minRun - 1, n - 1));
+        }
+
+        // Merge runs
+        for (int size = minRun; size &lt; n; size = 2 * size) {
+            for (int left = 0; left &lt; n; left += 2 * size) {
+                int mid = left + size - 1;
+                int right = Math.min((left + 2 * size - 1), (n - 1));
+                if (mid &lt; right) {
+                    merge(arr, left, mid, right);
+                }
+            }
+        }
+    }
+
+    private static int minRunLength(int n) {
+        int r = 0;
+        while (n &gt;= MIN_MERGE) {
+            r |= (n &amp; 1);
+            n &gt;&gt;= 1;
+        }
+        return n + r;
+    }
+
+    private static void insertionSort(int[] arr, int left, int right) {
+        for (int i = left + 1; i &lt;= right; i++) {
+            int key = arr[i];
+            int j = i - 1;
+            while (j &gt;= left &amp;&amp; arr[j] &gt; key) {
+                arr[j + 1] = arr[j];
+                j--;
+            }
+            arr[j + 1] = key;
+        }
+    }
+
+    private static void merge(int[] arr, int l, int m, int r) {
+        int len1 = m - l + 1, len2 = r - m;
+        int[] left = new int[len1];
+        int[] right = new int[len2];
+        System.arraycopy(arr, l, left, 0, len1);
+        System.arraycopy(arr, m + 1, right, 0, len2);
+
+        int i = 0, j = 0, k = l;
+        while (i &lt; len1 &amp;&amp; j &lt; len2) {
+            if (left[i] &lt;= right[j]) arr[k++] = left[i++];
+            else arr[k++] = right[j++];
+        }
+        while (i &lt; len1) arr[k++] = left[i++];
+        while (j &lt; len2) arr[k++] = right[j++];
+    }
+}</code></pre>
+      </article>
+
+      <!-- 6 & 7. Advantages & Disadvantages -->
+      <div class="learn-two-col">
+        <article class="learn-article card-pro">
+          <h3 class="learn-heading">6. Advantages</h3>
+          <ul class="learn-bullet-list">
+            <li>The gold standard for real-world sorting: default algorithm in Python, Java, Android, and V8 JavaScript engine.</li>
+            <li>Super-adaptive: near O(n) on partially sorted data with existing runs.</li>
+            <li>Stable sorting algorithm.</li>
+          </ul>
+        </article>
+
+        <article class="learn-article card-con">
+          <h3 class="learn-heading">7. Disadvantages</h3>
+          <ul class="learn-bullet-list">
+            <li>Significant code complexity and memory management logic compared to simple Quick Sort.</li>
+            <li>Requires auxiliary merge memory.</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- 8. When should you use it? -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">8</span> When Should You Use Tim Sort?</h3>
+        <ul class="learn-bullet-list">
+          <li>When sorting real-world reference types or complex datasets.</li>
+          <li>When stability and guaranteed O(n log n) are needed with exceptional adaptive speeds.</li>
+          <li>Default standard in Python (list.sort) and Java (Arrays.sort(Object[])).</li>
+        </ul>
+      </article>
+
+      <!-- 9. Common Mistakes -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">9</span> Common Pitfalls & Mistakes</h3>
+        <ul class="learn-bullet-list">
+          <li>Using arbitrary minRun sizes; minRun should be chosen in [32, 64] such that n / minRun is at or slightly less than a power of 2.</li>
+          <li>Assuming TimSort is merely MergeSort renamed; genuine TimSort requires natural run detection and short run extension.</li>
+        </ul>
+      </article>
+
+      <!-- 10. Frequently Asked Questions -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">10</span> Interview & Exam Questions</h3>
+        <div class="faq-list">
+          
+            <div class="faq-item">
+              <div class="faq-question">Q: Why was TimSort adopted by Python and Java as their default sorting algorithm?</div>
+              <div class="faq-answer">A: Because real-world data is rarely randomly ordered. It typically contains pre-sorted or partially-sorted runs. TimSort exploits this pattern to run in near O(n) time while maintaining strict O(n log n) worst-case stability.</div>
+            </div>
+          
+          
+            <div class="faq-item">
+              <div class="faq-question">Q: How does TimSort handle strictly descending natural runs?</div>
+              <div class="faq-answer">A: It detects them and reverses them in-place in linear time before pushing them to the run stack, converting descending sequences to ascending order with minimal comparisons.</div>
+            </div>
+          
+        </div>
+      </article>
+  
       </div>
     </div>
 
     <!-- Previous / Next Algorithm Navigation -->
     <nav id="algorithm-prev-next-nav" class="prev-next-nav-bar" aria-label="Algorithm sequence navigation">
-      <!-- Populated dynamically -->
+      <a href="/algorithms/cocktail-sort/" class="nav-prev-card" id="prev-algo-link">
+          <span class="nav-dir-label">← Previous Algorithm</span>
+          <span class="nav-algo-title">Cocktail Sort</span>
+        </a>
+
+      <a href="/algorithms/" class="nav-dir-all">
+        <span class="nav-dir-icon">☰</span>
+        <span>All Algorithms Directory</span>
+      </a>
+
+      <div class="nav-next-card nav-card-disabled" id="next-algo-link" aria-disabled="true">
+          <span class="nav-dir-label">Last Algorithm</span>
+          <span class="nav-algo-title">No Next Algorithm</span>
+        </div>
+  
     </nav>
 
   </main>

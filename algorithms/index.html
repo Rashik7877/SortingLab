@@ -8,6 +8,10 @@
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/algorithms/">
 
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8449670486875205"
+     crossorigin="anonymous"></script>
+
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.sortinglab.in/algorithms/">
@@ -186,7 +190,1008 @@
 
     <!-- Cards Grid -->
     <div id="directory-cards-grid" class="directory-grid">
-      <!-- Populated dynamically by directory.js -->
+
+      <div class="directory-card" onclick="window.location.href='/algorithms/bubble-sort/'">
+        <div class="dir-card-header">
+          <div>
+            <span class="dir-category">Comparison / Exchange Sort</span>
+            <h3 class="dir-title">Bubble Sort</h3>
+          </div>
+          <span class="badge difficulty-easy">Easy</span>
+        </div>
+
+        <p class="dir-desc">Repeatedly steps through the list, compares adjacent elements, and swaps them if they are in the wrong order.</p>
+
+        <div class="dir-metrics-grid">
+          <div class="dir-metric-cell">
+            <span class="metric-label">Best</span>
+            <span class="metric-value green">O(n)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Average</span>
+            <span class="metric-value yellow">O(n²)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Worst</span>
+            <span class="metric-value">O(n²)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Space</span>
+            <span class="metric-value">O(1)</span>
+          </div>
+        </div>
+
+        <div class="dir-card-footer">
+          <div class="dir-property-tags">
+            <span class="dir-tag tag-green">✓ Stable</span>
+            <span class="dir-tag tag-blue">In-Place</span>
+          </div>
+          <a href="/algorithms/bubble-sort/" class="dir-explore-link">
+            <span>Explore</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="directory-card" onclick="window.location.href='/algorithms/selection-sort/'">
+        <div class="dir-card-header">
+          <div>
+            <span class="dir-category">Comparison / Selection Sort</span>
+            <h3 class="dir-title">Selection Sort</h3>
+          </div>
+          <span class="badge difficulty-easy">Easy</span>
+        </div>
+
+        <p class="dir-desc">Divides the array into sorted and unsorted regions, repeatedly finding the minimum element to place at the sorted boundary.</p>
+
+        <div class="dir-metrics-grid">
+          <div class="dir-metric-cell">
+            <span class="metric-label">Best</span>
+            <span class="metric-value green">O(n²)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Average</span>
+            <span class="metric-value yellow">O(n²)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Worst</span>
+            <span class="metric-value">O(n²)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Space</span>
+            <span class="metric-value">O(1)</span>
+          </div>
+        </div>
+
+        <div class="dir-card-footer">
+          <div class="dir-property-tags">
+            <span class="dir-tag tag-muted">✕ Unstable</span>
+            <span class="dir-tag tag-blue">In-Place</span>
+          </div>
+          <a href="/algorithms/selection-sort/" class="dir-explore-link">
+            <span>Explore</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="directory-card" onclick="window.location.href='/algorithms/insertion-sort/'">
+        <div class="dir-card-header">
+          <div>
+            <span class="dir-category">Comparison / Insertion Sort</span>
+            <h3 class="dir-title">Insertion Sort</h3>
+          </div>
+          <span class="badge difficulty-easy">Easy</span>
+        </div>
+
+        <p class="dir-desc">Builds the sorted array one element at a time by shifting greater elements to the right and inserting the key.</p>
+
+        <div class="dir-metrics-grid">
+          <div class="dir-metric-cell">
+            <span class="metric-label">Best</span>
+            <span class="metric-value green">O(n)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Average</span>
+            <span class="metric-value yellow">O(n²)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Worst</span>
+            <span class="metric-value">O(n²)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Space</span>
+            <span class="metric-value">O(1)</span>
+          </div>
+        </div>
+
+        <div class="dir-card-footer">
+          <div class="dir-property-tags">
+            <span class="dir-tag tag-green">✓ Stable</span>
+            <span class="dir-tag tag-blue">In-Place</span>
+          </div>
+          <a href="/algorithms/insertion-sort/" class="dir-explore-link">
+            <span>Explore</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="directory-card" onclick="window.location.href='/algorithms/merge-sort/'">
+        <div class="dir-card-header">
+          <div>
+            <span class="dir-category">Comparison / Divide and Conquer</span>
+            <h3 class="dir-title">Merge Sort</h3>
+          </div>
+          <span class="badge difficulty-medium">Medium</span>
+        </div>
+
+        <p class="dir-desc">Divide-and-conquer algorithm that recursively halves the array, sorts subarrays, and merges them stably.</p>
+
+        <div class="dir-metrics-grid">
+          <div class="dir-metric-cell">
+            <span class="metric-label">Best</span>
+            <span class="metric-value green">O(n log n)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Average</span>
+            <span class="metric-value yellow">O(n log n)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Worst</span>
+            <span class="metric-value">O(n log n)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Space</span>
+            <span class="metric-value">O(n)</span>
+          </div>
+        </div>
+
+        <div class="dir-card-footer">
+          <div class="dir-property-tags">
+            <span class="dir-tag tag-green">✓ Stable</span>
+            <span class="dir-tag tag-muted">Out-of-Place</span>
+          </div>
+          <a href="/algorithms/merge-sort/" class="dir-explore-link">
+            <span>Explore</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="directory-card" onclick="window.location.href='/algorithms/quick-sort/'">
+        <div class="dir-card-header">
+          <div>
+            <span class="dir-category">Comparison / Divide and Conquer</span>
+            <h3 class="dir-title">Quick Sort</h3>
+          </div>
+          <span class="badge difficulty-medium">Medium</span>
+        </div>
+
+        <p class="dir-desc">Selects a pivot element and partitions the array into values smaller and greater than the pivot, then recurses.</p>
+
+        <div class="dir-metrics-grid">
+          <div class="dir-metric-cell">
+            <span class="metric-label">Best</span>
+            <span class="metric-value green">O(n log n)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Average</span>
+            <span class="metric-value yellow">O(n log n)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Worst</span>
+            <span class="metric-value">O(n²)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Space</span>
+            <span class="metric-value">O(log n)</span>
+          </div>
+        </div>
+
+        <div class="dir-card-footer">
+          <div class="dir-property-tags">
+            <span class="dir-tag tag-muted">✕ Unstable</span>
+            <span class="dir-tag tag-blue">In-Place</span>
+          </div>
+          <a href="/algorithms/quick-sort/" class="dir-explore-link">
+            <span>Explore</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="directory-card" onclick="window.location.href='/algorithms/heap-sort/'">
+        <div class="dir-card-header">
+          <div>
+            <span class="dir-category">Comparison / Selection via Binary Heap</span>
+            <h3 class="dir-title">Heap Sort</h3>
+          </div>
+          <span class="badge difficulty-medium">Medium</span>
+        </div>
+
+        <p class="dir-desc">Builds a binary heap structure, repeatedly extracts the maximum/minimum root element, and sifts down.</p>
+
+        <div class="dir-metrics-grid">
+          <div class="dir-metric-cell">
+            <span class="metric-label">Best</span>
+            <span class="metric-value green">O(n log n)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Average</span>
+            <span class="metric-value yellow">O(n log n)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Worst</span>
+            <span class="metric-value">O(n log n)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Space</span>
+            <span class="metric-value">O(1)</span>
+          </div>
+        </div>
+
+        <div class="dir-card-footer">
+          <div class="dir-property-tags">
+            <span class="dir-tag tag-muted">✕ Unstable</span>
+            <span class="dir-tag tag-blue">In-Place</span>
+          </div>
+          <a href="/algorithms/heap-sort/" class="dir-explore-link">
+            <span>Explore</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="directory-card" onclick="window.location.href='/algorithms/shell-sort/'">
+        <div class="dir-card-header">
+          <div>
+            <span class="dir-category">Comparison / Diminishing Increment Sort</span>
+            <h3 class="dir-title">Shell Sort</h3>
+          </div>
+          <span class="badge difficulty-medium">Medium</span>
+        </div>
+
+        <p class="dir-desc">Generalization of insertion sort that sorts elements at decreasing gap intervals (Knuth sequence).</p>
+
+        <div class="dir-metrics-grid">
+          <div class="dir-metric-cell">
+            <span class="metric-label">Best</span>
+            <span class="metric-value green">O(n log n)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Average</span>
+            <span class="metric-value yellow">O(n^(4/3)) - O(n^(3/2))</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Worst</span>
+            <span class="metric-value">O(n^(3/2))</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Space</span>
+            <span class="metric-value">O(1)</span>
+          </div>
+        </div>
+
+        <div class="dir-card-footer">
+          <div class="dir-property-tags">
+            <span class="dir-tag tag-muted">✕ Unstable</span>
+            <span class="dir-tag tag-blue">In-Place</span>
+          </div>
+          <a href="/algorithms/shell-sort/" class="dir-explore-link">
+            <span>Explore</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="directory-card" onclick="window.location.href='/algorithms/counting-sort/'">
+        <div class="dir-card-header">
+          <div>
+            <span class="dir-category">Non-Comparison / Integer Key Distribution</span>
+            <h3 class="dir-title">Counting Sort</h3>
+          </div>
+          <span class="badge difficulty-medium">Medium</span>
+        </div>
+
+        <p class="dir-desc">Non-comparison integer sort that tallies key frequencies and uses cumulative sums for direct linear placement.</p>
+
+        <div class="dir-metrics-grid">
+          <div class="dir-metric-cell">
+            <span class="metric-label">Best</span>
+            <span class="metric-value green">O(n + k)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Average</span>
+            <span class="metric-value yellow">O(n + k)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Worst</span>
+            <span class="metric-value">O(n + k)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Space</span>
+            <span class="metric-value">O(n + k)</span>
+          </div>
+        </div>
+
+        <div class="dir-card-footer">
+          <div class="dir-property-tags">
+            <span class="dir-tag tag-green">✓ Stable</span>
+            <span class="dir-tag tag-muted">Out-of-Place</span>
+          </div>
+          <a href="/algorithms/counting-sort/" class="dir-explore-link">
+            <span>Explore</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="directory-card" onclick="window.location.href='/algorithms/radix-sort/'">
+        <div class="dir-card-header">
+          <div>
+            <span class="dir-category">Non-Comparison / Digit-by-Digit Distribution</span>
+            <h3 class="dir-title">Radix Sort</h3>
+          </div>
+          <span class="badge difficulty-medium">Medium</span>
+        </div>
+
+        <p class="dir-desc">Non-comparison integer sort that distributes values into 10 buckets digit-by-digit from least to most significant (LSD).</p>
+
+        <div class="dir-metrics-grid">
+          <div class="dir-metric-cell">
+            <span class="metric-label">Best</span>
+            <span class="metric-value green">O(d · (n + b))</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Average</span>
+            <span class="metric-value yellow">O(d · (n + b))</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Worst</span>
+            <span class="metric-value">O(d · (n + b))</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Space</span>
+            <span class="metric-value">O(n + b)</span>
+          </div>
+        </div>
+
+        <div class="dir-card-footer">
+          <div class="dir-property-tags">
+            <span class="dir-tag tag-green">✓ Stable</span>
+            <span class="dir-tag tag-muted">Out-of-Place</span>
+          </div>
+          <a href="/algorithms/radix-sort/" class="dir-explore-link">
+            <span>Explore</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="directory-card" onclick="window.location.href='/algorithms/bucket-sort/'">
+        <div class="dir-card-header">
+          <div>
+            <span class="dir-category">Distribution / Scatter-Gather Partitioning</span>
+            <h3 class="dir-title">Bucket Sort</h3>
+          </div>
+          <span class="badge difficulty-medium">Medium</span>
+        </div>
+
+        <p class="dir-desc">Partitions values into normalized interval buckets, sorts individual buckets, and concatenates the results.</p>
+
+        <div class="dir-metrics-grid">
+          <div class="dir-metric-cell">
+            <span class="metric-label">Best</span>
+            <span class="metric-value green">O(n + k)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Average</span>
+            <span class="metric-value yellow">O(n + k)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Worst</span>
+            <span class="metric-value">O(n²)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Space</span>
+            <span class="metric-value">O(n + k)</span>
+          </div>
+        </div>
+
+        <div class="dir-card-footer">
+          <div class="dir-property-tags">
+            <span class="dir-tag tag-green">✓ Stable</span>
+            <span class="dir-tag tag-muted">Out-of-Place</span>
+          </div>
+          <a href="/algorithms/bucket-sort/" class="dir-explore-link">
+            <span>Explore</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="directory-card" onclick="window.location.href='/algorithms/cocktail-sort/'">
+        <div class="dir-card-header">
+          <div>
+            <span class="dir-category">Comparison / Bidirectional Exchange Sort</span>
+            <h3 class="dir-title">Cocktail Sort</h3>
+          </div>
+          <span class="badge difficulty-easy">Easy</span>
+        </div>
+
+        <p class="dir-desc">Bidirectional variation of Bubble Sort that traverses forward and backward alternately to eliminate small-element turtles.</p>
+
+        <div class="dir-metrics-grid">
+          <div class="dir-metric-cell">
+            <span class="metric-label">Best</span>
+            <span class="metric-value green">O(n)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Average</span>
+            <span class="metric-value yellow">O(n²)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Worst</span>
+            <span class="metric-value">O(n²)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Space</span>
+            <span class="metric-value">O(1)</span>
+          </div>
+        </div>
+
+        <div class="dir-card-footer">
+          <div class="dir-property-tags">
+            <span class="dir-tag tag-green">✓ Stable</span>
+            <span class="dir-tag tag-blue">In-Place</span>
+          </div>
+          <a href="/algorithms/cocktail-sort/" class="dir-explore-link">
+            <span>Explore</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="directory-card" onclick="window.location.href='/algorithms/tim-sort/'">
+        <div class="dir-card-header">
+          <div>
+            <span class="dir-category">Hybrid / Adaptive Natural Run Merge Sort</span>
+            <h3 class="dir-title">Tim Sort</h3>
+          </div>
+          <span class="badge difficulty-hard">Hard</span>
+        </div>
+
+        <p class="dir-desc">Industrial hybrid algorithm combining natural run detection, insertion sort extension, and balanced stack merging.</p>
+
+        <div class="dir-metrics-grid">
+          <div class="dir-metric-cell">
+            <span class="metric-label">Best</span>
+            <span class="metric-value green">O(n)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Average</span>
+            <span class="metric-value yellow">O(n log n)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Worst</span>
+            <span class="metric-value">O(n log n)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Space</span>
+            <span class="metric-value">O(n)</span>
+          </div>
+        </div>
+
+        <div class="dir-card-footer">
+          <div class="dir-property-tags">
+            <span class="dir-tag tag-green">✓ Stable</span>
+            <span class="dir-tag tag-muted">Out-of-Place</span>
+          </div>
+          <a href="/algorithms/tim-sort/" class="dir-explore-link">
+            <span>Explore</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+          <span class="badge difficulty-easy">Easy</span>
+        </div>
+
+        <p class="dir-desc">Repeatedly steps through the list, compares adjacent elements, and swaps them if they are in the wrong order.</p>
+
+        <div class="dir-metrics-grid">
+          <div class="dir-metric-cell">
+            <span class="metric-label">Best</span>
+            <span class="metric-value green">O(n)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Average</span>
+            <span class="metric-value yellow">O(n²)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Worst</span>
+            <span class="metric-value">O(n²)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Space</span>
+            <span class="metric-value">O(1)</span>
+          </div>
+        </div>
+
+        <div class="dir-card-footer">
+          <div class="dir-property-tags">
+            <span class="dir-tag tag-green">✓ Stable</span>
+            <span class="dir-tag tag-blue">In-Place</span>
+          </div>
+          <a href="/algorithms/bubble-sort/" class="dir-explore-link">
+            <span>Explore</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="directory-card" onclick="window.location.href='/algorithms/selection-sort/'">
+        <div class="dir-card-header">
+          <div>
+            <span class="dir-category">Comparison / Selection Sort</span>
+            <h3 class="dir-title">Selection Sort</h3>
+          </div>
+          <span class="badge difficulty-easy">Easy</span>
+        </div>
+
+        <p class="dir-desc">Divides the array into sorted and unsorted regions, repeatedly finding the minimum element to place at the sorted boundary.</p>
+
+        <div class="dir-metrics-grid">
+          <div class="dir-metric-cell">
+            <span class="metric-label">Best</span>
+            <span class="metric-value green">O(n²)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Average</span>
+            <span class="metric-value yellow">O(n²)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Worst</span>
+            <span class="metric-value">O(n²)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Space</span>
+            <span class="metric-value">O(1)</span>
+          </div>
+        </div>
+
+        <div class="dir-card-footer">
+          <div class="dir-property-tags">
+            <span class="dir-tag tag-muted">✕ Unstable</span>
+            <span class="dir-tag tag-blue">In-Place</span>
+          </div>
+          <a href="/algorithms/selection-sort/" class="dir-explore-link">
+            <span>Explore</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="directory-card" onclick="window.location.href='/algorithms/insertion-sort/'">
+        <div class="dir-card-header">
+          <div>
+            <span class="dir-category">Comparison / Insertion Sort</span>
+            <h3 class="dir-title">Insertion Sort</h3>
+          </div>
+          <span class="badge difficulty-easy">Easy</span>
+        </div>
+
+        <p class="dir-desc">Builds the sorted array one element at a time by shifting greater elements to the right and inserting the key.</p>
+
+        <div class="dir-metrics-grid">
+          <div class="dir-metric-cell">
+            <span class="metric-label">Best</span>
+            <span class="metric-value green">O(n)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Average</span>
+            <span class="metric-value yellow">O(n²)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Worst</span>
+            <span class="metric-value">O(n²)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Space</span>
+            <span class="metric-value">O(1)</span>
+          </div>
+        </div>
+
+        <div class="dir-card-footer">
+          <div class="dir-property-tags">
+            <span class="dir-tag tag-green">✓ Stable</span>
+            <span class="dir-tag tag-blue">In-Place</span>
+          </div>
+          <a href="/algorithms/insertion-sort/" class="dir-explore-link">
+            <span>Explore</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="directory-card" onclick="window.location.href='/algorithms/merge-sort/'">
+        <div class="dir-card-header">
+          <div>
+            <span class="dir-category">Comparison / Divide and Conquer</span>
+            <h3 class="dir-title">Merge Sort</h3>
+          </div>
+          <span class="badge difficulty-medium">Medium</span>
+        </div>
+
+        <p class="dir-desc">Divide-and-conquer algorithm that recursively halves the array, sorts subarrays, and merges them stably.</p>
+
+        <div class="dir-metrics-grid">
+          <div class="dir-metric-cell">
+            <span class="metric-label">Best</span>
+            <span class="metric-value green">O(n log n)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Average</span>
+            <span class="metric-value yellow">O(n log n)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Worst</span>
+            <span class="metric-value">O(n log n)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Space</span>
+            <span class="metric-value">O(n)</span>
+          </div>
+        </div>
+
+        <div class="dir-card-footer">
+          <div class="dir-property-tags">
+            <span class="dir-tag tag-green">✓ Stable</span>
+            <span class="dir-tag tag-muted">Out-of-Place</span>
+          </div>
+          <a href="/algorithms/merge-sort/" class="dir-explore-link">
+            <span>Explore</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="directory-card" onclick="window.location.href='/algorithms/quick-sort/'">
+        <div class="dir-card-header">
+          <div>
+            <span class="dir-category">Comparison / Divide and Conquer</span>
+            <h3 class="dir-title">Quick Sort</h3>
+          </div>
+          <span class="badge difficulty-medium">Medium</span>
+        </div>
+
+        <p class="dir-desc">Selects a pivot element and partitions the array into values smaller and greater than the pivot, then recurses.</p>
+
+        <div class="dir-metrics-grid">
+          <div class="dir-metric-cell">
+            <span class="metric-label">Best</span>
+            <span class="metric-value green">O(n log n)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Average</span>
+            <span class="metric-value yellow">O(n log n)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Worst</span>
+            <span class="metric-value">O(n²)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Space</span>
+            <span class="metric-value">O(log n)</span>
+          </div>
+        </div>
+
+        <div class="dir-card-footer">
+          <div class="dir-property-tags">
+            <span class="dir-tag tag-muted">✕ Unstable</span>
+            <span class="dir-tag tag-blue">In-Place</span>
+          </div>
+          <a href="/algorithms/quick-sort/" class="dir-explore-link">
+            <span>Explore</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="directory-card" onclick="window.location.href='/algorithms/heap-sort/'">
+        <div class="dir-card-header">
+          <div>
+            <span class="dir-category">Comparison / Selection via Binary Heap</span>
+            <h3 class="dir-title">Heap Sort</h3>
+          </div>
+          <span class="badge difficulty-medium">Medium</span>
+        </div>
+
+        <p class="dir-desc">Builds a binary heap structure, repeatedly extracts the maximum/minimum root element, and sifts down.</p>
+
+        <div class="dir-metrics-grid">
+          <div class="dir-metric-cell">
+            <span class="metric-label">Best</span>
+            <span class="metric-value green">O(n log n)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Average</span>
+            <span class="metric-value yellow">O(n log n)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Worst</span>
+            <span class="metric-value">O(n log n)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Space</span>
+            <span class="metric-value">O(1)</span>
+          </div>
+        </div>
+
+        <div class="dir-card-footer">
+          <div class="dir-property-tags">
+            <span class="dir-tag tag-muted">✕ Unstable</span>
+            <span class="dir-tag tag-blue">In-Place</span>
+          </div>
+          <a href="/algorithms/heap-sort/" class="dir-explore-link">
+            <span>Explore</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="directory-card" onclick="window.location.href='/algorithms/shell-sort/'">
+        <div class="dir-card-header">
+          <div>
+            <span class="dir-category">Comparison / Diminishing Increment Sort</span>
+            <h3 class="dir-title">Shell Sort</h3>
+          </div>
+          <span class="badge difficulty-medium">Medium</span>
+        </div>
+
+        <p class="dir-desc">Generalization of insertion sort that sorts elements at decreasing gap intervals (Knuth sequence).</p>
+
+        <div class="dir-metrics-grid">
+          <div class="dir-metric-cell">
+            <span class="metric-label">Best</span>
+            <span class="metric-value green">O(n log n)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Average</span>
+            <span class="metric-value yellow">O(n^(4/3)) - O(n^(3/2))</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Worst</span>
+            <span class="metric-value">O(n^(3/2))</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Space</span>
+            <span class="metric-value">O(1)</span>
+          </div>
+        </div>
+
+        <div class="dir-card-footer">
+          <div class="dir-property-tags">
+            <span class="dir-tag tag-muted">✕ Unstable</span>
+            <span class="dir-tag tag-blue">In-Place</span>
+          </div>
+          <a href="/algorithms/shell-sort/" class="dir-explore-link">
+            <span>Explore</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="directory-card" onclick="window.location.href='/algorithms/counting-sort/'">
+        <div class="dir-card-header">
+          <div>
+            <span class="dir-category">Non-Comparison / Integer Key Distribution</span>
+            <h3 class="dir-title">Counting Sort</h3>
+          </div>
+          <span class="badge difficulty-medium">Medium</span>
+        </div>
+
+        <p class="dir-desc">Non-comparison integer sort that tallies key frequencies and uses cumulative sums for direct linear placement.</p>
+
+        <div class="dir-metrics-grid">
+          <div class="dir-metric-cell">
+            <span class="metric-label">Best</span>
+            <span class="metric-value green">O(n + k)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Average</span>
+            <span class="metric-value yellow">O(n + k)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Worst</span>
+            <span class="metric-value">O(n + k)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Space</span>
+            <span class="metric-value">O(n + k)</span>
+          </div>
+        </div>
+
+        <div class="dir-card-footer">
+          <div class="dir-property-tags">
+            <span class="dir-tag tag-green">✓ Stable</span>
+            <span class="dir-tag tag-muted">Out-of-Place</span>
+          </div>
+          <a href="/algorithms/counting-sort/" class="dir-explore-link">
+            <span>Explore</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="directory-card" onclick="window.location.href='/algorithms/radix-sort/'">
+        <div class="dir-card-header">
+          <div>
+            <span class="dir-category">Non-Comparison / Digit-by-Digit Distribution</span>
+            <h3 class="dir-title">Radix Sort</h3>
+          </div>
+          <span class="badge difficulty-medium">Medium</span>
+        </div>
+
+        <p class="dir-desc">Non-comparison integer sort that distributes values into 10 buckets digit-by-digit from least to most significant (LSD).</p>
+
+        <div class="dir-metrics-grid">
+          <div class="dir-metric-cell">
+            <span class="metric-label">Best</span>
+            <span class="metric-value green">O(d · (n + b))</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Average</span>
+            <span class="metric-value yellow">O(d · (n + b))</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Worst</span>
+            <span class="metric-value">O(d · (n + b))</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Space</span>
+            <span class="metric-value">O(n + b)</span>
+          </div>
+        </div>
+
+        <div class="dir-card-footer">
+          <div class="dir-property-tags">
+            <span class="dir-tag tag-green">✓ Stable</span>
+            <span class="dir-tag tag-muted">Out-of-Place</span>
+          </div>
+          <a href="/algorithms/radix-sort/" class="dir-explore-link">
+            <span>Explore</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="directory-card" onclick="window.location.href='/algorithms/bucket-sort/'">
+        <div class="dir-card-header">
+          <div>
+            <span class="dir-category">Distribution / Scatter-Gather Partitioning</span>
+            <h3 class="dir-title">Bucket Sort</h3>
+          </div>
+          <span class="badge difficulty-medium">Medium</span>
+        </div>
+
+        <p class="dir-desc">Partitions values into normalized interval buckets, sorts individual buckets, and concatenates the results.</p>
+
+        <div class="dir-metrics-grid">
+          <div class="dir-metric-cell">
+            <span class="metric-label">Best</span>
+            <span class="metric-value green">O(n + k)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Average</span>
+            <span class="metric-value yellow">O(n + k)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Worst</span>
+            <span class="metric-value">O(n²)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Space</span>
+            <span class="metric-value">O(n + k)</span>
+          </div>
+        </div>
+
+        <div class="dir-card-footer">
+          <div class="dir-property-tags">
+            <span class="dir-tag tag-green">✓ Stable</span>
+            <span class="dir-tag tag-muted">Out-of-Place</span>
+          </div>
+          <a href="/algorithms/bucket-sort/" class="dir-explore-link">
+            <span>Explore</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="directory-card" onclick="window.location.href='/algorithms/cocktail-sort/'">
+        <div class="dir-card-header">
+          <div>
+            <span class="dir-category">Comparison / Bidirectional Exchange Sort</span>
+            <h3 class="dir-title">Cocktail Sort</h3>
+          </div>
+          <span class="badge difficulty-easy">Easy</span>
+        </div>
+
+        <p class="dir-desc">Bidirectional variation of Bubble Sort that traverses forward and backward alternately to eliminate small-element turtles.</p>
+
+        <div class="dir-metrics-grid">
+          <div class="dir-metric-cell">
+            <span class="metric-label">Best</span>
+            <span class="metric-value green">O(n)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Average</span>
+            <span class="metric-value yellow">O(n²)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Worst</span>
+            <span class="metric-value">O(n²)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Space</span>
+            <span class="metric-value">O(1)</span>
+          </div>
+        </div>
+
+        <div class="dir-card-footer">
+          <div class="dir-property-tags">
+            <span class="dir-tag tag-green">✓ Stable</span>
+            <span class="dir-tag tag-blue">In-Place</span>
+          </div>
+          <a href="/algorithms/cocktail-sort/" class="dir-explore-link">
+            <span>Explore</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="directory-card" onclick="window.location.href='/algorithms/tim-sort/'">
+        <div class="dir-card-header">
+          <div>
+            <span class="dir-category">Hybrid / Adaptive Natural Run Merge Sort</span>
+            <h3 class="dir-title">Tim Sort</h3>
+          </div>
+          <span class="badge difficulty-hard">Hard</span>
+        </div>
+
+        <p class="dir-desc">Industrial hybrid algorithm combining natural run detection, insertion sort extension, and balanced stack merging.</p>
+
+        <div class="dir-metrics-grid">
+          <div class="dir-metric-cell">
+            <span class="metric-label">Best</span>
+            <span class="metric-value green">O(n)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Average</span>
+            <span class="metric-value yellow">O(n log n)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Worst</span>
+            <span class="metric-value">O(n log n)</span>
+          </div>
+          <div class="dir-metric-cell">
+            <span class="metric-label">Space</span>
+            <span class="metric-value">O(n)</span>
+          </div>
+        </div>
+
+        <div class="dir-card-footer">
+          <div class="dir-property-tags">
+            <span class="dir-tag tag-green">✓ Stable</span>
+            <span class="dir-tag tag-muted">Out-of-Place</span>
+          </div>
+          <a href="/algorithms/tim-sort/" class="dir-explore-link">
+            <span>Explore</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
     </div>
 
   </main>

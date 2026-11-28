@@ -8,6 +8,10 @@
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/algorithms/bubble-sort/">
 
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8449670486875205"
+     crossorigin="anonymous"></script>
+
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.sortinglab.in/algorithms/bubble-sort/">
@@ -160,11 +164,11 @@
           <p id="page-algo-desc" class="algo-page-desc">Repeatedly steps through the list, compares adjacent elements, and swaps them if they are in the wrong order.</p>
 
           <div class="badge-group">
-            <span id="badge-category" class="badge">Category</span>
+            <span id="badge-category" class="badge">Comparison / Exchange Sort</span>
             <span id="badge-difficulty" class="badge difficulty-easy">Easy</span>
             <span id="badge-stability" class="badge stable-yes">Stable</span>
             <span id="badge-inplace" class="badge">In-Place</span>
-            <span id="badge-time" class="badge">Avg: O(n log n)</span>
+            <span id="badge-time" class="badge">Avg: O(n²)</span>
             <span id="badge-space" class="badge">Space: O(1)</span>
           </div>
         </div>
@@ -373,7 +377,22 @@
       </div>
 
       <div id="comp-notes" class="complexity-notes">
-        <!-- Populated dynamically -->
+        <div class="comp-desc-item">
+          <strong>Best Case (O(n)):</strong> <span>Array is already sorted. The early-exit optimization halts execution after a single pass of n - 1 comparisons with 0 swaps.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Average Case (O(n²)):</strong> <span>Requires approximately n(n - 1) / 4 comparisons and inversions on random permutations.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Worst Case (O(n²)):</strong> <span>Array is reverse-sorted. Every adjacent pair must be swapped on every pass, yielding exactly n(n - 1) / 2 comparisons and swaps.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Space Overhead (O(1)):</strong> <span>Requires only O(1) auxiliary variables (indices, swap buffer, and flag) without extra dynamic arrays.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Theoretical Assumptions:</strong> <span>Assumes standard adjacent bubbling with early-exit flag. Without early-exit, best case would remain O(n²).</span>
+        </div>
+  
       </div>
     </div>
 
@@ -385,13 +404,162 @@
       </div>
 
       <div id="learning-content-container">
-        <!-- Populated dynamically -->
+      <!-- 1. What is this algorithm? -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">1</span> What is Bubble Sort?</h3>
+        <p class="learn-text">Bubble Sort is one of the most fundamental comparison-based sorting algorithms. It works by repeatedly traversing the array, comparing adjacent elements, and swapping them if they are in the wrong order.</p>
+      </article>
+
+      <!-- 2. How does it work? -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">2</span> How Does it Work?</h3>
+        <p class="learn-text">In every pass, the largest remaining element "bubbles up" to its correct position at the end of the array, similar to an air bubble rising through water. With the early-exit optimization, if a full pass completes without any swaps, the algorithm recognizes the array is sorted and terminates early.</p>
+      </article>
+
+      <!-- 3. Step-by-Step Working Example -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">3</span> Step-by-Step Execution</h3>
+        <ol class="learn-ordered-list">
+          <li>Start at the first pair of elements (index 0 and 1).</li>
+          <li>Compare arr[j] and arr[j + 1]. If arr[j] > arr[j + 1], swap them.</li>
+          <li>Move to the next adjacent pair and repeat until reaching the end of the unsorted segment.</li>
+          <li>After pass i, the last i elements are guaranteed to be in their final sorted positions.</li>
+          <li>If no swaps occurred throughout the pass, terminate early; otherwise repeat.</li>
+        </ol>
+      </article>
+
+      <!-- 4. Pseudocode -->
+      <article class="learn-article code-article">
+        <div class="code-card-header">
+          <span>4. Pseudocode Reference</span>
+        </div>
+        <pre class="code-block"><code>function bubbleSort(arr):
+    n = length(arr)
+    for i from 0 to n - 1:
+        swapped = false
+        for j from 0 to n - i - 2:
+            if arr[j] &gt; arr[j + 1]:
+                swap(arr[j], arr[j + 1])
+                swapped = true
+        if not swapped:
+            break
+    return arr</code></pre>
+      </article>
+
+      <!-- 5. Verified Java Implementation -->
+      <article class="learn-article code-article">
+        <div class="code-card-header">
+          <span>5. Verified Java Implementation</span>
+          <span class="code-badge">Production Reference</span>
+        </div>
+        <pre class="code-block"><code class="language-java">public class BubbleSort {
+    public static void bubbleSort(int[] arr) {
+        int n = arr.length;
+        boolean swapped;
+        for (int i = 0; i &lt; n - 1; i++) {
+            swapped = false;
+            for (int j = 0; j &lt; n - i - 1; j++) {
+                if (arr[j] &gt; arr[j + 1]) {
+                    // Swap adjacent elements
+                    int temp = arr[j];
+                    arr[j] = arr[j + 1];
+                    arr[j + 1] = temp;
+                    swapped = true;
+                }
+            }
+            // If no elements were swapped, array is sorted
+            if (!swapped) break;
+        }
+    }
+}</code></pre>
+      </article>
+
+      <!-- 6 & 7. Advantages & Disadvantages -->
+      <div class="learn-two-col">
+        <article class="learn-article card-pro">
+          <h3 class="learn-heading">6. Advantages</h3>
+          <ul class="learn-bullet-list">
+            <li>Exceptionally simple to understand and implement.</li>
+            <li>In-place with O(1) auxiliary memory overhead.</li>
+            <li>Stable sort: preserves original relative order of equal keys.</li>
+            <li>Adaptive: achieves linear O(n) runtime on already sorted inputs.</li>
+          </ul>
+        </article>
+
+        <article class="learn-article card-con">
+          <h3 class="learn-heading">7. Disadvantages</h3>
+          <ul class="learn-bullet-list">
+            <li>O(n²) time complexity makes it unfeasible for large datasets.</li>
+            <li>High number of memory swap operations compared to Selection or Insertion sort.</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- 8. When should you use it? -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">8</span> When Should You Use Bubble Sort?</h3>
+        <ul class="learn-bullet-list">
+          <li>In educational settings to introduce sorting mechanics and algorithm analysis.</li>
+          <li>When checking if an array is already sorted or nearly sorted with negligible code overhead.</li>
+          <li>When dealing with very small lists (n < 10) where simplicity outweighs asymptotic speed.</li>
+        </ul>
+      </article>
+
+      <!-- 9. Common Mistakes -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">9</span> Common Pitfalls & Mistakes</h3>
+        <ul class="learn-bullet-list">
+          <li>Forgetting the early-exit swapped flag, causing the algorithm to always perform O(n²) comparisons even on sorted inputs.</li>
+          <li>Looping up to n - 1 on the inner loop instead of n - i - 1, performing redundant comparisons on the already sorted suffix.</li>
+          <li>Swapping elements on greater-than-or-equal (>=), which destroys the algorithm’s stability.</li>
+        </ul>
+      </article>
+
+      <!-- 10. Frequently Asked Questions -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">10</span> Interview & Exam Questions</h3>
+        <div class="faq-list">
+          
+            <div class="faq-item">
+              <div class="faq-question">Q: How does the early termination optimization improve Bubble Sort?</div>
+              <div class="faq-answer">A: By tracking whether any swap occurred during a pass with a boolean flag, Bubble Sort can terminate after the first pass if the input is already sorted, reducing best-case runtime from O(n²) to O(n).</div>
+            </div>
+          
+          
+            <div class="faq-item">
+              <div class="faq-question">Q: Is Bubble Sort stable? Why?</div>
+              <div class="faq-answer">A: Yes, Bubble Sort is stable because adjacent elements are only swapped when one is strictly greater than the other (arr[j] > arr[j+1]). Equal elements are never transposed.</div>
+            </div>
+          
+          
+            <div class="faq-item">
+              <div class="faq-question">Q: What is the maximum number of swaps Bubble Sort can perform for an array of size n?</div>
+              <div class="faq-answer">A: For a reverse-sorted array, every pair of elements forms an inversion. The total number of swaps is n(n - 1) / 2.</div>
+            </div>
+          
+        </div>
+      </article>
+  
       </div>
     </div>
 
     <!-- Previous / Next Algorithm Navigation -->
     <nav id="algorithm-prev-next-nav" class="prev-next-nav-bar" aria-label="Algorithm sequence navigation">
-      <!-- Populated dynamically -->
+      <div class="nav-prev-card nav-card-disabled" id="prev-algo-link" aria-disabled="true">
+          <span class="nav-dir-label">First Algorithm</span>
+          <span class="nav-algo-title">No Previous Algorithm</span>
+        </div>
+
+      <a href="/algorithms/" class="nav-dir-all">
+        <span class="nav-dir-icon">☰</span>
+        <span>All Algorithms Directory</span>
+      </a>
+
+      <a href="/algorithms/selection-sort/" class="nav-next-card" id="next-algo-link">
+          <span class="nav-dir-label">Next Algorithm →</span>
+          <span class="nav-algo-title">Selection Sort</span>
+        </a>
+  
     </nav>
 
   </main>

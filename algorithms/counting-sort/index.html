@@ -8,6 +8,10 @@
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/algorithms/counting-sort/">
 
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8449670486875205"
+     crossorigin="anonymous"></script>
+
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.sortinglab.in/algorithms/counting-sort/">
@@ -160,12 +164,12 @@
           <p id="page-algo-desc" class="algo-page-desc">Non-comparison integer sort that tallies key frequencies and uses cumulative sums for direct linear placement.</p>
 
           <div class="badge-group">
-            <span id="badge-category" class="badge">Category</span>
-            <span id="badge-difficulty" class="badge difficulty-easy">Easy</span>
+            <span id="badge-category" class="badge">Non-Comparison / Integer Key Distribution</span>
+            <span id="badge-difficulty" class="badge difficulty-medium">Medium</span>
             <span id="badge-stability" class="badge stable-yes">Stable</span>
-            <span id="badge-inplace" class="badge">In-Place</span>
-            <span id="badge-time" class="badge">Avg: O(n log n)</span>
-            <span id="badge-space" class="badge">Space: O(1)</span>
+            <span id="badge-inplace" class="badge">Out-of-Place</span>
+            <span id="badge-time" class="badge">Avg: O(n + k)</span>
+            <span id="badge-space" class="badge">Space: O(n + k)</span>
           </div>
         </div>
 
@@ -341,19 +345,19 @@
       <div class="complexity-cards-grid">
         <div class="comp-data-card">
           <span class="comp-card-label">Best-Case Time</span>
-          <span id="comp-best" class="comp-card-val green">O(n)</span>
+          <span id="comp-best" class="comp-card-val green">O(n + k)</span>
         </div>
         <div class="comp-data-card">
           <span class="comp-card-label">Average-Case Time</span>
-          <span id="comp-avg" class="comp-card-val yellow">O(n²)</span>
+          <span id="comp-avg" class="comp-card-val yellow">O(n + k)</span>
         </div>
         <div class="comp-data-card">
           <span class="comp-card-label">Worst-Case Time</span>
-          <span id="comp-worst" class="comp-card-val">O(n²)</span>
+          <span id="comp-worst" class="comp-card-val">O(n + k)</span>
         </div>
         <div class="comp-data-card">
           <span class="comp-card-label">Auxiliary Space</span>
-          <span id="comp-space" class="comp-card-val">O(1)</span>
+          <span id="comp-space" class="comp-card-val">O(n + k)</span>
         </div>
       </div>
 
@@ -364,16 +368,31 @@
         </div>
         <div class="prop-box">
           <span class="prop-label">In-Place</span>
-          <span id="comp-inplace" class="prop-value">Yes</span>
+          <span id="comp-inplace" class="prop-value">No</span>
         </div>
         <div class="prop-box">
           <span class="prop-label">Adaptive</span>
-          <span id="comp-adaptive" class="prop-value">Yes</span>
+          <span id="comp-adaptive" class="prop-value">No</span>
         </div>
       </div>
 
       <div id="comp-notes" class="complexity-notes">
-        <!-- Populated dynamically -->
+        <div class="comp-desc-item">
+          <strong>Best Case (O(n + k)):</strong> <span>Always counts frequencies across n elements and traverses auxiliary count array of size k = max - min + 1.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Average Case (O(n + k)):</strong> <span>Linear time complexity O(n + k). Outperforms comparison sorts when key range k is of comparable scale to n.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Worst Case (O(n + k)):</strong> <span>O(n + k). However, if key range k >> n (e.g. k = 10⁹ for n = 10), time and memory overhead become prohibitive.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Space Overhead (O(n + k)):</strong> <span>Requires auxiliary frequency count array of size k plus output buffer of size n.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Theoretical Assumptions:</strong> <span>Handles negative values via offset mapping: key = val - min. Applicable only to discrete integer keys.</span>
+        </div>
+  
       </div>
     </div>
 
@@ -385,13 +404,159 @@
       </div>
 
       <div id="learning-content-container">
-        <!-- Populated dynamically -->
+      <!-- 1. What is this algorithm? -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">1</span> What is Counting Sort?</h3>
+        <p class="learn-text">Counting Sort is a non-comparison integer sorting algorithm that runs in linear time by tallying the frequency of distinct key values.</p>
+      </article>
+
+      <!-- 2. How does it work? -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">2</span> How Does it Work?</h3>
+        <p class="learn-text">It maps values to indices in an auxiliary frequency count array. By computing prefix sums (cumulative counts), each element’s exact destination index in the output array is determined directly without pairwise comparisons.</p>
+      </article>
+
+      <!-- 3. Step-by-Step Working Example -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">3</span> Step-by-Step Execution</h3>
+        <ol class="learn-ordered-list">
+          <li>Scan array to find minimum and maximum values to determine offset and range k = max - min + 1.</li>
+          <li>Allocate count array of size k initialized to 0.</li>
+          <li>Count occurrences of each element: count[val - min]++.</li>
+          <li>Compute prefix sums across count array to calculate destination offsets.</li>
+          <li>Iterate backwards through original array and place each element into output[--count[val - min]].</li>
+          <li>Copy output back into original array.</li>
+        </ol>
+      </article>
+
+      <!-- 4. Pseudocode -->
+      <article class="learn-article code-article">
+        <div class="code-card-header">
+          <span>4. Pseudocode Reference</span>
+        </div>
+        <pre class="code-block"><code>function countingSort(arr):
+    minVal = min(arr), maxVal = max(arr)
+    k = maxVal - minVal + 1
+    count = array of size k filled with 0
+    output = array of size length(arr)
+
+    for val in arr:
+        count[val - minVal]++
+    for i from 1 to k - 1:
+        count[i] += count[i - 1]
+    for i from length(arr) - 1 down to 0:
+        val = arr[i]
+        output[--count[val - minVal]] = val
+    copy output to arr</code></pre>
+      </article>
+
+      <!-- 5. Verified Java Implementation -->
+      <article class="learn-article code-article">
+        <div class="code-card-header">
+          <span>5. Verified Java Implementation</span>
+          <span class="code-badge">Production Reference</span>
+        </div>
+        <pre class="code-block"><code class="language-java">public class CountingSort {
+    public static void countingSort(int[] arr) {
+        if (arr.length &lt;= 1) return;
+        int min = arr[0], max = arr[0];
+        for (int v : arr) {
+            if (v &lt; min) min = v;
+            if (v &gt; max) max = v;
+        }
+        int range = max - min + 1;
+        int[] count = new int[range];
+        int[] output = new int[arr.length];
+
+        for (int v : arr) count[v - min]++;
+        for (int i = 1; i &lt; range; i++) count[i] += count[i - 1];
+        for (int i = arr.length - 1; i &gt;= 0; i--) {
+            int v = arr[i];
+            output[--count[v - min]] = v;
+        }
+        System.arraycopy(output, 0, arr, 0, arr.length);
+    }
+}</code></pre>
+      </article>
+
+      <!-- 6 & 7. Advantages & Disadvantages -->
+      <div class="learn-two-col">
+        <article class="learn-article card-pro">
+          <h3 class="learn-heading">6. Advantages</h3>
+          <ul class="learn-bullet-list">
+            <li>Strictly linear O(n + k) execution time, beating theoretical comparison-sort limit O(n log n).</li>
+            <li>Stable sort when processed from right to left.</li>
+          </ul>
+        </article>
+
+        <article class="learn-article card-con">
+          <h3 class="learn-heading">7. Disadvantages</h3>
+          <ul class="learn-bullet-list">
+            <li>Only applicable to integer or discrete keys.</li>
+            <li>Memory consumption explodes if range k is significantly larger than n.</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- 8. When should you use it? -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">8</span> When Should You Use Counting Sort?</h3>
+        <ul class="learn-bullet-list">
+          <li>When key values are small bounded integers (e.g. grades 0–100, ages 1–120).</li>
+          <li>As the stable digit-sorting subroutine in Radix Sort.</li>
+          <li>When sorting millions of items with few distinct discrete keys.</li>
+        </ul>
+      </article>
+
+      <!-- 9. Common Mistakes -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">9</span> Common Pitfalls & Mistakes</h3>
+        <ul class="learn-bullet-list">
+          <li>Iterating forward (0 to n - 1) during the output placement pass, which breaks stability.</li>
+          <li>Not supporting negative numbers with an offset (min offset mapping).</li>
+          <li>Attempting Counting Sort on sparse 64-bit keys, causing OutOfMemoryError.</li>
+        </ul>
+      </article>
+
+      <!-- 10. Frequently Asked Questions -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">10</span> Interview & Exam Questions</h3>
+        <div class="faq-list">
+          
+            <div class="faq-item">
+              <div class="faq-question">Q: Why can Counting Sort beat the theoretical lower bound O(n log n)?</div>
+              <div class="faq-answer">A: The O(n log n) bound applies strictly to comparison-based sorting models (decision trees). Counting Sort uses direct integer indexing instead of pairwise comparisons.</div>
+            </div>
+          
+          
+            <div class="faq-item">
+              <div class="faq-question">Q: Why must we iterate in reverse during the placement phase?</div>
+              <div class="faq-answer">A: To guarantee stability. When duplicate keys exist, iterating backwards ensures that the element appearing last in the input is placed at the highest available prefix slot.</div>
+            </div>
+          
+        </div>
+      </article>
+  
       </div>
     </div>
 
     <!-- Previous / Next Algorithm Navigation -->
     <nav id="algorithm-prev-next-nav" class="prev-next-nav-bar" aria-label="Algorithm sequence navigation">
-      <!-- Populated dynamically -->
+      <a href="/algorithms/shell-sort/" class="nav-prev-card" id="prev-algo-link">
+          <span class="nav-dir-label">← Previous Algorithm</span>
+          <span class="nav-algo-title">Shell Sort</span>
+        </a>
+
+      <a href="/algorithms/" class="nav-dir-all">
+        <span class="nav-dir-icon">☰</span>
+        <span>All Algorithms Directory</span>
+      </a>
+
+      <a href="/algorithms/radix-sort/" class="nav-next-card" id="next-algo-link">
+          <span class="nav-dir-label">Next Algorithm →</span>
+          <span class="nav-algo-title">Radix Sort</span>
+        </a>
+  
     </nav>
 
   </main>

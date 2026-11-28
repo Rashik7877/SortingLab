@@ -8,6 +8,10 @@
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/algorithms/insertion-sort/">
 
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8449670486875205"
+     crossorigin="anonymous"></script>
+
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.sortinglab.in/algorithms/insertion-sort/">
@@ -160,11 +164,11 @@
           <p id="page-algo-desc" class="algo-page-desc">Builds the sorted array one element at a time by shifting greater elements to the right and inserting the key.</p>
 
           <div class="badge-group">
-            <span id="badge-category" class="badge">Category</span>
+            <span id="badge-category" class="badge">Comparison / Insertion Sort</span>
             <span id="badge-difficulty" class="badge difficulty-easy">Easy</span>
             <span id="badge-stability" class="badge stable-yes">Stable</span>
             <span id="badge-inplace" class="badge">In-Place</span>
-            <span id="badge-time" class="badge">Avg: O(n log n)</span>
+            <span id="badge-time" class="badge">Avg: O(n²)</span>
             <span id="badge-space" class="badge">Space: O(1)</span>
           </div>
         </div>
@@ -373,7 +377,22 @@
       </div>
 
       <div id="comp-notes" class="complexity-notes">
-        <!-- Populated dynamically -->
+        <div class="comp-desc-item">
+          <strong>Best Case (O(n)):</strong> <span>Array is already sorted. Each key is compared once with the immediately preceding element and placed without shifting.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Average Case (O(n²)):</strong> <span>Number of shifts is proportional to the number of inversions in the input array (~I + n).</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Worst Case (O(n²)):</strong> <span>Array is reverse-sorted. Each element must shift across the entire sorted prefix, requiring n(n - 1) / 2 operations.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Space Overhead (O(1)):</strong> <span>O(1) auxiliary space. Elements are shifted directly within the existing memory buffer.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Theoretical Assumptions:</strong> <span>Ideal for nearly-sorted data or small partitions (used as the base case in TimSort and IntroSort).</span>
+        </div>
+  
       </div>
     </div>
 
@@ -385,13 +404,151 @@
       </div>
 
       <div id="learning-content-container">
-        <!-- Populated dynamically -->
+      <!-- 1. What is this algorithm? -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">1</span> What is Insertion Sort?</h3>
+        <p class="learn-text">Insertion Sort builds the final sorted array one item at a time. It works similarly to the way most people naturally sort playing cards in their hands.</p>
+      </article>
+
+      <!-- 2. How does it work? -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">2</span> How Does it Work?</h3>
+        <p class="learn-text">The algorithm picks an element (the "key") and compares it with elements in the sorted subarray to its left, shifting greater elements one position to the right to create an opening, and then drops the key into its proper position.</p>
+      </article>
+
+      <!-- 3. Step-by-Step Working Example -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">3</span> Step-by-Step Execution</h3>
+        <ol class="learn-ordered-list">
+          <li>Treat the first element (index 0) as an initial sorted subarray of length 1.</li>
+          <li>Select the next element at index i as the key.</li>
+          <li>Compare key backwards with elements from index i - 1 down to 0.</li>
+          <li>Shift each element that is greater than key one position to the right.</li>
+          <li>Insert the key into the resulting empty slot.</li>
+          <li>Repeat for all subsequent elements.</li>
+        </ol>
+      </article>
+
+      <!-- 4. Pseudocode -->
+      <article class="learn-article code-article">
+        <div class="code-card-header">
+          <span>4. Pseudocode Reference</span>
+        </div>
+        <pre class="code-block"><code>function insertionSort(arr):
+    n = length(arr)
+    for i from 1 to n - 1:
+        key = arr[i]
+        j = i - 1
+        while j &gt;= 0 and arr[j] &gt; key:
+            arr[j + 1] = arr[j]
+            j = j - 1
+        arr[j + 1] = key
+    return arr</code></pre>
+      </article>
+
+      <!-- 5. Verified Java Implementation -->
+      <article class="learn-article code-article">
+        <div class="code-card-header">
+          <span>5. Verified Java Implementation</span>
+          <span class="code-badge">Production Reference</span>
+        </div>
+        <pre class="code-block"><code class="language-java">public class InsertionSort {
+    public static void insertionSort(int[] arr) {
+        int n = arr.length;
+        for (int i = 1; i &lt; n; i++) {
+            int key = arr[i];
+            int j = i - 1;
+            // Shift elements of arr[0..i-1] that are greater than key
+            while (j &gt;= 0 &amp;&amp; arr[j] &gt; key) {
+                arr[j + 1] = arr[j];
+                j--;
+            }
+            arr[j + 1] = key;
+        }
+    }
+}</code></pre>
+      </article>
+
+      <!-- 6 & 7. Advantages & Disadvantages -->
+      <div class="learn-two-col">
+        <article class="learn-article card-pro">
+          <h3 class="learn-heading">6. Advantages</h3>
+          <ul class="learn-bullet-list">
+            <li>High efficiency for small arrays (n < 30) due to low constant factors.</li>
+            <li>Adaptive: O(n + d) where d is the number of inversions; near-linear on nearly sorted data.</li>
+            <li>Stable sorting algorithm.</li>
+            <li>Online: can sort a stream of numbers as they arrive in real time.</li>
+          </ul>
+        </article>
+
+        <article class="learn-article card-con">
+          <h3 class="learn-heading">7. Disadvantages</h3>
+          <ul class="learn-bullet-list">
+            <li>Quadratic O(n²) scaling on reverse or random large datasets.</li>
+            <li>Requires many shifts if small elements are situated towards the right.</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- 8. When should you use it? -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">8</span> When Should You Use Insertion Sort?</h3>
+        <ul class="learn-bullet-list">
+          <li>When arrays are nearly sorted or have few inversions.</li>
+          <li>As the base-case cutoff for small subarrays in hybrid algorithms like TimSort and IntroSort.</li>
+          <li>For streaming data where items arrive incrementally over time.</li>
+        </ul>
+      </article>
+
+      <!-- 9. Common Mistakes -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">9</span> Common Pitfalls & Mistakes</h3>
+        <ul class="learn-bullet-list">
+          <li>Swapping elements inside the inner loop instead of shifting; shifting requires only 1 write per shift rather than 2 writes per swap.</li>
+          <li>Off-by-one errors with index j falling below 0.</li>
+          <li>Using >= comparison which degrades stability.</li>
+        </ul>
+      </article>
+
+      <!-- 10. Frequently Asked Questions -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">10</span> Interview & Exam Questions</h3>
+        <div class="faq-list">
+          
+            <div class="faq-item">
+              <div class="faq-question">Q: Why is Insertion Sort preferred for small arrays over Quick Sort or Merge Sort?</div>
+              <div class="faq-answer">A: Insertion Sort has virtually zero function call overhead, excellent cache locality, and very few CPU instructions per iteration, giving it a much lower constant factor than divide-and-conquer sorts for n < 20-30.</div>
+            </div>
+          
+          
+            <div class="faq-item">
+              <div class="faq-question">Q: How does Insertion Sort behave on an array with k inversions?</div>
+              <div class="faq-answer">A: Its runtime is proportional to O(n + k). If k is small (nearly sorted), it executes in linear O(n) time.</div>
+            </div>
+          
+        </div>
+      </article>
+  
       </div>
     </div>
 
     <!-- Previous / Next Algorithm Navigation -->
     <nav id="algorithm-prev-next-nav" class="prev-next-nav-bar" aria-label="Algorithm sequence navigation">
-      <!-- Populated dynamically -->
+      <a href="/algorithms/selection-sort/" class="nav-prev-card" id="prev-algo-link">
+          <span class="nav-dir-label">← Previous Algorithm</span>
+          <span class="nav-algo-title">Selection Sort</span>
+        </a>
+
+      <a href="/algorithms/" class="nav-dir-all">
+        <span class="nav-dir-icon">☰</span>
+        <span>All Algorithms Directory</span>
+      </a>
+
+      <a href="/algorithms/merge-sort/" class="nav-next-card" id="next-algo-link">
+          <span class="nav-dir-label">Next Algorithm →</span>
+          <span class="nav-algo-title">Merge Sort</span>
+        </a>
+  
     </nav>
 
   </main>

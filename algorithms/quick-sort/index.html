@@ -8,6 +8,10 @@
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/algorithms/quick-sort/">
 
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8449670486875205"
+     crossorigin="anonymous"></script>
+
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.sortinglab.in/algorithms/quick-sort/">
@@ -160,12 +164,12 @@
           <p id="page-algo-desc" class="algo-page-desc">Selects a pivot element and partitions the array into values smaller and greater than the pivot, then recurses.</p>
 
           <div class="badge-group">
-            <span id="badge-category" class="badge">Category</span>
-            <span id="badge-difficulty" class="badge difficulty-easy">Easy</span>
-            <span id="badge-stability" class="badge stable-yes">Stable</span>
+            <span id="badge-category" class="badge">Comparison / Divide and Conquer</span>
+            <span id="badge-difficulty" class="badge difficulty-medium">Medium</span>
+            <span id="badge-stability" class="badge stable-no">Unstable</span>
             <span id="badge-inplace" class="badge">In-Place</span>
             <span id="badge-time" class="badge">Avg: O(n log n)</span>
-            <span id="badge-space" class="badge">Space: O(1)</span>
+            <span id="badge-space" class="badge">Space: O(log n)</span>
           </div>
         </div>
 
@@ -341,11 +345,11 @@
       <div class="complexity-cards-grid">
         <div class="comp-data-card">
           <span class="comp-card-label">Best-Case Time</span>
-          <span id="comp-best" class="comp-card-val green">O(n)</span>
+          <span id="comp-best" class="comp-card-val green">O(n log n)</span>
         </div>
         <div class="comp-data-card">
           <span class="comp-card-label">Average-Case Time</span>
-          <span id="comp-avg" class="comp-card-val yellow">O(n²)</span>
+          <span id="comp-avg" class="comp-card-val yellow">O(n log n)</span>
         </div>
         <div class="comp-data-card">
           <span class="comp-card-label">Worst-Case Time</span>
@@ -353,14 +357,14 @@
         </div>
         <div class="comp-data-card">
           <span class="comp-card-label">Auxiliary Space</span>
-          <span id="comp-space" class="comp-card-val">O(1)</span>
+          <span id="comp-space" class="comp-card-val">O(log n)</span>
         </div>
       </div>
 
       <div class="complexity-properties-row">
         <div class="prop-box">
           <span class="prop-label">Stability</span>
-          <span id="comp-stable" class="prop-value">Yes</span>
+          <span id="comp-stable" class="prop-value">No</span>
         </div>
         <div class="prop-box">
           <span class="prop-label">In-Place</span>
@@ -368,12 +372,27 @@
         </div>
         <div class="prop-box">
           <span class="prop-label">Adaptive</span>
-          <span id="comp-adaptive" class="prop-value">Yes</span>
+          <span id="comp-adaptive" class="prop-value">No</span>
         </div>
       </div>
 
       <div id="comp-notes" class="complexity-notes">
-        <!-- Populated dynamically -->
+        <div class="comp-desc-item">
+          <strong>Best Case (O(n log n)):</strong> <span>Pivot consistently partitions the array into two equal halves at every recursion level.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Average Case (O(n log n)):</strong> <span>Expected recursion depth is 1.39 log₂ n on random inputs, with lower constant factor than Merge Sort.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Worst Case (O(n²)):</strong> <span>Occurs when the chosen pivot is repeatedly the smallest or largest element (e.g. Lomuto partition on sorted array).</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Space Overhead (O(log n)):</strong> <span>O(log n) auxiliary stack space for recursion in balanced partitioning; degrades to O(n) in degenerate unbalanced trees.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Theoretical Assumptions:</strong> <span>Uses Lomuto partition scheme with rightmost element as pivot. Randomized or median-of-three pivots mitigate worst case.</span>
+        </div>
+  
       </div>
     </div>
 
@@ -385,13 +404,165 @@
       </div>
 
       <div id="learning-content-container">
-        <!-- Populated dynamically -->
+      <!-- 1. What is this algorithm? -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">1</span> What is Quick Sort?</h3>
+        <p class="learn-text">Developed by Tony Hoare in 1959, Quick Sort is one of the most widely deployed sorting algorithms due to its superior cache locality and minimal constant overhead.</p>
+      </article>
+
+      <!-- 2. How does it work? -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">2</span> How Does it Work?</h3>
+        <p class="learn-text">Quick Sort chooses a pivot element and partitions the array around it, such that all values smaller than the pivot appear before it and all values greater appear after it. The subarrays to the left and right are then recursively sorted.</p>
+      </article>
+
+      <!-- 3. Step-by-Step Working Example -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">3</span> Step-by-Step Execution</h3>
+        <ol class="learn-ordered-list">
+          <li>Select a pivot element (e.g. Lomuto selects the rightmost element).</li>
+          <li>Partition the array: reorder elements so items < pivot are moved left of partition boundary.</li>
+          <li>Place the pivot into its final sorted position between the two partitions.</li>
+          <li>Recursively apply Quick Sort to the subarray left of the pivot.</li>
+          <li>Recursively apply Quick Sort to the subarray right of the pivot.</li>
+        </ol>
+      </article>
+
+      <!-- 4. Pseudocode -->
+      <article class="learn-article code-article">
+        <div class="code-card-header">
+          <span>4. Pseudocode Reference</span>
+        </div>
+        <pre class="code-block"><code>function quickSort(arr, low, high):
+    if low &lt; high:
+        p = partition(arr, low, high)
+        quickSort(arr, low, p - 1)
+        quickSort(arr, p + 1, high)
+
+function partition(arr, low, high):
+    pivot = arr[high]
+    i = low - 1
+    for j from low to high - 1:
+        if arr[j] &lt; pivot:
+            i = i + 1
+            swap(arr[i], arr[j])
+    swap(arr[i + 1], arr[high])
+    return i + 1</code></pre>
+      </article>
+
+      <!-- 5. Verified Java Implementation -->
+      <article class="learn-article code-article">
+        <div class="code-card-header">
+          <span>5. Verified Java Implementation</span>
+          <span class="code-badge">Production Reference</span>
+        </div>
+        <pre class="code-block"><code class="language-java">public class QuickSort {
+    public static void quickSort(int[] arr, int low, int high) {
+        if (low &lt; high) {
+            int pi = partition(arr, low, high);
+            quickSort(arr, low, pi - 1);
+            quickSort(arr, pi + 1, high);
+        }
+    }
+
+    private static int partition(int[] arr, int low, int high) {
+        int pivot = arr[high];
+        int i = low - 1;
+        for (int j = low; j &lt; high; j++) {
+            if (arr[j] &lt; pivot) {
+                i++;
+                int temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+            }
+        }
+        int temp = arr[i + 1];
+        arr[i + 1] = arr[high];
+        arr[high] = temp;
+        return i + 1;
+    }
+}</code></pre>
+      </article>
+
+      <!-- 6 & 7. Advantages & Disadvantages -->
+      <div class="learn-two-col">
+        <article class="learn-article card-pro">
+          <h3 class="learn-heading">6. Advantages</h3>
+          <ul class="learn-bullet-list">
+            <li>Extremely fast in practice due to tight inner loops and sequential cache access.</li>
+            <li>In-place partition algorithm.</li>
+            <li>Tail-call optimizable recursion.</li>
+          </ul>
+        </article>
+
+        <article class="learn-article card-con">
+          <h3 class="learn-heading">7. Disadvantages</h3>
+          <ul class="learn-bullet-list">
+            <li>O(n²) worst-case runtime without randomized/median pivot.</li>
+            <li>Unstable: duplicate items can have relative order changed.</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- 8. When should you use it? -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">8</span> When Should You Use Quick Sort?</h3>
+        <ul class="learn-bullet-list">
+          <li>When general-purpose in-memory sorting speed is paramount.</li>
+          <li>When O(1) to O(log n) auxiliary space is required and instability is acceptable.</li>
+          <li>As the primary engine in hybrid introspection algorithms (e.g., C++ std::sort).</li>
+        </ul>
+      </article>
+
+      <!-- 9. Common Mistakes -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">9</span> Common Pitfalls & Mistakes</h3>
+        <ul class="learn-bullet-list">
+          <li>Always picking the first or last element as pivot on already sorted data, causing O(n²) degradation.</li>
+          <li>Incorrect recursion boundaries (e.g. including the pivot in subsequent recursive calls).</li>
+          <li>Failing to recurse on the smaller partition first, resulting in O(n) call stack depth.</li>
+        </ul>
+      </article>
+
+      <!-- 10. Frequently Asked Questions -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">10</span> Interview & Exam Questions</h3>
+        <div class="faq-list">
+          
+            <div class="faq-item">
+              <div class="faq-question">Q: How can you prevent Quick Sort from hitting O(n²) worst case?</div>
+              <div class="faq-answer">A: Use randomized pivot selection, median-of-three pivot selection, or switch to Heap Sort when recursion depth exceeds 2 * log(n) (Introsort).</div>
+            </div>
+          
+          
+            <div class="faq-item">
+              <div class="faq-question">Q: Why is Quick Sort faster than Merge Sort in practice despite both having O(n log n) average time?</div>
+              <div class="faq-answer">A: Quick Sort operates in-place with outstanding CPU cache spatial locality, fewer memory read/write cycles, and much smaller constant factors in its inner comparison loop.</div>
+            </div>
+          
+        </div>
+      </article>
+  
       </div>
     </div>
 
     <!-- Previous / Next Algorithm Navigation -->
     <nav id="algorithm-prev-next-nav" class="prev-next-nav-bar" aria-label="Algorithm sequence navigation">
-      <!-- Populated dynamically -->
+      <a href="/algorithms/merge-sort/" class="nav-prev-card" id="prev-algo-link">
+          <span class="nav-dir-label">← Previous Algorithm</span>
+          <span class="nav-algo-title">Merge Sort</span>
+        </a>
+
+      <a href="/algorithms/" class="nav-dir-all">
+        <span class="nav-dir-icon">☰</span>
+        <span>All Algorithms Directory</span>
+      </a>
+
+      <a href="/algorithms/heap-sort/" class="nav-next-card" id="next-algo-link">
+          <span class="nav-dir-label">Next Algorithm →</span>
+          <span class="nav-algo-title">Heap Sort</span>
+        </a>
+  
     </nav>
 
   </main>

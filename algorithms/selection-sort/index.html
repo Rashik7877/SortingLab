@@ -8,6 +8,10 @@
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/algorithms/selection-sort/">
 
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8449670486875205"
+     crossorigin="anonymous"></script>
+
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.sortinglab.in/algorithms/selection-sort/">
@@ -160,11 +164,11 @@
           <p id="page-algo-desc" class="algo-page-desc">Divides the array into sorted and unsorted regions, repeatedly finding the minimum element to place at the sorted boundary.</p>
 
           <div class="badge-group">
-            <span id="badge-category" class="badge">Category</span>
+            <span id="badge-category" class="badge">Comparison / Selection Sort</span>
             <span id="badge-difficulty" class="badge difficulty-easy">Easy</span>
-            <span id="badge-stability" class="badge stable-yes">Stable</span>
+            <span id="badge-stability" class="badge stable-no">Unstable</span>
             <span id="badge-inplace" class="badge">In-Place</span>
-            <span id="badge-time" class="badge">Avg: O(n log n)</span>
+            <span id="badge-time" class="badge">Avg: O(n²)</span>
             <span id="badge-space" class="badge">Space: O(1)</span>
           </div>
         </div>
@@ -341,7 +345,7 @@
       <div class="complexity-cards-grid">
         <div class="comp-data-card">
           <span class="comp-card-label">Best-Case Time</span>
-          <span id="comp-best" class="comp-card-val green">O(n)</span>
+          <span id="comp-best" class="comp-card-val green">O(n²)</span>
         </div>
         <div class="comp-data-card">
           <span class="comp-card-label">Average-Case Time</span>
@@ -360,7 +364,7 @@
       <div class="complexity-properties-row">
         <div class="prop-box">
           <span class="prop-label">Stability</span>
-          <span id="comp-stable" class="prop-value">Yes</span>
+          <span id="comp-stable" class="prop-value">No</span>
         </div>
         <div class="prop-box">
           <span class="prop-label">In-Place</span>
@@ -368,12 +372,27 @@
         </div>
         <div class="prop-box">
           <span class="prop-label">Adaptive</span>
-          <span id="comp-adaptive" class="prop-value">Yes</span>
+          <span id="comp-adaptive" class="prop-value">No</span>
         </div>
       </div>
 
       <div id="comp-notes" class="complexity-notes">
-        <!-- Populated dynamically -->
+        <div class="comp-desc-item">
+          <strong>Best Case (O(n²)):</strong> <span>Even if the array is already sorted, the algorithm scans the remaining unsorted subarray in every pass to verify the minimum element.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Average Case (O(n²)):</strong> <span>Always performs n(n - 1) / 2 comparisons regardless of initial permutation. Swaps are at most n - 1.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Worst Case (O(n²)):</strong> <span>Identical comparison count n(n - 1) / 2. Useful when write operations are extremely expensive compared to reads.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Space Overhead (O(1)):</strong> <span>In-place. Uses a constant number of memory words for indexing the minimum element.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Theoretical Assumptions:</strong> <span>Standard array implementation. Stable variant requires linked lists or element shifting O(n²) writes.</span>
+        </div>
+  
       </div>
     </div>
 
@@ -385,13 +404,151 @@
       </div>
 
       <div id="learning-content-container">
-        <!-- Populated dynamically -->
+      <!-- 1. What is this algorithm? -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">1</span> What is Selection Sort?</h3>
+        <p class="learn-text">Selection Sort divides the array into a sorted prefix on the left and an unsorted suffix on the right. In each pass, it selects the minimum element from the unsorted portion and swaps it with the first unsorted position.</p>
+      </article>
+
+      <!-- 2. How does it work? -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">2</span> How Does it Work?</h3>
+        <p class="learn-text">The algorithm scans the unsorted subarray to find the smallest value. Once found, exactly one swap is executed to place this minimum at the boundary of the sorted prefix, growing the sorted segment by one in each iteration.</p>
+      </article>
+
+      <!-- 3. Step-by-Step Working Example -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">3</span> Step-by-Step Execution</h3>
+        <ol class="learn-ordered-list">
+          <li>Initialize boundary index i = 0.</li>
+          <li>Assume arr[i] is the current minimum; set minIdx = i.</li>
+          <li>Iterate j from i + 1 to n - 1, updating minIdx whenever arr[j] < arr[minIdx].</li>
+          <li>If minIdx != i, swap arr[i] with arr[minIdx].</li>
+          <li>Increment i and repeat until the array is fully partitioned.</li>
+        </ol>
+      </article>
+
+      <!-- 4. Pseudocode -->
+      <article class="learn-article code-article">
+        <div class="code-card-header">
+          <span>4. Pseudocode Reference</span>
+        </div>
+        <pre class="code-block"><code>function selectionSort(arr):
+    n = length(arr)
+    for i from 0 to n - 2:
+        minIdx = i
+        for j from i + 1 to n - 1:
+            if arr[j] &lt; arr[minIdx]:
+                minIdx = j
+        if minIdx != i:
+            swap(arr[i], arr[minIdx])
+    return arr</code></pre>
+      </article>
+
+      <!-- 5. Verified Java Implementation -->
+      <article class="learn-article code-article">
+        <div class="code-card-header">
+          <span>5. Verified Java Implementation</span>
+          <span class="code-badge">Production Reference</span>
+        </div>
+        <pre class="code-block"><code class="language-java">public class SelectionSort {
+    public static void selectionSort(int[] arr) {
+        int n = arr.length;
+        for (int i = 0; i &lt; n - 1; i++) {
+            int minIdx = i;
+            for (int j = i + 1; j &lt; n; j++) {
+                if (arr[j] &lt; arr[minIdx]) {
+                    minIdx = j;
+                }
+            }
+            if (minIdx != i) {
+                int temp = arr[i];
+                arr[i] = arr[minIdx];
+                arr[minIdx] = temp;
+            }
+        }
+    }
+}</code></pre>
+      </article>
+
+      <!-- 6 & 7. Advantages & Disadvantages -->
+      <div class="learn-two-col">
+        <article class="learn-article card-pro">
+          <h3 class="learn-heading">6. Advantages</h3>
+          <ul class="learn-bullet-list">
+            <li>Performs at most O(n) memory write/swap operations, making it useful when flash memory writes are costly.</li>
+            <li>Straightforward logic with minimal branching overhead.</li>
+            <li>In-place with no extra dynamic memory allocations.</li>
+          </ul>
+        </article>
+
+        <article class="learn-article card-con">
+          <h3 class="learn-heading">7. Disadvantages</h3>
+          <ul class="learn-bullet-list">
+            <li>Always O(n²) comparisons even if input is already sorted (non-adaptive).</li>
+            <li>Unstable in standard array implementations due to long-distance swaps.</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- 8. When should you use it? -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">8</span> When Should You Use Selection Sort?</h3>
+        <ul class="learn-bullet-list">
+          <li>When write cycles are severely expensive compared to reads (e.g. EEPROM, flash memory wear leveling).</li>
+          <li>When sorting small arrays where code footprint must be minimal and memory is constrained.</li>
+        </ul>
+      </article>
+
+      <!-- 9. Common Mistakes -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">9</span> Common Pitfalls & Mistakes</h3>
+        <ul class="learn-bullet-list">
+          <li>Assuming Selection Sort is stable; long-distance swaps can move equal keys past each other.</li>
+          <li>Performing unnecessary swaps when minIdx == i without checking first.</li>
+          <li>Thinking Selection Sort runs faster on already sorted input; it always takes O(n²) comparisons.</li>
+        </ul>
+      </article>
+
+      <!-- 10. Frequently Asked Questions -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">10</span> Interview & Exam Questions</h3>
+        <div class="faq-list">
+          
+            <div class="faq-item">
+              <div class="faq-question">Q: Why does Selection Sort perform at most O(n) swaps?</div>
+              <div class="faq-answer">A: In each outer pass, Selection Sort finds the extremum of the unsorted segment and performs at most one swap. Over n passes, it performs at most n - 1 swaps.</div>
+            </div>
+          
+          
+            <div class="faq-item">
+              <div class="faq-question">Q: Give an example showing that Selection Sort is unstable.</div>
+              <div class="faq-answer">A: Consider array [4a, 4b, 1]. In the first pass, min is 1 at index 2, which swaps with 4a at index 0. The array becomes [1, 4b, 4a], reversing the original order of 4a and 4b.</div>
+            </div>
+          
+        </div>
+      </article>
+  
       </div>
     </div>
 
     <!-- Previous / Next Algorithm Navigation -->
     <nav id="algorithm-prev-next-nav" class="prev-next-nav-bar" aria-label="Algorithm sequence navigation">
-      <!-- Populated dynamically -->
+      <a href="/algorithms/bubble-sort/" class="nav-prev-card" id="prev-algo-link">
+          <span class="nav-dir-label">← Previous Algorithm</span>
+          <span class="nav-algo-title">Bubble Sort</span>
+        </a>
+
+      <a href="/algorithms/" class="nav-dir-all">
+        <span class="nav-dir-icon">☰</span>
+        <span>All Algorithms Directory</span>
+      </a>
+
+      <a href="/algorithms/insertion-sort/" class="nav-next-card" id="next-algo-link">
+          <span class="nav-dir-label">Next Algorithm →</span>
+          <span class="nav-algo-title">Insertion Sort</span>
+        </a>
+  
     </nav>
 
   </main>

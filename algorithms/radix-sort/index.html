@@ -8,6 +8,10 @@
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/algorithms/radix-sort/">
 
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8449670486875205"
+     crossorigin="anonymous"></script>
+
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.sortinglab.in/algorithms/radix-sort/">
@@ -160,12 +164,12 @@
           <p id="page-algo-desc" class="algo-page-desc">Non-comparison integer sort that distributes values into 10 buckets digit-by-digit from least to most significant (LSD).</p>
 
           <div class="badge-group">
-            <span id="badge-category" class="badge">Category</span>
-            <span id="badge-difficulty" class="badge difficulty-easy">Easy</span>
+            <span id="badge-category" class="badge">Non-Comparison / Digit-by-Digit Distribution</span>
+            <span id="badge-difficulty" class="badge difficulty-medium">Medium</span>
             <span id="badge-stability" class="badge stable-yes">Stable</span>
-            <span id="badge-inplace" class="badge">In-Place</span>
-            <span id="badge-time" class="badge">Avg: O(n log n)</span>
-            <span id="badge-space" class="badge">Space: O(1)</span>
+            <span id="badge-inplace" class="badge">Out-of-Place</span>
+            <span id="badge-time" class="badge">Avg: O(d · (n + b))</span>
+            <span id="badge-space" class="badge">Space: O(n + b)</span>
           </div>
         </div>
 
@@ -341,19 +345,19 @@
       <div class="complexity-cards-grid">
         <div class="comp-data-card">
           <span class="comp-card-label">Best-Case Time</span>
-          <span id="comp-best" class="comp-card-val green">O(n)</span>
+          <span id="comp-best" class="comp-card-val green">O(d · (n + b))</span>
         </div>
         <div class="comp-data-card">
           <span class="comp-card-label">Average-Case Time</span>
-          <span id="comp-avg" class="comp-card-val yellow">O(n²)</span>
+          <span id="comp-avg" class="comp-card-val yellow">O(d · (n + b))</span>
         </div>
         <div class="comp-data-card">
           <span class="comp-card-label">Worst-Case Time</span>
-          <span id="comp-worst" class="comp-card-val">O(n²)</span>
+          <span id="comp-worst" class="comp-card-val">O(d · (n + b))</span>
         </div>
         <div class="comp-data-card">
           <span class="comp-card-label">Auxiliary Space</span>
-          <span id="comp-space" class="comp-card-val">O(1)</span>
+          <span id="comp-space" class="comp-card-val">O(n + b)</span>
         </div>
       </div>
 
@@ -364,16 +368,31 @@
         </div>
         <div class="prop-box">
           <span class="prop-label">In-Place</span>
-          <span id="comp-inplace" class="prop-value">Yes</span>
+          <span id="comp-inplace" class="prop-value">No</span>
         </div>
         <div class="prop-box">
           <span class="prop-label">Adaptive</span>
-          <span id="comp-adaptive" class="prop-value">Yes</span>
+          <span id="comp-adaptive" class="prop-value">No</span>
         </div>
       </div>
 
       <div id="comp-notes" class="complexity-notes">
-        <!-- Populated dynamically -->
+        <div class="comp-desc-item">
+          <strong>Best Case (O(d · (n + b))):</strong> <span>Performs d passes (where d is number of digits/radix passes) of stable counting/bucket distribution in base b (b = 10).</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Average Case (O(d · (n + b))):</strong> <span>Linear in terms of input size when key length d is constant: O(n) effective performance.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Worst Case (O(d · (n + b))):</strong> <span>Strictly bounded by d · (n + b). Unaffected by initial permutation of values.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Space Overhead (O(n + b)):</strong> <span>Requires bucket storage or auxiliary count array of size b = 10 plus temporary output array of size n.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Theoretical Assumptions:</strong> <span>LSD (Least Significant Digit) base-10 variant. Negative numbers handled via separate negative/positive partitions.</span>
+        </div>
+  
       </div>
     </div>
 
@@ -385,13 +404,164 @@
       </div>
 
       <div id="learning-content-container">
-        <!-- Populated dynamically -->
+      <!-- 1. What is this algorithm? -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">1</span> What is Radix Sort?</h3>
+        <p class="learn-text">Radix Sort is a non-comparison integer sorting algorithm that avoids direct element-to-element comparisons by grouping keys by individual digits from least significant to most significant (LSD).</p>
+      </article>
+
+      <!-- 2. How does it work? -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">2</span> How Does it Work?</h3>
+        <p class="learn-text">Starting with the 1s place digit, elements are stably distributed into 10 buckets (for base 10) and recollected. The process repeats for 10s, 100s, and higher place values. Negative numbers are handled by partitioning and recombining.</p>
+      </article>
+
+      <!-- 3. Step-by-Step Working Example -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">3</span> Step-by-Step Execution</h3>
+        <ol class="learn-ordered-list">
+          <li>Partition array into negative and non-negative sets.</li>
+          <li>Find the maximum absolute value to determine total digit passes d.</li>
+          <li>Initialize exp = 1 (1s digit place).</li>
+          <li>While max / exp > 0:</li>
+          <li>  Distribute numbers into buckets [0..9] based on (val / exp) % 10.</li>
+          <li>  Collect numbers back into array preserving stable bucket order.</li>
+          <li>  exp *= 10.</li>
+          <li>Recombine negative and non-negative partitions according to sort order.</li>
+        </ol>
+      </article>
+
+      <!-- 4. Pseudocode -->
+      <article class="learn-article code-article">
+        <div class="code-card-header">
+          <span>4. Pseudocode Reference</span>
+        </div>
+        <pre class="code-block"><code>function radixSort(arr):
+    maxVal = max(abs(x) for x in arr)
+    exp = 1
+    while maxVal / exp &gt; 0:
+        countingSortByDigit(arr, exp)
+        exp *= 10</code></pre>
+      </article>
+
+      <!-- 5. Verified Java Implementation -->
+      <article class="learn-article code-article">
+        <div class="code-card-header">
+          <span>5. Verified Java Implementation</span>
+          <span class="code-badge">Production Reference</span>
+        </div>
+        <pre class="code-block"><code class="language-java">public class RadixSort {
+    public static void radixSort(int[] arr) {
+        if (arr.length &lt;= 1) return;
+        // Separate negatives and non-negatives
+        java.util.List&lt;Integer&gt; neg = new java.util.ArrayList&lt;&gt;();
+        java.util.List&lt;Integer&gt; pos = new java.util.ArrayList&lt;&gt;();
+        for (int v : arr) {
+            if (v &lt; 0) neg.add(-v);
+            else pos.add(v);
+        }
+        sortLSD(pos);
+        sortLSD(neg);
+        int idx = 0;
+        for (int i = neg.size() - 1; i &gt;= 0; i--) arr[idx++] = -neg.get(i);
+        for (int v : pos) arr[idx++] = v;
+    }
+
+    private static void sortLSD(java.util.List&lt;Integer&gt; list) {
+        if (list.size() &lt;= 1) return;
+        int max = java.util.Collections.max(list);
+        for (int exp = 1; max / exp &gt; 0; exp *= 10) {
+            int[] count = new int[10];
+            int[] output = new int[list.size()];
+            for (int v : list) count[(v / exp) % 10]++;
+            for (int i = 1; i &lt; 10; i++) count[i] += count[i - 1];
+            for (int i = list.size() - 1; i &gt;= 0; i--) {
+                int v = list.get(i);
+                output[--count[(v / exp) % 10]] = v;
+            }
+            for (int i = 0; i &lt; list.size(); i++) list.set(i, output[i]);
+        }
+    }
+}</code></pre>
+      </article>
+
+      <!-- 6 & 7. Advantages & Disadvantages -->
+      <div class="learn-two-col">
+        <article class="learn-article card-pro">
+          <h3 class="learn-heading">6. Advantages</h3>
+          <ul class="learn-bullet-list">
+            <li>Linear time complexity O(n) for fixed-width keys.</li>
+            <li>Preserves original relative order (stable).</li>
+          </ul>
+        </article>
+
+        <article class="learn-article card-con">
+          <h3 class="learn-heading">7. Disadvantages</h3>
+          <ul class="learn-bullet-list">
+            <li>Requires extra memory allocation.</li>
+            <li>Slower than Quick Sort if digit width d is large compared to log n.</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- 8. When should you use it? -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">8</span> When Should You Use Radix Sort?</h3>
+        <ul class="learn-bullet-list">
+          <li>When keys have uniform fixed bit/digit length (e.g. 32-bit integers, ZIP codes, dates).</li>
+          <li>When linear time sorting is required across multi-field records.</li>
+        </ul>
+      </article>
+
+      <!-- 9. Common Mistakes -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">9</span> Common Pitfalls & Mistakes</h3>
+        <ul class="learn-bullet-list">
+          <li>Using an unstable subroutine for digit sorting (destroys prior digit order).</li>
+          <li>Failing to handle negative numbers properly.</li>
+          <li>Assuming it is faster than Quick Sort for all inputs without considering digit overhead d.</li>
+        </ul>
+      </article>
+
+      <!-- 10. Frequently Asked Questions -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">10</span> Interview & Exam Questions</h3>
+        <div class="faq-list">
+          
+            <div class="faq-item">
+              <div class="faq-question">Q: Why must the digit-sorting subroutine in LSD Radix Sort be stable?</div>
+              <div class="faq-answer">A: If a subsequent digit sort is not stable, it will scramble the ordering already established by less significant digits, corrupting the final sorted result.</div>
+            </div>
+          
+          
+            <div class="faq-item">
+              <div class="faq-question">Q: What is the difference between LSD and MSD Radix Sort?</div>
+              <div class="faq-answer">A: LSD starts at the least significant digit and processes globally; MSD starts at the most significant digit and requires recursive sub-bucket partitioning.</div>
+            </div>
+          
+        </div>
+      </article>
+  
       </div>
     </div>
 
     <!-- Previous / Next Algorithm Navigation -->
     <nav id="algorithm-prev-next-nav" class="prev-next-nav-bar" aria-label="Algorithm sequence navigation">
-      <!-- Populated dynamically -->
+      <a href="/algorithms/counting-sort/" class="nav-prev-card" id="prev-algo-link">
+          <span class="nav-dir-label">← Previous Algorithm</span>
+          <span class="nav-algo-title">Counting Sort</span>
+        </a>
+
+      <a href="/algorithms/" class="nav-dir-all">
+        <span class="nav-dir-icon">☰</span>
+        <span>All Algorithms Directory</span>
+      </a>
+
+      <a href="/algorithms/bucket-sort/" class="nav-next-card" id="next-algo-link">
+          <span class="nav-dir-label">Next Algorithm →</span>
+          <span class="nav-algo-title">Bucket Sort</span>
+        </a>
+  
     </nav>
 
   </main>

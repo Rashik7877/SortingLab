@@ -8,6 +8,10 @@
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/algorithms/cocktail-sort/">
 
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8449670486875205"
+     crossorigin="anonymous"></script>
+
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.sortinglab.in/algorithms/cocktail-sort/">
@@ -160,11 +164,11 @@
           <p id="page-algo-desc" class="algo-page-desc">Bidirectional variation of Bubble Sort that traverses forward and backward alternately to eliminate small-element turtles.</p>
 
           <div class="badge-group">
-            <span id="badge-category" class="badge">Category</span>
+            <span id="badge-category" class="badge">Comparison / Bidirectional Exchange Sort</span>
             <span id="badge-difficulty" class="badge difficulty-easy">Easy</span>
             <span id="badge-stability" class="badge stable-yes">Stable</span>
             <span id="badge-inplace" class="badge">In-Place</span>
-            <span id="badge-time" class="badge">Avg: O(n log n)</span>
+            <span id="badge-time" class="badge">Avg: O(n²)</span>
             <span id="badge-space" class="badge">Space: O(1)</span>
           </div>
         </div>
@@ -373,7 +377,22 @@
       </div>
 
       <div id="comp-notes" class="complexity-notes">
-        <!-- Populated dynamically -->
+        <div class="comp-desc-item">
+          <strong>Best Case (O(n)):</strong> <span>Array already sorted: completes in one forward pass of n - 1 comparisons with 0 swaps before early-exit terminates.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Average Case (O(n²)):</strong> <span>Slightly faster in practice than standard Bubble Sort by mitigating the "turtle problem" (small elements near end).</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Worst Case (O(n²)):</strong> <span>Reverse-sorted array still requires n(n - 1) / 2 comparisons and swaps.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Space Overhead (O(1)):</strong> <span>O(1) auxiliary space. Swaps occur directly between adjacent array slots.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Theoretical Assumptions:</strong> <span>Bidirectional variant of Bubble Sort with early-exit flag and shrinking double-ended boundary markers.</span>
+        </div>
+  
       </div>
     </div>
 
@@ -385,13 +404,166 @@
       </div>
 
       <div id="learning-content-container">
-        <!-- Populated dynamically -->
+      <!-- 1. What is this algorithm? -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">1</span> What is Cocktail Sort?</h3>
+        <p class="learn-text">Cocktail Sort (also known as Bidirectional Bubble Sort, Cocktail Shaker Sort, or Ripple Sort) is a variation of Bubble Sort that traverses the array in both directions alternately.</p>
+      </article>
+
+      <!-- 2. How does it work? -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">2</span> How Does it Work?</h3>
+        <p class="learn-text">While standard Bubble Sort only moves from left to right, Cocktail Sort alternates: a forward pass bubbles the largest unsorted element to the end, followed by a backward pass bubbling the smallest unsorted element to the beginning. This solves the "turtle problem" where small values at the end of the array move very slowly.</p>
+      </article>
+
+      <!-- 3. Step-by-Step Working Example -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">3</span> Step-by-Step Execution</h3>
+        <ol class="learn-ordered-list">
+          <li>Initialize start = 0, end = n - 1, and swapped = true.</li>
+          <li>Forward pass: iterate from start to end - 1, swapping adjacent elements if out of order.</li>
+          <li>Decrement end and check if any swap occurred; if not, break.</li>
+          <li>Backward pass: iterate from end - 1 down to start, swapping adjacent elements if out of order.</li>
+          <li>Increment start and repeat until no swaps are made.</li>
+        </ol>
+      </article>
+
+      <!-- 4. Pseudocode -->
+      <article class="learn-article code-article">
+        <div class="code-card-header">
+          <span>4. Pseudocode Reference</span>
+        </div>
+        <pre class="code-block"><code>function cocktailSort(arr):
+    start = 0, end = length(arr) - 1, swapped = true
+    while swapped:
+        swapped = false
+        for i from start to end - 1:
+            if arr[i] &gt; arr[i + 1]:
+                swap(arr[i], arr[i + 1])
+                swapped = true
+        end = end - 1
+        if not swapped: break
+        swapped = false
+        for i from end - 1 down to start:
+            if arr[i] &gt; arr[i + 1]:
+                swap(arr[i], arr[i + 1])
+                swapped = true
+        start = start + 1</code></pre>
+      </article>
+
+      <!-- 5. Verified Java Implementation -->
+      <article class="learn-article code-article">
+        <div class="code-card-header">
+          <span>5. Verified Java Implementation</span>
+          <span class="code-badge">Production Reference</span>
+        </div>
+        <pre class="code-block"><code class="language-java">public class CocktailSort {
+    public static void cocktailSort(int[] arr) {
+        boolean swapped = true;
+        int start = 0;
+        int end = arr.length - 1;
+
+        while (swapped) {
+            swapped = false;
+            // Forward pass
+            for (int i = start; i &lt; end; i++) {
+                if (arr[i] &gt; arr[i + 1]) {
+                    int temp = arr[i];
+                    arr[i] = arr[i + 1];
+                    arr[i + 1] = temp;
+                    swapped = true;
+                }
+            }
+            if (!swapped) break;
+            swapped = false;
+            end--;
+
+            // Backward pass
+            for (int i = end - 1; i &gt;= start; i--) {
+                if (arr[i] &gt; arr[i + 1]) {
+                    int temp = arr[i];
+                    arr[i] = arr[i + 1];
+                    arr[i + 1] = temp;
+                    swapped = true;
+                }
+            }
+            start++;
+        }
+    }
+}</code></pre>
+      </article>
+
+      <!-- 6 & 7. Advantages & Disadvantages -->
+      <div class="learn-two-col">
+        <article class="learn-article card-pro">
+          <h3 class="learn-heading">6. Advantages</h3>
+          <ul class="learn-bullet-list">
+            <li>Alleviates the "turtle problem" in Bubble Sort where small elements at the end take many passes to travel to the front.</li>
+            <li>Stable in-place sorting.</li>
+            <li>Adaptive to pre-sorted elements.</li>
+          </ul>
+        </article>
+
+        <article class="learn-article card-con">
+          <h3 class="learn-heading">7. Disadvantages</h3>
+          <ul class="learn-bullet-list">
+            <li>Still O(n²) asymptotic complexity on random permutations.</li>
+            <li>More complex than simple Bubble Sort without improving theoretical asymptotic upper bounds.</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- 8. When should you use it? -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">8</span> When Should You Use Cocktail Sort?</h3>
+        <ul class="learn-bullet-list">
+          <li>When teaching directional comparison mechanics.</li>
+          <li>On lists where extreme values occur near the wrong boundary.</li>
+        </ul>
+      </article>
+
+      <!-- 9. Common Mistakes -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">9</span> Common Pitfalls & Mistakes</h3>
+        <ul class="learn-bullet-list">
+          <li>Forgetting to reset the swapped flag between forward and backward passes.</li>
+          <li>Incorrect boundary updates for start and end.</li>
+        </ul>
+      </article>
+
+      <!-- 10. Frequently Asked Questions -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">10</span> Interview & Exam Questions</h3>
+        <div class="faq-list">
+          
+            <div class="faq-item">
+              <div class="faq-question">Q: What is the "turtle and rabbit" problem in Bubble Sort?</div>
+              <div class="faq-answer">A: Large elements ("rabbits") move rapidly to the end in a single pass, but small elements near the end ("turtles") move only one index left per pass. Cocktail Sort solves this by reversing pass direction.</div>
+            </div>
+          
+        </div>
+      </article>
+  
       </div>
     </div>
 
     <!-- Previous / Next Algorithm Navigation -->
     <nav id="algorithm-prev-next-nav" class="prev-next-nav-bar" aria-label="Algorithm sequence navigation">
-      <!-- Populated dynamically -->
+      <a href="/algorithms/bucket-sort/" class="nav-prev-card" id="prev-algo-link">
+          <span class="nav-dir-label">← Previous Algorithm</span>
+          <span class="nav-algo-title">Bucket Sort</span>
+        </a>
+
+      <a href="/algorithms/" class="nav-dir-all">
+        <span class="nav-dir-icon">☰</span>
+        <span>All Algorithms Directory</span>
+      </a>
+
+      <a href="/algorithms/tim-sort/" class="nav-next-card" id="next-algo-link">
+          <span class="nav-dir-label">Next Algorithm →</span>
+          <span class="nav-algo-title">Tim Sort</span>
+        </a>
+  
     </nav>
 
   </main>

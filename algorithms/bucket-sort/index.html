@@ -8,6 +8,10 @@
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/algorithms/bucket-sort/">
 
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8449670486875205"
+     crossorigin="anonymous"></script>
+
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.sortinglab.in/algorithms/bucket-sort/">
@@ -160,12 +164,12 @@
           <p id="page-algo-desc" class="algo-page-desc">Partitions values into normalized interval buckets, sorts individual buckets, and concatenates the results.</p>
 
           <div class="badge-group">
-            <span id="badge-category" class="badge">Category</span>
-            <span id="badge-difficulty" class="badge difficulty-easy">Easy</span>
+            <span id="badge-category" class="badge">Distribution / Scatter-Gather Partitioning</span>
+            <span id="badge-difficulty" class="badge difficulty-medium">Medium</span>
             <span id="badge-stability" class="badge stable-yes">Stable</span>
-            <span id="badge-inplace" class="badge">In-Place</span>
-            <span id="badge-time" class="badge">Avg: O(n log n)</span>
-            <span id="badge-space" class="badge">Space: O(1)</span>
+            <span id="badge-inplace" class="badge">Out-of-Place</span>
+            <span id="badge-time" class="badge">Avg: O(n + k)</span>
+            <span id="badge-space" class="badge">Space: O(n + k)</span>
           </div>
         </div>
 
@@ -341,11 +345,11 @@
       <div class="complexity-cards-grid">
         <div class="comp-data-card">
           <span class="comp-card-label">Best-Case Time</span>
-          <span id="comp-best" class="comp-card-val green">O(n)</span>
+          <span id="comp-best" class="comp-card-val green">O(n + k)</span>
         </div>
         <div class="comp-data-card">
           <span class="comp-card-label">Average-Case Time</span>
-          <span id="comp-avg" class="comp-card-val yellow">O(n²)</span>
+          <span id="comp-avg" class="comp-card-val yellow">O(n + k)</span>
         </div>
         <div class="comp-data-card">
           <span class="comp-card-label">Worst-Case Time</span>
@@ -353,7 +357,7 @@
         </div>
         <div class="comp-data-card">
           <span class="comp-card-label">Auxiliary Space</span>
-          <span id="comp-space" class="comp-card-val">O(1)</span>
+          <span id="comp-space" class="comp-card-val">O(n + k)</span>
         </div>
       </div>
 
@@ -364,16 +368,31 @@
         </div>
         <div class="prop-box">
           <span class="prop-label">In-Place</span>
-          <span id="comp-inplace" class="prop-value">Yes</span>
+          <span id="comp-inplace" class="prop-value">No</span>
         </div>
         <div class="prop-box">
           <span class="prop-label">Adaptive</span>
-          <span id="comp-adaptive" class="prop-value">Yes</span>
+          <span id="comp-adaptive" class="prop-value">No</span>
         </div>
       </div>
 
       <div id="comp-notes" class="complexity-notes">
-        <!-- Populated dynamically -->
+        <div class="comp-desc-item">
+          <strong>Best Case (O(n + k)):</strong> <span>Elements are uniformly distributed across k buckets. Each bucket contains ~n/k elements, sorting in linear total time.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Average Case (O(n + k)):</strong> <span>Expected time is linear O(n) assuming uniform independent input distribution over the numerical domain.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Worst Case (O(n²)):</strong> <span>Occurs when all elements cluster into a single bucket, collapsing performance into the subroutine sort O(n²).</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Space Overhead (O(n + k)):</strong> <span>Requires allocation of k bucket lists holding a cumulative total of n items.</span>
+        </div>
+        <div class="comp-desc-item">
+          <strong>Theoretical Assumptions:</strong> <span>Assumes uniform value distribution between min and max. Negative numbers supported via min-max normalization.</span>
+        </div>
+  
       </div>
     </div>
 
@@ -385,13 +404,153 @@
       </div>
 
       <div id="learning-content-container">
-        <!-- Populated dynamically -->
+      <!-- 1. What is this algorithm? -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">1</span> What is Bucket Sort?</h3>
+        <p class="learn-text">Bucket Sort distributes elements into a series of distinct buckets based on value intervals. Each bucket is then sorted individually using an auxiliary algorithm (typically Insertion Sort) and concatenated.</p>
+      </article>
+
+      <!-- 2. How does it work? -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">2</span> How Does it Work?</h3>
+        <p class="learn-text">The algorithm normalizes each input value across the range [min..max] to compute its corresponding bucket index. Assuming values are uniformly distributed, each bucket contains a small number of elements that sort in near-linear time.</p>
+      </article>
+
+      <!-- 3. Step-by-Step Working Example -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">3</span> Step-by-Step Execution</h3>
+        <ol class="learn-ordered-list">
+          <li>Find the minimum and maximum values in the array.</li>
+          <li>Create k empty buckets.</li>
+          <li>For each element, calculate its target bucket index: floor((val - min) / range * k).</li>
+          <li>Insert the element into its assigned bucket.</li>
+          <li>Sort each bucket individually (using Insertion Sort).</li>
+          <li>Concatenate all sorted buckets sequentially back into the main array.</li>
+        </ol>
+      </article>
+
+      <!-- 4. Pseudocode -->
+      <article class="learn-article code-article">
+        <div class="code-card-header">
+          <span>4. Pseudocode Reference</span>
+        </div>
+        <pre class="code-block"><code>function bucketSort(arr, k):
+    minVal = min(arr), maxVal = max(arr)
+    buckets = array of k empty lists
+    for val in arr:
+        idx = floor(((val - minVal) / (maxVal - minVal)) * k)
+        buckets[clamp(idx, 0, k - 1)].append(val)
+    for b in buckets:
+        insertionSort(b)
+    return concatenate(buckets)</code></pre>
+      </article>
+
+      <!-- 5. Verified Java Implementation -->
+      <article class="learn-article code-article">
+        <div class="code-card-header">
+          <span>5. Verified Java Implementation</span>
+          <span class="code-badge">Production Reference</span>
+        </div>
+        <pre class="code-block"><code class="language-java">public class BucketSort {
+    public static void bucketSort(int[] arr) {
+        if (arr.length &lt;= 1) return;
+        int min = arr[0], max = arr[0];
+        for (int v : arr) {
+            if (v &lt; min) min = v;
+            if (v &gt; max) max = v;
+        }
+        if (min == max) return;
+
+        int k = Math.max(3, (int) Math.sqrt(arr.length));
+        java.util.List&lt;Integer&gt;[] buckets = new java.util.List[k];
+        for (int i = 0; i &lt; k; i++) buckets[i] = new java.util.ArrayList&lt;&gt;();
+
+        double range = max - min;
+        for (int v : arr) {
+            int bIdx = (int) (((v - min) / range) * k);
+            if (bIdx &gt;= k) bIdx = k - 1;
+            buckets[bIdx].add(v);
+        }
+
+        int writeIdx = 0;
+        for (java.util.List&lt;Integer&gt; bucket : buckets) {
+            java.util.Collections.sort(bucket);
+            for (int v : bucket) arr[writeIdx++] = v;
+        }
+    }
+}</code></pre>
+      </article>
+
+      <!-- 6 & 7. Advantages & Disadvantages -->
+      <div class="learn-two-col">
+        <article class="learn-article card-pro">
+          <h3 class="learn-heading">6. Advantages</h3>
+          <ul class="learn-bullet-list">
+            <li>Very fast linear expected runtime O(n) on uniformly distributed data.</li>
+            <li>Naturally parallelizable: buckets can be processed simultaneously on different CPU threads.</li>
+          </ul>
+        </article>
+
+        <article class="learn-article card-con">
+          <h3 class="learn-heading">7. Disadvantages</h3>
+          <ul class="learn-bullet-list">
+            <li>Vulnerable to clustering (skewed data causes quadratic degradation).</li>
+            <li>Requires extra memory allocation for bucket lists.</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- 8. When should you use it? -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">8</span> When Should You Use Bucket Sort?</h3>
+        <ul class="learn-bullet-list">
+          <li>When inputs are uniformly distributed floating-point numbers or scores over a known range.</li>
+          <li>In distributed computing systems (MapReduce partition phases).</li>
+        </ul>
+      </article>
+
+      <!-- 9. Common Mistakes -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">9</span> Common Pitfalls & Mistakes</h3>
+        <ul class="learn-bullet-list">
+          <li>Index out of bounds when normalizing val == max (must clamp to k - 1).</li>
+          <li>Applying Bucket Sort to heavily skewed or clustered data, degrading to O(n²).</li>
+        </ul>
+      </article>
+
+      <!-- 10. Frequently Asked Questions -->
+      <article class="learn-article">
+        <h3 class="learn-heading"><span class="step-num">10</span> Interview & Exam Questions</h3>
+        <div class="faq-list">
+          
+            <div class="faq-item">
+              <div class="faq-question">Q: Under what condition does Bucket Sort achieve O(n) linear performance?</div>
+              <div class="faq-answer">A: When input values are uniformly and independently distributed across the numerical domain, so that the expected number of items in each bucket is small (O(1)).</div>
+            </div>
+          
+        </div>
+      </article>
+  
       </div>
     </div>
 
     <!-- Previous / Next Algorithm Navigation -->
     <nav id="algorithm-prev-next-nav" class="prev-next-nav-bar" aria-label="Algorithm sequence navigation">
-      <!-- Populated dynamically -->
+      <a href="/algorithms/radix-sort/" class="nav-prev-card" id="prev-algo-link">
+          <span class="nav-dir-label">← Previous Algorithm</span>
+          <span class="nav-algo-title">Radix Sort</span>
+        </a>
+
+      <a href="/algorithms/" class="nav-dir-all">
+        <span class="nav-dir-icon">☰</span>
+        <span>All Algorithms Directory</span>
+      </a>
+
+      <a href="/algorithms/cocktail-sort/" class="nav-next-card" id="next-algo-link">
+          <span class="nav-dir-label">Next Algorithm →</span>
+          <span class="nav-algo-title">Cocktail Sort</span>
+        </a>
+  
     </nav>
 
   </main>
