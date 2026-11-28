@@ -19,7 +19,7 @@ export class AnimationEngine {
 
     this.rafId = null;
     this.lastTimestamp = 0;
-    this.baseDelayMs = 280; // Default step duration at 1x
+    this.baseDelayMs = 600; // Educational step duration at 1x
   }
 
   loadEvents(events) {

@@ -85,7 +85,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -146,294 +146,261 @@
 
   <main class="container">
     
-    <!-- Algorithm Header Section -->
-    <section class="algo-header-section">
-      <div class="breadcrumb-nav">
+    <!-- 1. Header & Compact Metadata -->
+    <header class="algo-editorial-header">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
         <a href="/">Home</a>
-        <span>/</span>
+        <span class="breadcrumb-sep">/</span>
         <a href="/algorithms/">Algorithms</a>
-        <span>/</span>
-        <span id="breadcrumb-current-algo" style="color: var(--text-primary);">Quick Sort</span>
-      </div>
+        <span class="breadcrumb-sep">/</span>
+        <span id="breadcrumb-current-algo" class="breadcrumb-current">Quick Sort</span>
+      </nav>
 
-      <div class="algo-header-main">
-        <div class="algo-title-block">
-          <div class="algo-title-row">
-            <h1 id="page-algo-title" class="algo-page-title">Quick Sort</h1>
-          </div>
-          <p id="page-algo-desc" class="algo-page-desc">Selects a pivot element and partitions the array into values smaller and greater than the pivot, then recurses.</p>
-
-          <div class="badge-group">
-            <span id="badge-category" class="badge">Comparison / Divide and Conquer</span>
-            <span id="badge-difficulty" class="badge difficulty-medium">Medium</span>
-            <span id="badge-stability" class="badge stable-no">Unstable</span>
-            <span id="badge-inplace" class="badge">In-Place</span>
-            <span id="badge-time" class="badge">Avg: O(n log n)</span>
-            <span id="badge-space" class="badge">Space: O(log n)</span>
-          </div>
-        </div>
-
-        <!-- Algorithm Selector Dropdown -->
-        <div class="algo-dropdown-block">
-          <span class="dropdown-label">Switch Algorithm</span>
+      <div class="algo-title-row">
+        <h1 id="page-algo-title" class="algo-page-title">Quick Sort</h1>
+        
+        <div class="algo-quick-switch">
+          <label for="header-algo-select" class="sr-only">Switch Algorithm</label>
           <select id="header-algo-select" class="algo-select-dropdown" aria-label="Select Sorting Algorithm">
             <!-- Populated dynamically -->
           </select>
         </div>
       </div>
-    </section>
 
-    <!-- Input Configuration & Pattern Laboratory -->
-    <section class="input-config-panel">
-      <div class="section-header" style="margin-bottom: 16px;">
-        <h2 class="section-title">Input Configuration & Pattern Laboratory</h2>
-        <p class="section-subtitle">Test this algorithm against custom arrays or common algorithmic edge case patterns.</p>
+      <p id="page-algo-desc" class="algo-editorial-subtitle">Selects a pivot element and partitions the array into values smaller and greater than the pivot, then recurses.</p>
+
+      <!-- 2. Compact Complexity Information Strip -->
+      <div class="compact-meta-strip">
+        <div class="meta-item">
+          <span class="meta-label">Time (Avg):</span>
+          <span id="badge-time" class="meta-val highlight-amber">Avg: O(n log n)</span>
+        </div>
+        <div class="meta-sep">·</div>
+        <div class="meta-item">
+          <span class="meta-label">Time (Worst):</span>
+          <span id="comp-worst" class="meta-val">O(n²)</span>
+        </div>
+        <div class="meta-sep">·</div>
+        <div class="meta-item">
+          <span class="meta-label">Space:</span>
+          <span id="badge-space" class="meta-val">O(log n)</span>
+        </div>
+        <div class="meta-sep">·</div>
+        <div class="meta-item">
+          <span class="meta-label">Stability:</span>
+          <span id="badge-stability" class="meta-val">Unstable</span>
+        </div>
+        <div class="meta-sep">·</div>
+        <div class="meta-item">
+          <span class="meta-label">In-Place:</span>
+          <span id="badge-inplace" class="meta-val">Yes</span>
+        </div>
+        <div class="meta-sep">·</div>
+        <div class="meta-item">
+          <span class="meta-label">Difficulty:</span>
+          <span id="badge-difficulty" class="meta-val">Medium</span>
+        </div>
+        <div class="meta-sep">·</div>
+        <div class="meta-item">
+          <span class="meta-label">Category:</span>
+          <span id="badge-category" class="meta-val">Comparison / Divide and Conquer</span>
+        </div>
       </div>
+    </header>
 
-      <div class="config-grid">
-        <!-- Custom Input -->
-        <div class="field-group full-width-on-tablet">
-          <label class="field-label" for="custom-array-input">
-            <span>Custom Values (comma-separated):</span>
-            <span style="color: var(--text-muted); font-size: 11px;">Supports negative numbers & duplicates</span>
-          </label>
-          <div class="input-with-button">
-            <input type="text" id="custom-array-input" class="text-input" placeholder="e.g. 45, 12, 89, 2, 33, 10, 56, 21" spellcheck="false" autocomplete="off">
-            <button type="button" id="btn-apply-custom" class="btn-small">Apply</button>
+    <!-- 3. Main Interactive Visualization Section -->
+    <section class="vis-stage-section" aria-label="Interactive Visualizer">
+      
+      <!-- Visualization Mode Toolbar & Bird Species Selector -->
+      <div class="vis-mode-toolbar">
+        <div class="mode-toggle-group">
+          <button type="button" class="mode-btn active" data-mode="bar" title="Switch to Bar Mode">
+            <span class="mode-icon">📊</span>
+            <span>Bar Mode</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="bird" title="Switch to Bird Mode">
+            <span class="mode-icon">🕊️</span>
+            <span>Bird Mode</span>
+          </button>
+        </div>
+
+        <!-- Bird Species Selector (Visible in Bird Mode) -->
+        <div id="bird-species-selector" class="bird-species-selector" style="display: none;">
+          <span class="bird-selector-label">Bird Species:</span>
+          <div class="bird-chips-group">
+            <button type="button" class="bird-chip" data-bird="duck" title="Duck">🦆 Duck</button>
+            <button type="button" class="bird-chip active" data-bird="dove" title="Dove">🕊️ Dove</button>
+            <button type="button" class="bird-chip" data-bird="bird" title="Bird">🐦 Bird</button>
+            <button type="button" class="bird-chip" data-bird="swan" title="Swan">🦢 Swan</button>
+            <button type="button" class="bird-chip" data-bird="parrot" title="Parrot">🦜 Parrot</button>
           </div>
         </div>
 
-        <!-- Size Slider -->
-        <div class="field-group">
-          <label class="field-label" for="array-size-slider">
-            <span>Array Size:</span>
-            <span id="array-size-val" class="range-val-badge">8</span>
-          </label>
-          <div class="range-slider-wrap">
-            <input type="range" id="array-size-slider" class="range-slider" min="5" max="100" value="8">
-          </div>
-        </div>
-
-        <!-- Order Toggle -->
-        <div class="field-group">
-          <label class="field-label">Sort Direction:</label>
-          <div class="quick-actions-row">
-            <label class="order-toggle-label" title="Toggle Ascending or Descending Order">
-              <span>Asc</span>
-              <div class="switch">
-                <input type="checkbox" id="sort-order-toggle">
-                <span class="slider-round"></span>
-              </div>
-              <span>Desc</span>
-            </label>
-          </div>
-        </div>
-      </div>
-
-      <!-- Pattern Laboratory Buttons -->
-      <div class="pattern-lab-row">
-        <span class="pattern-lab-label">Input Patterns:</span>
-        <button type="button" class="pattern-chip" data-pattern="random">🎲 Random</button>
-        <button type="button" class="pattern-chip" data-pattern="sorted">↗ Sorted</button>
-        <button type="button" class="pattern-chip" data-pattern="reverse">↘ Reverse Sorted</button>
-        <button type="button" class="pattern-chip" data-pattern="nearly-sorted">〰 Nearly Sorted</button>
-        <button type="button" class="pattern-chip" data-pattern="duplicates">➿ Duplicate-Heavy</button>
-        <button type="button" class="pattern-chip" data-pattern="few-unique">🔢 Few Unique</button>
-        <button type="button" class="pattern-chip" data-pattern="mixed-signed">∓ Mixed (±)</button>
-        <button type="button" id="btn-reset-sample" class="pattern-chip" style="margin-left: auto;">↺ Reset Default</button>
-      </div>
-
-      <!-- Validation Banner -->
-      <div id="input-validation-msg" class="input-validation-msg" role="alert"></div>
-    </section>
-
-    <!-- 4. Sorting Visualization Workspace -->
-    <section class="visualizer-card" aria-label="Array Visualization">
-      <div class="visualizer-top-bar">
-        <div class="visualizer-heading">
-          <span>Array Elements Visualization</span>
-        </div>
-
+        <!-- Legend Indicator -->
         <div class="legend-row">
           <div class="legend-item"><span class="legend-dot dot-blue"></span> Unprocessed</div>
           <div class="legend-item"><span class="legend-dot dot-yellow"></span> Comparing</div>
-          <div class="legend-item"><span class="legend-dot dot-red"></span> Swap / Write</div>
-          <div class="legend-item"><span class="legend-dot dot-purple"></span> Pivot / Special</div>
+          <div class="legend-item"><span class="legend-dot dot-red"></span> Swap/Write</div>
+          <div class="legend-item"><span class="legend-dot dot-purple"></span> Pivot</div>
           <div class="legend-item"><span class="legend-dot dot-green"></span> Sorted</div>
-          <div class="legend-item"><span class="legend-dot dot-grey"></span> Auxiliary</div>
         </div>
       </div>
 
-      <div id="visualizer-workspace" class="visualizer-stage">
-        <!-- Rendered dynamically by Visualizer engine -->
+      <!-- Canvas / Visualizer Stage -->
+      <div class="vis-canvas-frame">
+        <div id="visualizer-workspace" class="visualizer-stage">
+          <!-- Rendered dynamically by Visualizer engine -->
+        </div>
+        <div id="auxiliary-workspace" class="auxiliary-workspace" style="display: none;"></div>
       </div>
 
-      <!-- Auxiliary Workspace (Merge Partitions, Counting Array, Radix Buckets, Heap Tree, Tim Runs) -->
-      <div id="auxiliary-workspace" class="auxiliary-workspace" style="display: none;"></div>
-    </section>
+      <!-- Quick Array Config Bar -->
+      <div class="vis-quick-config">
+        <div class="config-left-actions">
+          <div class="config-field">
+            <label for="array-size-slider" class="config-label">Size: <span id="array-size-val">8</span></label>
+            <input type="range" id="array-size-slider" class="range-slider-compact" min="4" max="64" value="8">
+          </div>
 
-    <!-- 5. Dedicated Playback Control Panel (Positioned Cleanly Below Visualization) -->
-    <section class="playback-panel-card" aria-label="Playback Controls">
-      <div class="playback-controls-row">
-        <div class="playback-button-group">
-          <button type="button" id="btn-play-pause" class="ctrl-btn primary" title="Play or Pause Animation (Space)">
+          <div class="config-field">
+            <label class="config-label">Order:</label>
+            <label class="order-toggle-compact" title="Toggle Ascending or Descending">
+              <span>Asc</span>
+              <input type="checkbox" id="sort-order-toggle">
+              <span class="toggle-slider"></span>
+              <span>Desc</span>
+            </label>
+          </div>
+
+          <div class="config-field custom-val-group">
+            <input type="text" id="custom-array-input" class="compact-text-input" placeholder="e.g. 45, 12, 89, 2, 33" spellcheck="false" autocomplete="off">
+            <button type="button" id="btn-apply-custom" class="btn-compact">Apply</button>
+          </div>
+        </div>
+
+        <div class="config-patterns-row">
+          <span class="config-patterns-label">Patterns:</span>
+          <button type="button" class="pattern-pill" data-pattern="random">🎲 Random</button>
+          <button type="button" class="pattern-pill" data-pattern="sorted">↗ Sorted</button>
+          <button type="button" class="pattern-pill" data-pattern="reverse">↘ Reverse</button>
+          <button type="button" class="pattern-pill" data-pattern="nearly-sorted">〰 Nearly Sorted</button>
+          <button type="button" class="pattern-pill" data-pattern="duplicates">➿ Duplicates</button>
+          <button type="button" id="btn-reset-sample" class="pattern-pill pill-reset">↺ Reset</button>
+        </div>
+      </div>
+      <div id="input-validation-msg" class="input-validation-msg" role="alert"></div>
+
+      <!-- Dedicated Playback Control Panel Below Visualization -->
+      <div class="playback-control-bar" aria-label="Playback Controls">
+        <div class="playback-buttons-cluster">
+          <button type="button" id="btn-prev-step" class="step-btn" title="Previous Step (Left Arrow)" disabled>
+            <span class="btn-arrow">⏮</span>
+            <span>Prev Step</span>
+          </button>
+          <button type="button" id="btn-play-pause" class="play-btn primary" title="Play or Pause (Space)">
             <span class="btn-icon">▶</span>
             <span class="btn-text">Play</span>
           </button>
-          <button type="button" id="btn-prev-step" class="ctrl-btn" title="Previous Step (Left Arrow)">⏮ Prev</button>
-          <button type="button" id="btn-next-step" class="ctrl-btn" title="Next Step (Right Arrow)">Next ⏭</button>
-          <button type="button" id="btn-reset-vis" class="ctrl-btn" title="Reset Animation (R)">↺ Restart</button>
+          <button type="button" id="btn-next-step" class="step-btn" title="Next Step (Right Arrow)">
+            <span>Next Step</span>
+            <span class="btn-arrow">⏭</span>
+          </button>
+          <button type="button" id="btn-reset-vis" class="step-btn reset-btn" title="Restart (R)">
+            <span>↺ Restart</span>
+          </button>
         </div>
 
-        <div class="playback-speed-group">
+        <div class="playback-scrubber-cluster">
+          <div class="step-progress-indicator">
+            <span id="step-counter-label" class="step-progress-text">Step 0 of 0</span>
+          </div>
+          <input type="range" id="progress-scrubber" class="scrubber-track" min="0" max="100" value="0" title="Scrub steps">
+        </div>
+
+        <div class="playback-speed-cluster">
           <label for="playback-speed-select" class="speed-label">Speed:</label>
-          <select id="playback-speed-select" class="speed-select" title="Playback Speed">
+          <select id="playback-speed-select" class="speed-select-compact">
+            <option value="0.25">0.25x</option>
             <option value="0.5">0.5x</option>
             <option value="1" selected>1.0x</option>
             <option value="2">2.0x</option>
             <option value="4">4.0x</option>
           </select>
         </div>
-      </div>
 
-      <div class="scrubber-row">
-        <input type="range" id="progress-scrubber" class="scrubber-slider" min="0" max="100" value="0" title="Scrub through animation steps">
-        <span id="step-counter-label" class="step-label">Step 0 / 0</span>
+        <!-- Real-time Metrics Pill Strip -->
+        <div class="realtime-metrics-strip">
+          <span class="metric-pill">Cmp: <strong id="stat-comparisons">0</strong></span>
+          <span class="metric-pill">Swp: <strong id="stat-swaps">0</strong></span>
+          <span class="metric-pill">Wrt: <strong id="stat-writes">0</strong></span>
+          <span class="metric-pill">Time: <strong id="stat-runtime">0.00 ms</strong></span>
+        </div>
       </div>
     </section>
 
-    <!-- 6. Live Statistics Grid -->
-    <section class="stats-card-group" aria-label="Execution Statistics">
-      <div class="stat-box">
-        <span class="stat-label">Comparisons</span>
-        <span id="stat-comparisons" class="stat-value">0</span>
+    <!-- 4. Dynamic Step Explanation Panel -->
+    <section class="explanation-editorial-block" aria-label="Step Explanation">
+      <div class="exp-editorial-header">
+        <div class="exp-badge-title">
+          <span id="exp-badge" class="exp-status-pill">READY</span>
+          <h2 id="exp-title" class="exp-editorial-title">Initial Ready State</h2>
+        </div>
+        <span id="exp-step" class="exp-counter-badge">Step 0 of 0</span>
       </div>
-      <div class="stat-box">
-        <span class="stat-label">Swaps</span>
-        <span id="stat-swaps" class="stat-value">0</span>
-      </div>
-      <div class="stat-box">
-        <span class="stat-label">Array Writes</span>
-        <span id="stat-writes" class="stat-value">0</span>
-      </div>
-      <div class="stat-box">
-        <span class="stat-label">Measured Runtime</span>
-        <span id="stat-runtime" class="stat-value highlight-runtime">0.00 ms</span>
+
+      <div class="exp-editorial-body">
+        <div class="exp-narrative-item">
+          <span class="exp-narrative-label">What Happened:</span>
+          <p id="exp-desc" class="exp-narrative-text">Array loaded and ready for execution. You are in manual step-by-step mode.</p>
+        </div>
+        <div class="exp-narrative-item">
+          <span class="exp-narrative-label">Algorithmic Reason:</span>
+          <p id="exp-reason" class="exp-narrative-text">Click "Next Step" to advance exactly one logical algorithm operation and view its reasoning.</p>
+        </div>
+        <div class="exp-narrative-grid">
+          <div class="exp-narrative-subitem">
+            <span class="exp-narrative-label">Process Meaning:</span>
+            <p id="exp-meaning" class="exp-narrative-subtext">Each step represents a true algorithmic event (comparison, swap, partition, write).</p>
+          </div>
+          <div class="exp-narrative-subitem">
+            <span class="exp-narrative-label">What Happens Next:</span>
+            <p id="exp-next" class="exp-narrative-subtext">The algorithm will inspect the initial elements.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 7. Current Operation Natural-Language Explanation Panel -->
-    <section class="explanation-panel" aria-label="Step Explanation">
-      <div class="exp-header">
-        <div class="exp-badge-group">
-          <span id="exp-badge" class="exp-badge">READY</span>
-          <h3 id="exp-title" class="exp-title">INITIAL STATE</h3>
-        </div>
-        <span id="exp-step" class="exp-step-indicator">Step 0 of 0</span>
-      </div>
-      <p id="exp-desc" class="exp-desc">Press Play or Next Step to begin visualization.</p>
-      <p id="exp-detail" class="exp-detail">The array is currently in its initial input state.</p>
-    </section>
-
-    <!-- Complexity Analysis Section -->
-    <div class="complexity-section">
-      <div class="complexity-header">
-        <span class="complexity-header-title">Theoretical Complexity Analysis</span>
-        <span style="font-size: 12px; color: var(--text-muted);">Asymptotic Big-O Properties</span>
-      </div>
-
-      <div class="complexity-cards-grid">
-        <div class="comp-data-card">
-          <span class="comp-card-label">Best-Case Time</span>
-          <span id="comp-best" class="comp-card-val green">O(n log n)</span>
-        </div>
-        <div class="comp-data-card">
-          <span class="comp-card-label">Average-Case Time</span>
-          <span id="comp-avg" class="comp-card-val yellow">O(n log n)</span>
-        </div>
-        <div class="comp-data-card">
-          <span class="comp-card-label">Worst-Case Time</span>
-          <span id="comp-worst" class="comp-card-val">O(n²)</span>
-        </div>
-        <div class="comp-data-card">
-          <span class="comp-card-label">Auxiliary Space</span>
-          <span id="comp-space" class="comp-card-val">O(log n)</span>
-        </div>
-      </div>
-
-      <div class="complexity-properties-row">
-        <div class="prop-box">
-          <span class="prop-label">Stability</span>
-          <span id="comp-stable" class="prop-value">No</span>
-        </div>
-        <div class="prop-box">
-          <span class="prop-label">In-Place</span>
-          <span id="comp-inplace" class="prop-value">Yes</span>
-        </div>
-        <div class="prop-box">
-          <span class="prop-label">Adaptive</span>
-          <span id="comp-adaptive" class="prop-value">No</span>
-        </div>
-      </div>
-
-      <div id="comp-notes" class="complexity-notes">
-        <div class="comp-desc-item">
-          <strong>Best Case (O(n log n)):</strong> <span>Pivot consistently partitions the array into two equal halves at every recursion level.</span>
-        </div>
-        <div class="comp-desc-item">
-          <strong>Average Case (O(n log n)):</strong> <span>Expected recursion depth is 1.39 log₂ n on random inputs, with lower constant factor than Merge Sort.</span>
-        </div>
-        <div class="comp-desc-item">
-          <strong>Worst Case (O(n²)):</strong> <span>Occurs when the chosen pivot is repeatedly the smallest or largest element (e.g. Lomuto partition on sorted array).</span>
-        </div>
-        <div class="comp-desc-item">
-          <strong>Space Overhead (O(log n)):</strong> <span>O(log n) auxiliary stack space for recursion in balanced partitioning; degrades to O(n) in degenerate unbalanced trees.</span>
-        </div>
-        <div class="comp-desc-item">
-          <strong>Theoretical Assumptions:</strong> <span>Uses Lomuto partition scheme with rightmost element as pivot. Randomized or median-of-three pivots mitigate worst case.</span>
-        </div>
-  
-      </div>
-    </div>
-
-    <!-- Comprehensive Learning & Implementation Section -->
-    <div class="learning-section-wrapper">
-      <div class="section-header">
-        <h2 class="section-title">Algorithmic Reference & Implementation Guide</h2>
-        <p class="section-subtitle">Complete theoretical study material, pseudocode, verified Java reference, and interview question preparation.</p>
-      </div>
-
+    <!-- 5. Editorial Algorithm Reference & Implementation Guide -->
+    <section class="algo-editorial-guide">
       <div id="learning-content-container">
-      <!-- 1. What is this algorithm? -->
-      <article class="learn-article">
-        <h3 class="learn-heading"><span class="step-num">1</span> What is Quick Sort?</h3>
-        <p class="learn-text">Developed by Tony Hoare in 1959, Quick Sort is one of the most widely deployed sorting algorithms due to its superior cache locality and minimal constant overhead.</p>
-      </article>
+      <!-- 1. Algorithm Overview & How It Works -->
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Algorithm Overview & How It Works</h2>
+        <p class="editorial-prose">Developed by Tony Hoare in 1959, Quick Sort is one of the most widely deployed sorting algorithms due to its superior cache locality and minimal constant overhead.</p>
+        <p class="editorial-prose">Quick Sort chooses a pivot element and partitions the array around it, such that all values smaller than the pivot appear before it and all values greater appear after it. The subarrays to the left and right are then recursively sorted.</p>
+      </section>
 
-      <!-- 2. How does it work? -->
-      <article class="learn-article">
-        <h3 class="learn-heading"><span class="step-num">2</span> How Does it Work?</h3>
-        <p class="learn-text">Quick Sort chooses a pivot element and partitions the array around it, such that all values smaller than the pivot appear before it and all values greater appear after it. The subarrays to the left and right are then recursively sorted.</p>
-      </article>
-
-      <!-- 3. Step-by-Step Working Example -->
-      <article class="learn-article">
-        <h3 class="learn-heading"><span class="step-num">3</span> Step-by-Step Execution</h3>
-        <ol class="learn-ordered-list">
+      <!-- 2. Step-by-Step Execution Walkthrough -->
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">2</span> Step-by-Step Execution Walkthrough</h2>
+        <ol class="editorial-list">
           <li>Select a pivot element (e.g. Lomuto selects the rightmost element).</li>
           <li>Partition the array: reorder elements so items < pivot are moved left of partition boundary.</li>
           <li>Place the pivot into its final sorted position between the two partitions.</li>
           <li>Recursively apply Quick Sort to the subarray left of the pivot.</li>
           <li>Recursively apply Quick Sort to the subarray right of the pivot.</li>
         </ol>
-      </article>
+      </section>
 
-      <!-- 4. Pseudocode -->
-      <article class="learn-article code-article">
-        <div class="code-card-header">
-          <span>4. Pseudocode Reference</span>
-        </div>
-        <pre class="code-block"><code>function quickSort(arr, low, high):
+      <!-- 3. Pseudocode Reference -->
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Pseudocode Reference</h2>
+        <div class="editorial-code-box">
+          <div class="editorial-code-header">
+            <span>Algorithmic Pseudocode</span>
+            <span class="editorial-code-badge">Formal Logic</span>
+          </div>
+          <pre class="editorial-code-pre"><code>function quickSort(arr, low, high):
     if low &lt; high:
         p = partition(arr, low, high)
         quickSort(arr, low, p - 1)
@@ -448,15 +415,18 @@ function partition(arr, low, high):
             swap(arr[i], arr[j])
     swap(arr[i + 1], arr[high])
     return i + 1</code></pre>
-      </article>
-
-      <!-- 5. Verified Java Implementation -->
-      <article class="learn-article code-article">
-        <div class="code-card-header">
-          <span>5. Verified Java Implementation</span>
-          <span class="code-badge">Production Reference</span>
         </div>
-        <pre class="code-block"><code class="language-java">public class QuickSort {
+      </section>
+
+      <!-- 4. Verified Java Implementation -->
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Verified Java Reference Implementation</h2>
+        <div class="editorial-code-box">
+          <div class="editorial-code-header">
+            <span>Production Java Reference</span>
+            <span class="editorial-code-badge">Java 17+</span>
+          </div>
+          <pre class="editorial-code-pre"><code class="language-java">public class QuickSort {
     public static void quickSort(int[] arr, int low, int high) {
         if (low &lt; high) {
             int pi = partition(arr, low, high);
@@ -482,72 +452,75 @@ function partition(arr, low, high):
         return i + 1;
     }
 }</code></pre>
-      </article>
+        </div>
+      </section>
 
-      <!-- 6 & 7. Advantages & Disadvantages -->
-      <div class="learn-two-col">
-        <article class="learn-article card-pro">
-          <h3 class="learn-heading">6. Advantages</h3>
-          <ul class="learn-bullet-list">
-            <li>Extremely fast in practice due to tight inner loops and sequential cache access.</li>
-            <li>In-place partition algorithm.</li>
-            <li>Tail-call optimizable recursion.</li>
-          </ul>
-        </article>
+      <!-- 5. Advantages & Disadvantages -->
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> Trade-offs & Engineering Considerations</h2>
+        <div class="editorial-tradeoffs-grid">
+          <div class="tradeoff-col tradeoff-pros">
+            <h3 class="tradeoff-title">✓ Advantages</h3>
+            <ul class="editorial-list">
+              <li>Extremely fast in practice due to tight inner loops and sequential cache access.</li>
+              <li>In-place partition algorithm.</li>
+              <li>Tail-call optimizable recursion.</li>
+            </ul>
+          </div>
+          <div class="tradeoff-col tradeoff-cons">
+            <h3 class="tradeoff-title">✕ Disadvantages</h3>
+            <ul class="editorial-list">
+              <li>O(n²) worst-case runtime without randomized/median pivot.</li>
+              <li>Unstable: duplicate items can have relative order changed.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
-        <article class="learn-article card-con">
-          <h3 class="learn-heading">7. Disadvantages</h3>
-          <ul class="learn-bullet-list">
-            <li>O(n²) worst-case runtime without randomized/median pivot.</li>
-            <li>Unstable: duplicate items can have relative order changed.</li>
-          </ul>
-        </article>
-      </div>
-
-      <!-- 8. When should you use it? -->
-      <article class="learn-article">
-        <h3 class="learn-heading"><span class="step-num">8</span> When Should You Use Quick Sort?</h3>
-        <ul class="learn-bullet-list">
+      <!-- 6. Real-World Applications & When To Use -->
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> When Should You Use Quick Sort?</h2>
+        <ul class="editorial-list">
           <li>When general-purpose in-memory sorting speed is paramount.</li>
           <li>When O(1) to O(log n) auxiliary space is required and instability is acceptable.</li>
           <li>As the primary engine in hybrid introspection algorithms (e.g., C++ std::sort).</li>
         </ul>
-      </article>
+      </section>
 
-      <!-- 9. Common Mistakes -->
-      <article class="learn-article">
-        <h3 class="learn-heading"><span class="step-num">9</span> Common Pitfalls & Mistakes</h3>
-        <ul class="learn-bullet-list">
+      <!-- 7. Common Pitfalls -->
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Common Pitfalls & Edge Cases</h2>
+        <ul class="editorial-list">
           <li>Always picking the first or last element as pivot on already sorted data, causing O(n²) degradation.</li>
           <li>Incorrect recursion boundaries (e.g. including the pivot in subsequent recursive calls).</li>
           <li>Failing to recurse on the smaller partition first, resulting in O(n) call stack depth.</li>
         </ul>
-      </article>
+      </section>
 
-      <!-- 10. Frequently Asked Questions -->
-      <article class="learn-article">
-        <h3 class="learn-heading"><span class="step-num">10</span> Interview & Exam Questions</h3>
-        <div class="faq-list">
+      <!-- 8. Technical Interview & Exam Questions -->
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Technical Interview & Examination Questions</h2>
+        <div class="editorial-faq-stack">
           
-            <div class="faq-item">
-              <div class="faq-question">Q: How can you prevent Quick Sort from hitting O(n²) worst case?</div>
-              <div class="faq-answer">A: Use randomized pivot selection, median-of-three pivot selection, or switch to Heap Sort when recursion depth exceeds 2 * log(n) (Introsort).</div>
+            <div class="editorial-faq-item">
+              <div class="editorial-faq-q">Q: How can you prevent Quick Sort from hitting O(n²) worst case?</div>
+              <div class="editorial-faq-a">A: Use randomized pivot selection, median-of-three pivot selection, or switch to Heap Sort when recursion depth exceeds 2 * log(n) (Introsort).</div>
             </div>
           
           
-            <div class="faq-item">
-              <div class="faq-question">Q: Why is Quick Sort faster than Merge Sort in practice despite both having O(n log n) average time?</div>
-              <div class="faq-answer">A: Quick Sort operates in-place with outstanding CPU cache spatial locality, fewer memory read/write cycles, and much smaller constant factors in its inner comparison loop.</div>
+            <div class="editorial-faq-item">
+              <div class="editorial-faq-q">Q: Why is Quick Sort faster than Merge Sort in practice despite both having O(n log n) average time?</div>
+              <div class="editorial-faq-a">A: Quick Sort operates in-place with outstanding CPU cache spatial locality, fewer memory read/write cycles, and much smaller constant factors in its inner comparison loop.</div>
             </div>
           
         </div>
-      </article>
+      </section>
   
       </div>
-    </div>
+    </section>
 
-    <!-- Previous / Next Algorithm Navigation -->
-    <nav id="algorithm-prev-next-nav" class="prev-next-nav-bar" aria-label="Algorithm sequence navigation">
+    <!-- 6. Previous / Next Algorithm Navigation -->
+    <nav id="algorithm-prev-next-nav" class="editorial-nav-bar" aria-label="Algorithm sequence navigation">
       <a href="/algorithms/merge-sort/" class="nav-prev-card" id="prev-algo-link">
           <span class="nav-dir-label">← Previous Algorithm</span>
           <span class="nav-algo-title">Merge Sort</span>

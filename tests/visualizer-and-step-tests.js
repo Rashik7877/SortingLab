@@ -1,0 +1,157 @@
+import assert from 'assert';
+import { Visualizer, BIRD_SPECIES } from '../assets/js/visualizer.js';
+import { generateExplanation } from '../assets/js/explanations.js';
+import { OperationTracker } from '../assets/js/operation-history.js';
+import { bubbleSort } from '../assets/algorithms/bubble.js';
+
+console.log('=== RUNNING VISUALIZER & STEP ENGINE TESTS ===');
+
+// Minimal lightweight mock DOM
+class MockElement {
+  constructor(tagName = 'div') {
+    this.tagName = tagName.toUpperCase();
+    this.className = '';
+    this._innerHTML = '';
+    this.textContent = '';
+    this.attributes = {};
+    this.children = [];
+    this.style = {};
+    this.classList = {
+      _classes: new Set(),
+      add: (c) => this.classList._classes.add(c),
+      remove: (c) => this.classList._classes.delete(c),
+      contains: (c) => this.classList._classes.has(c),
+      toggle: (c, force) => {
+        if (force === undefined) {
+          if (this.classList._classes.has(c)) this.classList._classes.delete(c);
+          else this.classList._classes.add(c);
+        } else if (force) {
+          this.classList._classes.add(c);
+        } else {
+          this.classList._classes.delete(c);
+        }
+      }
+    };
+  }
+
+  set innerHTML(val) {
+    this._innerHTML = val;
+    if (val === '') this.children = [];
+  }
+  get innerHTML() {
+    return this._innerHTML || '';
+  }
+
+  setAttribute(k, v) { this.attributes[k] = String(v); }
+  getAttribute(k) { return this.attributes[k] || null; }
+  appendChild(child) { this.children.push(child); return child; }
+  get fullHTML() {
+    return this.innerHTML + this.children.map(c => c.fullHTML).join('');
+  }
+  querySelectorAll(sel) {
+    const results = [];
+    function search(node) {
+      for (const child of node.children) {
+        if (sel.startsWith('.')) {
+          const cls = sel.slice(1);
+          if (child.className.includes(cls) || child.classList.contains(cls)) results.push(child);
+        } else if (sel.startsWith('#')) {
+          if (child.id === sel.slice(1)) results.push(child);
+        } else if (child.tagName.toLowerCase() === sel.toLowerCase()) {
+          results.push(child);
+        }
+        search(child);
+      }
+    }
+    search(this);
+    return results;
+  }
+}
+
+global.document = {
+  createElement: (tag) => new MockElement(tag),
+  getElementById: (id) => new MockElement('div')
+};
+
+global.localStorage = {
+  store: {},
+  getItem(k) { return this.store[k] || null; },
+  setItem(k, v) { this.store[k] = String(v); },
+  removeItem(k) { delete this.store[k]; }
+};
+
+const visEl = new MockElement('div');
+const auxEl = new MockElement('div');
+const vis = new Visualizer(visEl, auxEl);
+
+// Test 1: Verify all 5 bird species exist
+console.log('Test 1: Bird species definition...');
+const expectedBirds = ['duck', 'dove', 'bird', 'swan', 'parrot'];
+const expectedEmojis = ['🦆', '🕊️', '🐦', '🦢', '🦜'];
+expectedBirds.forEach((b, idx) => {
+  assert.ok(BIRD_SPECIES[b], `Bird species ${b} should exist`);
+  assert.strictEqual(BIRD_SPECIES[b].emoji, expectedEmojis[idx], `Emoji for ${b} should match`);
+});
+console.log('✓ All 5 bird species verified (Duck, Dove, Bird, Swan, Parrot)');
+
+// Test 2: Event generation & manual stepping
+console.log('Test 2: Event generation & manual stepping...');
+const tracker = bubbleSort([7, 3, 9, 1, 5], 'asc');
+const events = tracker.getEvents();
+assert.ok(events.length > 5, 'BubbleSort should generate events');
+
+// Render initial state in Bar Mode
+vis.setMode('bar');
+vis.render(events[0], 'bubble');
+let barSlots = visEl.querySelectorAll('.bar-slot');
+assert.strictEqual(barSlots.length, 5, 'Should render 5 bar slots');
+console.log('✓ Bar mode renders 5 bars correctly');
+
+// Test 3: Bird Mode renders UNIFORM bird species for the whole array
+console.log('Test 3: Bird mode uniform species check...');
+vis.setMode('bird');
+for (const species of expectedBirds) {
+  vis.setBirdSpecies(species);
+  vis.render(events[2], 'bubble'); // intermediate event with comparing highlights
+
+  const html = visEl.fullHTML;
+  const targetEmoji = BIRD_SPECIES[species].emoji;
+
+  // Verify that the target emoji appears 5 times (once per element)
+  const matches = html.split(targetEmoji).length - 1;
+  assert.strictEqual(matches, 5, `Expected 5 occurrences of ${targetEmoji} for species ${species}, found ${matches}`);
+
+  // Verify no other bird species emoji appears in the HTML!
+  for (const other of expectedBirds) {
+    if (other !== species) {
+      const otherEmoji = BIRD_SPECIES[other].emoji;
+      assert.ok(!html.includes(otherEmoji), `Array must NOT contain ${otherEmoji} when in ${species} mode!`);
+    }
+  }
+}
+console.log('✓ Uniform bird species strictly enforced across all 5 bird species without mixing');
+
+// Test 4: Dynamic explanations quality check
+console.log('Test 4: Dynamic explanation check across algorithms...');
+const testAlgos = ['bubble', 'selection', 'insertion', 'merge', 'quick', 'heap', 'shell', 'counting', 'radix', 'bucket', 'cocktail', 'tim'];
+
+for (const algoId of testAlgos) {
+  const dummyEvent = {
+    step: 2,
+    type: 'compare',
+    indices: [1, 2],
+    values: [15, 8],
+    arraySnapshot: [3, 15, 8, 22],
+    meta: { gap: 2 }
+  };
+  const exp = generateExplanation(dummyEvent, algoId, 'asc', 10);
+  assert.ok(exp.badge, `${algoId} explanation missing badge`);
+  assert.ok(exp.title, `${algoId} explanation missing title`);
+  assert.ok(exp.description.includes('15') && exp.description.includes('8'), `${algoId} description should mention values`);
+  assert.ok(exp.reason, `${algoId} explanation missing reason`);
+  assert.ok(exp.meaning, `${algoId} explanation missing meaning`);
+  assert.ok(exp.nextStep, `${algoId} explanation missing nextStep`);
+}
+console.log('✓ Rich explanations validated across all 12 algorithms');
+
+console.log('\n🎉 ALL VISUALIZER & STEP TESTS PASSED!');

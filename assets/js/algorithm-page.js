@@ -1,6 +1,7 @@
 /**
  * SortingLab — Shared Reusable Algorithm Visualization Page Engine
  * Powers all 12 individual algorithm routes dynamically from route metadata.
+ * Controls manual step-by-step stepping, Bird Mode vs Bar Mode, playback, and explanations.
  */
 
 import { ALGORITHMS, getAlgorithm, getAllAlgorithms } from '../algorithms/index.js';
@@ -8,7 +9,7 @@ import { ALGO_SLUGS, ID_TO_SLUG, ALGORITHM_ORDER, getComplexity, getAlgorithmNav
 import { EDUCATIONAL_CONTENT } from './educational.js';
 import { AppState, setOriginalArray, setSortOrder, subscribe } from './state.js';
 import { InputManager } from './input.js';
-import { Visualizer } from './visualizer.js';
+import { Visualizer, BIRD_SPECIES } from './visualizer.js';
 import { AnimationEngine } from './animation.js';
 import { StatisticsManager } from './statistics.js';
 import { generateExplanation } from './explanations.js';
@@ -44,7 +45,6 @@ export class AlgorithmPageController {
       }
     }
 
-    // Default to bubble-sort
     return 'bubble-sort';
   }
 
@@ -53,11 +53,7 @@ export class AlgorithmPageController {
     initMobileNav();
 
     // 1. Update Document Title & Meta
-    document.title = `${this.algo.name} — Interactive Visualization & Guide | SortingLab`;
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.content = `Master ${this.algo.name} with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.`;
-    }
+    document.title = `${this.algo.name} — Interactive Visualization & Complexity Guide | SortingLab`;
 
     // 2. Render Page Header & Dropdown
     this.renderHeader();
@@ -70,7 +66,10 @@ export class AlgorithmPageController {
     const auxArea = document.getElementById('auxiliary-workspace');
     this.visualizer = new Visualizer(visArea, auxArea);
 
-    // 5. Initialize Statistics Manager
+    // 5. Initialize Mode Switcher & Bird Species Selector
+    this.bindModeControls();
+
+    // 6. Initialize Statistics Manager
     this.statsManager.init({
       comparisons: document.getElementById('stat-comparisons'),
       swaps: document.getElementById('stat-swaps'),
@@ -78,7 +77,7 @@ export class AlgorithmPageController {
       runtime: document.getElementById('stat-runtime')
     });
 
-    // 6. Initialize Animation Engine
+    // 7. Initialize Animation Engine (defaults to paused manual mode)
     this.animator = new AnimationEngine({
       onStepChange: (stepIndex, event, totalSteps) => {
         this.handleStepChange(stepIndex, event, totalSteps);
@@ -91,32 +90,32 @@ export class AlgorithmPageController {
       }
     });
 
-    // 7. Bind Playback Toolbar Controls
+    // 8. Bind Playback Toolbar Controls
     this.bindPlaybackControls();
 
-    // 8. Render Complexity Breakdown
+    // 9. Render Complexity Metadata
     this.renderComplexitySection();
 
-    // 9. Render Comprehensive Learning Section
+    // 10. Render Editorial Learning Section
     this.renderLearningSection();
 
-    // 10. Render Previous & Next Navigation
+    // 11. Render Previous & Next Navigation
     this.renderPrevNextNav();
 
-    // 11. Subscribe to State Changes (array updates, order changes)
+    // 12. Subscribe to State Changes (array updates, order changes)
     subscribe((key) => {
       if (key === 'originalArray' || key === 'sortOrder') {
         this.prepareRun();
       }
     });
 
-    // 12. Bind Keyboard Shortcuts
+    // 13. Bind Keyboard Shortcuts
     this.bindKeyboardShortcuts();
 
-    // 13. Prepare Initial Visualization Run
+    // 14. Prepare Initial Visualization Run (paused at Step 0)
     this.prepareRun();
 
-    console.log(`${this.algo.name} page ready.`);
+    console.log(`${this.algo.name} page ready in manual mode.`);
   }
 
   renderHeader() {
@@ -127,22 +126,18 @@ export class AlgorithmPageController {
     const badgeStability = document.getElementById('badge-stability');
     const badgeInplace = document.getElementById('badge-inplace');
     const badgeTime = document.getElementById('badge-time');
+    const compWorst = document.getElementById('comp-worst');
     const badgeSpace = document.getElementById('badge-space');
 
     if (titleEl) titleEl.textContent = this.algo.name;
     if (descEl) descEl.textContent = this.complexity.shortDesc;
     if (badgeCategory) badgeCategory.textContent = this.algo.category;
-    if (badgeDifficulty) {
-      badgeDifficulty.textContent = this.complexity.difficulty;
-      badgeDifficulty.className = `badge difficulty-${this.complexity.difficulty.toLowerCase()}`;
-    }
-    if (badgeStability) {
-      badgeStability.textContent = this.complexity.stable ? 'Stable' : 'Unstable';
-      badgeStability.className = `badge ${this.complexity.stable ? 'stable-yes' : 'stable-no'}`;
-    }
-    if (badgeInplace) badgeInplace.textContent = this.complexity.inPlace ? 'In-Place' : 'Out-of-Place';
+    if (badgeDifficulty) badgeDifficulty.textContent = this.complexity.difficulty;
+    if (badgeStability) badgeStability.textContent = this.complexity.stable ? 'Stable' : 'Unstable';
+    if (badgeInplace) badgeInplace.textContent = this.complexity.inPlace ? 'Yes' : 'No';
     if (badgeTime) badgeTime.textContent = `Avg: ${this.complexity.timeAverage}`;
-    if (badgeSpace) badgeSpace.textContent = `Space: ${this.complexity.spaceComplexity}`;
+    if (compWorst) compWorst.textContent = this.complexity.timeWorst;
+    if (badgeSpace) badgeSpace.textContent = this.complexity.spaceComplexity;
 
     // Populate Algorithm Selector Dropdown
     const selectEl = document.getElementById('header-algo-select');
@@ -161,6 +156,50 @@ export class AlgorithmPageController {
         }
       });
     }
+  }
+
+  bindModeControls() {
+    const modeBtns = document.querySelectorAll('.mode-btn');
+    const birdSelector = document.getElementById('bird-species-selector');
+    const birdChips = document.querySelectorAll('.bird-chip');
+
+    const currentMode = this.visualizer.getMode();
+    const currentBird = this.visualizer.getBirdSpecies();
+
+    modeBtns.forEach(btn => {
+      const mode = btn.getAttribute('data-mode');
+      btn.classList.toggle('active', mode === currentMode);
+    });
+
+    if (birdSelector) {
+      birdSelector.style.display = currentMode === 'bird' ? 'flex' : 'none';
+    }
+
+    birdChips.forEach(chip => {
+      const bird = chip.getAttribute('data-bird');
+      chip.classList.toggle('active', bird === currentBird);
+    });
+
+    modeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetMode = btn.getAttribute('data-mode');
+        this.visualizer.setMode(targetMode);
+
+        modeBtns.forEach(b => b.classList.toggle('active', b === btn));
+        if (birdSelector) {
+          birdSelector.style.display = targetMode === 'bird' ? 'flex' : 'none';
+        }
+      });
+    });
+
+    birdChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const targetBird = chip.getAttribute('data-bird');
+        this.visualizer.setBirdSpecies(targetBird);
+
+        birdChips.forEach(c => c.classList.toggle('active', c === chip));
+      });
+    });
   }
 
   initInputControls() {
@@ -186,7 +225,7 @@ export class AlgorithmPageController {
     const rawCopy = [...AppState.originalArray];
     const order = AppState.sortOrder;
 
-    // Measure independent pure execution runtime (median of 7 runs)
+    // Measure independent pure execution runtime
     const measuredMs = this.statsManager.measureRuntime(this.algo.id, rawCopy, order, 7);
     AppState.measuredRuntimeMs = measuredMs;
 
@@ -194,7 +233,7 @@ export class AlgorithmPageController {
     this.currentTracker = this.algo.sort([...rawCopy], order);
     const events = this.currentTracker.getEvents();
 
-    // Load into animation engine
+    // Load into animation engine (defaults to step 0, paused)
     this.animator.loadEvents(events);
 
     // Update scrubber slider bounds
@@ -209,7 +248,7 @@ export class AlgorithmPageController {
   handleStepChange(stepIndex, event, totalSteps) {
     if (!event) return;
 
-    // 1. Render bars and auxiliary views
+    // 1. Render bars or birds and auxiliary views
     this.visualizer.render(event, this.algo.id);
 
     // 2. Update real-time statistics counters
@@ -222,7 +261,24 @@ export class AlgorithmPageController {
     const scrubber = document.getElementById('progress-scrubber');
     const stepLabel = document.getElementById('step-counter-label');
     if (scrubber) scrubber.value = stepIndex;
-    if (stepLabel) stepLabel.textContent = `Step ${stepIndex + 1} / ${totalSteps}`;
+    if (stepLabel) {
+      stepLabel.textContent = `Step ${stepIndex} of ${Math.max(0, totalSteps - 1)}`;
+    }
+
+    // 5. Update Previous and Next buttons disabled states
+    const prevBtn = document.getElementById('btn-prev-step');
+    const nextBtn = document.getElementById('btn-next-step');
+    const isFirst = stepIndex <= 0;
+    const isLast = stepIndex >= totalSteps - 1;
+
+    if (prevBtn) {
+      prevBtn.disabled = isFirst;
+      prevBtn.classList.toggle('disabled', isFirst);
+    }
+    if (nextBtn) {
+      nextBtn.disabled = isLast;
+      nextBtn.classList.toggle('disabled', isLast);
+    }
   }
 
   updateExplanationPanel(event, totalSteps) {
@@ -232,13 +288,17 @@ export class AlgorithmPageController {
     const titleEl = document.getElementById('exp-title');
     const stepEl = document.getElementById('exp-step');
     const descEl = document.getElementById('exp-desc');
-    const detailEl = document.getElementById('exp-detail');
+    const reasonEl = document.getElementById('exp-reason');
+    const meaningEl = document.getElementById('exp-meaning');
+    const nextEl = document.getElementById('exp-next');
 
     if (badgeEl) badgeEl.textContent = exp.badge;
     if (titleEl) titleEl.textContent = exp.title;
     if (stepEl) stepEl.textContent = exp.stepText;
     if (descEl) descEl.textContent = exp.description;
-    if (detailEl) detailEl.textContent = exp.details;
+    if (reasonEl) reasonEl.textContent = exp.reason;
+    if (meaningEl) meaningEl.textContent = exp.meaning;
+    if (nextEl) nextEl.textContent = exp.nextStep;
   }
 
   bindPlaybackControls() {
@@ -306,43 +366,21 @@ export class AlgorithmPageController {
 
   renderComplexitySection() {
     const c = this.complexity;
+    const badgeCategory = document.getElementById('badge-category');
+    const badgeDifficulty = document.getElementById('badge-difficulty');
+    const badgeStability = document.getElementById('badge-stability');
+    const badgeInplace = document.getElementById('badge-inplace');
+    const badgeTime = document.getElementById('badge-time');
+    const compWorst = document.getElementById('comp-worst');
+    const badgeSpace = document.getElementById('badge-space');
 
-    const bestEl = document.getElementById('comp-best');
-    const avgEl = document.getElementById('comp-avg');
-    const worstEl = document.getElementById('comp-worst');
-    const spaceEl = document.getElementById('comp-space');
-    const stableEl = document.getElementById('comp-stable');
-    const inPlaceEl = document.getElementById('comp-inplace');
-    const adaptiveEl = document.getElementById('comp-adaptive');
-    const notesEl = document.getElementById('comp-notes');
-
-    if (bestEl) bestEl.textContent = c.timeBest;
-    if (avgEl) avgEl.textContent = c.timeAverage;
-    if (worstEl) worstEl.textContent = c.timeWorst;
-    if (spaceEl) spaceEl.textContent = c.spaceComplexity;
-    if (stableEl) stableEl.textContent = c.stable ? 'Yes (Preserves relative order)' : 'No (May alter order of equals)';
-    if (inPlaceEl) inPlaceEl.textContent = c.inPlace ? 'Yes (O(1) auxiliary)' : `No (${c.spaceComplexity} auxiliary)`;
-    if (adaptiveEl) adaptiveEl.textContent = c.adaptive ? 'Yes (Faster on sorted data)' : 'No (Equal comparisons)';
-
-    if (notesEl) {
-      notesEl.innerHTML = `
-        <div class="comp-desc-item">
-          <strong>Best Case (${c.timeBest}):</strong> <span>${c.bestCaseDesc}</span>
-        </div>
-        <div class="comp-desc-item">
-          <strong>Average Case (${c.timeAverage}):</strong> <span>${c.averageCaseDesc}</span>
-        </div>
-        <div class="comp-desc-item">
-          <strong>Worst Case (${c.timeWorst}):</strong> <span>${c.worstCaseDesc}</span>
-        </div>
-        <div class="comp-desc-item">
-          <strong>Space Overhead (${c.spaceComplexity}):</strong> <span>${c.spaceDesc}</span>
-        </div>
-        <div class="comp-desc-item">
-          <strong>Theoretical Assumptions:</strong> <span>${c.assumptions}</span>
-        </div>
-      `;
-    }
+    if (badgeCategory) badgeCategory.textContent = this.algo.category;
+    if (badgeDifficulty) badgeDifficulty.textContent = c.difficulty;
+    if (badgeStability) badgeStability.textContent = c.stable ? 'Stable' : 'Unstable';
+    if (badgeInplace) badgeInplace.textContent = c.inPlace ? 'Yes' : 'No';
+    if (badgeTime) badgeTime.textContent = `Avg: ${c.timeAverage}`;
+    if (compWorst) compWorst.textContent = c.timeWorst;
+    if (badgeSpace) badgeSpace.textContent = c.spaceComplexity;
   }
 
   renderLearningSection() {
@@ -351,88 +389,92 @@ export class AlgorithmPageController {
     if (!container) return;
 
     container.innerHTML = `
-      <!-- 1. What is this algorithm? -->
-      <article class="learn-article">
-        <h3 class="learn-heading"><span class="step-num">1</span> What is ${this.algo.name}?</h3>
-        <p class="learn-text">${edu.intro || ''}</p>
-      </article>
+      <!-- 1. Algorithm Overview & How It Works -->
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Algorithm Overview & How It Works</h2>
+        <p class="editorial-prose">${edu.intro || ''}</p>
+        <p class="editorial-prose">${edu.howItWorks || ''}</p>
+      </section>
 
-      <!-- 2. How does it work? -->
-      <article class="learn-article">
-        <h3 class="learn-heading"><span class="step-num">2</span> How Does it Work?</h3>
-        <p class="learn-text">${edu.howItWorks || ''}</p>
-      </article>
-
-      <!-- 3. Step-by-Step Working Example -->
-      <article class="learn-article">
-        <h3 class="learn-heading"><span class="step-num">3</span> Step-by-Step Execution</h3>
-        <ol class="learn-ordered-list">
+      <!-- 2. Step-by-Step Execution Walkthrough -->
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">2</span> Step-by-Step Execution Walkthrough</h2>
+        <ol class="editorial-list">
           ${(edu.stepByStep || []).map(step => `<li>${step}</li>`).join('')}
         </ol>
-      </article>
+      </section>
 
-      <!-- 4. Pseudocode -->
-      <article class="learn-article code-article">
-        <div class="code-card-header">
-          <span>4. Pseudocode Reference</span>
+      <!-- 3. Pseudocode Reference -->
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Pseudocode Reference</h2>
+        <div class="editorial-code-box">
+          <div class="editorial-code-header">
+            <span>Algorithmic Pseudocode</span>
+            <span class="editorial-code-badge">Formal Logic</span>
+          </div>
+          <pre class="editorial-code-pre"><code>${this.escapeHTML(edu.pseudocode || '')}</code></pre>
         </div>
-        <pre class="code-block"><code>${this.escapeHTML(edu.pseudocode || '')}</code></pre>
-      </article>
+      </section>
 
-      <!-- 5. Verified Java Implementation -->
-      <article class="learn-article code-article">
-        <div class="code-card-header">
-          <span>5. Verified Java Implementation</span>
-          <span class="code-badge">Production Reference</span>
+      <!-- 4. Verified Java Implementation -->
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Verified Java Reference Implementation</h2>
+        <div class="editorial-code-box">
+          <div class="editorial-code-header">
+            <span>Production Java Reference</span>
+            <span class="editorial-code-badge">Java 17+</span>
+          </div>
+          <pre class="editorial-code-pre"><code class="language-java">${this.escapeHTML(edu.javaCode || '')}</code></pre>
         </div>
-        <pre class="code-block"><code class="language-java">${this.escapeHTML(edu.javaCode || '')}</code></pre>
-      </article>
+      </section>
 
-      <!-- 6 & 7. Advantages & Disadvantages -->
-      <div class="learn-two-col">
-        <article class="learn-article card-pro">
-          <h3 class="learn-heading">6. Advantages</h3>
-          <ul class="learn-bullet-list">
-            ${(edu.advantages || []).map(adv => `<li>${adv}</li>`).join('')}
-          </ul>
-        </article>
+      <!-- 5. Advantages & Disadvantages -->
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> Trade-offs & Engineering Considerations</h2>
+        <div class="editorial-tradeoffs-grid">
+          <div class="tradeoff-col tradeoff-pros">
+            <h3 class="tradeoff-title">✓ Advantages</h3>
+            <ul class="editorial-list">
+              ${(edu.advantages || []).map(adv => `<li>${adv}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="tradeoff-col tradeoff-cons">
+            <h3 class="tradeoff-title">✕ Disadvantages</h3>
+            <ul class="editorial-list">
+              ${(edu.disadvantages || []).map(dis => `<li>${dis}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      </section>
 
-        <article class="learn-article card-con">
-          <h3 class="learn-heading">7. Disadvantages</h3>
-          <ul class="learn-bullet-list">
-            ${(edu.disadvantages || []).map(dis => `<li>${dis}</li>`).join('')}
-          </ul>
-        </article>
-      </div>
-
-      <!-- 8. When should you use it? -->
-      <article class="learn-article">
-        <h3 class="learn-heading"><span class="step-num">8</span> When Should You Use ${this.algo.name}?</h3>
-        <ul class="learn-bullet-list">
-          ${(edu.whenToUse || edu.useCases || []).map(use => `<li>${use}</li>`).join('')}
+      <!-- 6. Real-World Applications & When To Use -->
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> When Should You Use ${this.algo.name}?</h2>
+        <ul class="editorial-list">
+          ${(edu.whenToUse || []).map(use => `<li>${use}</li>`).join('')}
         </ul>
-      </article>
+      </section>
 
-      <!-- 9. Common Mistakes -->
-      <article class="learn-article">
-        <h3 class="learn-heading"><span class="step-num">9</span> Common Pitfalls & Mistakes</h3>
-        <ul class="learn-bullet-list">
+      <!-- 7. Common Pitfalls -->
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Common Pitfalls & Edge Cases</h2>
+        <ul class="editorial-list">
           ${(edu.commonMistakes || []).map(m => `<li>${m}</li>`).join('')}
         </ul>
-      </article>
+      </section>
 
-      <!-- 10. Frequently Asked Questions -->
-      <article class="learn-article">
-        <h3 class="learn-heading"><span class="step-num">10</span> Interview & Exam Questions</h3>
-        <div class="faq-list">
+      <!-- 8. Technical Interview & Exam Questions -->
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Technical Interview & Examination Questions</h2>
+        <div class="editorial-faq-stack">
           ${(edu.interviewQuestions || []).map(faq => `
-            <div class="faq-item">
-              <div class="faq-question">Q: ${faq.q}</div>
-              <div class="faq-answer">A: ${faq.a}</div>
+            <div class="editorial-faq-item">
+              <div class="editorial-faq-q">Q: ${faq.q}</div>
+              <div class="editorial-faq-a">A: ${faq.a}</div>
             </div>
           `).join('')}
         </div>
-      </article>
+      </section>
     `;
   }
 
@@ -475,7 +517,10 @@ export class AlgorithmPageController {
 
   bindKeyboardShortcuts() {
     window.addEventListener('keydown', (e) => {
-      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+      // Don't trigger shortcuts if focus is inside an input field
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+        return;
+      }
 
       if (e.code === 'Space') {
         e.preventDefault();
@@ -486,7 +531,7 @@ export class AlgorithmPageController {
       } else if (e.code === 'ArrowLeft') {
         e.preventDefault();
         this.animator.stepBackward();
-      } else if (e.key === 'r' || e.key === 'R') {
+      } else if (e.code === 'KeyR') {
         e.preventDefault();
         this.animator.reset();
       }
@@ -494,14 +539,17 @@ export class AlgorithmPageController {
   }
 
   escapeHTML(str) {
+    if (!str) return '';
     return str
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;');
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
   }
 }
 
-// Auto-boot when page DOM is ready
+// Auto-boot on DOM ready
 document.addEventListener('DOMContentLoaded', () => {
   const controller = new AlgorithmPageController();
   controller.init();
