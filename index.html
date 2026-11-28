@@ -81,6 +81,7 @@
   <!-- Stylesheets -->
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="stylesheet" href="/assets/css/visualizer.css">
+  <link rel="stylesheet" href="/assets/css/algorithm-page.css">
   <link rel="stylesheet" href="/assets/css/responsive.css">
 
   <style>
@@ -200,12 +201,23 @@
       border-radius: 10px;
     }
     .hero-stage-wrap {
-      min-height: 200px;
-      height: 220px;
-      padding: 10px 14px;
+      min-height: 220px;
+      height: 240px;
+      padding: 10px 14px 6px;
       background: #09090b;
       display: flex;
+      align-items: stretch;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-stage-wrap .visualizer-birds-wrapper {
+      width: 100%;
+      height: 100%;
+      display: flex;
       align-items: flex-end;
+      justify-content: center;
+      gap: 8px;
     }
     .hero-preview-footer {
       display: flex;
@@ -239,6 +251,19 @@
     }
     .btn-hero-step:disabled {
       opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .btn-hero-step-prev {
+      background: #27272a;
+      border: 1px solid #3f3f46;
+      color: #e4e4e7;
+    }
+    .btn-hero-step-prev:hover:not(:disabled) {
+      background: #3f3f46;
+      color: #ffffff;
+    }
+    .btn-hero-step-prev:disabled {
+      opacity: 0.35;
       cursor: not-allowed;
     }
     .btn-hero-reset {
@@ -525,7 +550,7 @@
     
     <!-- 1. Hero Section -->
     <section class="home-hero">
-      <span class="home-hero-brand">SORTINGLAB V2</span>
+      <span class="home-hero-brand">SORTINGLAB</span>
       <h1 class="home-hero-title">Understand Sorting.<br><span>Master Algorithms Visually.</span></h1>
       <p class="home-hero-subtitle">
         An interactive learning platform for computer science students and engineers. Explore 12 sorting algorithms with NatureView animations, exact operation counters, verified code in 5 languages, and interactive assessments.
@@ -550,9 +575,11 @@
         </div>
         <div class="hero-preview-footer">
           <div class="hero-step-cluster">
+            <button type="button" id="btn-hero-prev" class="btn-hero-step btn-hero-step-prev" disabled>
+              <span>← Prev</span>
+            </button>
             <button type="button" id="btn-hero-step" class="btn-hero-step">
-              <span>Next Step</span>
-              <span>→</span>
+              <span>Next Step →</span>
             </button>
             <button type="button" id="btn-hero-reset" class="btn-hero-reset">↺ Shuffle</button>
           </div>

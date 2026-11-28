@@ -13,6 +13,7 @@ export class ChallengeEngine {
     this.algoId = algoId;
     this.algoName = options.algoName || 'Algorithm';
     this.nextAlgoUrl = options.nextAlgoUrl || '/algorithms/';
+    this.ctaText = options.ctaText || 'Start Assessment (10 Questions) →';
     this.container = containerElement;
     this.questions = getChallengeForAlgorithm(algoId);
     this.currentIndex = 0;
@@ -170,7 +171,7 @@ export class ChallengeEngine {
           </div>
           <div class="challenge-action-row">
             <button type="button" class="btn-start-challenge" id="btn-start-challenge">
-              <span>Start Challenge (10 Questions) →</span>
+              <span>${this.escapeHTML(this.ctaText)}</span>
             </button>
           </div>
         </div>

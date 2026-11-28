@@ -7,10 +7,10 @@ import { initMobileNav } from './nav.js';
 import { ChallengeEngine } from './challenge.js';
 import { ALGORITHM_ORDER, COMPLEXITY_DATA, ID_TO_SLUG } from './complexity.js';
 import { getAllAlgorithms } from '../algorithms/index.js';
-import { bubbleSort } from '../assets/algorithms/bubble.js';
+import { bubbleSort } from '../algorithms/bubble.js';
 import { Visualizer, PRIMARY_BIRD_KEYS, NATURE_BIRDS } from './visualizer.js';
 
-class HomeController {
+export class HomeController {
   constructor() {
     this.challengeEngine = null;
     this.currentAlgoId = 'bubble';
@@ -33,39 +33,60 @@ class HomeController {
     if (!stage) return;
 
     this.heroVisualizer = new Visualizer(stage, null);
-    // Pick a fun bird for the hero
-    this.heroVisualizer.setBirdSpecies('duck');
-
-    const sampleArr = [45, 12, 89, 23, 67, 34];
-    const tracker = bubbleSort([...sampleArr], 'asc');
-    this.heroEvents = tracker.getEvents();
-    this.heroStepIndex = 0;
-
-    // Render initial state
-    if (this.heroEvents.length > 0) {
-      this.heroVisualizer.render(this.heroEvents[0], 'bubble');
-    }
 
     const nextBtn = document.getElementById('btn-hero-step');
+    const prevBtn = document.getElementById('btn-hero-prev');
     const resetBtn = document.getElementById('btn-hero-reset');
     const counterEl = document.getElementById('hero-step-counter');
+    const speciesLabel = document.getElementById('hero-bird-label');
 
     const updateHeroUI = () => {
-      if (this.heroVisualizer && this.heroEvents[this.heroStepIndex]) {
+      if (this.heroVisualizer && this.heroEvents && this.heroEvents[this.heroStepIndex]) {
         this.heroVisualizer.render(this.heroEvents[this.heroStepIndex], 'bubble');
       }
-      if (counterEl) {
-        counterEl.textContent = `Step ${this.heroStepIndex} of ${this.heroEvents.length - 1}`;
+      if (counterEl && this.heroEvents && this.heroEvents.length > 0) {
+        const total = Math.max(0, this.heroEvents.length - 1);
+        counterEl.textContent = `Step ${this.heroStepIndex} of ${total}`;
       }
-      if (nextBtn) {
+      if (prevBtn) {
+        prevBtn.disabled = this.heroStepIndex <= 0;
+      }
+      if (nextBtn && this.heroEvents) {
         nextBtn.disabled = this.heroStepIndex >= this.heroEvents.length - 1;
       }
     };
 
+    const generateHeroArray = () => {
+      // 6 random integers between 12 and 98
+      const sampleArr = Array.from({ length: 6 }, () => Math.floor(Math.random() * 85) + 12);
+      const tracker = bubbleSort([...sampleArr], 'asc');
+      this.heroEvents = tracker.getEvents();
+      this.heroStepIndex = 0;
+
+      // Random bird species per session
+      const randomBird = PRIMARY_BIRD_KEYS[Math.floor(Math.random() * PRIMARY_BIRD_KEYS.length)];
+      this.heroVisualizer.setBirdSpecies(randomBird);
+      if (speciesLabel) {
+        const info = NATURE_BIRDS[randomBird] || NATURE_BIRDS.duck;
+        speciesLabel.textContent = `${info.emoji} ${info.name}`;
+      }
+
+      updateHeroUI();
+    };
+
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
-        if (this.heroStepIndex < this.heroEvents.length - 1) {
+        if (this.heroEvents && this.heroStepIndex < this.heroEvents.length - 1) {
           this.heroStepIndex++;
+          updateHeroUI();
+        }
+      });
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        if (this.heroStepIndex > 0) {
+          this.heroStepIndex--;
           updateHeroUI();
         }
       });
@@ -73,18 +94,12 @@ class HomeController {
 
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
-        this.heroStepIndex = 0;
-        // Optionally rotate bird species on reset
-        const randomBird = PRIMARY_BIRD_KEYS[Math.floor(Math.random() * PRIMARY_BIRD_KEYS.length)];
-        this.heroVisualizer.setBirdSpecies(randomBird);
-        const speciesLabel = document.getElementById('hero-bird-label');
-        if (speciesLabel) {
-          const info = NATURE_BIRDS[randomBird];
-          speciesLabel.textContent = `${info.emoji} ${info.name}`;
-        }
-        updateHeroUI();
+        generateHeroArray();
       });
     }
+
+    // Initialize initial 6-element session
+    generateHeroArray();
   }
 
   /**
@@ -92,7 +107,6 @@ class HomeController {
    */
   initInteractiveAssessment() {
     const container = document.getElementById('home-assessment-mount');
-    const algoSelect = document.getElementById('home-assessment-algo-select');
     const algoChips = document.querySelectorAll('.assessment-algo-chip');
 
     if (!container) return;
@@ -110,10 +124,6 @@ class HomeController {
         chip.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
       });
 
-      if (algoSelect) {
-        algoSelect.value = algoId;
-      }
-
       this.challengeEngine = new ChallengeEngine(algoId, container, {
         algoName: algoName,
         nextAlgoUrl: `/algorithms/${slug}/`
@@ -121,16 +131,12 @@ class HomeController {
       this.challengeEngine.init();
     };
 
-    if (algoSelect) {
-      algoSelect.addEventListener('change', (e) => {
-        mountChallenge(e.target.value);
-      });
-    }
-
     algoChips.forEach(chip => {
       chip.addEventListener('click', () => {
         const targetAlgo = chip.getAttribute('data-algo');
-        mountChallenge(targetAlgo);
+        if (targetAlgo) {
+          mountChallenge(targetAlgo);
+        }
       });
     });
 
@@ -139,7 +145,9 @@ class HomeController {
   }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  const home = new HomeController();
-  home.init();
-});
+if (typeof document !== 'undefined') {
+  document.addEventListener('DOMContentLoaded', () => {
+    const home = new HomeController();
+    home.init();
+  });
+}
