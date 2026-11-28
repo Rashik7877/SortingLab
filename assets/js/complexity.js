@@ -199,6 +199,7 @@ export const COMPLEXITY_DATA = {
   counting: {
     id: 'counting',
     slug: 'counting-sort',
+    name: 'Counting Sort',
     difficulty: 'Medium',
     shortDesc: 'Non-comparison integer sort that tallies key frequencies and uses cumulative sums for direct linear placement.',
     category: 'Non-Comparison / Integer Key Distribution',
@@ -219,6 +220,7 @@ export const COMPLEXITY_DATA = {
   radix: {
     id: 'radix',
     slug: 'radix-sort',
+    name: 'Radix Sort',
     difficulty: 'Medium',
     shortDesc: 'Non-comparison integer sort that distributes values into 10 buckets digit-by-digit from least to most significant (LSD).',
     category: 'Non-Comparison / Digit-by-Digit Distribution',

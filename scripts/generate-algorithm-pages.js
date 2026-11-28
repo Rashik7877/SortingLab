@@ -20,13 +20,64 @@ for (const slug of ALGORITHM_ORDER) {
     fs.mkdirSync(targetDir, { recursive: true });
   }
 
-  // Pre-customize title and description in the HTML shell
+  const title = `${data.name} — Interactive Visualization & Complexity Guide | SortingLab`;
+  const description = `Master ${data.name} with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.`;
+  const canonicalUrl = `https://www.sortinglab.in/algorithms/${slug}/`;
+
+  const jsonLd = `<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "${canonicalUrl}#article",
+        "url": "${canonicalUrl}",
+        "headline": "${data.name} — Interactive Visualization & Complexity Guide",
+        "name": "${data.name}",
+        "description": "${description.replace(/"/g, '\\"')}",
+        "articleSection": "Data Structures & Algorithms",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://www.sortinglab.in/#website",
+          "url": "https://www.sortinglab.in/",
+          "name": "SortingLab"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "${canonicalUrl}#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.sortinglab.in/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Algorithms",
+            "item": "https://www.sortinglab.in/algorithms/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "${data.name}",
+            "item": "${canonicalUrl}"
+          }
+        ]
+      }
+    ]
+  }
+  </script>`;
+
   let customHtml = templateHtml
-    .replace('<title>Algorithm Visualizer — SortingLab</title>', `<title>${data.name} — Interactive Visualization & Guide | SortingLab</title>`)
-    .replace(
-      'content="Interactive sorting algorithm visualization, step-by-step operation explanations, live statistics, and educational reference on SortingLab."',
-      `content="Master ${data.name} with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab."`
-    )
+    .replaceAll('__ALGO_TITLE__', title)
+    .replaceAll('__ALGO_DESCRIPTION__', description)
+    .replaceAll('__ALGO_CANONICAL__', canonicalUrl)
+    .replaceAll('__ALGO_NAME__', data.name)
+    .replace('__ALGO_JSON_LD__', jsonLd)
     .replace('<h1 id="page-algo-title" class="algo-page-title">Loading...</h1>', `<h1 id="page-algo-title" class="algo-page-title">${data.name}</h1>`)
     .replace('<p id="page-algo-desc" class="algo-page-desc"></p>', `<p id="page-algo-desc" class="algo-page-desc">${data.shortDesc}</p>`)
     .replace('<span id="breadcrumb-current-algo" style="color: var(--text-primary);">Visualizer</span>', `<span id="breadcrumb-current-algo" style="color: var(--text-primary);">${data.name}</span>`);
