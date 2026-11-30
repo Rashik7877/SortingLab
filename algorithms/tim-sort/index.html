@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tim Sort — Interactive Visualization & Complexity Guide | SortingLab</title>
-  <meta name="description" content="Master Tim Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.">
+  <meta name="description" content="Master Tim Sort with interactive natural run visualizers. Discover Python and Java standard hybrid sorting algorithm combining binary insertion sort with merge sort.">
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/algorithms/tim-sort/">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8449670486875205"
@@ -17,7 +18,7 @@
   <meta property="og:url" content="https://www.sortinglab.in/algorithms/tim-sort/">
   <meta property="og:site_name" content="SortingLab">
   <meta property="og:title" content="Tim Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta property="og:description" content="Master Tim Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.">
+  <meta property="og:description" content="Master Tim Sort with interactive natural run visualizers. Discover Python and Java standard hybrid sorting algorithm combining binary insertion sort with merge sort.">
   <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,7 +28,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.sortinglab.in/algorithms/tim-sort/">
   <meta name="twitter:title" content="Tim Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta name="twitter:description" content="Master Tim Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.">
+  <meta name="twitter:description" content="Master Tim Sort with interactive natural run visualizers. Discover Python and Java standard hybrid sorting algorithm combining binary insertion sort with merge sort.">
   <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
 
   <!-- Structured Data (JSON-LD) -->
@@ -39,9 +40,9 @@
         "@type": "TechArticle",
         "@id": "https://www.sortinglab.in/algorithms/tim-sort/#article",
         "url": "https://www.sortinglab.in/algorithms/tim-sort/",
-        "headline": "Tim Sort — Interactive Visualization & Complexity Guide",
+        "headline": "Tim Sort — Interactive Visualization & Complexity Guide | SortingLab",
         "name": "Tim Sort",
-        "description": "Master Tim Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.",
+        "description": "Master Tim Sort with interactive natural run visualizers. Discover Python and Java standard hybrid sorting algorithm combining binary insertion sort with merge sort.",
         "articleSection": "Data Structures & Algorithms",
         "inLanguage": "en",
         "isPartOf": {
@@ -72,6 +73,36 @@
             "position": 3,
             "name": "Tim Sort",
             "item": "https://www.sortinglab.in/algorithms/tim-sort/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.sortinglab.in/algorithms/tim-sort/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why was TimSort adopted by Python and Java as their default sorting algorithm?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because real-world data is rarely randomly ordered. It typically contains pre-sorted or partially-sorted runs. TimSort exploits this pattern to run in near O(n) time while maintaining strict O(n log n) worst-case stability."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does TimSort handle strictly descending natural runs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It detects them and reverses them in-place in linear time before pushing them to the run stack, converting descending sequences to ascending order with minimal comparisons."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the minrun parameter in TimSort and why is it chosen between 32 and 64?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The minrun is calculated so that n / minrun is at or slightly less than a power of 2, ensuring balanced two-way merges on the stack. Between 32 and 64 elements, binary insertion sort operates with optimal CPU cache performance."
+            }
           }
         ]
       }
@@ -580,6 +611,60 @@
           <li>Using arbitrary minRun sizes; minRun should be chosen in [32, 64] such that n / minRun is at or slightly less than a power of 2.</li>
           <li>Assuming TimSort is merely MergeSort renamed; genuine TimSort requires natural run detection and short run extension.</li>
         </ul>
+      </section>
+
+      <!-- 7. Frequently Asked Questions -->
+      <section id="faq-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Frequently Asked Questions</h2>
+        <div class="editorial-faq-stack">
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Why was TimSort adopted by Python and Java as their default sorting algorithm?</h3>
+            <p class="editorial-faq-a">Because real-world data is rarely randomly ordered. It typically contains pre-sorted or partially-sorted runs. TimSort exploits this pattern to run in near O(n) time while maintaining strict O(n log n) worst-case stability.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">How does TimSort handle strictly descending natural runs?</h3>
+            <p class="editorial-faq-a">It detects them and reverses them in-place in linear time before pushing them to the run stack, converting descending sequences to ascending order with minimal comparisons.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">What is the minrun parameter in TimSort and why is it chosen between 32 and 64?</h3>
+            <p class="editorial-faq-a">The minrun is calculated so that n / minrun is at or slightly less than a power of 2, ensuring balanced two-way merges on the stack. Between 32 and 64 elements, binary insertion sort operates with optimal CPU cache performance.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Related Algorithms -->
+      <section id="related-algorithms-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Related Algorithms & Next Steps</h2>
+        <p class="editorial-prose">Deepen your algorithmic understanding by comparing Tim Sort with these contextually related sorting algorithms:</p>
+        <div class="related-algos-grid">
+          
+          <a href="/algorithms/merge-sort/" class="related-algo-card">
+            <div class="related-algo-name">
+              <span>Merge Sort</span>
+              <span class="related-algo-arrow">→</span>
+            </div>
+            <p class="related-algo-desc">The underlying balanced merge framework utilized for run consolidation.</p>
+          </a>
+          
+          <a href="/algorithms/insertion-sort/" class="related-algo-card">
+            <div class="related-algo-name">
+              <span>Insertion Sort</span>
+              <span class="related-algo-arrow">→</span>
+            </div>
+            <p class="related-algo-desc">Binary insertion sort used to construct minimal run lengths.</p>
+          </a>
+          
+          <a href="/algorithms/quick-sort/" class="related-algo-card">
+            <div class="related-algo-name">
+              <span>Quick Sort</span>
+              <span class="related-algo-arrow">→</span>
+            </div>
+            <p class="related-algo-desc">The primary general-purpose rival in language standard libraries.</p>
+          </a>
+        </div>
       </section>
   
       </div>

@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cocktail Sort — Interactive Visualization & Complexity Guide | SortingLab</title>
-  <meta name="description" content="Master Cocktail Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.">
+  <meta name="description" content="Visualize Cocktail Sort (bidirectional bubble sort). Understand alternating left-to-right and right-to-left passes to eliminate turtles and improve swap efficiency.">
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/algorithms/cocktail-sort/">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8449670486875205"
@@ -17,7 +18,7 @@
   <meta property="og:url" content="https://www.sortinglab.in/algorithms/cocktail-sort/">
   <meta property="og:site_name" content="SortingLab">
   <meta property="og:title" content="Cocktail Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta property="og:description" content="Master Cocktail Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.">
+  <meta property="og:description" content="Visualize Cocktail Sort (bidirectional bubble sort). Understand alternating left-to-right and right-to-left passes to eliminate turtles and improve swap efficiency.">
   <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,7 +28,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.sortinglab.in/algorithms/cocktail-sort/">
   <meta name="twitter:title" content="Cocktail Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta name="twitter:description" content="Master Cocktail Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.">
+  <meta name="twitter:description" content="Visualize Cocktail Sort (bidirectional bubble sort). Understand alternating left-to-right and right-to-left passes to eliminate turtles and improve swap efficiency.">
   <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
 
   <!-- Structured Data (JSON-LD) -->
@@ -39,9 +40,9 @@
         "@type": "TechArticle",
         "@id": "https://www.sortinglab.in/algorithms/cocktail-sort/#article",
         "url": "https://www.sortinglab.in/algorithms/cocktail-sort/",
-        "headline": "Cocktail Sort — Interactive Visualization & Complexity Guide",
+        "headline": "Cocktail Sort — Interactive Visualization & Complexity Guide | SortingLab",
         "name": "Cocktail Sort",
-        "description": "Master Cocktail Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.",
+        "description": "Visualize Cocktail Sort (bidirectional bubble sort). Understand alternating left-to-right and right-to-left passes to eliminate turtles and improve swap efficiency.",
         "articleSection": "Data Structures & Algorithms",
         "inLanguage": "en",
         "isPartOf": {
@@ -72,6 +73,36 @@
             "position": 3,
             "name": "Cocktail Sort",
             "item": "https://www.sortinglab.in/algorithms/cocktail-sort/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.sortinglab.in/algorithms/cocktail-sort/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the \"turtle and rabbit\" problem in Bubble Sort?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Large elements (\"rabbits\") move rapidly to the end in a single pass, but small elements near the end (\"turtles\") move only one index left per pass. Cocktail Sort solves this by reversing pass direction."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much faster is Cocktail Sort than standard Bubble Sort on average?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cocktail Sort shares the same asymptotic worst-case O(n²) bound as Bubble Sort, but bidirectional passes resolve misplaced boundary elements much faster, typically executing 15% to 33% fewer passes on partially scrambled inputs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Cocktail Sort stable and in-place?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, Cocktail Sort is strictly stable and in-place. Because it only swaps adjacent elements when one is strictly greater than its neighbor in both forward and backward passes, the relative order of identical elements is preserved with O(1) memory."
+            }
           }
         ]
       }
@@ -565,6 +596,60 @@
           <li>Forgetting to reset the swapped flag between forward and backward passes.</li>
           <li>Incorrect boundary updates for start and end.</li>
         </ul>
+      </section>
+
+      <!-- 7. Frequently Asked Questions -->
+      <section id="faq-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Frequently Asked Questions</h2>
+        <div class="editorial-faq-stack">
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">What is the &quot;turtle and rabbit&quot; problem in Bubble Sort?</h3>
+            <p class="editorial-faq-a">Large elements (&quot;rabbits&quot;) move rapidly to the end in a single pass, but small elements near the end (&quot;turtles&quot;) move only one index left per pass. Cocktail Sort solves this by reversing pass direction.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">How much faster is Cocktail Sort than standard Bubble Sort on average?</h3>
+            <p class="editorial-faq-a">Cocktail Sort shares the same asymptotic worst-case O(n²) bound as Bubble Sort, but bidirectional passes resolve misplaced boundary elements much faster, typically executing 15% to 33% fewer passes on partially scrambled inputs.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Is Cocktail Sort stable and in-place?</h3>
+            <p class="editorial-faq-a">Yes, Cocktail Sort is strictly stable and in-place. Because it only swaps adjacent elements when one is strictly greater than its neighbor in both forward and backward passes, the relative order of identical elements is preserved with O(1) memory.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Related Algorithms -->
+      <section id="related-algorithms-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Related Algorithms & Next Steps</h2>
+        <p class="editorial-prose">Deepen your algorithmic understanding by comparing Cocktail Sort with these contextually related sorting algorithms:</p>
+        <div class="related-algos-grid">
+          
+          <a href="/algorithms/bubble-sort/" class="related-algo-card">
+            <div class="related-algo-name">
+              <span>Bubble Sort</span>
+              <span class="related-algo-arrow">→</span>
+            </div>
+            <p class="related-algo-desc">The unidirectional foundation that cocktail sort optimizes.</p>
+          </a>
+          
+          <a href="/algorithms/insertion-sort/" class="related-algo-card">
+            <div class="related-algo-name">
+              <span>Insertion Sort</span>
+              <span class="related-algo-arrow">→</span>
+            </div>
+            <p class="related-algo-desc">More efficient O(n²) adaptive sort for partially ordered arrays.</p>
+          </a>
+          
+          <a href="/algorithms/shell-sort/" class="related-algo-card">
+            <div class="related-algo-name">
+              <span>Shell Sort</span>
+              <span class="related-algo-arrow">→</span>
+            </div>
+            <p class="related-algo-desc">Gap-based sort also designed to eliminate turtle elements quickly.</p>
+          </a>
+        </div>
       </section>
   
       </div>

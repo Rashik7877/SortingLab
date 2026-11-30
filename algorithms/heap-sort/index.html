@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Heap Sort — Interactive Visualization & Complexity Guide | SortingLab</title>
-  <meta name="description" content="Master Heap Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.">
+  <meta name="description" content="Understand Heap Sort with interactive binary heap visualizations. Learn max-heapify sift-down operations, in-place guaranteed O(n log n) runtime, and verified code.">
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/algorithms/heap-sort/">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8449670486875205"
@@ -17,7 +18,7 @@
   <meta property="og:url" content="https://www.sortinglab.in/algorithms/heap-sort/">
   <meta property="og:site_name" content="SortingLab">
   <meta property="og:title" content="Heap Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta property="og:description" content="Master Heap Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.">
+  <meta property="og:description" content="Understand Heap Sort with interactive binary heap visualizations. Learn max-heapify sift-down operations, in-place guaranteed O(n log n) runtime, and verified code.">
   <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,7 +28,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.sortinglab.in/algorithms/heap-sort/">
   <meta name="twitter:title" content="Heap Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta name="twitter:description" content="Master Heap Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.">
+  <meta name="twitter:description" content="Understand Heap Sort with interactive binary heap visualizations. Learn max-heapify sift-down operations, in-place guaranteed O(n log n) runtime, and verified code.">
   <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
 
   <!-- Structured Data (JSON-LD) -->
@@ -39,9 +40,9 @@
         "@type": "TechArticle",
         "@id": "https://www.sortinglab.in/algorithms/heap-sort/#article",
         "url": "https://www.sortinglab.in/algorithms/heap-sort/",
-        "headline": "Heap Sort — Interactive Visualization & Complexity Guide",
+        "headline": "Heap Sort — Interactive Visualization & Complexity Guide | SortingLab",
         "name": "Heap Sort",
-        "description": "Master Heap Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.",
+        "description": "Understand Heap Sort with interactive binary heap visualizations. Learn max-heapify sift-down operations, in-place guaranteed O(n log n) runtime, and verified code.",
         "articleSection": "Data Structures & Algorithms",
         "inLanguage": "en",
         "isPartOf": {
@@ -72,6 +73,36 @@
             "position": 3,
             "name": "Heap Sort",
             "item": "https://www.sortinglab.in/algorithms/heap-sort/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.sortinglab.in/algorithms/heap-sort/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does bottom-up build-heap take O(n) time instead of O(n log n)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most nodes are located near the bottom of the tree (n/2 leaves at height 0, n/4 nodes at height 1). The sum of heights across all nodes converges to O(n) via an arithmetic-geometric series summation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the main drawback of Heap Sort in practice compared to Quick Sort?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Heap Sort exhibits poor spatial cache locality. Sift-down steps jump across memory by indices 2i+1 and 2i+2, leading to frequent CPU L1/L2 cache misses."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Heap Sort stable, and why is it considered strictly in-place?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Heap Sort is unstable because swapping the root maximum element with leaf nodes disrupts the relative order of equal keys. It is strictly in-place because the binary tree structure is mapped directly onto array indices with O(1) extra space."
+            }
           }
         ]
       }
@@ -559,6 +590,60 @@
           <li>Forgetting that array indexes are 0-based: left is 2i + 1, right is 2i + 2, parent is (i - 1) / 2.</li>
           <li>Assuming Heap Sort is stable.</li>
         </ul>
+      </section>
+
+      <!-- 7. Frequently Asked Questions -->
+      <section id="faq-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Frequently Asked Questions</h2>
+        <div class="editorial-faq-stack">
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Why does bottom-up build-heap take O(n) time instead of O(n log n)?</h3>
+            <p class="editorial-faq-a">Most nodes are located near the bottom of the tree (n/2 leaves at height 0, n/4 nodes at height 1). The sum of heights across all nodes converges to O(n) via an arithmetic-geometric series summation.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">What is the main drawback of Heap Sort in practice compared to Quick Sort?</h3>
+            <p class="editorial-faq-a">Heap Sort exhibits poor spatial cache locality. Sift-down steps jump across memory by indices 2i+1 and 2i+2, leading to frequent CPU L1/L2 cache misses.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Is Heap Sort stable, and why is it considered strictly in-place?</h3>
+            <p class="editorial-faq-a">Heap Sort is unstable because swapping the root maximum element with leaf nodes disrupts the relative order of equal keys. It is strictly in-place because the binary tree structure is mapped directly onto array indices with O(1) extra space.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Related Algorithms -->
+      <section id="related-algorithms-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Related Algorithms & Next Steps</h2>
+        <p class="editorial-prose">Deepen your algorithmic understanding by comparing Heap Sort with these contextually related sorting algorithms:</p>
+        <div class="related-algos-grid">
+          
+          <a href="/algorithms/selection-sort/" class="related-algo-card">
+            <div class="related-algo-name">
+              <span>Selection Sort</span>
+              <span class="related-algo-arrow">→</span>
+            </div>
+            <p class="related-algo-desc">The basic O(n²) selection concept that binary heaps accelerate.</p>
+          </a>
+          
+          <a href="/algorithms/quick-sort/" class="related-algo-card">
+            <div class="related-algo-name">
+              <span>Quick Sort</span>
+              <span class="related-algo-arrow">→</span>
+            </div>
+            <p class="related-algo-desc">Faster average-case in-place sort with O(n log n) performance.</p>
+          </a>
+          
+          <a href="/algorithms/merge-sort/" class="related-algo-card">
+            <div class="related-algo-name">
+              <span>Merge Sort</span>
+              <span class="related-algo-arrow">→</span>
+            </div>
+            <p class="related-algo-desc">Stable O(n log n) alternative when extra space is permissible.</p>
+          </a>
+        </div>
       </section>
   
       </div>

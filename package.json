@@ -4,7 +4,10 @@
   "description": "SortingLab — Complete Interactive Sorting Algorithm Laboratory",
   "type": "module",
   "scripts": {
-    "test": "node tests/sorting-tests.js && node tests/operation-tests.js && node tests/comparison-tests.js && node tests/visualizer-and-step-tests.js && node tests/challenge-tests.js && node tests/test-homepage.js && node tests/verify-all-languages.js"
+    "build": "node scripts/generate-algorithm-pages.js",
+    "seo:validate": "node scripts/validate-seo.js",
+    "seo:audit": "node scripts/deep-audit.js",
+    "test": "node tests/sorting-tests.js && node tests/operation-tests.js && node tests/comparison-tests.js && node tests/visualizer-and-step-tests.js && node tests/challenge-tests.js && node tests/test-homepage.js && node tests/verify-all-languages.js && node scripts/validate-seo.js"
   },
   "keywords": ["sorting", "algorithms", "visualizer", "education", "dsa", "javascript"],
   "author": "SortingLab Team",

@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { COMPLEXITY_DATA, ALGORITHM_ORDER, getAlgorithmNav } from '../assets/js/complexity.js';
-import { EDUCATIONAL_CONTENT } from '../assets/js/educational.js';
+import { EDUCATIONAL_CONTENT, RELATED_ALGORITHMS } from '../assets/js/educational.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -21,12 +21,68 @@ function escapeHTML(str) {
 const templatePath = path.join(rootDir, 'algorithms', 'template.html');
 const templateHtml = fs.readFileSync(templatePath, 'utf8');
 
+// Tailored, unique SEO titles and meta descriptions for each algorithm
+const ALGORITHM_SEO_METAS = {
+  bubble: {
+    title: 'Bubble Sort — Interactive Visualization & Complexity Guide | SortingLab',
+    desc: 'Master Bubble Sort with step-by-step interactive animations. Explore adjacent swap mechanics, early-exit flag optimization, O(n) to O(n²) Big-O complexity, and verified code.'
+  },
+  selection: {
+    title: 'Selection Sort — Interactive Visualization & Complexity Guide | SortingLab',
+    desc: 'Explore Selection Sort with step-by-step interactive visualizers. Learn unsorted subarray scanning, minimal O(n) memory writes, O(n²) quadratic runtime, and verified implementations.'
+  },
+  insertion: {
+    title: 'Insertion Sort — Interactive Visualization & Complexity Guide | SortingLab',
+    desc: 'Learn Insertion Sort through interactive animations. Discover how it inserts keys into sorted prefixes with adaptive O(n) best-case performance and verified implementations.'
+  },
+  merge: {
+    title: 'Merge Sort — Interactive Visualization & Complexity Guide | SortingLab',
+    desc: 'Visualize Merge Sort with divide-and-conquer animations. Study guaranteed O(n log n) recursive splitting, stable two-way merging, O(n) space complexity, and verified code.'
+  },
+  quick: {
+    title: 'Quick Sort — Interactive Visualization & Complexity Guide | SortingLab',
+    desc: 'Master Quick Sort with interactive partitioning visualizers. Learn Lomuto and Hoare pivot strategies, O(n log n) average runtime, cache efficiency, and verified code.'
+  },
+  heap: {
+    title: 'Heap Sort — Interactive Visualization & Complexity Guide | SortingLab',
+    desc: 'Understand Heap Sort with interactive binary heap visualizations. Learn max-heapify sift-down operations, in-place guaranteed O(n log n) runtime, and verified code.'
+  },
+  shell: {
+    title: 'Shell Sort — Interactive Visualization & Complexity Guide | SortingLab',
+    desc: 'Visualize Shell Sort with interactive diminishing gap sequences. Learn how Knuth intervals eliminate distant inversions to bridge Insertion and Quick Sort performance.'
+  },
+  counting: {
+    title: 'Counting Sort — Interactive Visualization & Complexity Guide | SortingLab',
+    desc: 'Master Counting Sort through interactive key distribution visualizers. Understand non-comparison O(n + k) linear tallying, cumulative prefix sums, and stable placement.'
+  },
+  radix: {
+    title: 'Radix Sort — Interactive Visualization & Complexity Guide | SortingLab',
+    desc: 'Explore Radix Sort with digit-by-digit distribution animations. Learn least significant digit (LSD) passes, O(d·(n+b)) non-comparison runtime, and verified code.'
+  },
+  bucket: {
+    title: 'Bucket Sort — Interactive Visualization & Complexity Guide | SortingLab',
+    desc: 'Learn Bucket Sort with interactive scatter-gather visualizers. Explore interval hashing, individual bucket sorting, linear O(n + k) average performance, and verified code.'
+  },
+  cocktail: {
+    title: 'Cocktail Sort — Interactive Visualization & Complexity Guide | SortingLab',
+    desc: 'Visualize Cocktail Sort (bidirectional bubble sort). Understand alternating left-to-right and right-to-left passes to eliminate turtles and improve swap efficiency.'
+  },
+  tim: {
+    title: 'Tim Sort — Interactive Visualization & Complexity Guide | SortingLab',
+    desc: 'Master Tim Sort with interactive natural run visualizers. Discover Python and Java standard hybrid sorting algorithm combining binary insertion sort with merge sort.'
+  }
+};
+
 // 1. Generate All 12 Algorithm Pages with Pre-rendered SEO Content
 for (const slug of ALGORITHM_ORDER) {
   const algoId = slug.replace('-sort', '');
   const data = COMPLEXITY_DATA[algoId];
   const edu = EDUCATIONAL_CONTENT[algoId] || {};
   const nav = getAlgorithmNav(slug);
+  const meta = ALGORITHM_SEO_METAS[algoId] || {
+    title: `${data.name} — Interactive Visualization & Complexity Guide | SortingLab`,
+    desc: `Master ${data.name} with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.`
+  };
   if (!data) continue;
 
   const targetDir = path.join(rootDir, 'algorithms', slug);
@@ -34,9 +90,94 @@ for (const slug of ALGORITHM_ORDER) {
     fs.mkdirSync(targetDir, { recursive: true });
   }
 
-  const title = `${data.name} — Interactive Visualization & Complexity Guide | SortingLab`;
-  const description = `Master ${data.name} with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.`;
+  const title = meta.title;
+  const description = meta.desc;
   const canonicalUrl = `https://www.sortinglab.in/algorithms/${slug}/`;
+
+  // Pre-render navigation cards
+  const prevCard = nav.prev
+    ? `<a href="/algorithms/${nav.prev.slug}/" class="nav-prev-card" id="prev-algo-link">
+          <span class="nav-dir-label">← Previous Algorithm</span>
+          <span class="nav-algo-title">${nav.prev.name}</span>
+        </a>`
+    : `<div class="nav-prev-card nav-card-disabled" id="prev-algo-link" aria-disabled="true">
+          <span class="nav-dir-label">First Algorithm</span>
+          <span class="nav-algo-title">No Previous Algorithm</span>
+        </div>`;
+
+  const nextCard = nav.next
+    ? `<a href="/algorithms/${nav.next.slug}/" class="nav-next-card" id="next-algo-link">
+          <span class="nav-dir-label">Next Algorithm →</span>
+          <span class="nav-algo-title">${nav.next.name}</span>
+        </a>`
+    : `<div class="nav-next-card nav-card-disabled" id="next-algo-link" aria-disabled="true">
+          <span class="nav-dir-label">Last Algorithm</span>
+          <span class="nav-algo-title">No Next Algorithm</span>
+        </div>`;
+
+  const prevNextHtml = `
+      ${prevCard}
+
+      <a href="/algorithms/" class="nav-dir-all">
+        <span class="nav-dir-icon">☰</span>
+        <span>All Algorithms Directory</span>
+      </a>
+
+      ${nextCard}
+  `;
+
+  // Pre-render FAQ section
+  const faqList = edu.interviewQuestions || [];
+  const faqHtml = faqList.length > 0 ? `
+      <!-- 7. Frequently Asked Questions -->
+      <section id="faq-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Frequently Asked Questions</h2>
+        <div class="editorial-faq-stack">
+          ${faqList.map(item => `
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">${escapeHTML(item.q)}</h3>
+            <p class="editorial-faq-a">${escapeHTML(item.a)}</p>
+          </div>`).join('\n          ')}
+        </div>
+      </section>` : '';
+
+  // Pre-render Related Algorithms
+  const relatedList = RELATED_ALGORITHMS[algoId] || [];
+  const relatedHtml = relatedList.length > 0 ? `
+      <!-- 8. Related Algorithms -->
+      <section id="related-algorithms-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Related Algorithms & Next Steps</h2>
+        <p class="editorial-prose">Deepen your algorithmic understanding by comparing ${data.name} with these contextually related sorting algorithms:</p>
+        <div class="related-algos-grid">
+          ${relatedList.map(rel => `
+          <a href="/algorithms/${rel.slug}/" class="related-algo-card">
+            <div class="related-algo-name">
+              <span>${rel.name}</span>
+              <span class="related-algo-arrow">→</span>
+            </div>
+            <p class="related-algo-desc">${escapeHTML(rel.reason)}</p>
+          </a>`).join('\n          ')}
+        </div>
+      </section>` : '';
+
+  // JSON-LD with TechArticle, BreadcrumbList, and FAQPage
+  const faqEntities = faqList.map(item => `          {
+            "@type": "Question",
+            "name": "${item.q.replace(/"/g, '\\"')}",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "${item.a.replace(/"/g, '\\"')}"
+            }
+          }`).join(',\n');
+
+  const faqSchemaGraph = faqList.length > 0 ? `,
+      {
+        "@type": "FAQPage",
+        "@id": "${canonicalUrl}#faq",
+        "mainEntity": [
+${faqEntities}
+        ]
+      }` : '';
 
   const jsonLd = `<script type="application/ld+json">
   {
@@ -46,7 +187,7 @@ for (const slug of ALGORITHM_ORDER) {
         "@type": "TechArticle",
         "@id": "${canonicalUrl}#article",
         "url": "${canonicalUrl}",
-        "headline": "${data.name} — Interactive Visualization & Complexity Guide",
+        "headline": "${meta.title.replace(/"/g, '\\"')}",
         "name": "${data.name}",
         "description": "${description.replace(/"/g, '\\"')}",
         "articleSection": "Data Structures & Algorithms",
@@ -81,42 +222,10 @@ for (const slug of ALGORITHM_ORDER) {
             "item": "${canonicalUrl}"
           }
         ]
-      }
+      }${faqSchemaGraph}
     ]
   }
   </script>`;
-
-  // Pre-render navigation cards
-  const prevCard = nav.prev
-    ? `<a href="/algorithms/${nav.prev.slug}/" class="nav-prev-card" id="prev-algo-link">
-          <span class="nav-dir-label">← Previous Algorithm</span>
-          <span class="nav-algo-title">${nav.prev.name}</span>
-        </a>`
-    : `<div class="nav-prev-card nav-card-disabled" id="prev-algo-link" aria-disabled="true">
-          <span class="nav-dir-label">First Algorithm</span>
-          <span class="nav-algo-title">No Previous Algorithm</span>
-        </div>`;
-
-  const nextCard = nav.next
-    ? `<a href="/algorithms/${nav.next.slug}/" class="nav-next-card" id="next-algo-link">
-          <span class="nav-dir-label">Next Algorithm →</span>
-          <span class="nav-algo-title">${nav.next.name}</span>
-        </a>`
-    : `<div class="nav-next-card nav-card-disabled" id="next-algo-link" aria-disabled="true">
-          <span class="nav-dir-label">Last Algorithm</span>
-          <span class="nav-algo-title">No Next Algorithm</span>
-        </div>`;
-
-  const prevNextHtml = `
-      ${prevCard}
-
-      <a href="/algorithms/" class="nav-dir-all">
-        <span class="nav-dir-icon">☰</span>
-        <span>All Algorithms Directory</span>
-      </a>
-
-      ${nextCard}
-  `;
 
   // Pre-render editorial learning content
   const eduContentHtml = `
@@ -181,6 +290,8 @@ for (const slug of ALGORITHM_ORDER) {
           ${(edu.commonMistakes || []).map(m => `<li>${m}</li>`).join('\n          ')}
         </ul>
       </section>
+${faqHtml}
+${relatedHtml}
   `;
 
   let customHtml = templateHtml

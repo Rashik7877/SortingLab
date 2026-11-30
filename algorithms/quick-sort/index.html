@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quick Sort — Interactive Visualization & Complexity Guide | SortingLab</title>
-  <meta name="description" content="Master Quick Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.">
+  <meta name="description" content="Master Quick Sort with interactive partitioning visualizers. Learn Lomuto and Hoare pivot strategies, O(n log n) average runtime, cache efficiency, and verified code.">
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/algorithms/quick-sort/">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8449670486875205"
@@ -17,7 +18,7 @@
   <meta property="og:url" content="https://www.sortinglab.in/algorithms/quick-sort/">
   <meta property="og:site_name" content="SortingLab">
   <meta property="og:title" content="Quick Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta property="og:description" content="Master Quick Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.">
+  <meta property="og:description" content="Master Quick Sort with interactive partitioning visualizers. Learn Lomuto and Hoare pivot strategies, O(n log n) average runtime, cache efficiency, and verified code.">
   <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,7 +28,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.sortinglab.in/algorithms/quick-sort/">
   <meta name="twitter:title" content="Quick Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta name="twitter:description" content="Master Quick Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.">
+  <meta name="twitter:description" content="Master Quick Sort with interactive partitioning visualizers. Learn Lomuto and Hoare pivot strategies, O(n log n) average runtime, cache efficiency, and verified code.">
   <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
 
   <!-- Structured Data (JSON-LD) -->
@@ -39,9 +40,9 @@
         "@type": "TechArticle",
         "@id": "https://www.sortinglab.in/algorithms/quick-sort/#article",
         "url": "https://www.sortinglab.in/algorithms/quick-sort/",
-        "headline": "Quick Sort — Interactive Visualization & Complexity Guide",
+        "headline": "Quick Sort — Interactive Visualization & Complexity Guide | SortingLab",
         "name": "Quick Sort",
-        "description": "Master Quick Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.",
+        "description": "Master Quick Sort with interactive partitioning visualizers. Learn Lomuto and Hoare pivot strategies, O(n log n) average runtime, cache efficiency, and verified code.",
         "articleSection": "Data Structures & Algorithms",
         "inLanguage": "en",
         "isPartOf": {
@@ -72,6 +73,36 @@
             "position": 3,
             "name": "Quick Sort",
             "item": "https://www.sortinglab.in/algorithms/quick-sort/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.sortinglab.in/algorithms/quick-sort/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How can you prevent Quick Sort from hitting O(n²) worst case?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use randomized pivot selection, median-of-three pivot selection, or switch to Heap Sort when recursion depth exceeds 2 * log(n) (Introsort)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is Quick Sort faster than Merge Sort in practice despite both having O(n log n) average time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Quick Sort operates in-place with outstanding CPU cache spatial locality, fewer memory read/write cycles, and much smaller constant factors in its inner comparison loop."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between Lomuto and Hoare partitioning schemes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Lomuto partitioning scans with a single index and performs roughly three times more swaps than Hoare partitioning. Hoare partitioning uses two pointers converging from both ends and handles duplicate elements more efficiently."
+            }
           }
         ]
       }
@@ -557,6 +588,60 @@ function partition(arr, low, high):
           <li>Incorrect recursion boundaries (e.g. including the pivot in subsequent recursive calls).</li>
           <li>Failing to recurse on the smaller partition first, resulting in O(n) call stack depth.</li>
         </ul>
+      </section>
+
+      <!-- 7. Frequently Asked Questions -->
+      <section id="faq-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Frequently Asked Questions</h2>
+        <div class="editorial-faq-stack">
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">How can you prevent Quick Sort from hitting O(n²) worst case?</h3>
+            <p class="editorial-faq-a">Use randomized pivot selection, median-of-three pivot selection, or switch to Heap Sort when recursion depth exceeds 2 * log(n) (Introsort).</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Why is Quick Sort faster than Merge Sort in practice despite both having O(n log n) average time?</h3>
+            <p class="editorial-faq-a">Quick Sort operates in-place with outstanding CPU cache spatial locality, fewer memory read/write cycles, and much smaller constant factors in its inner comparison loop.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">What is the difference between Lomuto and Hoare partitioning schemes?</h3>
+            <p class="editorial-faq-a">Lomuto partitioning scans with a single index and performs roughly three times more swaps than Hoare partitioning. Hoare partitioning uses two pointers converging from both ends and handles duplicate elements more efficiently.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Related Algorithms -->
+      <section id="related-algorithms-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Related Algorithms & Next Steps</h2>
+        <p class="editorial-prose">Deepen your algorithmic understanding by comparing Quick Sort with these contextually related sorting algorithms:</p>
+        <div class="related-algos-grid">
+          
+          <a href="/algorithms/merge-sort/" class="related-algo-card">
+            <div class="related-algo-name">
+              <span>Merge Sort</span>
+              <span class="related-algo-arrow">→</span>
+            </div>
+            <p class="related-algo-desc">Stable divide-and-conquer alternative with guaranteed O(n log n).</p>
+          </a>
+          
+          <a href="/algorithms/heap-sort/" class="related-algo-card">
+            <div class="related-algo-name">
+              <span>Heap Sort</span>
+              <span class="related-algo-arrow">→</span>
+            </div>
+            <p class="related-algo-desc">In-place O(n log n) sorting without worst-case quadratic degradation.</p>
+          </a>
+          
+          <a href="/algorithms/shell-sort/" class="related-algo-card">
+            <div class="related-algo-name">
+              <span>Shell Sort</span>
+              <span class="related-algo-arrow">→</span>
+            </div>
+            <p class="related-algo-desc">Sub-quadratic in-place sort with zero recursion call stack overhead.</p>
+          </a>
+        </div>
       </section>
   
       </div>

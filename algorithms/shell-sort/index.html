@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shell Sort — Interactive Visualization & Complexity Guide | SortingLab</title>
-  <meta name="description" content="Master Shell Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.">
+  <meta name="description" content="Visualize Shell Sort with interactive diminishing gap sequences. Learn how Knuth intervals eliminate distant inversions to bridge Insertion and Quick Sort performance.">
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/algorithms/shell-sort/">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8449670486875205"
@@ -17,7 +18,7 @@
   <meta property="og:url" content="https://www.sortinglab.in/algorithms/shell-sort/">
   <meta property="og:site_name" content="SortingLab">
   <meta property="og:title" content="Shell Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta property="og:description" content="Master Shell Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.">
+  <meta property="og:description" content="Visualize Shell Sort with interactive diminishing gap sequences. Learn how Knuth intervals eliminate distant inversions to bridge Insertion and Quick Sort performance.">
   <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,7 +28,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.sortinglab.in/algorithms/shell-sort/">
   <meta name="twitter:title" content="Shell Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta name="twitter:description" content="Master Shell Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.">
+  <meta name="twitter:description" content="Visualize Shell Sort with interactive diminishing gap sequences. Learn how Knuth intervals eliminate distant inversions to bridge Insertion and Quick Sort performance.">
   <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
 
   <!-- Structured Data (JSON-LD) -->
@@ -39,9 +40,9 @@
         "@type": "TechArticle",
         "@id": "https://www.sortinglab.in/algorithms/shell-sort/#article",
         "url": "https://www.sortinglab.in/algorithms/shell-sort/",
-        "headline": "Shell Sort — Interactive Visualization & Complexity Guide",
+        "headline": "Shell Sort — Interactive Visualization & Complexity Guide | SortingLab",
         "name": "Shell Sort",
-        "description": "Master Shell Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.",
+        "description": "Visualize Shell Sort with interactive diminishing gap sequences. Learn how Knuth intervals eliminate distant inversions to bridge Insertion and Quick Sort performance.",
         "articleSection": "Data Structures & Algorithms",
         "inLanguage": "en",
         "isPartOf": {
@@ -72,6 +73,36 @@
             "position": 3,
             "name": "Shell Sort",
             "item": "https://www.sortinglab.in/algorithms/shell-sort/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.sortinglab.in/algorithms/shell-sort/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does Shell Sort achieve sub-quadratic complexity?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "By performing insertion sort over gapped sublists, elements take long leaps toward their sorted positions. When the gap becomes 1, the array is already almost sorted, allowing insertion sort to finish in near-linear time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is Knuth’s gap sequence preferred over n / 2?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Knuth’s sequence h = (3^k - 1) / 2 ensures that elements at odd and even positions mix across passes, preventing worst-case parity separation that causes O(n²) behavior."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Shell Sort stable, and does it require recursive call stacks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Shell Sort is unstable because long-distance gap comparisons can jump equal elements past each other. It requires zero recursion and runs entirely with iterative loops, consuming strict O(1) auxiliary memory."
+            }
           }
         ]
       }
@@ -554,6 +585,60 @@
           <li>Off-by-one errors in gapped index stepping (j -= gap).</li>
           <li>Forgetting that the final pass MUST be gap = 1.</li>
         </ul>
+      </section>
+
+      <!-- 7. Frequently Asked Questions -->
+      <section id="faq-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Frequently Asked Questions</h2>
+        <div class="editorial-faq-stack">
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">How does Shell Sort achieve sub-quadratic complexity?</h3>
+            <p class="editorial-faq-a">By performing insertion sort over gapped sublists, elements take long leaps toward their sorted positions. When the gap becomes 1, the array is already almost sorted, allowing insertion sort to finish in near-linear time.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Why is Knuth’s gap sequence preferred over n / 2?</h3>
+            <p class="editorial-faq-a">Knuth’s sequence h = (3^k - 1) / 2 ensures that elements at odd and even positions mix across passes, preventing worst-case parity separation that causes O(n²) behavior.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Is Shell Sort stable, and does it require recursive call stacks?</h3>
+            <p class="editorial-faq-a">Shell Sort is unstable because long-distance gap comparisons can jump equal elements past each other. It requires zero recursion and runs entirely with iterative loops, consuming strict O(1) auxiliary memory.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Related Algorithms -->
+      <section id="related-algorithms-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Related Algorithms & Next Steps</h2>
+        <p class="editorial-prose">Deepen your algorithmic understanding by comparing Shell Sort with these contextually related sorting algorithms:</p>
+        <div class="related-algos-grid">
+          
+          <a href="/algorithms/insertion-sort/" class="related-algo-card">
+            <div class="related-algo-name">
+              <span>Insertion Sort</span>
+              <span class="related-algo-arrow">→</span>
+            </div>
+            <p class="related-algo-desc">The base algorithm executed across diminishing gap intervals.</p>
+          </a>
+          
+          <a href="/algorithms/quick-sort/" class="related-algo-card">
+            <div class="related-algo-name">
+              <span>Quick Sort</span>
+              <span class="related-algo-arrow">→</span>
+            </div>
+            <p class="related-algo-desc">High-performance in-place comparator for general-purpose sorting.</p>
+          </a>
+          
+          <a href="/algorithms/tim-sort/" class="related-algo-card">
+            <div class="related-algo-name">
+              <span>Tim Sort</span>
+              <span class="related-algo-arrow">→</span>
+            </div>
+            <p class="related-algo-desc">Modern hybrid algorithm outperforming classic gap sequences.</p>
+          </a>
+        </div>
       </section>
   
       </div>

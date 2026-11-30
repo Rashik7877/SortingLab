@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Selection Sort — Interactive Visualization & Complexity Guide | SortingLab</title>
-  <meta name="description" content="Master Selection Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.">
+  <meta name="description" content="Explore Selection Sort with step-by-step interactive visualizers. Learn unsorted subarray scanning, minimal O(n) memory writes, O(n²) quadratic runtime, and verified implementations.">
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/algorithms/selection-sort/">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8449670486875205"
@@ -17,7 +18,7 @@
   <meta property="og:url" content="https://www.sortinglab.in/algorithms/selection-sort/">
   <meta property="og:site_name" content="SortingLab">
   <meta property="og:title" content="Selection Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta property="og:description" content="Master Selection Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.">
+  <meta property="og:description" content="Explore Selection Sort with step-by-step interactive visualizers. Learn unsorted subarray scanning, minimal O(n) memory writes, O(n²) quadratic runtime, and verified implementations.">
   <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,7 +28,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.sortinglab.in/algorithms/selection-sort/">
   <meta name="twitter:title" content="Selection Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta name="twitter:description" content="Master Selection Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.">
+  <meta name="twitter:description" content="Explore Selection Sort with step-by-step interactive visualizers. Learn unsorted subarray scanning, minimal O(n) memory writes, O(n²) quadratic runtime, and verified implementations.">
   <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
 
   <!-- Structured Data (JSON-LD) -->
@@ -39,9 +40,9 @@
         "@type": "TechArticle",
         "@id": "https://www.sortinglab.in/algorithms/selection-sort/#article",
         "url": "https://www.sortinglab.in/algorithms/selection-sort/",
-        "headline": "Selection Sort — Interactive Visualization & Complexity Guide",
+        "headline": "Selection Sort — Interactive Visualization & Complexity Guide | SortingLab",
         "name": "Selection Sort",
-        "description": "Master Selection Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.",
+        "description": "Explore Selection Sort with step-by-step interactive visualizers. Learn unsorted subarray scanning, minimal O(n) memory writes, O(n²) quadratic runtime, and verified implementations.",
         "articleSection": "Data Structures & Algorithms",
         "inLanguage": "en",
         "isPartOf": {
@@ -72,6 +73,36 @@
             "position": 3,
             "name": "Selection Sort",
             "item": "https://www.sortinglab.in/algorithms/selection-sort/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.sortinglab.in/algorithms/selection-sort/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does Selection Sort perform at most O(n) swaps?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In each outer pass, Selection Sort finds the extremum of the unsorted segment and performs at most one swap. Over n passes, it performs at most n - 1 swaps."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Give an example showing that Selection Sort is unstable.",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Consider array [4a, 4b, 1]. In the first pass, min is 1 at index 2, which swaps with 4a at index 0. The array becomes [1, 4b, 4a], reversing the original order of 4a and 4b."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Selection Sort achieve O(n) best-case time if the array is already sorted?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Standard Selection Sort must scan every unsorted element to verify that no smaller element exists, resulting in exactly n(n - 1) / 2 comparisons regardless of initial order."
+            }
           }
         ]
       }
@@ -543,6 +574,60 @@
           <li>Performing unnecessary swaps when minIdx == i without checking first.</li>
           <li>Thinking Selection Sort runs faster on already sorted input; it always takes O(n²) comparisons.</li>
         </ul>
+      </section>
+
+      <!-- 7. Frequently Asked Questions -->
+      <section id="faq-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Frequently Asked Questions</h2>
+        <div class="editorial-faq-stack">
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Why does Selection Sort perform at most O(n) swaps?</h3>
+            <p class="editorial-faq-a">In each outer pass, Selection Sort finds the extremum of the unsorted segment and performs at most one swap. Over n passes, it performs at most n - 1 swaps.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Give an example showing that Selection Sort is unstable.</h3>
+            <p class="editorial-faq-a">Consider array [4a, 4b, 1]. In the first pass, min is 1 at index 2, which swaps with 4a at index 0. The array becomes [1, 4b, 4a], reversing the original order of 4a and 4b.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Can Selection Sort achieve O(n) best-case time if the array is already sorted?</h3>
+            <p class="editorial-faq-a">No. Standard Selection Sort must scan every unsorted element to verify that no smaller element exists, resulting in exactly n(n - 1) / 2 comparisons regardless of initial order.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Related Algorithms -->
+      <section id="related-algorithms-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Related Algorithms & Next Steps</h2>
+        <p class="editorial-prose">Deepen your algorithmic understanding by comparing Selection Sort with these contextually related sorting algorithms:</p>
+        <div class="related-algos-grid">
+          
+          <a href="/algorithms/heap-sort/" class="related-algo-card">
+            <div class="related-algo-name">
+              <span>Heap Sort</span>
+              <span class="related-algo-arrow">→</span>
+            </div>
+            <p class="related-algo-desc">Logarithmic priority-queue optimization of selection sort mechanics.</p>
+          </a>
+          
+          <a href="/algorithms/bubble-sort/" class="related-algo-card">
+            <div class="related-algo-name">
+              <span>Bubble Sort</span>
+              <span class="related-algo-arrow">→</span>
+            </div>
+            <p class="related-algo-desc">Elementary exchange sort comparing adjacent pairs.</p>
+          </a>
+          
+          <a href="/algorithms/insertion-sort/" class="related-algo-card">
+            <div class="related-algo-name">
+              <span>Insertion Sort</span>
+              <span class="related-algo-arrow">→</span>
+            </div>
+            <p class="related-algo-desc">Stable elementary sort suited for nearly sorted inputs.</p>
+          </a>
+        </div>
       </section>
   
       </div>

@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Merge Sort — Interactive Visualization & Complexity Guide | SortingLab</title>
-  <meta name="description" content="Master Merge Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.">
+  <meta name="description" content="Visualize Merge Sort with divide-and-conquer animations. Study guaranteed O(n log n) recursive splitting, stable two-way merging, O(n) space complexity, and verified code.">
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/algorithms/merge-sort/">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8449670486875205"
@@ -17,7 +18,7 @@
   <meta property="og:url" content="https://www.sortinglab.in/algorithms/merge-sort/">
   <meta property="og:site_name" content="SortingLab">
   <meta property="og:title" content="Merge Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta property="og:description" content="Master Merge Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.">
+  <meta property="og:description" content="Visualize Merge Sort with divide-and-conquer animations. Study guaranteed O(n log n) recursive splitting, stable two-way merging, O(n) space complexity, and verified code.">
   <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,7 +28,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.sortinglab.in/algorithms/merge-sort/">
   <meta name="twitter:title" content="Merge Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta name="twitter:description" content="Master Merge Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.">
+  <meta name="twitter:description" content="Visualize Merge Sort with divide-and-conquer animations. Study guaranteed O(n log n) recursive splitting, stable two-way merging, O(n) space complexity, and verified code.">
   <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
 
   <!-- Structured Data (JSON-LD) -->
@@ -39,9 +40,9 @@
         "@type": "TechArticle",
         "@id": "https://www.sortinglab.in/algorithms/merge-sort/#article",
         "url": "https://www.sortinglab.in/algorithms/merge-sort/",
-        "headline": "Merge Sort — Interactive Visualization & Complexity Guide",
+        "headline": "Merge Sort — Interactive Visualization & Complexity Guide | SortingLab",
         "name": "Merge Sort",
-        "description": "Master Merge Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.",
+        "description": "Visualize Merge Sort with divide-and-conquer animations. Study guaranteed O(n log n) recursive splitting, stable two-way merging, O(n) space complexity, and verified code.",
         "articleSection": "Data Structures & Algorithms",
         "inLanguage": "en",
         "isPartOf": {
@@ -72,6 +73,36 @@
             "position": 3,
             "name": "Merge Sort",
             "item": "https://www.sortinglab.in/algorithms/merge-sort/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.sortinglab.in/algorithms/merge-sort/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is Merge Sort preferred for Linked Lists instead of Quick Sort?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Linked lists allow O(1) node pointer rewiring during the merge step without requiring O(n) auxiliary arrays. Furthermore, sequential traversal matches linked list properties, whereas Quick Sort requires random access."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Merge Sort be made in-place for arrays?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, in-place merge sort algorithms exist (e.g. block merge sort), but they either increase the runtime complexity or carry significantly complex code overhead."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the auxiliary space requirement O(n) impact Merge Sort on large datasets?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Merge Sort requires an additional temporary buffer of size n. In memory-constrained systems or datasets exceeding RAM, this overhead can trigger disk paging. However, for external sorting where data resides on disk, Merge Sort sequential streaming is optimal."
+            }
           }
         ]
       }
@@ -566,6 +597,60 @@ function merge(arr, left, mid, right):
           <li>Copying arrays at every recursive invocation rather than allocating one reusable auxiliary buffer.</li>
           <li>Breaking stability by writing leftCopy[i] < rightCopy[j] instead of <=.</li>
         </ul>
+      </section>
+
+      <!-- 7. Frequently Asked Questions -->
+      <section id="faq-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Frequently Asked Questions</h2>
+        <div class="editorial-faq-stack">
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Why is Merge Sort preferred for Linked Lists instead of Quick Sort?</h3>
+            <p class="editorial-faq-a">Linked lists allow O(1) node pointer rewiring during the merge step without requiring O(n) auxiliary arrays. Furthermore, sequential traversal matches linked list properties, whereas Quick Sort requires random access.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Can Merge Sort be made in-place for arrays?</h3>
+            <p class="editorial-faq-a">Yes, in-place merge sort algorithms exist (e.g. block merge sort), but they either increase the runtime complexity or carry significantly complex code overhead.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">How does the auxiliary space requirement O(n) impact Merge Sort on large datasets?</h3>
+            <p class="editorial-faq-a">Merge Sort requires an additional temporary buffer of size n. In memory-constrained systems or datasets exceeding RAM, this overhead can trigger disk paging. However, for external sorting where data resides on disk, Merge Sort sequential streaming is optimal.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Related Algorithms -->
+      <section id="related-algorithms-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Related Algorithms & Next Steps</h2>
+        <p class="editorial-prose">Deepen your algorithmic understanding by comparing Merge Sort with these contextually related sorting algorithms:</p>
+        <div class="related-algos-grid">
+          
+          <a href="/algorithms/tim-sort/" class="related-algo-card">
+            <div class="related-algo-name">
+              <span>Tim Sort</span>
+              <span class="related-algo-arrow">→</span>
+            </div>
+            <p class="related-algo-desc">Adaptive hybrid combining merge sort with natural run detection.</p>
+          </a>
+          
+          <a href="/algorithms/quick-sort/" class="related-algo-card">
+            <div class="related-algo-name">
+              <span>Quick Sort</span>
+              <span class="related-algo-arrow">→</span>
+            </div>
+            <p class="related-algo-desc">Divide-and-conquer counterpart with in-place partitioning.</p>
+          </a>
+          
+          <a href="/algorithms/heap-sort/" class="related-algo-card">
+            <div class="related-algo-name">
+              <span>Heap Sort</span>
+              <span class="related-algo-arrow">→</span>
+            </div>
+            <p class="related-algo-desc">Guaranteed O(n log n) comparison baseline with strict O(1) space.</p>
+          </a>
+        </div>
       </section>
   
       </div>

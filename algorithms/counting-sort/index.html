@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Counting Sort — Interactive Visualization & Complexity Guide | SortingLab</title>
-  <meta name="description" content="Master Counting Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.">
+  <meta name="description" content="Master Counting Sort through interactive key distribution visualizers. Understand non-comparison O(n + k) linear tallying, cumulative prefix sums, and stable placement.">
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/algorithms/counting-sort/">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8449670486875205"
@@ -17,7 +18,7 @@
   <meta property="og:url" content="https://www.sortinglab.in/algorithms/counting-sort/">
   <meta property="og:site_name" content="SortingLab">
   <meta property="og:title" content="Counting Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta property="og:description" content="Master Counting Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.">
+  <meta property="og:description" content="Master Counting Sort through interactive key distribution visualizers. Understand non-comparison O(n + k) linear tallying, cumulative prefix sums, and stable placement.">
   <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,7 +28,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.sortinglab.in/algorithms/counting-sort/">
   <meta name="twitter:title" content="Counting Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta name="twitter:description" content="Master Counting Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.">
+  <meta name="twitter:description" content="Master Counting Sort through interactive key distribution visualizers. Understand non-comparison O(n + k) linear tallying, cumulative prefix sums, and stable placement.">
   <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
 
   <!-- Structured Data (JSON-LD) -->
@@ -39,9 +40,9 @@
         "@type": "TechArticle",
         "@id": "https://www.sortinglab.in/algorithms/counting-sort/#article",
         "url": "https://www.sortinglab.in/algorithms/counting-sort/",
-        "headline": "Counting Sort — Interactive Visualization & Complexity Guide",
+        "headline": "Counting Sort — Interactive Visualization & Complexity Guide | SortingLab",
         "name": "Counting Sort",
-        "description": "Master Counting Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.",
+        "description": "Master Counting Sort through interactive key distribution visualizers. Understand non-comparison O(n + k) linear tallying, cumulative prefix sums, and stable placement.",
         "articleSection": "Data Structures & Algorithms",
         "inLanguage": "en",
         "isPartOf": {
@@ -72,6 +73,36 @@
             "position": 3,
             "name": "Counting Sort",
             "item": "https://www.sortinglab.in/algorithms/counting-sort/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.sortinglab.in/algorithms/counting-sort/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why can Counting Sort beat the theoretical lower bound O(n log n)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The O(n log n) bound applies strictly to comparison-based sorting models (decision trees). Counting Sort uses direct integer indexing instead of pairwise comparisons."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why must we iterate in reverse during the placement phase?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "To guarantee stability. When duplicate keys exist, iterating backwards ensures that the element appearing last in the input is placed at the highest available prefix slot."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When does Counting Sort become inefficient compared to comparison sorts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When the key range k is much larger than n (e.g., k = O(n²)). In that scenario, both runtime O(n + k) and auxiliary count array space become prohibitive compared to O(n log n) comparison sorts."
+            }
           }
         ]
       }
@@ -556,6 +587,60 @@
           <li>Not supporting negative numbers with an offset (min offset mapping).</li>
           <li>Attempting Counting Sort on sparse 64-bit keys, causing OutOfMemoryError.</li>
         </ul>
+      </section>
+
+      <!-- 7. Frequently Asked Questions -->
+      <section id="faq-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Frequently Asked Questions</h2>
+        <div class="editorial-faq-stack">
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Why can Counting Sort beat the theoretical lower bound O(n log n)?</h3>
+            <p class="editorial-faq-a">The O(n log n) bound applies strictly to comparison-based sorting models (decision trees). Counting Sort uses direct integer indexing instead of pairwise comparisons.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Why must we iterate in reverse during the placement phase?</h3>
+            <p class="editorial-faq-a">To guarantee stability. When duplicate keys exist, iterating backwards ensures that the element appearing last in the input is placed at the highest available prefix slot.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">When does Counting Sort become inefficient compared to comparison sorts?</h3>
+            <p class="editorial-faq-a">When the key range k is much larger than n (e.g., k = O(n²)). In that scenario, both runtime O(n + k) and auxiliary count array space become prohibitive compared to O(n log n) comparison sorts.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Related Algorithms -->
+      <section id="related-algorithms-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Related Algorithms & Next Steps</h2>
+        <p class="editorial-prose">Deepen your algorithmic understanding by comparing Counting Sort with these contextually related sorting algorithms:</p>
+        <div class="related-algos-grid">
+          
+          <a href="/algorithms/radix-sort/" class="related-algo-card">
+            <div class="related-algo-name">
+              <span>Radix Sort</span>
+              <span class="related-algo-arrow">→</span>
+            </div>
+            <p class="related-algo-desc">Multi-digit extension using counting sort as its stable subroutine.</p>
+          </a>
+          
+          <a href="/algorithms/bucket-sort/" class="related-algo-card">
+            <div class="related-algo-name">
+              <span>Bucket Sort</span>
+              <span class="related-algo-arrow">→</span>
+            </div>
+            <p class="related-algo-desc">Distribution sort partitioning values across interval buckets.</p>
+          </a>
+          
+          <a href="/algorithms/bubble-sort/" class="related-algo-card">
+            <div class="related-algo-name">
+              <span>Bubble Sort</span>
+              <span class="related-algo-arrow">→</span>
+            </div>
+            <p class="related-algo-desc">Contrast linear non-comparison tallying with quadratic comparisons.</p>
+          </a>
+        </div>
       </section>
   
       </div>

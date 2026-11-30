@@ -160,6 +160,10 @@ export const EDUCATIONAL_CONTENT = {
       {
         q: 'Give an example showing that Selection Sort is unstable.',
         a: 'Consider array [4a, 4b, 1]. In the first pass, min is 1 at index 2, which swaps with 4a at index 0. The array becomes [1, 4b, 4a], reversing the original order of 4a and 4b.'
+      },
+      {
+        q: 'Can Selection Sort achieve O(n) best-case time if the array is already sorted?',
+        a: 'No. Standard Selection Sort must scan every unsorted element to verify that no smaller element exists, resulting in exactly n(n - 1) / 2 comparisons regardless of initial order.'
       }
     ],
     useCases: [
@@ -235,6 +239,10 @@ export const EDUCATIONAL_CONTENT = {
       {
         q: 'How does Insertion Sort behave on an array with k inversions?',
         a: 'Its runtime is proportional to O(n + k). If k is small (nearly sorted), it executes in linear O(n) time.'
+      },
+      {
+        q: 'Can Binary Search reduce Insertion Sort comparisons, and does it reduce total runtime?',
+        a: 'Binary search reduces comparison count to O(n log n) (Binary Insertion Sort), but shifting elements in an array still requires O(n²) worst-case data movements.'
       }
     ],
     useCases: [
@@ -332,6 +340,10 @@ function merge(arr, left, mid, right):
       {
         q: 'Can Merge Sort be made in-place for arrays?',
         a: 'Yes, in-place merge sort algorithms exist (e.g. block merge sort), but they either increase the runtime complexity or carry significantly complex code overhead.'
+      },
+      {
+        q: 'How does the auxiliary space requirement O(n) impact Merge Sort on large datasets?',
+        a: 'Merge Sort requires an additional temporary buffer of size n. In memory-constrained systems or datasets exceeding RAM, this overhead can trigger disk paging. However, for external sorting where data resides on disk, Merge Sort sequential streaming is optimal.'
       }
     ],
     useCases: [
@@ -421,6 +433,10 @@ function partition(arr, low, high):
       {
         q: 'Why is Quick Sort faster than Merge Sort in practice despite both having O(n log n) average time?',
         a: 'Quick Sort operates in-place with outstanding CPU cache spatial locality, fewer memory read/write cycles, and much smaller constant factors in its inner comparison loop.'
+      },
+      {
+        q: 'What is the difference between Lomuto and Hoare partitioning schemes?',
+        a: 'Lomuto partitioning scans with a single index and performs roughly three times more swaps than Hoare partitioning. Hoare partitioning uses two pointers converging from both ends and handles duplicate elements more efficiently.'
       }
     ],
     useCases: [
@@ -512,6 +528,10 @@ function partition(arr, low, high):
       {
         q: 'What is the main drawback of Heap Sort in practice compared to Quick Sort?',
         a: 'Heap Sort exhibits poor spatial cache locality. Sift-down steps jump across memory by indices 2i+1 and 2i+2, leading to frequent CPU L1/L2 cache misses.'
+      },
+      {
+        q: 'Is Heap Sort stable, and why is it considered strictly in-place?',
+        a: 'Heap Sort is unstable because swapping the root maximum element with leaf nodes disrupts the relative order of equal keys. It is strictly in-place because the binary tree structure is mapped directly onto array indices with O(1) extra space.'
       }
     ],
     useCases: [
@@ -597,6 +617,10 @@ function partition(arr, low, high):
       {
         q: 'Why is Knuth’s gap sequence preferred over n / 2?',
         a: 'Knuth’s sequence h = (3^k - 1) / 2 ensures that elements at odd and even positions mix across passes, preventing worst-case parity separation that causes O(n²) behavior.'
+      },
+      {
+        q: 'Is Shell Sort stable, and does it require recursive call stacks?',
+        a: 'Shell Sort is unstable because long-distance gap comparisons can jump equal elements past each other. It requires zero recursion and runs entirely with iterative loops, consuming strict O(1) auxiliary memory.'
       }
     ],
     useCases: [
@@ -680,6 +704,10 @@ function partition(arr, low, high):
       {
         q: 'Why must we iterate in reverse during the placement phase?',
         a: 'To guarantee stability. When duplicate keys exist, iterating backwards ensures that the element appearing last in the input is placed at the highest available prefix slot.'
+      },
+      {
+        q: 'When does Counting Sort become inefficient compared to comparison sorts?',
+        a: 'When the key range k is much larger than n (e.g., k = O(n²)). In that scenario, both runtime O(n + k) and auxiliary count array space become prohibitive compared to O(n log n) comparison sorts.'
       }
     ],
     useCases: [
@@ -768,6 +796,10 @@ function partition(arr, low, high):
       {
         q: 'What is the difference between LSD and MSD Radix Sort?',
         a: 'LSD starts at the least significant digit and processes globally; MSD starts at the most significant digit and requires recursive sub-bucket partitioning.'
+      },
+      {
+        q: 'Can Radix Sort handle floating point numbers or negative integers?',
+        a: 'Yes. Negative numbers can be separated into negative and positive buckets or shifted by adding the minimum absolute value. Floating point numbers can be sorted by reinterpreting their binary representation into monotonic integer order.'
       }
     ],
     useCases: [
@@ -847,6 +879,14 @@ function partition(arr, low, high):
       {
         q: 'Under what condition does Bucket Sort achieve O(n) linear performance?',
         a: 'When input values are uniformly and independently distributed across the numerical domain, so that the expected number of items in each bucket is small (O(1)).'
+      },
+      {
+        q: 'What causes Bucket Sort to degrade to O(n²) worst-case performance?',
+        a: 'If input data is severely skewed or contains clustered values that all hash into the same single bucket, the algorithm collapses into sorting that single bucket with the secondary sort (e.g., Insertion Sort), yielding O(n²) quadratic runtime.'
+      },
+      {
+        q: 'How does Bucket Sort differ from Counting Sort?',
+        a: 'Counting Sort tallies exact discrete integer values into precise count bins with zero collisions. Bucket Sort maps continuous or floating-point values into range intervals, requiring each non-empty bucket to be sorted independently before concatenation.'
       }
     ],
     useCases: [
@@ -939,6 +979,14 @@ function partition(arr, low, high):
       {
         q: 'What is the "turtle and rabbit" problem in Bubble Sort?',
         a: 'Large elements ("rabbits") move rapidly to the end in a single pass, but small elements near the end ("turtles") move only one index left per pass. Cocktail Sort solves this by reversing pass direction.'
+      },
+      {
+        q: 'How much faster is Cocktail Sort than standard Bubble Sort on average?',
+        a: 'Cocktail Sort shares the same asymptotic worst-case O(n²) bound as Bubble Sort, but bidirectional passes resolve misplaced boundary elements much faster, typically executing 15% to 33% fewer passes on partially scrambled inputs.'
+      },
+      {
+        q: 'Is Cocktail Sort stable and in-place?',
+        a: 'Yes, Cocktail Sort is strictly stable and in-place. Because it only swaps adjacent elements when one is strictly greater than its neighbor in both forward and backward passes, the relative order of identical elements is preserved with O(1) memory.'
       }
     ],
     useCases: [
@@ -1060,6 +1108,10 @@ function partition(arr, low, high):
       {
         q: 'How does TimSort handle strictly descending natural runs?',
         a: 'It detects them and reverses them in-place in linear time before pushing them to the run stack, converting descending sequences to ascending order with minimal comparisons.'
+      },
+      {
+        q: 'What is the minrun parameter in TimSort and why is it chosen between 32 and 64?',
+        a: 'The minrun is calculated so that n / minrun is at or slightly less than a power of 2, ensuring balanced two-way merges on the stack. Between 32 and 64 elements, binary insertion sort operates with optimal CPU cache performance.'
       }
     ],
     useCases: [
@@ -1080,3 +1132,71 @@ for (const [id, impls] of Object.entries(CODE_IMPLEMENTATIONS)) {
     EDUCATIONAL_CONTENT[id].jsCode = impls.javascript;
   }
 }
+
+/**
+ * Contextually related algorithms for internal cross-linking.
+ * Every algorithm links to 3 relevant companion sorting algorithms.
+ */
+export const RELATED_ALGORITHMS = {
+  bubble: [
+    { slug: 'cocktail-sort', name: 'Cocktail Sort', reason: 'Bidirectional variant that eliminates slow-moving turtle elements.' },
+    { slug: 'insertion-sort', name: 'Insertion Sort', reason: 'Adaptive O(n) companion with far fewer memory writes.' },
+    { slug: 'selection-sort', name: 'Selection Sort', reason: 'Alternative elementary comparison sort with strictly O(n) swaps.' }
+  ],
+  selection: [
+    { slug: 'heap-sort', name: 'Heap Sort', reason: 'Logarithmic priority-queue optimization of selection sort mechanics.' },
+    { slug: 'bubble-sort', name: 'Bubble Sort', reason: 'Elementary exchange sort comparing adjacent pairs.' },
+    { slug: 'insertion-sort', name: 'Insertion Sort', reason: 'Stable elementary sort suited for nearly sorted inputs.' }
+  ],
+  insertion: [
+    { slug: 'shell-sort', name: 'Shell Sort', reason: 'Generalized diminishing gap sequence extension of insertion sort.' },
+    { slug: 'tim-sort', name: 'Tim Sort', reason: 'Industrial hybrid using binary insertion sort for small runs.' },
+    { slug: 'bubble-sort', name: 'Bubble Sort', reason: 'Alternative elementary sort with O(n) best-case detection.' }
+  ],
+  merge: [
+    { slug: 'tim-sort', name: 'Tim Sort', reason: 'Adaptive hybrid combining merge sort with natural run detection.' },
+    { slug: 'quick-sort', name: 'Quick Sort', reason: 'Divide-and-conquer counterpart with in-place partitioning.' },
+    { slug: 'heap-sort', name: 'Heap Sort', reason: 'Guaranteed O(n log n) comparison baseline with strict O(1) space.' }
+  ],
+  quick: [
+    { slug: 'merge-sort', name: 'Merge Sort', reason: 'Stable divide-and-conquer alternative with guaranteed O(n log n).' },
+    { slug: 'heap-sort', name: 'Heap Sort', reason: 'In-place O(n log n) sorting without worst-case quadratic degradation.' },
+    { slug: 'shell-sort', name: 'Shell Sort', reason: 'Sub-quadratic in-place sort with zero recursion call stack overhead.' }
+  ],
+  heap: [
+    { slug: 'selection-sort', name: 'Selection Sort', reason: 'The basic O(n²) selection concept that binary heaps accelerate.' },
+    { slug: 'quick-sort', name: 'Quick Sort', reason: 'Faster average-case in-place sort with O(n log n) performance.' },
+    { slug: 'merge-sort', name: 'Merge Sort', reason: 'Stable O(n log n) alternative when extra space is permissible.' }
+  ],
+  shell: [
+    { slug: 'insertion-sort', name: 'Insertion Sort', reason: 'The base algorithm executed across diminishing gap intervals.' },
+    { slug: 'quick-sort', name: 'Quick Sort', reason: 'High-performance in-place comparator for general-purpose sorting.' },
+    { slug: 'tim-sort', name: 'Tim Sort', reason: 'Modern hybrid algorithm outperforming classic gap sequences.' }
+  ],
+  counting: [
+    { slug: 'radix-sort', name: 'Radix Sort', reason: 'Multi-digit extension using counting sort as its stable subroutine.' },
+    { slug: 'bucket-sort', name: 'Bucket Sort', reason: 'Distribution sort partitioning values across interval buckets.' },
+    { slug: 'bubble-sort', name: 'Bubble Sort', reason: 'Contrast linear non-comparison tallying with quadratic comparisons.' }
+  ],
+  radix: [
+    { slug: 'counting-sort', name: 'Counting Sort', reason: 'The stable linear subroutine used to sort each individual digit.' },
+    { slug: 'bucket-sort', name: 'Bucket Sort', reason: 'Alternative distribution sort grouping elements into buckets.' },
+    { slug: 'quick-sort', name: 'Quick Sort', reason: 'General comparison baseline when keys are not discrete integers.' }
+  ],
+  bucket: [
+    { slug: 'counting-sort', name: 'Counting Sort', reason: 'Integer distribution sort operating over discrete key ranges.' },
+    { slug: 'radix-sort', name: 'Radix Sort', reason: 'Digit-by-digit distribution sort with predictable pass count.' },
+    { slug: 'insertion-sort', name: 'Insertion Sort', reason: 'The standard algorithm used to sort individual bucket lists.' }
+  ],
+  cocktail: [
+    { slug: 'bubble-sort', name: 'Bubble Sort', reason: 'The unidirectional foundation that cocktail sort optimizes.' },
+    { slug: 'insertion-sort', name: 'Insertion Sort', reason: 'More efficient O(n²) adaptive sort for partially ordered arrays.' },
+    { slug: 'shell-sort', name: 'Shell Sort', reason: 'Gap-based sort also designed to eliminate turtle elements quickly.' }
+  ],
+  tim: [
+    { slug: 'merge-sort', name: 'Merge Sort', reason: 'The underlying balanced merge framework utilized for run consolidation.' },
+    { slug: 'insertion-sort', name: 'Insertion Sort', reason: 'Binary insertion sort used to construct minimal run lengths.' },
+    { slug: 'quick-sort', name: 'Quick Sort', reason: 'The primary general-purpose rival in language standard libraries.' }
+  ]
+};
+

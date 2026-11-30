@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Radix Sort — Interactive Visualization & Complexity Guide | SortingLab</title>
-  <meta name="description" content="Master Radix Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.">
+  <meta name="description" content="Explore Radix Sort with digit-by-digit distribution animations. Learn least significant digit (LSD) passes, O(d·(n+b)) non-comparison runtime, and verified code.">
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/algorithms/radix-sort/">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8449670486875205"
@@ -17,7 +18,7 @@
   <meta property="og:url" content="https://www.sortinglab.in/algorithms/radix-sort/">
   <meta property="og:site_name" content="SortingLab">
   <meta property="og:title" content="Radix Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta property="og:description" content="Master Radix Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.">
+  <meta property="og:description" content="Explore Radix Sort with digit-by-digit distribution animations. Learn least significant digit (LSD) passes, O(d·(n+b)) non-comparison runtime, and verified code.">
   <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,7 +28,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.sortinglab.in/algorithms/radix-sort/">
   <meta name="twitter:title" content="Radix Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta name="twitter:description" content="Master Radix Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.">
+  <meta name="twitter:description" content="Explore Radix Sort with digit-by-digit distribution animations. Learn least significant digit (LSD) passes, O(d·(n+b)) non-comparison runtime, and verified code.">
   <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
 
   <!-- Structured Data (JSON-LD) -->
@@ -39,9 +40,9 @@
         "@type": "TechArticle",
         "@id": "https://www.sortinglab.in/algorithms/radix-sort/#article",
         "url": "https://www.sortinglab.in/algorithms/radix-sort/",
-        "headline": "Radix Sort — Interactive Visualization & Complexity Guide",
+        "headline": "Radix Sort — Interactive Visualization & Complexity Guide | SortingLab",
         "name": "Radix Sort",
-        "description": "Master Radix Sort with step-by-step interactive animations, exact operation counters, complexity analysis, and verified Java implementation on SortingLab.",
+        "description": "Explore Radix Sort with digit-by-digit distribution animations. Learn least significant digit (LSD) passes, O(d·(n+b)) non-comparison runtime, and verified code.",
         "articleSection": "Data Structures & Algorithms",
         "inLanguage": "en",
         "isPartOf": {
@@ -72,6 +73,36 @@
             "position": 3,
             "name": "Radix Sort",
             "item": "https://www.sortinglab.in/algorithms/radix-sort/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.sortinglab.in/algorithms/radix-sort/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why must the digit-sorting subroutine in LSD Radix Sort be stable?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If a subsequent digit sort is not stable, it will scramble the ordering already established by less significant digits, corrupting the final sorted result."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between LSD and MSD Radix Sort?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "LSD starts at the least significant digit and processes globally; MSD starts at the most significant digit and requires recursive sub-bucket partitioning."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Radix Sort handle floating point numbers or negative integers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Negative numbers can be separated into negative and positive buckets or shifted by adding the minimum absolute value. Floating point numbers can be sorted by reinterpreting their binary representation into monotonic integer order."
+            }
           }
         ]
       }
@@ -563,6 +594,60 @@
           <li>Failing to handle negative numbers properly.</li>
           <li>Assuming it is faster than Quick Sort for all inputs without considering digit overhead d.</li>
         </ul>
+      </section>
+
+      <!-- 7. Frequently Asked Questions -->
+      <section id="faq-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Frequently Asked Questions</h2>
+        <div class="editorial-faq-stack">
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Why must the digit-sorting subroutine in LSD Radix Sort be stable?</h3>
+            <p class="editorial-faq-a">If a subsequent digit sort is not stable, it will scramble the ordering already established by less significant digits, corrupting the final sorted result.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">What is the difference between LSD and MSD Radix Sort?</h3>
+            <p class="editorial-faq-a">LSD starts at the least significant digit and processes globally; MSD starts at the most significant digit and requires recursive sub-bucket partitioning.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Can Radix Sort handle floating point numbers or negative integers?</h3>
+            <p class="editorial-faq-a">Yes. Negative numbers can be separated into negative and positive buckets or shifted by adding the minimum absolute value. Floating point numbers can be sorted by reinterpreting their binary representation into monotonic integer order.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Related Algorithms -->
+      <section id="related-algorithms-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Related Algorithms & Next Steps</h2>
+        <p class="editorial-prose">Deepen your algorithmic understanding by comparing Radix Sort with these contextually related sorting algorithms:</p>
+        <div class="related-algos-grid">
+          
+          <a href="/algorithms/counting-sort/" class="related-algo-card">
+            <div class="related-algo-name">
+              <span>Counting Sort</span>
+              <span class="related-algo-arrow">→</span>
+            </div>
+            <p class="related-algo-desc">The stable linear subroutine used to sort each individual digit.</p>
+          </a>
+          
+          <a href="/algorithms/bucket-sort/" class="related-algo-card">
+            <div class="related-algo-name">
+              <span>Bucket Sort</span>
+              <span class="related-algo-arrow">→</span>
+            </div>
+            <p class="related-algo-desc">Alternative distribution sort grouping elements into buckets.</p>
+          </a>
+          
+          <a href="/algorithms/quick-sort/" class="related-algo-card">
+            <div class="related-algo-name">
+              <span>Quick Sort</span>
+              <span class="related-algo-arrow">→</span>
+            </div>
+            <p class="related-algo-desc">General comparison baseline when keys are not discrete integers.</p>
+          </a>
+        </div>
       </section>
   
       </div>

@@ -815,6 +815,57 @@
   line-height: 1.6;
 }
 
+/* Editorial Related Algorithms Grid */
+.related-algos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.related-algo-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+  background-color: #121212;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.related-algo-card:hover {
+  border-color: var(--color-accent);
+  background-color: #18181b;
+  transform: translateY(-2px);
+}
+
+.related-algo-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.related-algo-arrow {
+  color: var(--color-accent);
+  font-size: 16px;
+  transition: transform var(--transition-fast);
+}
+
+.related-algo-card:hover .related-algo-arrow {
+  transform: translateX(4px);
+}
+
+.related-algo-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
 /* ==========================================================================
    6. Previous / Next Navigation Bar
    ========================================================================== */

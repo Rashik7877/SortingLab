@@ -4,6 +4,26 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/algorithms",
+      "destination": "https://www.sortinglab.in/algorithms/",
+      "permanent": true
+    },
+    {
+      "source": "/compare",
+      "destination": "https://www.sortinglab.in/compare/",
+      "permanent": true
+    },
+    {
+      "source": "/learn",
+      "destination": "https://www.sortinglab.in/learn/",
+      "permanent": true
+    },
+    {
+      "source": "/algorithms/:slug",
+      "destination": "https://www.sortinglab.in/algorithms/:slug/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -17,32 +37,16 @@
   ],
   "rewrites": [
     {
-      "source": "/algorithms",
-      "destination": "/algorithms/index.html"
-    },
-    {
       "source": "/algorithms/",
       "destination": "/algorithms/index.html"
-    },
-    {
-      "source": "/algorithms/:slug",
-      "destination": "/algorithms/:slug/index.html"
     },
     {
       "source": "/algorithms/:slug/",
       "destination": "/algorithms/:slug/index.html"
     },
     {
-      "source": "/compare",
-      "destination": "/compare/index.html"
-    },
-    {
       "source": "/compare/",
       "destination": "/compare/index.html"
-    },
-    {
-      "source": "/learn",
-      "destination": "/learn/index.html"
     },
     {
       "source": "/learn/",
@@ -73,6 +77,15 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
         }
       ]
     },
