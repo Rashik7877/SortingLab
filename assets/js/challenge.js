@@ -147,9 +147,9 @@ export class ChallengeEngine {
       <div class="challenge-card challenge-intro-card">
         <div class="challenge-header-content">
           <div class="challenge-badge-row">
-            <span class="challenge-tag-pill">INTERACTIVE ASSESSMENT</span>
-            <span class="challenge-difficulty-pill">All Skill Levels</span>
-            ${best ? `<span class="challenge-best-pill" id="challenge-best-badge">🏆 Best Score: ${best}</span>` : ''}
+            <span class="challenge-tag-pill">Interactive assessment</span>
+            <span class="challenge-difficulty-pill">All skill levels</span>
+            ${best ? `<span class="challenge-best-pill" id="challenge-best-badge">Best score: ${best}</span>` : ''}
           </div>
           <h2 class="challenge-title">Test Your Understanding: ${this.escapeHTML(this.algoName)}</h2>
           <p class="challenge-desc">
@@ -157,16 +157,16 @@ export class ChallengeEngine {
           </p>
           <div class="challenge-features-list">
             <div class="challenge-feature-item">
-              <span class="feat-icon">🎯</span>
-              <span>10 Curated DSA Questions</span>
+              <span class="feat-icon">·</span>
+              <span>10 curated DSA questions</span>
             </div>
             <div class="challenge-feature-item">
-              <span class="feat-icon">⚡</span>
-              <span>Immediate Technical Explanations</span>
+              <span class="feat-icon">·</span>
+              <span>Immediate technical explanations</span>
             </div>
             <div class="challenge-feature-item">
-              <span class="feat-icon">📊</span>
-              <span>Performance Analysis & Mastery Badges</span>
+              <span class="feat-icon">·</span>
+              <span>Performance analysis & review</span>
             </div>
           </div>
           <div class="challenge-action-row">
@@ -329,19 +329,19 @@ export class ChallengeEngine {
 
     if (this.score >= 9) {
       classification = {
-        label: 'Excellent Mastery 🏆',
+        label: 'Excellent Mastery',
         pillClass: 'badge-mastery',
         desc: `Outstanding! You have thoroughly mastered ${this.algoName}'s mechanics, invariants, complexity bounds, and edge cases.`
       };
     } else if (this.score >= 7) {
       classification = {
-        label: 'Strong Understanding ⭐',
+        label: 'Strong Understanding',
         pillClass: 'badge-strong',
         desc: `Solid job! You demonstrate a clear grasp of ${this.algoName} with only minor edge-case gaps.`
       };
     } else if (this.score >= 5) {
       classification = {
-        label: 'Good Progress 📈',
+        label: 'Good Progress',
         pillClass: 'badge-good',
         desc: 'Good start. Spend time examining the step explanation panel during manual stepping to solidify your foundation.'
       };
@@ -399,13 +399,13 @@ export class ChallengeEngine {
 
         <div class="results-actions-bar">
           <button type="button" class="btn-retake-challenge" id="btn-retake-challenge">
-            <span>↺ Retake Challenge</span>
+            <span>Retake assessment</span>
           </button>
           <button type="button" class="btn-review-vis" id="btn-review-vis">
-            <span>🔍 Return to Visualizer</span>
+            <span>Return to visualizer</span>
           </button>
           <a href="${this.nextAlgoUrl}" class="btn-next-algo" id="btn-next-algo">
-            <span>Next Algorithm →</span>
+            <span>Next algorithm →</span>
           </a>
         </div>
 

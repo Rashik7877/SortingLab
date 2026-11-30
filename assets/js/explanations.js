@@ -249,7 +249,7 @@ export function generateExplanation(event, algorithmId = 'bubble', sortOrder = '
       const stats = event.stats || { comparisons: 0, swaps: 0, writes: 0 };
       return {
         badge: 'COMPLETE',
-        title: `Sorting Completed Successfully! 🎉`,
+        title: `Sorting Completed Successfully`,
         stepText: `Step ${total - 1} of ${total - 1}`,
         description: `All ${event.arraySnapshot.length} elements are now in verified ${orderWord} sorted order.`,
         reason: `Every element satisfies the sorted invariant with zero remaining inversions.`,

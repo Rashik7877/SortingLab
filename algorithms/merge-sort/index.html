@@ -225,12 +225,16 @@
           <div class="vis-canvas-frame">
             <div class="natureview-bar">
               <div class="natureview-tag">
-                <span class="nature-leaf">🌿</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                  <path d="M2 17l10 5 10-5"></path>
+                  <path d="M2 12l10 5 10-5"></path>
+                </svg>
                 <span class="nature-name">NatureView</span>
                 <span id="natureview-species-badge" class="nature-species-badge">Loading species...</span>
               </div>
               <button type="button" id="btn-new-bird" class="btn-new-nature" title="Generate New Array & Random Bird">
-                <span>🎲 New Array & Bird</span>
+                <span>Shuffle array & bird</span>
               </button>
             </div>
 
@@ -252,7 +256,7 @@
                 <span class="nav-btn-arrow">→</span>
               </button>
               <button type="button" id="btn-reset-vis" class="btn-step-restart" title="Restart to Step 0">
-                <span>↺ Restart</span>
+                <span>Restart</span>
               </button>
             </div>
             <div class="step-progress-badge">
@@ -317,14 +321,14 @@
             </div>
 
             <div class="controls-patterns-row">
-              <span class="patterns-title">Array Patterns:</span>
+              <span class="patterns-title">Array patterns:</span>
               <div class="patterns-group">
-                <button type="button" class="pattern-pill" data-pattern="random">🎲 Random</button>
-                <button type="button" class="pattern-pill" data-pattern="sorted">↗ Sorted</button>
-                <button type="button" class="pattern-pill" data-pattern="reverse">↘ Reverse</button>
-                <button type="button" class="pattern-pill" data-pattern="nearly-sorted">〰 Nearly Sorted</button>
-                <button type="button" class="pattern-pill" data-pattern="duplicates">➿ Duplicates</button>
-                <button type="button" id="btn-reset-sample" class="pattern-pill pill-reset">↺ Reset (6)</button>
+                <button type="button" class="pattern-pill" data-pattern="random">Random</button>
+                <button type="button" class="pattern-pill" data-pattern="sorted">Sorted</button>
+                <button type="button" class="pattern-pill" data-pattern="reverse">Reverse</button>
+                <button type="button" class="pattern-pill" data-pattern="nearly-sorted">Nearly sorted</button>
+                <button type="button" class="pattern-pill" data-pattern="duplicates">Duplicates</button>
+                <button type="button" id="btn-reset-sample" class="pattern-pill pill-reset">Reset (6)</button>
               </div>
             </div>
             <div id="input-validation-msg" class="input-validation-msg" role="alert"></div>
@@ -460,8 +464,11 @@
           </div>
 
           <button type="button" id="btn-copy-code" class="btn-copy-code" title="Copy code to clipboard">
-            <span class="copy-icon">📋</span>
-            <span class="copy-label">Copy Code</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span class="copy-label">Copy code</span>
           </button>
         </div>
       </div>

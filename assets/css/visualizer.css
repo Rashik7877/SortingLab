@@ -60,7 +60,7 @@
 .visualizer-stage {
   min-height: 280px;
   height: 320px;
-  background-color: #0c0c0c;
+  background-color: var(--bg-deep);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   position: relative;
@@ -108,10 +108,11 @@
 
 .bar-value {
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   color: #FFFFFF;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
   pointer-events: none;
 }
 
@@ -119,6 +120,7 @@
   font-size: 11px;
   color: var(--text-muted);
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   margin-top: 6px;
   white-space: nowrap;
 }
@@ -130,17 +132,15 @@
 
 .bar-comparing {
   background-color: var(--color-warning);
-  transform: translateY(-2px);
 }
 
 .bar-swap, .bar-write {
   background-color: var(--color-error);
-  transform: translateY(-4px);
 }
 
 .bar-pivot {
   background-color: var(--color-purple);
-  box-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 .bar-sorted {
@@ -153,7 +153,7 @@
 }
 
 .bar-range {
-  background-color: #6366F1;
+  background-color: var(--color-accent);
 }
 
 /* ==========================================================================
@@ -414,37 +414,38 @@
 
 .mode-toggle-group {
   display: inline-flex;
-  background-color: #1a1a1a;
-  border: 1px solid #2d2d2d;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 3px;
-  gap: 3px;
+  padding: 2px;
+  gap: 2px;
 }
 
 .mode-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 14px;
-  border-radius: 4px;
-  border: none;
+  padding: 5px 12px;
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 500;
   cursor: pointer;
-  transition: all 160ms ease;
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .mode-btn:hover {
   color: var(--text-primary);
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: var(--bg-card-hover);
 }
 
 .mode-btn.active {
-  background-color: var(--color-accent);
-  color: #FFFFFF;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  background-color: var(--bg-secondary);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+  box-shadow: var(--highlight-top);
 }
 
 .bird-species-selector {
@@ -456,10 +457,8 @@
 
 .bird-selector-label {
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 .bird-chips-group {
@@ -473,29 +472,28 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 11px;
-  background-color: #181818;
-  border: 1px solid #2a2a2a;
-  border-radius: 20px;
+  padding: 4px 10px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
   color: var(--text-secondary);
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 140ms ease;
+  box-shadow: var(--highlight-top);
+  transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .bird-chip:hover {
-  border-color: #444444;
+  border-color: var(--border-focus);
   color: var(--text-primary);
-  background-color: #202020;
+  background-color: var(--bg-card-hover);
 }
 
 .bird-chip.active {
-  background-color: rgba(99, 102, 241, 0.18);
-  border-color: var(--color-accent);
-  color: #FFFFFF;
-  font-weight: 700;
-  box-shadow: 0 0 10px rgba(99, 102, 241, 0.25);
+  background-color: var(--bg-secondary);
+  border-color: var(--border-highlight);
+  color: var(--text-primary);
 }
 
 /* ==========================================================================

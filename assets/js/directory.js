@@ -166,7 +166,7 @@ class DirectoryController {
     if (items.length === 0) {
       this.cardsContainer.innerHTML = `
         <div class="empty-results-box">
-          <div class="empty-icon">🔍</div>
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 12px; display: block; opacity: 0.5;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <h3>No matching algorithms found</h3>
           <p>Try clearing your search filters or adjusting criteria.</p>
         </div>
@@ -180,7 +180,7 @@ class DirectoryController {
       const ch = savedChallenges[algo.id];
       const challengeBadge = ch ? `
         <span class="badge-challenge-done" title="Assessment Score: ${ch.bestScore}/${ch.totalQuestions || 10}">
-          🏆 ${ch.bestScore}/${ch.totalQuestions || 10}
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-1px; margin-right:2px;"><polyline points="20 6 9 17 4 12"/></svg>${ch.bestScore}/${ch.totalQuestions || 10}
         </span>
       ` : '';
 

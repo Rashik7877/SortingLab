@@ -100,37 +100,41 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 14px;
+      padding: 6px 12px;
       font-size: 13px;
       font-weight: 500;
-      border-radius: 9999px;
+      border-radius: var(--radius-sm);
       background-color: var(--bg-card);
       border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
+      box-shadow: var(--highlight-top);
       cursor: pointer;
-      transition: all var(--transition-fast);
+      transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
     }
     .comp-chip:hover {
       border-color: var(--border-focus);
       color: var(--text-primary);
+      background-color: var(--bg-card-hover);
     }
     .comp-chip.active {
-      background-color: var(--color-accent-subtle);
+      background-color: var(--bg-card-hover);
       border-color: var(--color-accent);
-      color: #A5B4FC;
-      font-weight: 600;
+      color: var(--text-primary);
+      font-weight: 500;
     }
     .chip-status {
       font-size: 11px;
-      font-weight: 700;
+      font-family: var(--font-mono);
+      font-weight: 500;
     }
     .summary-card {
-      background-color: var(--bg-secondary);
+      background-color: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-left: 4px solid var(--color-accent);
+      border-left: 3px solid var(--color-accent);
       border-radius: var(--radius-md);
-      padding: 18px 22px;
+      padding: 16px 20px;
       margin-bottom: 24px;
+      box-shadow: var(--highlight-top);
     }
     .summary-title {
       font-size: 15px;
@@ -261,14 +265,14 @@
       <!-- Pattern Laboratory Buttons -->
       <div class="pattern-lab-row">
         <span class="pattern-lab-label">Input Patterns:</span>
-        <button type="button" class="pattern-chip" data-pattern="random">🎲 Random</button>
-        <button type="button" class="pattern-chip" data-pattern="sorted">↗ Sorted</button>
-        <button type="button" class="pattern-chip" data-pattern="reverse">↘ Reverse</button>
-        <button type="button" class="pattern-chip" data-pattern="nearly-sorted">〰 Nearly Sorted</button>
-        <button type="button" class="pattern-chip" data-pattern="duplicates">➿ Duplicates</button>
-        <button type="button" class="pattern-chip" data-pattern="few-unique">🔢 Few Unique</button>
-        <button type="button" class="pattern-chip" data-pattern="mixed-signed">∓ Mixed (±)</button>
-        <button type="button" id="btn-reset-sample" class="pattern-chip" style="margin-left: auto;">↺ Reset</button>
+        <button type="button" class="pattern-chip" data-pattern="random">Random</button>
+        <button type="button" class="pattern-chip" data-pattern="sorted">Sorted</button>
+        <button type="button" class="pattern-chip" data-pattern="reverse">Reverse</button>
+        <button type="button" class="pattern-chip" data-pattern="nearly-sorted">Nearly sorted</button>
+        <button type="button" class="pattern-chip" data-pattern="duplicates">Duplicates</button>
+        <button type="button" class="pattern-chip" data-pattern="few-unique">Few unique</button>
+        <button type="button" class="pattern-chip" data-pattern="mixed-signed">Mixed (±)</button>
+        <button type="button" id="btn-reset-sample" class="pattern-chip" style="margin-left: auto;">Reset</button>
       </div>
 
       <div id="input-validation-msg" class="input-validation-msg" role="alert"></div>
@@ -289,9 +293,9 @@
       </div>
 
       <div class="comparison-controls-row">
-        <button type="button" id="btn-comp-start" class="ctrl-btn primary">▶ Start Comparison</button>
-        <button type="button" id="btn-comp-pause" class="ctrl-btn">❚❚ Pause</button>
-        <button type="button" id="btn-comp-reset" class="ctrl-btn">↺ Reset</button>
+        <button type="button" id="btn-comp-start" class="ctrl-btn primary">Start comparison</button>
+        <button type="button" id="btn-comp-pause" class="ctrl-btn">Pause</button>
+        <button type="button" id="btn-comp-reset" class="ctrl-btn">Reset</button>
       </div>
     </div>
 
@@ -310,8 +314,8 @@
         <div id="chart-engine-badge" class="badge" style="font-size: 11px;">Operations Graph</div>
       </div>
       <div id="chart-empty-state" class="chart-empty-state" style="display: none; padding: 48px 24px; text-align: center; color: var(--text-muted);">
-        <span style="font-size: 32px; display: block; margin-bottom: 8px;">📊</span>
-        <p style="font-size: 14px; font-weight: 500;">Run a comparison to see performance graphs.</p>
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 12px; display: block; opacity: 0.6;"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+        <p style="font-size: 14px; font-weight: 500; color: var(--text-primary);">Run a comparison to see performance graphs.</p>
         <span style="font-size: 12px; color: var(--text-secondary);">Select at least 2 algorithms to view operation counts.</span>
       </div>
       <div class="chart-wrapper" id="chart-wrapper">
