@@ -7,7 +7,6 @@
 
 import { ALGORITHMS, getAlgorithm, getAllAlgorithms } from '../algorithms/index.js';
 import { ALGO_SLUGS, ID_TO_SLUG, ALGORITHM_ORDER, getComplexity, getAlgorithmNav } from './complexity.js';
-import { EDUCATIONAL_CONTENT } from './educational.js';
 import { AppState, setOriginalArray, setSortOrder, subscribe, generateRandomArray6 } from './state.js';
 import { InputManager } from './input.js';
 import { Visualizer, NATURE_BIRDS } from './visualizer.js';
@@ -15,8 +14,6 @@ import { AnimationEngine } from './animation.js';
 import { StatisticsManager } from './statistics.js';
 import { generateExplanation } from './explanations.js';
 import { initMobileNav } from './nav.js';
-import { ChallengeEngine } from './challenge.js';
-import { CODE_IMPLEMENTATIONS, LANG_META } from './code-implementations.js';
 import { highlightCode } from './syntax-highlighter.js';
 
 export class AlgorithmPageController {
@@ -25,7 +22,6 @@ export class AlgorithmPageController {
     this.currentAlgoId = ALGO_SLUGS[this.currentSlug] || 'bubble';
     this.algo = getAlgorithm(this.currentAlgoId);
     this.complexity = getComplexity(this.currentAlgoId);
-    this.edu = EDUCATIONAL_CONTENT[this.currentAlgoId] || {};
 
     this.inputManager = new InputManager();
     this.visualizer = null;
@@ -33,6 +29,8 @@ export class AlgorithmPageController {
     this.statsManager = new StatisticsManager();
     this.currentTracker = null;
     this.challengeEngine = null;
+    this._codeModulePromise = null;
+    this._initialJavaCode = '';
 
     // Active reference implementation language tab (defaults to Java)
     this.selectedLanguage = 'java';
@@ -60,10 +58,7 @@ export class AlgorithmPageController {
     console.log(`Initializing Algorithm Page for [${this.algo.name}] (${this.currentSlug})...`);
     initMobileNav();
 
-    // 1. Update Document Title & Meta
-    document.title = `${this.algo.name} — Interactive Visualization & Complexity Guide | SortingLab`;
-
-    // 2. Generate 6 initial random values on page open
+    // 1. Generate 6 initial random values on page open
     const initialArray = generateRandomArray6();
     setOriginalArray(initialArray);
 
@@ -327,6 +322,13 @@ export class AlgorithmPageController {
     }
   }
 
+  loadCodeModule() {
+    if (!this._codeModulePromise) {
+      this._codeModulePromise = import('./code-implementations.js');
+    }
+    return this._codeModulePromise;
+  }
+
   bindCodeImplementationTabs() {
     const tabs = document.querySelectorAll('.lang-tab');
     const codePre = document.getElementById('code-display');
@@ -334,7 +336,11 @@ export class AlgorithmPageController {
     const badgeEl = document.getElementById('impl-lang-badge');
     const copyBtn = document.getElementById('btn-copy-code');
 
-    const updateDisplay = (lang) => {
+    if (codePre && !this._initialJavaCode) {
+      this._initialJavaCode = codePre.textContent || '';
+    }
+
+    const updateDisplay = async (lang) => {
       this.selectedLanguage = lang;
       tabs.forEach(t => {
         const isSelected = t.getAttribute('data-lang') === lang;
@@ -342,6 +348,13 @@ export class AlgorithmPageController {
         t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
       });
 
+      if (lang === 'java' && this._initialJavaCode && !this._codeModulePromise) {
+        if (labelEl) labelEl.textContent = 'Java Reference Implementation';
+        if (badgeEl) badgeEl.textContent = 'Java 17+';
+        return;
+      }
+
+      const { CODE_IMPLEMENTATIONS, LANG_META } = await this.loadCodeModule();
       const meta = LANG_META[lang] || LANG_META.java;
       const impls = CODE_IMPLEMENTATIONS[this.currentAlgoId] || {};
       const rawCode = impls[lang] || '// Reference implementation not found.';
@@ -363,8 +376,14 @@ export class AlgorithmPageController {
 
     if (copyBtn) {
       copyBtn.addEventListener('click', async () => {
-        const impls = CODE_IMPLEMENTATIONS[this.currentAlgoId] || {};
-        const rawCode = impls[this.selectedLanguage] || '';
+        let rawCode = '';
+        if (this.selectedLanguage === 'java' && this._initialJavaCode && !this._codeModulePromise) {
+          rawCode = this._initialJavaCode;
+        } else {
+          const { CODE_IMPLEMENTATIONS } = await this.loadCodeModule();
+          const impls = CODE_IMPLEMENTATIONS[this.currentAlgoId] || {};
+          rawCode = impls[this.selectedLanguage] || '';
+        }
         try {
           await navigator.clipboard.writeText(rawCode);
           const copyLabel = copyBtn.querySelector('.copy-label') || copyBtn;
@@ -381,8 +400,10 @@ export class AlgorithmPageController {
       });
     }
 
-    // Initialize with Java
-    updateDisplay('java');
+    // Java is already pre-rendered and pre-highlighted in initial HTML; prefetch other languages on idle
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(() => this.loadCodeModule(), { timeout: 2500 });
+    }
   }
 
   renderComplexitySection() {
@@ -410,14 +431,30 @@ export class AlgorithmPageController {
     const container = document.getElementById('challenge-container');
     if (!container) return;
 
-    const nav = getAlgorithmNav(this.currentSlug);
-    const nextUrl = nav.next ? `/algorithms/${nav.next.slug}/` : '/algorithms/';
+    const mount = async () => {
+      if (this.challengeEngine) return;
+      const { ChallengeEngine } = await import('./challenge.js');
+      const nav = getAlgorithmNav(this.currentSlug);
+      const nextUrl = nav.next ? `/algorithms/${nav.next.slug}/` : '/algorithms/';
 
-    this.challengeEngine = new ChallengeEngine(this.currentAlgoId, container, {
-      algoName: this.algo.name,
-      nextAlgoUrl: nextUrl
-    });
-    this.challengeEngine.init();
+      this.challengeEngine = new ChallengeEngine(this.currentAlgoId, container, {
+        algoName: this.algo.name,
+        nextAlgoUrl: nextUrl
+      });
+      this.challengeEngine.init();
+    };
+
+    if (typeof window.IntersectionObserver === 'function') {
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          observer.disconnect();
+          mount();
+        }
+      }, { rootMargin: '300px 0px' });
+      observer.observe(container);
+    } else {
+      mount();
+    }
   }
 
   bindQuickJumpShortcuts() {

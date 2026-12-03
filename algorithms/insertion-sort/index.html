@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Insertion Sort — Interactive Visualization & Complexity Guide | SortingLab</title>
-  <meta name="description" content="Learn Insertion Sort through interactive animations. Discover how it inserts keys into sorted prefixes with adaptive O(n) best-case performance and verified implementations.">
+  <title>Insertion Sort Visualizer, Complexity &amp; Code | SortingLab</title>
+  <meta name="description" content="Learn Insertion Sort with step-by-step animations. See how key shifting delivers adaptive O(n) best-case speed, O(1) space, stability, and verified Java code.">
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/algorithms/insertion-sort/">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -17,8 +17,8 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.sortinglab.in/algorithms/insertion-sort/">
   <meta property="og:site_name" content="SortingLab">
-  <meta property="og:title" content="Insertion Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta property="og:description" content="Learn Insertion Sort through interactive animations. Discover how it inserts keys into sorted prefixes with adaptive O(n) best-case performance and verified implementations.">
+  <meta property="og:title" content="Insertion Sort Visualizer, Complexity &amp; Code | SortingLab">
+  <meta property="og:description" content="Learn Insertion Sort with step-by-step animations. See how key shifting delivers adaptive O(n) best-case speed, O(1) space, stability, and verified Java code.">
   <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,8 +27,8 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.sortinglab.in/algorithms/insertion-sort/">
-  <meta name="twitter:title" content="Insertion Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta name="twitter:description" content="Learn Insertion Sort through interactive animations. Discover how it inserts keys into sorted prefixes with adaptive O(n) best-case performance and verified implementations.">
+  <meta name="twitter:title" content="Insertion Sort Visualizer, Complexity &amp; Code | SortingLab">
+  <meta name="twitter:description" content="Learn Insertion Sort with step-by-step animations. See how key shifting delivers adaptive O(n) best-case speed, O(1) space, stability, and verified Java code.">
   <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
 
   <!-- Structured Data (JSON-LD) -->
@@ -37,19 +37,48 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "TechArticle",
-        "@id": "https://www.sortinglab.in/algorithms/insertion-sort/#article",
+        "@type": "WebPage",
+        "@id": "https://www.sortinglab.in/algorithms/insertion-sort/#webpage",
         "url": "https://www.sortinglab.in/algorithms/insertion-sort/",
-        "headline": "Insertion Sort — Interactive Visualization & Complexity Guide | SortingLab",
-        "name": "Insertion Sort",
-        "description": "Learn Insertion Sort through interactive animations. Discover how it inserts keys into sorted prefixes with adaptive O(n) best-case performance and verified implementations.",
-        "articleSection": "Data Structures & Algorithms",
+        "name": "Insertion Sort Visualizer, Complexity & Code | SortingLab",
+        "description": "Learn Insertion Sort with step-by-step animations. See how key shifting delivers adaptive O(n) best-case speed, O(1) space, stability, and verified Java code.",
         "inLanguage": "en",
         "isPartOf": {
           "@type": "WebSite",
           "@id": "https://www.sortinglab.in/#website",
           "url": "https://www.sortinglab.in/",
           "name": "SortingLab"
+        },
+        "breadcrumb": {
+          "@id": "https://www.sortinglab.in/algorithms/insertion-sort/#breadcrumb"
+        },
+        "mainEntity": {
+          "@id": "https://www.sortinglab.in/algorithms/insertion-sort/#article"
+        }
+      },
+      {
+        "@type": [
+          "TechArticle",
+          "LearningResource"
+        ],
+        "@id": "https://www.sortinglab.in/algorithms/insertion-sort/#article",
+        "url": "https://www.sortinglab.in/algorithms/insertion-sort/",
+        "headline": "Insertion Sort — How It Works, Complexity Analysis & Java Implementation",
+        "name": "Insertion Sort",
+        "description": "Learn Insertion Sort with step-by-step animations. See how key shifting delivers adaptive O(n) best-case speed, O(1) space, stability, and verified Java code.",
+        "articleSection": "Data Structures & Algorithms",
+        "learningResourceType": "Interactive Visualizer & Reference Guide",
+        "educationalUse": "instruction",
+        "teaches": "Insertion Sort algorithm, time complexity (O(n²)), space complexity (O(1)), and stability",
+        "inLanguage": "en",
+        "mainEntityOfPage": {
+          "@id": "https://www.sortinglab.in/algorithms/insertion-sort/#webpage"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.sortinglab.in/#organization",
+          "name": "SortingLab",
+          "url": "https://www.sortinglab.in/"
         }
       },
       {
@@ -85,7 +114,7 @@
             "name": "Why is Insertion Sort preferred for small arrays over Quick Sort or Merge Sort?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Insertion Sort has virtually zero function call overhead, excellent cache locality, and very few CPU instructions per iteration, giving it a much lower constant factor than divide-and-conquer sorts for n < 20-30."
+              "text": "Insertion Sort has virtually zero function call overhead, strong sequential cache locality, and very few instructions per iteration, making it faster in practice than divide-and-conquer sorts on very small arrays."
             }
           },
           {
@@ -93,7 +122,7 @@
             "name": "How does Insertion Sort behave on an array with k inversions?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Its runtime is proportional to O(n + k). If k is small (nearly sorted), it executes in linear O(n) time."
+              "text": "Its runtime is proportional to O(n + k). When the number of inversions k is small (nearly sorted input), Insertion Sort executes in linear O(n) time."
             }
           },
           {
@@ -101,7 +130,23 @@
             "name": "Can Binary Search reduce Insertion Sort comparisons, and does it reduce total runtime?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Binary search reduces comparison count to O(n log n) (Binary Insertion Sort), but shifting elements in an array still requires O(n²) worst-case data movements."
+              "text": "Binary search reduces comparison count to O(n log n) (Binary Insertion Sort), but shifting elements in a contiguous array still requires O(n²) worst-case data movements."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Insertion Sort stable and online?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Because it shifts elements only when strictly greater than the key, equal keys preserve their original order (stable), and it can sort elements incrementally as they arrive in a stream (online)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is Insertion Sort used inside Tim Sort and Introsort?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Production hybrid engines switch to Insertion Sort (or Binary Insertion Sort) for small subarrays and short natural runs, avoiding recursive partitioning or merge allocation overhead at small sizes."
             }
           }
         ]
@@ -116,7 +161,8 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -478,31 +524,31 @@
           <span id="impl-lang-label">Java Reference Implementation</span>
           <span class="editorial-code-badge" id="impl-lang-badge">Java 17+</span>
         </div>
-        <pre class="editorial-code-pre"><code id="code-display" class="language-java">public class InsertionSort {
-    public static void insertionSort(int[] arr) {
-        int n = arr.length;
-        for (int i = 1; i &lt; n; i++) {
-            int key = arr[i];
-            int j = i - 1;
-            while (j &gt;= 0 &amp;&amp; arr[j] &gt; key) {
-                arr[j + 1] = arr[j];
-                j--;
-            }
-            arr[j + 1] = key;
-        }
-    }
-}</code></pre>
+        <pre class="editorial-code-pre"><code id="code-display" class="language-java"><span class="syn-keyword">public</span> <span class="syn-keyword">class</span> <span class="syn-type">InsertionSort</span> <span class="syn-symbol">{</span>
+    <span class="syn-keyword">public</span> <span class="syn-keyword">static</span> <span class="syn-keyword">void</span> <span class="syn-ident">insertionSort</span><span class="syn-symbol">(</span><span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-ident">arr</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+        <span class="syn-keyword">int</span> <span class="syn-ident">n</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">.</span><span class="syn-ident">length</span><span class="syn-symbol">;</span>
+        <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">i</span> <span class="syn-symbol">=</span> <span class="syn-number">1</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">n</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span><span class="syn-symbol">++)</span> <span class="syn-symbol">{</span>
+            <span class="syn-keyword">int</span> <span class="syn-ident">key</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">];</span>
+            <span class="syn-keyword">int</span> <span class="syn-ident">j</span> <span class="syn-symbol">=</span> <span class="syn-ident">i</span> <span class="syn-symbol">-</span> <span class="syn-number">1</span><span class="syn-symbol">;</span>
+            <span class="syn-keyword">while</span> <span class="syn-symbol">(</span><span class="syn-ident">j</span> <span class="syn-symbol">&gt;=</span> <span class="syn-number">0</span> <span class="syn-symbol">&amp;&amp;</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">j</span><span class="syn-symbol">]</span> <span class="syn-symbol">&gt;</span> <span class="syn-ident">key</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+                <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">j</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">]</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">j</span><span class="syn-symbol">];</span>
+                <span class="syn-ident">j</span><span class="syn-symbol">--;</span>
+            <span class="syn-symbol">}</span>
+            <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">j</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">]</span> <span class="syn-symbol">=</span> <span class="syn-ident">key</span><span class="syn-symbol">;</span>
+        <span class="syn-symbol">}</span>
+    <span class="syn-symbol">}</span>
+<span class="syn-symbol">}</span></code></pre>
       </div>
     </section>
 
     <!-- Editorial Algorithm Guide & Deep Dive -->
     <section class="algo-editorial-guide">
       <div id="learning-content-container">
-      <!-- 1. Algorithm Overview & How It Works -->
+      <!-- 1. What is Insertion Sort & How It Works -->
       <section id="overview-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Algorithm Overview & How It Works</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> What Is Insertion Sort &amp; How It Works</h2>
         <p class="editorial-prose">Insertion Sort builds the final sorted array one item at a time. It works similarly to the way most people naturally sort playing cards in their hands.</p>
-        <p class="editorial-prose">The algorithm picks an element (the "key") and compares it with elements in the sorted subarray to its left, shifting greater elements one position to the right to create an opening, and then drops the key into its proper position.</p>
+        <p class="editorial-prose">The algorithm picks an element (the &quot;key&quot;) and compares it with elements in the sorted subarray to its left, shifting greater elements one position to the right to create an opening, and then drops the key into its proper position.</p>
       </section>
 
       <!-- 2. Step-by-Step Execution Walkthrough -->
@@ -518,9 +564,42 @@
         </ol>
       </section>
 
-      <!-- 3. Pseudocode Reference -->
+      <!-- 3. Time & Space Complexity, Stability & Memory -->
+      <section id="complexity-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Time &amp; Space Complexity, Stability &amp; Classification</h2>
+        <p class="editorial-prose">Best Case: O(n) on already sorted arrays (1 comparison per element, 0 shifts). Average and Worst Case: O(n²) comparisons and shifts. O(1) auxiliary space. In-place memory shifting.</p>
+        <div class="complexity-breakdown-grid">
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Best-Case Time</span><span class="complexity-breakdown-val">O(n)</span></div>
+            <p class="complexity-breakdown-desc">Array is already sorted. Each key is compared once with the immediately preceding element and placed without shifting.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Average-Case Time</span><span class="complexity-breakdown-val">O(n²)</span></div>
+            <p class="complexity-breakdown-desc">Number of shifts is proportional to the number of inversions in the input array (~I + n).</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Worst-Case Time</span><span class="complexity-breakdown-val">O(n²)</span></div>
+            <p class="complexity-breakdown-desc">Array is reverse-sorted. Each element must shift across the entire sorted prefix, requiring n(n - 1) / 2 operations.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Auxiliary Space</span><span class="complexity-breakdown-val">O(1) (In-Place)</span></div>
+            <p class="complexity-breakdown-desc">O(1) auxiliary space. Elements are shifted directly within the existing memory buffer.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Stability &amp; Adaptivity</span><span class="complexity-breakdown-val">Stable · Adaptive</span></div>
+            <p class="complexity-breakdown-desc">Stable: Elements are shifted strictly when greater than the key, preserving original relative order of equals.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Implementation Notes</span><span class="complexity-breakdown-val">Comparison / Insertion Sort</span></div>
+            <p class="complexity-breakdown-desc">Ideal for nearly-sorted data or small partitions (used as the base case in TimSort and IntroSort).</p>
+          </div>
+        </div>
+        <p class="editorial-prose">Review how stability and auxiliary space bounds affect algorithm selection in the <a href="/learn/" class="inline-text-link">DSA Learning Center</a>.</p>
+      </section>
+
+      <!-- 4. Pseudocode Reference -->
       <section id="pseudocode-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Pseudocode Reference</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Insertion Sort Pseudocode</h2>
         <div class="editorial-code-box">
           <div class="editorial-code-header">
             <span>Algorithmic Pseudocode</span>
@@ -539,14 +618,14 @@
         </div>
       </section>
 
-      <!-- 4. Trade-offs & Engineering Considerations -->
+      <!-- 5. Advantages & Disadvantages -->
       <section id="tradeoffs-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Trade-offs & Engineering Considerations</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> Advantages &amp; Disadvantages of Insertion Sort</h2>
         <div class="editorial-tradeoffs-grid">
           <div class="tradeoff-col tradeoff-pros">
             <h3 class="tradeoff-title">✓ Advantages</h3>
             <ul class="editorial-list">
-              <li>High efficiency for small arrays (n < 30) due to low constant factors.</li>
+              <li>High efficiency for small arrays (n &lt; 30) due to low constant factors.</li>
               <li>Adaptive: O(n + d) where d is the number of inversions; near-linear on nearly sorted data.</li>
               <li>Stable sorting algorithm.</li>
               <li>Online: can sort a stream of numbers as they arrive in real time.</li>
@@ -562,52 +641,69 @@
         </div>
       </section>
 
-      <!-- 5. Real-World Applications & When To Use -->
+      <!-- 6. Practical Use Cases & Real-World Examples -->
       <section id="applications-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> When Should You Use Insertion Sort?</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> Practical Use Cases &amp; Real-World Examples</h2>
+        <h3 class="learn-subsection-title">When to Use Insertion Sort</h3>
         <ul class="editorial-list">
           <li>When arrays are nearly sorted or have few inversions.</li>
           <li>As the base-case cutoff for small subarrays in hybrid algorithms like TimSort and IntroSort.</li>
           <li>For streaming data where items arrive incrementally over time.</li>
         </ul>
-      </section>
-
-      <!-- 6. Common Pitfalls -->
-      <section id="pitfalls-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> Common Pitfalls & Edge Cases</h2>
+        <h3 class="learn-subsection-title">Real-World Engineering Examples</h3>
         <ul class="editorial-list">
-          <li>Swapping elements inside the inner loop instead of shifting; shifting requires only 1 write per shift rather than 2 writes per swap.</li>
-          <li>Off-by-one errors with index j falling below 0.</li>
-          <li>Using >= comparison which degrades stability.</li>
+          <li>Small-run extension and base-case sorting inside Tim Sort (Python list.sort, Java object Arrays.sort) and C++ std::sort (Introsort).</li>
+          <li>Maintaining sorted order in real-time telemetry or event streams where new timestamps arrive nearly in order.</li>
+          <li>Re-sorting small UI tables or scoreboards after a single record changes.</li>
         </ul>
       </section>
 
-      <!-- 7. Frequently Asked Questions -->
+      <!-- 7. Common Pitfalls -->
+      <section id="pitfalls-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Common Mistakes &amp; Edge Cases</h2>
+        <ul class="editorial-list">
+          <li>Swapping elements inside the inner loop instead of shifting; shifting requires only 1 write per shift rather than 2 writes per swap.</li>
+          <li>Off-by-one errors with index j falling below 0.</li>
+          <li>Using &gt;= comparison which degrades stability.</li>
+        </ul>
+      </section>
+
+      <!-- 8. Frequently Asked Questions -->
       <section id="faq-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Frequently Asked Questions</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Insertion Sort Frequently Asked Questions</h2>
         <div class="editorial-faq-stack">
           
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Why is Insertion Sort preferred for small arrays over Quick Sort or Merge Sort?</h3>
-            <p class="editorial-faq-a">Insertion Sort has virtually zero function call overhead, excellent cache locality, and very few CPU instructions per iteration, giving it a much lower constant factor than divide-and-conquer sorts for n &lt; 20-30.</p>
+            <p class="editorial-faq-a">Insertion Sort has virtually zero function call overhead, strong sequential cache locality, and very few instructions per iteration, making it faster in practice than divide-and-conquer sorts on very small arrays.</p>
           </div>
           
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">How does Insertion Sort behave on an array with k inversions?</h3>
-            <p class="editorial-faq-a">Its runtime is proportional to O(n + k). If k is small (nearly sorted), it executes in linear O(n) time.</p>
+            <p class="editorial-faq-a">Its runtime is proportional to O(n + k). When the number of inversions k is small (nearly sorted input), Insertion Sort executes in linear O(n) time.</p>
           </div>
           
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Can Binary Search reduce Insertion Sort comparisons, and does it reduce total runtime?</h3>
-            <p class="editorial-faq-a">Binary search reduces comparison count to O(n log n) (Binary Insertion Sort), but shifting elements in an array still requires O(n²) worst-case data movements.</p>
+            <p class="editorial-faq-a">Binary search reduces comparison count to O(n log n) (Binary Insertion Sort), but shifting elements in a contiguous array still requires O(n²) worst-case data movements.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Is Insertion Sort stable and online?</h3>
+            <p class="editorial-faq-a">Yes. Because it shifts elements only when strictly greater than the key, equal keys preserve their original order (stable), and it can sort elements incrementally as they arrive in a stream (online).</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">How is Insertion Sort used inside Tim Sort and Introsort?</h3>
+            <p class="editorial-faq-a">Production hybrid engines switch to Insertion Sort (or Binary Insertion Sort) for small subarrays and short natural runs, avoiding recursive partitioning or merge allocation overhead at small sizes.</p>
           </div>
         </div>
       </section>
 
-      <!-- 8. Related Algorithms -->
+      <!-- 9. Related Algorithms & Learning Resources -->
       <section id="related-algorithms-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Related Algorithms & Next Steps</h2>
-        <p class="editorial-prose">Deepen your algorithmic understanding by comparing Insertion Sort with these contextually related sorting algorithms:</p>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">9</span> Related Algorithms &amp; Learning Guides</h2>
+        <p class="editorial-prose">Compare Insertion Sort against related algorithms or test it side-by-side in the <a href="/compare/" class="inline-text-link">Comparison Laboratory</a> and <a href="/learn/" class="inline-text-link">DSA Learning Center</a>:</p>
         <div class="related-algos-grid">
           
           <a href="/algorithms/shell-sort/" class="related-algo-card">
@@ -633,6 +729,13 @@
             </div>
             <p class="related-algo-desc">Alternative elementary sort with O(n) best-case detection.</p>
           </a>
+        </div>
+        <div class="contextual-links-bar" style="margin-top: 20px;">
+          <a href="/compare/" class="contextual-link-pill">Benchmark Insertion Sort in Compare Lab</a>
+          <a href="/learn/" class="contextual-link-pill">DSA Stability &amp; Big-O Guide</a>
+          <a href="/compare/insertion-sort-vs-bubble-sort/" class="contextual-link-pill">Insertion Sort vs Bubble Sort</a>
+          <a href="/learn/best-sorting-algorithms-for-beginners/" class="contextual-link-pill">Best Sorting Algorithms for Beginners</a>
+          <a href="/compare/all-sorting-algorithms/" class="contextual-link-pill">Comparison of All 12 Algorithms</a>
         </div>
       </section>
   

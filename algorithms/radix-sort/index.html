@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Radix Sort — Interactive Visualization & Complexity Guide | SortingLab</title>
-  <meta name="description" content="Explore Radix Sort with digit-by-digit distribution animations. Learn least significant digit (LSD) passes, O(d·(n+b)) non-comparison runtime, and verified code.">
+  <title>Radix Sort Visualizer, Complexity &amp; Code | SortingLab</title>
+  <meta name="description" content="Explore Radix Sort with digit-by-digit LSD bucket animations. Understand non-comparison O(d·(n+b)) linear sorting, stability, and verified Java code.">
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/algorithms/radix-sort/">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -17,8 +17,8 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.sortinglab.in/algorithms/radix-sort/">
   <meta property="og:site_name" content="SortingLab">
-  <meta property="og:title" content="Radix Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta property="og:description" content="Explore Radix Sort with digit-by-digit distribution animations. Learn least significant digit (LSD) passes, O(d·(n+b)) non-comparison runtime, and verified code.">
+  <meta property="og:title" content="Radix Sort Visualizer, Complexity &amp; Code | SortingLab">
+  <meta property="og:description" content="Explore Radix Sort with digit-by-digit LSD bucket animations. Understand non-comparison O(d·(n+b)) linear sorting, stability, and verified Java code.">
   <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,8 +27,8 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.sortinglab.in/algorithms/radix-sort/">
-  <meta name="twitter:title" content="Radix Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta name="twitter:description" content="Explore Radix Sort with digit-by-digit distribution animations. Learn least significant digit (LSD) passes, O(d·(n+b)) non-comparison runtime, and verified code.">
+  <meta name="twitter:title" content="Radix Sort Visualizer, Complexity &amp; Code | SortingLab">
+  <meta name="twitter:description" content="Explore Radix Sort with digit-by-digit LSD bucket animations. Understand non-comparison O(d·(n+b)) linear sorting, stability, and verified Java code.">
   <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
 
   <!-- Structured Data (JSON-LD) -->
@@ -37,19 +37,48 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "TechArticle",
-        "@id": "https://www.sortinglab.in/algorithms/radix-sort/#article",
+        "@type": "WebPage",
+        "@id": "https://www.sortinglab.in/algorithms/radix-sort/#webpage",
         "url": "https://www.sortinglab.in/algorithms/radix-sort/",
-        "headline": "Radix Sort — Interactive Visualization & Complexity Guide | SortingLab",
-        "name": "Radix Sort",
-        "description": "Explore Radix Sort with digit-by-digit distribution animations. Learn least significant digit (LSD) passes, O(d·(n+b)) non-comparison runtime, and verified code.",
-        "articleSection": "Data Structures & Algorithms",
+        "name": "Radix Sort Visualizer, Complexity & Code | SortingLab",
+        "description": "Explore Radix Sort with digit-by-digit LSD bucket animations. Understand non-comparison O(d·(n+b)) linear sorting, stability, and verified Java code.",
         "inLanguage": "en",
         "isPartOf": {
           "@type": "WebSite",
           "@id": "https://www.sortinglab.in/#website",
           "url": "https://www.sortinglab.in/",
           "name": "SortingLab"
+        },
+        "breadcrumb": {
+          "@id": "https://www.sortinglab.in/algorithms/radix-sort/#breadcrumb"
+        },
+        "mainEntity": {
+          "@id": "https://www.sortinglab.in/algorithms/radix-sort/#article"
+        }
+      },
+      {
+        "@type": [
+          "TechArticle",
+          "LearningResource"
+        ],
+        "@id": "https://www.sortinglab.in/algorithms/radix-sort/#article",
+        "url": "https://www.sortinglab.in/algorithms/radix-sort/",
+        "headline": "Radix Sort — How It Works, Complexity Analysis & Java Implementation",
+        "name": "Radix Sort",
+        "description": "Explore Radix Sort with digit-by-digit LSD bucket animations. Understand non-comparison O(d·(n+b)) linear sorting, stability, and verified Java code.",
+        "articleSection": "Data Structures & Algorithms",
+        "learningResourceType": "Interactive Visualizer & Reference Guide",
+        "educationalUse": "instruction",
+        "teaches": "Radix Sort algorithm, time complexity (O(d · (n + b))), space complexity (O(n + b)), and stability",
+        "inLanguage": "en",
+        "mainEntityOfPage": {
+          "@id": "https://www.sortinglab.in/algorithms/radix-sort/#webpage"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.sortinglab.in/#organization",
+          "name": "SortingLab",
+          "url": "https://www.sortinglab.in/"
         }
       },
       {
@@ -101,7 +130,23 @@
             "name": "Can Radix Sort handle floating point numbers or negative integers?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Negative numbers can be separated into negative and positive buckets or shifted by adding the minimum absolute value. Floating point numbers can be sorted by reinterpreting their binary representation into monotonic integer order."
+              "text": "Yes. Negative numbers can be separated into negative and positive partitions or offset. IEEE 754 floating-point numbers can be sorted by mapping their bit representations to monotonic unsigned integer order."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the time and space complexity of Radix Sort?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Radix Sort runs in O(d · (n + b)) time and O(n + b) auxiliary space, where d is the number of digits and b is the radix base (such as 10 or 256)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When is Radix Sort slower than Quick Sort?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When datasets are small or keys require many digit passes d relative to log2(n), the memory allocation and pass overhead of Radix Sort can underperform in-place Quick Sort."
             }
           }
         ]
@@ -116,7 +161,8 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -478,55 +524,55 @@
           <span id="impl-lang-label">Java Reference Implementation</span>
           <span class="editorial-code-badge" id="impl-lang-badge">Java 17+</span>
         </div>
-        <pre class="editorial-code-pre"><code id="code-display" class="language-java">public class RadixSort {
-    public static void radixSort(int[] arr) {
-        if (arr.length &lt;= 1) return;
-        // Separate negatives and non-negatives
-        java.util.List&lt;Integer&gt; neg = new java.util.ArrayList&lt;&gt;();
-        java.util.List&lt;Integer&gt; pos = new java.util.ArrayList&lt;&gt;();
-        for (int v : arr) {
-            if (v &lt; 0) neg.add(-v);
-            else pos.add(v);
-        }
+        <pre class="editorial-code-pre"><code id="code-display" class="language-java"><span class="syn-keyword">public</span> <span class="syn-keyword">class</span> <span class="syn-type">RadixSort</span> <span class="syn-symbol">{</span>
+    <span class="syn-keyword">public</span> <span class="syn-keyword">static</span> <span class="syn-keyword">void</span> <span class="syn-ident">radixSort</span><span class="syn-symbol">(</span><span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-ident">arr</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+        <span class="syn-keyword">if</span> <span class="syn-symbol">(</span><span class="syn-ident">arr</span><span class="syn-symbol">.</span><span class="syn-ident">length</span> <span class="syn-symbol">&lt;=</span> <span class="syn-number">1</span><span class="syn-symbol">)</span> <span class="syn-keyword">return</span><span class="syn-symbol">;</span>
+        <span class="syn-comment">// Separate negatives and non-negatives</span>
+        <span class="syn-ident">java</span><span class="syn-symbol">.</span><span class="syn-ident">util</span><span class="syn-symbol">.</span><span class="syn-type">List</span><span class="syn-symbol">&lt;</span><span class="syn-type">Integer</span><span class="syn-symbol">&gt;</span> <span class="syn-ident">neg</span> <span class="syn-symbol">=</span> <span class="syn-keyword">new</span> <span class="syn-ident">java</span><span class="syn-symbol">.</span><span class="syn-ident">util</span><span class="syn-symbol">.</span><span class="syn-type">ArrayList</span><span class="syn-symbol">&lt;&gt;();</span>
+        <span class="syn-ident">java</span><span class="syn-symbol">.</span><span class="syn-ident">util</span><span class="syn-symbol">.</span><span class="syn-type">List</span><span class="syn-symbol">&lt;</span><span class="syn-type">Integer</span><span class="syn-symbol">&gt;</span> <span class="syn-ident">pos</span> <span class="syn-symbol">=</span> <span class="syn-keyword">new</span> <span class="syn-ident">java</span><span class="syn-symbol">.</span><span class="syn-ident">util</span><span class="syn-symbol">.</span><span class="syn-type">ArrayList</span><span class="syn-symbol">&lt;&gt;();</span>
+        <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">v</span> <span class="syn-symbol">:</span> <span class="syn-ident">arr</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+            <span class="syn-keyword">if</span> <span class="syn-symbol">(</span><span class="syn-ident">v</span> <span class="syn-symbol">&lt;</span> <span class="syn-number">0</span><span class="syn-symbol">)</span> <span class="syn-ident">neg</span><span class="syn-symbol">.</span><span class="syn-ident">add</span><span class="syn-symbol">(-</span><span class="syn-ident">v</span><span class="syn-symbol">);</span>
+            <span class="syn-keyword">else</span> <span class="syn-ident">pos</span><span class="syn-symbol">.</span><span class="syn-ident">add</span><span class="syn-symbol">(</span><span class="syn-ident">v</span><span class="syn-symbol">);</span>
+        <span class="syn-symbol">}</span>
 
-        if (!pos.isEmpty()) radixSortNonNegative(pos);
-        if (!neg.isEmpty()) radixSortNonNegative(neg);
+        <span class="syn-keyword">if</span> <span class="syn-symbol">(!</span><span class="syn-ident">pos</span><span class="syn-symbol">.</span><span class="syn-ident">isEmpty</span><span class="syn-symbol">())</span> <span class="syn-ident">radixSortNonNegative</span><span class="syn-symbol">(</span><span class="syn-ident">pos</span><span class="syn-symbol">);</span>
+        <span class="syn-keyword">if</span> <span class="syn-symbol">(!</span><span class="syn-ident">neg</span><span class="syn-symbol">.</span><span class="syn-ident">isEmpty</span><span class="syn-symbol">())</span> <span class="syn-ident">radixSortNonNegative</span><span class="syn-symbol">(</span><span class="syn-ident">neg</span><span class="syn-symbol">);</span>
 
-        int idx = 0;
-        // Negatives reversed with minus sign
-        for (int i = neg.size() - 1; i &gt;= 0; i--) arr[idx++] = -neg.get(i);
-        for (int v : pos) arr[idx++] = v;
-    }
+        <span class="syn-keyword">int</span> <span class="syn-ident">idx</span> <span class="syn-symbol">=</span> <span class="syn-number">0</span><span class="syn-symbol">;</span>
+        <span class="syn-comment">// Negatives reversed with minus sign</span>
+        <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">i</span> <span class="syn-symbol">=</span> <span class="syn-ident">neg</span><span class="syn-symbol">.</span><span class="syn-ident">size</span><span class="syn-symbol">()</span> <span class="syn-symbol">-</span> <span class="syn-number">1</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span> <span class="syn-symbol">&gt;=</span> <span class="syn-number">0</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span><span class="syn-symbol">--)</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">idx</span><span class="syn-symbol">++]</span> <span class="syn-symbol">=</span> <span class="syn-symbol">-</span><span class="syn-ident">neg</span><span class="syn-symbol">.</span><span class="syn-ident">get</span><span class="syn-symbol">(</span><span class="syn-ident">i</span><span class="syn-symbol">);</span>
+        <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">v</span> <span class="syn-symbol">:</span> <span class="syn-ident">pos</span><span class="syn-symbol">)</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">idx</span><span class="syn-symbol">++]</span> <span class="syn-symbol">=</span> <span class="syn-ident">v</span><span class="syn-symbol">;</span>
+    <span class="syn-symbol">}</span>
 
-    private static void radixSortNonNegative(java.util.List&lt;Integer&gt; list) {
-        int max = 0;
-        for (int v : list) if (v &gt; max) max = v;
+    <span class="syn-keyword">private</span> <span class="syn-keyword">static</span> <span class="syn-keyword">void</span> <span class="syn-ident">radixSortNonNegative</span><span class="syn-symbol">(</span><span class="syn-ident">java</span><span class="syn-symbol">.</span><span class="syn-ident">util</span><span class="syn-symbol">.</span><span class="syn-type">List</span><span class="syn-symbol">&lt;</span><span class="syn-type">Integer</span><span class="syn-symbol">&gt;</span> <span class="syn-ident">list</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+        <span class="syn-keyword">int</span> <span class="syn-ident">max</span> <span class="syn-symbol">=</span> <span class="syn-number">0</span><span class="syn-symbol">;</span>
+        <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">v</span> <span class="syn-symbol">:</span> <span class="syn-ident">list</span><span class="syn-symbol">)</span> <span class="syn-keyword">if</span> <span class="syn-symbol">(</span><span class="syn-ident">v</span> <span class="syn-symbol">&gt;</span> <span class="syn-ident">max</span><span class="syn-symbol">)</span> <span class="syn-ident">max</span> <span class="syn-symbol">=</span> <span class="syn-ident">v</span><span class="syn-symbol">;</span>
 
-        for (int exp = 1; max / exp &gt; 0; exp *= 10) {
-            int[] output = new int[list.size()];
-            int[] count = new int[10];
+        <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">exp</span> <span class="syn-symbol">=</span> <span class="syn-number">1</span><span class="syn-symbol">;</span> <span class="syn-ident">max</span> <span class="syn-symbol">/</span> <span class="syn-ident">exp</span> <span class="syn-symbol">&gt;</span> <span class="syn-number">0</span><span class="syn-symbol">;</span> <span class="syn-ident">exp</span> <span class="syn-symbol">*=</span> <span class="syn-number">10</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+            <span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-ident">output</span> <span class="syn-symbol">=</span> <span class="syn-keyword">new</span> <span class="syn-keyword">int</span><span class="syn-symbol">[</span><span class="syn-ident">list</span><span class="syn-symbol">.</span><span class="syn-ident">size</span><span class="syn-symbol">()];</span>
+            <span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-ident">count</span> <span class="syn-symbol">=</span> <span class="syn-keyword">new</span> <span class="syn-keyword">int</span><span class="syn-symbol">[</span><span class="syn-number">10</span><span class="syn-symbol">];</span>
 
-            for (int v : list) count[(v / exp) % 10]++;
-            for (int i = 1; i &lt; 10; i++) count[i] += count[i - 1];
+            <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">v</span> <span class="syn-symbol">:</span> <span class="syn-ident">list</span><span class="syn-symbol">)</span> <span class="syn-ident">count</span><span class="syn-symbol">[(</span><span class="syn-ident">v</span> <span class="syn-symbol">/</span> <span class="syn-ident">exp</span><span class="syn-symbol">)</span> <span class="syn-symbol">%</span> <span class="syn-number">10</span><span class="syn-symbol">]++;</span>
+            <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">i</span> <span class="syn-symbol">=</span> <span class="syn-number">1</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span> <span class="syn-symbol">&lt;</span> <span class="syn-number">10</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span><span class="syn-symbol">++)</span> <span class="syn-ident">count</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">]</span> <span class="syn-symbol">+=</span> <span class="syn-ident">count</span><span class="syn-symbol">[</span><span class="syn-ident">i</span> <span class="syn-symbol">-</span> <span class="syn-number">1</span><span class="syn-symbol">];</span>
 
-            for (int i = list.size() - 1; i &gt;= 0; i--) {
-                int digit = (list.get(i) / exp) % 10;
-                output[count[digit] - 1] = list.get(i);
-                count[digit]--;
-            }
-            for (int i = 0; i &lt; list.size(); i++) list.set(i, output[i]);
-        }
-    }
-}</code></pre>
+            <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">i</span> <span class="syn-symbol">=</span> <span class="syn-ident">list</span><span class="syn-symbol">.</span><span class="syn-ident">size</span><span class="syn-symbol">()</span> <span class="syn-symbol">-</span> <span class="syn-number">1</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span> <span class="syn-symbol">&gt;=</span> <span class="syn-number">0</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span><span class="syn-symbol">--)</span> <span class="syn-symbol">{</span>
+                <span class="syn-keyword">int</span> <span class="syn-ident">digit</span> <span class="syn-symbol">=</span> <span class="syn-symbol">(</span><span class="syn-ident">list</span><span class="syn-symbol">.</span><span class="syn-ident">get</span><span class="syn-symbol">(</span><span class="syn-ident">i</span><span class="syn-symbol">)</span> <span class="syn-symbol">/</span> <span class="syn-ident">exp</span><span class="syn-symbol">)</span> <span class="syn-symbol">%</span> <span class="syn-number">10</span><span class="syn-symbol">;</span>
+                <span class="syn-ident">output</span><span class="syn-symbol">[</span><span class="syn-ident">count</span><span class="syn-symbol">[</span><span class="syn-ident">digit</span><span class="syn-symbol">]</span> <span class="syn-symbol">-</span> <span class="syn-number">1</span><span class="syn-symbol">]</span> <span class="syn-symbol">=</span> <span class="syn-ident">list</span><span class="syn-symbol">.</span><span class="syn-ident">get</span><span class="syn-symbol">(</span><span class="syn-ident">i</span><span class="syn-symbol">);</span>
+                <span class="syn-ident">count</span><span class="syn-symbol">[</span><span class="syn-ident">digit</span><span class="syn-symbol">]--;</span>
+            <span class="syn-symbol">}</span>
+            <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">i</span> <span class="syn-symbol">=</span> <span class="syn-number">0</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">list</span><span class="syn-symbol">.</span><span class="syn-ident">size</span><span class="syn-symbol">();</span> <span class="syn-ident">i</span><span class="syn-symbol">++)</span> <span class="syn-ident">list</span><span class="syn-symbol">.</span><span class="syn-ident">set</span><span class="syn-symbol">(</span><span class="syn-ident">i</span><span class="syn-symbol">,</span> <span class="syn-ident">output</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">]);</span>
+        <span class="syn-symbol">}</span>
+    <span class="syn-symbol">}</span>
+<span class="syn-symbol">}</span></code></pre>
       </div>
     </section>
 
     <!-- Editorial Algorithm Guide & Deep Dive -->
     <section class="algo-editorial-guide">
       <div id="learning-content-container">
-      <!-- 1. Algorithm Overview & How It Works -->
+      <!-- 1. What is Radix Sort & How It Works -->
       <section id="overview-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Algorithm Overview & How It Works</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> What Is Radix Sort &amp; How It Works</h2>
         <p class="editorial-prose">Radix Sort is a non-comparison integer sorting algorithm that avoids direct element-to-element comparisons by grouping keys by individual digits from least significant to most significant (LSD).</p>
         <p class="editorial-prose">Starting with the 1s place digit, elements are stably distributed into 10 buckets (for base 10) and recollected. The process repeats for 10s, 100s, and higher place values. Negative numbers are handled by partitioning and recombining.</p>
       </section>
@@ -538,7 +584,7 @@
           <li>Partition array into negative and non-negative sets.</li>
           <li>Find the maximum absolute value to determine total digit passes d.</li>
           <li>Initialize exp = 1 (1s digit place).</li>
-          <li>While max / exp > 0:</li>
+          <li>While max / exp &gt; 0:</li>
           <li>  Distribute numbers into buckets [0..9] based on (val / exp) % 10.</li>
           <li>  Collect numbers back into array preserving stable bucket order.</li>
           <li>  exp *= 10.</li>
@@ -546,9 +592,42 @@
         </ol>
       </section>
 
-      <!-- 3. Pseudocode Reference -->
+      <!-- 3. Time & Space Complexity, Stability & Memory -->
+      <section id="complexity-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Time &amp; Space Complexity, Stability &amp; Classification</h2>
+        <p class="editorial-prose">Best, Average, and Worst Case: O(d · (n + b)), where d is number of digits and b is base (b = 10). When d is constant, this is effectively linear O(n). O(n + b) auxiliary space for bucket counts and output buffer.</p>
+        <div class="complexity-breakdown-grid">
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Best-Case Time</span><span class="complexity-breakdown-val">O(d · (n + b))</span></div>
+            <p class="complexity-breakdown-desc">Performs d passes (where d is number of digits/radix passes) of stable counting/bucket distribution in base b (b = 10).</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Average-Case Time</span><span class="complexity-breakdown-val">O(d · (n + b))</span></div>
+            <p class="complexity-breakdown-desc">Linear in terms of input size when key length d is constant: O(n) effective performance.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Worst-Case Time</span><span class="complexity-breakdown-val">O(d · (n + b))</span></div>
+            <p class="complexity-breakdown-desc">Strictly bounded by d · (n + b). Unaffected by initial permutation of values.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Auxiliary Space</span><span class="complexity-breakdown-val">O(n + b) (Out-of-Place)</span></div>
+            <p class="complexity-breakdown-desc">Requires bucket storage or auxiliary count array of size b = 10 plus temporary output array of size n.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Stability &amp; Adaptivity</span><span class="complexity-breakdown-val">Stable · Non-Adaptive</span></div>
+            <p class="complexity-breakdown-desc">Stable: Relies crucially on stable subroutine (LSD distribution) so earlier digits are not scrambled by later passes.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Implementation Notes</span><span class="complexity-breakdown-val">Non-Comparison / Digit-by-Digit Distribution</span></div>
+            <p class="complexity-breakdown-desc">LSD (Least Significant Digit) base-10 variant. Negative numbers handled via separate negative/positive partitions.</p>
+          </div>
+        </div>
+        <p class="editorial-prose">Review how stability and auxiliary space bounds affect algorithm selection in the <a href="/learn/" class="inline-text-link">DSA Learning Center</a>.</p>
+      </section>
+
+      <!-- 4. Pseudocode Reference -->
       <section id="pseudocode-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Pseudocode Reference</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Radix Sort Pseudocode</h2>
         <div class="editorial-code-box">
           <div class="editorial-code-header">
             <span>Algorithmic Pseudocode</span>
@@ -563,9 +642,9 @@
         </div>
       </section>
 
-      <!-- 4. Trade-offs & Engineering Considerations -->
+      <!-- 5. Advantages & Disadvantages -->
       <section id="tradeoffs-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Trade-offs & Engineering Considerations</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> Advantages &amp; Disadvantages of Radix Sort</h2>
         <div class="editorial-tradeoffs-grid">
           <div class="tradeoff-col tradeoff-pros">
             <h3 class="tradeoff-title">✓ Advantages</h3>
@@ -584,18 +663,25 @@
         </div>
       </section>
 
-      <!-- 5. Real-World Applications & When To Use -->
+      <!-- 6. Practical Use Cases & Real-World Examples -->
       <section id="applications-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> When Should You Use Radix Sort?</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> Practical Use Cases &amp; Real-World Examples</h2>
+        <h3 class="learn-subsection-title">When to Use Radix Sort</h3>
         <ul class="editorial-list">
           <li>When keys have uniform fixed bit/digit length (e.g. 32-bit integers, ZIP codes, dates).</li>
           <li>When linear time sorting is required across multi-field records.</li>
         </ul>
+        <h3 class="learn-subsection-title">Real-World Engineering Examples</h3>
+        <ul class="editorial-list">
+          <li>High-throughput GPU and SIMD parallel sorting (e.g., NVIDIA CUB / Thrust radix sort) on 32-bit and 64-bit integer keys.</li>
+          <li>Sorting fixed-width IPv4 addresses, timestamps, postal codes, and multi-field lexicographical strings.</li>
+          <li>Suffix array construction and inverted index building in full-text search engines.</li>
+        </ul>
       </section>
 
-      <!-- 6. Common Pitfalls -->
+      <!-- 7. Common Pitfalls -->
       <section id="pitfalls-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> Common Pitfalls & Edge Cases</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Common Mistakes &amp; Edge Cases</h2>
         <ul class="editorial-list">
           <li>Using an unstable subroutine for digit sorting (destroys prior digit order).</li>
           <li>Failing to handle negative numbers properly.</li>
@@ -603,9 +689,9 @@
         </ul>
       </section>
 
-      <!-- 7. Frequently Asked Questions -->
+      <!-- 8. Frequently Asked Questions -->
       <section id="faq-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Frequently Asked Questions</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Radix Sort Frequently Asked Questions</h2>
         <div class="editorial-faq-stack">
           
           <div class="editorial-faq-item">
@@ -620,15 +706,25 @@
           
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Can Radix Sort handle floating point numbers or negative integers?</h3>
-            <p class="editorial-faq-a">Yes. Negative numbers can be separated into negative and positive buckets or shifted by adding the minimum absolute value. Floating point numbers can be sorted by reinterpreting their binary representation into monotonic integer order.</p>
+            <p class="editorial-faq-a">Yes. Negative numbers can be separated into negative and positive partitions or offset. IEEE 754 floating-point numbers can be sorted by mapping their bit representations to monotonic unsigned integer order.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">What is the time and space complexity of Radix Sort?</h3>
+            <p class="editorial-faq-a">Radix Sort runs in O(d · (n + b)) time and O(n + b) auxiliary space, where d is the number of digits and b is the radix base (such as 10 or 256).</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">When is Radix Sort slower than Quick Sort?</h3>
+            <p class="editorial-faq-a">When datasets are small or keys require many digit passes d relative to log2(n), the memory allocation and pass overhead of Radix Sort can underperform in-place Quick Sort.</p>
           </div>
         </div>
       </section>
 
-      <!-- 8. Related Algorithms -->
+      <!-- 9. Related Algorithms & Learning Resources -->
       <section id="related-algorithms-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Related Algorithms & Next Steps</h2>
-        <p class="editorial-prose">Deepen your algorithmic understanding by comparing Radix Sort with these contextually related sorting algorithms:</p>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">9</span> Related Algorithms &amp; Learning Guides</h2>
+        <p class="editorial-prose">Compare Radix Sort against related algorithms or test it side-by-side in the <a href="/compare/" class="inline-text-link">Comparison Laboratory</a> and <a href="/learn/" class="inline-text-link">DSA Learning Center</a>:</p>
         <div class="related-algos-grid">
           
           <a href="/algorithms/counting-sort/" class="related-algo-card">
@@ -654,6 +750,13 @@
             </div>
             <p class="related-algo-desc">General comparison baseline when keys are not discrete integers.</p>
           </a>
+        </div>
+        <div class="contextual-links-bar" style="margin-top: 20px;">
+          <a href="/compare/" class="contextual-link-pill">Benchmark Radix Sort in Compare Lab</a>
+          <a href="/learn/" class="contextual-link-pill">DSA Stability &amp; Big-O Guide</a>
+          <a href="/compare/counting-sort-vs-radix-sort/" class="contextual-link-pill">Counting Sort vs Radix Sort</a>
+          <a href="/compare/all-sorting-algorithms/" class="contextual-link-pill">Comparison of All 12 Algorithms</a>
+          <a href="/learn/sorting-algorithms-in-java/" class="contextual-link-pill">Sorting Algorithms in Java</a>
         </div>
       </section>
   

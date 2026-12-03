@@ -79,13 +79,26 @@ export const EDUCATIONAL_CONTENT = {
         a: 'By tracking whether any swap occurred during a pass with a boolean flag, Bubble Sort can terminate after the first pass if the input is already sorted, reducing best-case runtime from O(n²) to O(n).'
       },
       {
-        q: 'Is Bubble Sort stable? Why?',
-        a: 'Yes, Bubble Sort is stable because adjacent elements are only swapped when one is strictly greater than the other (arr[j] > arr[j+1]). Equal elements are never transposed.'
+        q: 'Is Bubble Sort stable and in-place?',
+        a: 'Yes, Bubble Sort is both stable and in-place. Adjacent elements are only swapped when one is strictly greater than the other (arr[j] > arr[j+1]), preserving the relative order of equal keys using only O(1) extra memory.'
       },
       {
         q: 'What is the maximum number of swaps Bubble Sort can perform for an array of size n?',
         a: 'For a reverse-sorted array, every pair of elements forms an inversion. The total number of swaps is n(n - 1) / 2.'
+      },
+      {
+        q: 'Why is Bubble Sort rarely used in production software?',
+        a: 'Its O(n²) average and worst-case time complexity and high volume of adjacent memory writes make it orders of magnitude slower than O(n log n) algorithms like Merge Sort, Quick Sort, or Tim Sort on non-trivial datasets.'
+      },
+      {
+        q: 'What is the difference between Bubble Sort and Cocktail Sort?',
+        a: 'Standard Bubble Sort scans in one direction per pass, whereas Cocktail Sort alternates forward and backward passes to move small trailing elements ("turtles") toward the front faster.'
       }
+    ],
+    realWorldExamples: [
+      'Classroom and introductory computer science exercises teaching loop invariants and inversion counting.',
+      'Checking whether a tiny hardware buffer or configuration list (fewer than 10 items) is already ordered with minimal code footprint.',
+      'Computer graphics polygon scanline edge sorting where adjacent edges only occasionally cross between scanlines.'
     ],
     useCases: [
       'Educational introduction to algorithm analysis and sorting concepts.',
@@ -164,7 +177,20 @@ export const EDUCATIONAL_CONTENT = {
       {
         q: 'Can Selection Sort achieve O(n) best-case time if the array is already sorted?',
         a: 'No. Standard Selection Sort must scan every unsorted element to verify that no smaller element exists, resulting in exactly n(n - 1) / 2 comparisons regardless of initial order.'
+      },
+      {
+        q: 'When is Selection Sort preferred over Bubble Sort or Insertion Sort?',
+        a: 'Selection Sort is preferred when memory writes are significantly more expensive than reads (such as flash or EEPROM storage), because it performs at most n - 1 swaps compared to up to O(n²) writes in Bubble or Insertion Sort.'
+      },
+      {
+        q: 'What is the space complexity of Selection Sort?',
+        a: 'Selection Sort uses O(1) auxiliary space because it tracks only loop counters and the index of the current minimum element within the input array.'
       }
+    ],
+    realWorldExamples: [
+      'Embedded firmware sorting small tables directly in EEPROM or flash memory where minimizing write/erase cycles extends hardware life.',
+      'Small fixed-size UI lists or embedded sensor calibration buffers where deterministic O(n) write count is desired.',
+      'Teaching the selection paradigm that later scales to O(n log n) when the linear scan is replaced by a binary heap in Heap Sort.'
     ],
     useCases: [
       'Systems with severe write constraints (e.g., EEPROM/Flash memory where writes wear out cells).',
@@ -234,16 +260,29 @@ export const EDUCATIONAL_CONTENT = {
     interviewQuestions: [
       {
         q: 'Why is Insertion Sort preferred for small arrays over Quick Sort or Merge Sort?',
-        a: 'Insertion Sort has virtually zero function call overhead, excellent cache locality, and very few CPU instructions per iteration, giving it a much lower constant factor than divide-and-conquer sorts for n < 20-30.'
+        a: 'Insertion Sort has virtually zero function call overhead, strong sequential cache locality, and very few instructions per iteration, making it faster in practice than divide-and-conquer sorts on very small arrays.'
       },
       {
         q: 'How does Insertion Sort behave on an array with k inversions?',
-        a: 'Its runtime is proportional to O(n + k). If k is small (nearly sorted), it executes in linear O(n) time.'
+        a: 'Its runtime is proportional to O(n + k). When the number of inversions k is small (nearly sorted input), Insertion Sort executes in linear O(n) time.'
       },
       {
         q: 'Can Binary Search reduce Insertion Sort comparisons, and does it reduce total runtime?',
-        a: 'Binary search reduces comparison count to O(n log n) (Binary Insertion Sort), but shifting elements in an array still requires O(n²) worst-case data movements.'
+        a: 'Binary search reduces comparison count to O(n log n) (Binary Insertion Sort), but shifting elements in a contiguous array still requires O(n²) worst-case data movements.'
+      },
+      {
+        q: 'Is Insertion Sort stable and online?',
+        a: 'Yes. Because it shifts elements only when strictly greater than the key, equal keys preserve their original order (stable), and it can sort elements incrementally as they arrive in a stream (online).'
+      },
+      {
+        q: 'How is Insertion Sort used inside Tim Sort and Introsort?',
+        a: 'Production hybrid engines switch to Insertion Sort (or Binary Insertion Sort) for small subarrays and short natural runs, avoiding recursive partitioning or merge allocation overhead at small sizes.'
       }
+    ],
+    realWorldExamples: [
+      'Small-run extension and base-case sorting inside Tim Sort (Python list.sort, Java object Arrays.sort) and C++ std::sort (Introsort).',
+      'Maintaining sorted order in real-time telemetry or event streams where new timestamps arrive nearly in order.',
+      'Re-sorting small UI tables or scoreboards after a single record changes.'
     ],
     useCases: [
       'Subroutine base-case for high-performance hybrid algorithms like TimSort and IntroSort.',
@@ -335,16 +374,29 @@ function merge(arr, left, mid, right):
     interviewQuestions: [
       {
         q: 'Why is Merge Sort preferred for Linked Lists instead of Quick Sort?',
-        a: 'Linked lists allow O(1) node pointer rewiring during the merge step without requiring O(n) auxiliary arrays. Furthermore, sequential traversal matches linked list properties, whereas Quick Sort requires random access.'
+        a: 'Linked lists allow O(1) node pointer rewiring during the merge step without requiring O(n) auxiliary arrays. Furthermore, sequential traversal matches linked list properties, whereas Quick Sort benefits from contiguous random access.'
       },
       {
         q: 'Can Merge Sort be made in-place for arrays?',
-        a: 'Yes, in-place merge sort algorithms exist (e.g. block merge sort), but they either increase the runtime complexity or carry significantly complex code overhead.'
+        a: 'Yes, in-place merge sort algorithms exist (such as block merge sort), but they add significant implementation complexity and higher constant factors.'
       },
       {
         q: 'How does the auxiliary space requirement O(n) impact Merge Sort on large datasets?',
-        a: 'Merge Sort requires an additional temporary buffer of size n. In memory-constrained systems or datasets exceeding RAM, this overhead can trigger disk paging. However, for external sorting where data resides on disk, Merge Sort sequential streaming is optimal.'
+        a: 'Merge Sort requires an additional temporary buffer of size n. In memory-constrained environments this increases RAM footprint, though for external sorting on disk its sequential streaming I/O is ideal.'
+      },
+      {
+        q: 'What makes Merge Sort guaranteed O(n log n) in all cases?',
+        a: 'Because Merge Sort always splits the array at the midpoint regardless of element values, the recursion tree always has O(log n) levels and each level performs O(n) linear merging work.'
+      },
+      {
+        q: 'How can Merge Sort be used to count inversions in an array?',
+        a: 'During the merge step, whenever an element from the right subarray is smaller than the current element in the left subarray, it forms inversions with all remaining unmerged elements in the left half, allowing O(n log n) inversion counting.'
       }
+    ],
+    realWorldExamples: [
+      'External k-way merge sorting in database engines (PostgreSQL, Spark, MapReduce) when datasets exceed available RAM.',
+      'Sorting singly or doubly linked lists in standard libraries where pointer relinking requires zero extra array memory.',
+      'Multi-key table sorting and inversion-count analytics where guaranteed O(n log n) stability is mandatory.'
     ],
     useCases: [
       'External sorting when datasets exceed available RAM (disk/tape sorting).',
@@ -432,12 +484,25 @@ function partition(arr, low, high):
       },
       {
         q: 'Why is Quick Sort faster than Merge Sort in practice despite both having O(n log n) average time?',
-        a: 'Quick Sort operates in-place with outstanding CPU cache spatial locality, fewer memory read/write cycles, and much smaller constant factors in its inner comparison loop.'
+        a: 'Quick Sort operates in-place with strong CPU cache spatial locality, avoids allocating O(n) temporary merge buffers, and executes a compact inner comparison loop.'
       },
       {
         q: 'What is the difference between Lomuto and Hoare partitioning schemes?',
-        a: 'Lomuto partitioning scans with a single index and performs roughly three times more swaps than Hoare partitioning. Hoare partitioning uses two pointers converging from both ends and handles duplicate elements more efficiently.'
+        a: 'Lomuto partitioning scans from one end and swaps whenever an element is less than the pivot, whereas Hoare partitioning converges two pointers from both ends and swaps only inverted pairs, resulting in fewer swaps on average and better handling of duplicates.'
+      },
+      {
+        q: 'What is the space complexity of Quick Sort?',
+        a: 'Quick Sort partitions in-place without an auxiliary array, but recursion consumes O(log n) call stack space on balanced splits and O(n) in the worst case unless tail-call optimization recurses on the smaller partition first.'
+      },
+      {
+        q: 'Is Quick Sort stable?',
+        a: 'Standard in-place Quick Sort is unstable because swapping elements across the pivot partition boundary can change the relative order of duplicate keys.'
       }
+    ],
+    realWorldExamples: [
+      'C standard library qsort implementations and C++ std::sort (Introsort, which starts with Quick Sort before falling back to Heap Sort).',
+      'Java Arrays.sort() for primitive arrays (int[], double[]), which uses Dual-Pivot Quicksort for high cache throughput.',
+      'In-memory analytical query engines sorting primitive numeric columns where stability is unnecessary.'
     ],
     useCases: [
       'Standard library sorting in C (qsort), C++ (std::sort utilizes introspective Quick Sort).',
@@ -532,7 +597,20 @@ function partition(arr, low, high):
       {
         q: 'Is Heap Sort stable, and why is it considered strictly in-place?',
         a: 'Heap Sort is unstable because swapping the root maximum element with leaf nodes disrupts the relative order of equal keys. It is strictly in-place because the binary tree structure is mapped directly onto array indices with O(1) extra space.'
+      },
+      {
+        q: 'How is Heap Sort used inside C++ Introsort?',
+        a: 'Introsort begins with Quick Sort for cache speed, but switches to Heap Sort whenever recursion depth exceeds 2 * floor(log2(n)) so worst-case O(n log n) time and bounded stack space are guaranteed.'
+      },
+      {
+        q: 'Can Heap Sort find the k largest elements without sorting the whole array?',
+        a: 'Yes. After building a max-heap in O(n) time, extracting the root k times takes O(n + k log n) time, which is faster than a full sort when k is small.'
       }
+    ],
+    realWorldExamples: [
+      'Fallback safety algorithm in C++ std::sort (Introsort) to prevent quadratic worst-case attacks.',
+      'Real-time and safety-critical embedded systems (avionics, kernel schedulers) requiring O(n log n) worst-case time and O(1) memory.',
+      'Priority queue and top-K selection pipelines where elements are extracted incrementally.'
     ],
     useCases: [
       'Embedded and mission-critical systems requiring strict worst-case runtime bounds without dynamic memory allocation.',
@@ -621,7 +699,20 @@ function partition(arr, low, high):
       {
         q: 'Is Shell Sort stable, and does it require recursive call stacks?',
         a: 'Shell Sort is unstable because long-distance gap comparisons can jump equal elements past each other. It requires zero recursion and runs entirely with iterative loops, consuming strict O(1) auxiliary memory.'
+      },
+      {
+        q: 'What is the time complexity of Shell Sort?',
+        a: 'Shell Sort complexity depends on the gap sequence: Knuth gaps give O(n^(3/2)) worst-case time, while best-case performance on nearly sorted data approaches O(n log n).'
+      },
+      {
+        q: 'When should you choose Shell Sort instead of Quick Sort?',
+        a: 'Choose Shell Sort in constrained embedded systems or firmware where recursive call stacks are disallowed and a compact, iterative, in-place algorithm faster than O(n²) sorts is needed.'
       }
+    ],
+    realWorldExamples: [
+      'Embedded microcontrollers and RTOS firmware (such as legacy uClibc and Linux kernel subsystems) where recursion is avoided to protect small stacks.',
+      'In-place compression preprocessing and medium-sized lookup table initialization in C.',
+      'Teaching how diminishing increments bridge quadratic Insertion Sort to sub-quadratic performance.'
     ],
     useCases: [
       'Microcontrollers and legacy embedded firmware with tiny stack memory.',
@@ -708,7 +799,20 @@ function partition(arr, low, high):
       {
         q: 'When does Counting Sort become inefficient compared to comparison sorts?',
         a: 'When the key range k is much larger than n (e.g., k = O(n²)). In that scenario, both runtime O(n + k) and auxiliary count array space become prohibitive compared to O(n log n) comparison sorts.'
+      },
+      {
+        q: 'Can Counting Sort handle negative integers?',
+        a: 'Yes. By subtracting the minimum value (index = val - min), negative integers shift cleanly into zero-based array indices over a count array of size max - min + 1.'
+      },
+      {
+        q: 'How is Counting Sort related to Radix Sort?',
+        a: 'LSD Radix Sort relies on Counting Sort (with base b = 10 or 256) as its stable subroutine to sort keys one digit or byte at a time.'
       }
+    ],
+    realWorldExamples: [
+      'Sorting bounded discrete records such as exam scores (0–100), HTTP status codes, character histograms, and age brackets.',
+      'Serving as the stable digit-pass subroutine inside LSD Radix Sort and suffix array construction (SA-IS).',
+      'Image processing histogram equalization and pixel intensity binning (8-bit values 0–255).'
     ],
     useCases: [
       'Subroutine inside Radix Sort.',
@@ -799,8 +903,21 @@ function partition(arr, low, high):
       },
       {
         q: 'Can Radix Sort handle floating point numbers or negative integers?',
-        a: 'Yes. Negative numbers can be separated into negative and positive buckets or shifted by adding the minimum absolute value. Floating point numbers can be sorted by reinterpreting their binary representation into monotonic integer order.'
+        a: 'Yes. Negative numbers can be separated into negative and positive partitions or offset. IEEE 754 floating-point numbers can be sorted by mapping their bit representations to monotonic unsigned integer order.'
+      },
+      {
+        q: 'What is the time and space complexity of Radix Sort?',
+        a: 'Radix Sort runs in O(d · (n + b)) time and O(n + b) auxiliary space, where d is the number of digits and b is the radix base (such as 10 or 256).'
+      },
+      {
+        q: 'When is Radix Sort slower than Quick Sort?',
+        a: 'When datasets are small or keys require many digit passes d relative to log2(n), the memory allocation and pass overhead of Radix Sort can underperform in-place Quick Sort.'
       }
+    ],
+    realWorldExamples: [
+      'High-throughput GPU and SIMD parallel sorting (e.g., NVIDIA CUB / Thrust radix sort) on 32-bit and 64-bit integer keys.',
+      'Sorting fixed-width IPv4 addresses, timestamps, postal codes, and multi-field lexicographical strings.',
+      'Suffix array construction and inverted index building in full-text search engines.'
     ],
     useCases: [
       'Sorting fixed-length strings, dates, IP addresses, and uniform integer IDs.',
@@ -887,7 +1004,20 @@ function partition(arr, low, high):
       {
         q: 'How does Bucket Sort differ from Counting Sort?',
         a: 'Counting Sort tallies exact discrete integer values into precise count bins with zero collisions. Bucket Sort maps continuous or floating-point values into range intervals, requiring each non-empty bucket to be sorted independently before concatenation.'
+      },
+      {
+        q: 'Is Bucket Sort stable and in-place?',
+        a: 'Bucket Sort is out-of-place because it requires O(n + k) auxiliary bucket storage. It is stable as long as elements are appended to buckets in input order and each bucket is sorted with a stable algorithm such as Insertion Sort.'
+      },
+      {
+        q: 'Why is Bucket Sort well suited for parallel or distributed systems?',
+        a: 'Once elements are partitioned into disjoint value-range buckets, every bucket can be sorted independently on separate CPU threads or cluster worker nodes without synchronization.'
       }
+    ],
+    realWorldExamples: [
+      'Sorting normalized floating-point scores, probabilities [0.0, 1.0), and uniform sensor telemetry.',
+      'Distributed range partitioning in Apache Spark, Hadoop TeraSort, and MapReduce shuffle stages.',
+      'Spatial hashing and bounding-box binning in computational geometry and collision detection.'
     ],
     useCases: [
       'Sorting floating point numbers uniformly distributed over a known interval.',
@@ -981,13 +1111,26 @@ function partition(arr, low, high):
         a: 'Large elements ("rabbits") move rapidly to the end in a single pass, but small elements near the end ("turtles") move only one index left per pass. Cocktail Sort solves this by reversing pass direction.'
       },
       {
-        q: 'How much faster is Cocktail Sort than standard Bubble Sort on average?',
-        a: 'Cocktail Sort shares the same asymptotic worst-case O(n²) bound as Bubble Sort, but bidirectional passes resolve misplaced boundary elements much faster, typically executing 15% to 33% fewer passes on partially scrambled inputs.'
+        q: 'How does Cocktail Sort improve upon standard Bubble Sort?',
+        a: 'Cocktail Sort shares the same O(n²) worst-case asymptotic bound as Bubble Sort, but its backward pass moves small trailing elements ("turtles") directly toward the front in each iteration rather than one slot per pass, reducing pass count on inputs with displaced boundary elements.'
       },
       {
         q: 'Is Cocktail Sort stable and in-place?',
         a: 'Yes, Cocktail Sort is strictly stable and in-place. Because it only swaps adjacent elements when one is strictly greater than its neighbor in both forward and backward passes, the relative order of identical elements is preserved with O(1) memory.'
+      },
+      {
+        q: 'What is the best-case time complexity of Cocktail Sort?',
+        a: 'On an already sorted array, Cocktail Sort completes in O(n) time because the first forward pass performs n - 1 comparisons with zero swaps and exits early.'
+      },
+      {
+        q: 'Why does Insertion Sort still outperform Cocktail Sort on nearly sorted data?',
+        a: 'Insertion Sort shifts elements directly into place with one write per move instead of swapping pairs back and forth, resulting in fewer memory writes and better cache efficiency.'
       }
+    ],
+    realWorldExamples: [
+      'Algorithmic pedagogy demonstrating bidirectional boundary shrinking and symmetry in exchange sorts.',
+      'Small nearly ordered lists where a single small outlier resides at the tail end (e.g., [2, 3, 4, 5, 1]).',
+      'Hardware or visual demonstrations contrasting unidirectional vs. bidirectional pass propagation.'
     ],
     useCases: [
       'Educational comparisons highlighting directional bias in sorting algorithms.',
@@ -1103,7 +1246,7 @@ function partition(arr, low, high):
     interviewQuestions: [
       {
         q: 'Why was TimSort adopted by Python and Java as their default sorting algorithm?',
-        a: 'Because real-world data is rarely randomly ordered. It typically contains pre-sorted or partially-sorted runs. TimSort exploits this pattern to run in near O(n) time while maintaining strict O(n log n) worst-case stability.'
+        a: 'Because real-world data is rarely uniformly random; it typically contains pre-sorted or partially-sorted runs. TimSort exploits this pattern to approach O(n) time on structured data while preserving strict O(n log n) worst-case stability.'
       },
       {
         q: 'How does TimSort handle strictly descending natural runs?',
@@ -1111,8 +1254,21 @@ function partition(arr, low, high):
       },
       {
         q: 'What is the minrun parameter in TimSort and why is it chosen between 32 and 64?',
-        a: 'The minrun is calculated so that n / minrun is at or slightly less than a power of 2, ensuring balanced two-way merges on the stack. Between 32 and 64 elements, binary insertion sort operates with optimal CPU cache performance.'
+        a: 'The minrun is calculated so that n / minrun is at or slightly less than a power of 2, ensuring balanced two-way merges on the stack. Between 32 and 64 elements, binary insertion sort operates with strong CPU cache locality.'
+      },
+      {
+        q: 'What is the space complexity of Tim Sort and is it stable?',
+        a: 'Tim Sort is stable and requires O(n) auxiliary space (up to n/2 temporary slots in the worst-case merge) to consolidate runs without breaking relative order.'
+      },
+      {
+        q: 'How does galloping mode optimize merging in Tim Sort?',
+        a: 'When one run repeatedly wins consecutive comparisons during a merge, Tim Sort switches to exponential (galloping) search followed by binary search to copy entire blocks of elements at once.'
       }
+    ],
+    realWorldExamples: [
+      'Python built-in list.sort() and sorted() functions (originally designed by Tim Peters in 2002).',
+      'Java Arrays.sort(Object[]) and Collections.sort() for reference types requiring guaranteed stability.',
+      'Android OS (Java runtime) and V8 JavaScript Array.prototype.sort() (which uses a TimSort variant for spec-compliant stability).'
     ],
     useCases: [
       'Default general-purpose sorting algorithm in Python (sort, sorted) and Java (Arrays.sort for reference types).',

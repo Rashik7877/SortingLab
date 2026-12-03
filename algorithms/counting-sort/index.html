@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Counting Sort — Interactive Visualization & Complexity Guide | SortingLab</title>
-  <meta name="description" content="Master Counting Sort through interactive key distribution visualizers. Understand non-comparison O(n + k) linear tallying, cumulative prefix sums, and stable placement.">
+  <title>Counting Sort Visualizer, Complexity &amp; Code | SortingLab</title>
+  <meta name="description" content="Master Counting Sort with interactive frequency array animations. Learn non-comparison O(n + k) sorting, prefix sums, stability, and verified Java code.">
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/algorithms/counting-sort/">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -17,8 +17,8 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.sortinglab.in/algorithms/counting-sort/">
   <meta property="og:site_name" content="SortingLab">
-  <meta property="og:title" content="Counting Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta property="og:description" content="Master Counting Sort through interactive key distribution visualizers. Understand non-comparison O(n + k) linear tallying, cumulative prefix sums, and stable placement.">
+  <meta property="og:title" content="Counting Sort Visualizer, Complexity &amp; Code | SortingLab">
+  <meta property="og:description" content="Master Counting Sort with interactive frequency array animations. Learn non-comparison O(n + k) sorting, prefix sums, stability, and verified Java code.">
   <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,8 +27,8 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.sortinglab.in/algorithms/counting-sort/">
-  <meta name="twitter:title" content="Counting Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta name="twitter:description" content="Master Counting Sort through interactive key distribution visualizers. Understand non-comparison O(n + k) linear tallying, cumulative prefix sums, and stable placement.">
+  <meta name="twitter:title" content="Counting Sort Visualizer, Complexity &amp; Code | SortingLab">
+  <meta name="twitter:description" content="Master Counting Sort with interactive frequency array animations. Learn non-comparison O(n + k) sorting, prefix sums, stability, and verified Java code.">
   <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
 
   <!-- Structured Data (JSON-LD) -->
@@ -37,19 +37,48 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "TechArticle",
-        "@id": "https://www.sortinglab.in/algorithms/counting-sort/#article",
+        "@type": "WebPage",
+        "@id": "https://www.sortinglab.in/algorithms/counting-sort/#webpage",
         "url": "https://www.sortinglab.in/algorithms/counting-sort/",
-        "headline": "Counting Sort — Interactive Visualization & Complexity Guide | SortingLab",
-        "name": "Counting Sort",
-        "description": "Master Counting Sort through interactive key distribution visualizers. Understand non-comparison O(n + k) linear tallying, cumulative prefix sums, and stable placement.",
-        "articleSection": "Data Structures & Algorithms",
+        "name": "Counting Sort Visualizer, Complexity & Code | SortingLab",
+        "description": "Master Counting Sort with interactive frequency array animations. Learn non-comparison O(n + k) sorting, prefix sums, stability, and verified Java code.",
         "inLanguage": "en",
         "isPartOf": {
           "@type": "WebSite",
           "@id": "https://www.sortinglab.in/#website",
           "url": "https://www.sortinglab.in/",
           "name": "SortingLab"
+        },
+        "breadcrumb": {
+          "@id": "https://www.sortinglab.in/algorithms/counting-sort/#breadcrumb"
+        },
+        "mainEntity": {
+          "@id": "https://www.sortinglab.in/algorithms/counting-sort/#article"
+        }
+      },
+      {
+        "@type": [
+          "TechArticle",
+          "LearningResource"
+        ],
+        "@id": "https://www.sortinglab.in/algorithms/counting-sort/#article",
+        "url": "https://www.sortinglab.in/algorithms/counting-sort/",
+        "headline": "Counting Sort — How It Works, Complexity Analysis & Java Implementation",
+        "name": "Counting Sort",
+        "description": "Master Counting Sort with interactive frequency array animations. Learn non-comparison O(n + k) sorting, prefix sums, stability, and verified Java code.",
+        "articleSection": "Data Structures & Algorithms",
+        "learningResourceType": "Interactive Visualizer & Reference Guide",
+        "educationalUse": "instruction",
+        "teaches": "Counting Sort algorithm, time complexity (O(n + k)), space complexity (O(n + k)), and stability",
+        "inLanguage": "en",
+        "mainEntityOfPage": {
+          "@id": "https://www.sortinglab.in/algorithms/counting-sort/#webpage"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.sortinglab.in/#organization",
+          "name": "SortingLab",
+          "url": "https://www.sortinglab.in/"
         }
       },
       {
@@ -103,6 +132,22 @@
               "@type": "Answer",
               "text": "When the key range k is much larger than n (e.g., k = O(n²)). In that scenario, both runtime O(n + k) and auxiliary count array space become prohibitive compared to O(n log n) comparison sorts."
             }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Counting Sort handle negative integers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. By subtracting the minimum value (index = val - min), negative integers shift cleanly into zero-based array indices over a count array of size max - min + 1."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is Counting Sort related to Radix Sort?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "LSD Radix Sort relies on Counting Sort (with base b = 10 or 256) as its stable subroutine to sort keys one digit or byte at a time."
+            }
           }
         ]
       }
@@ -116,7 +161,8 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -478,41 +524,41 @@
           <span id="impl-lang-label">Java Reference Implementation</span>
           <span class="editorial-code-badge" id="impl-lang-badge">Java 17+</span>
         </div>
-        <pre class="editorial-code-pre"><code id="code-display" class="language-java">public class CountingSort {
-    public static void countingSort(int[] arr) {
-        if (arr.length &lt;= 1) return;
-        int min = arr[0], max = arr[0];
-        for (int v : arr) {
-            if (v &lt; min) min = v;
-            if (v &gt; max) max = v;
-        }
+        <pre class="editorial-code-pre"><code id="code-display" class="language-java"><span class="syn-keyword">public</span> <span class="syn-keyword">class</span> <span class="syn-type">CountingSort</span> <span class="syn-symbol">{</span>
+    <span class="syn-keyword">public</span> <span class="syn-keyword">static</span> <span class="syn-keyword">void</span> <span class="syn-ident">countingSort</span><span class="syn-symbol">(</span><span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-ident">arr</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+        <span class="syn-keyword">if</span> <span class="syn-symbol">(</span><span class="syn-ident">arr</span><span class="syn-symbol">.</span><span class="syn-ident">length</span> <span class="syn-symbol">&lt;=</span> <span class="syn-number">1</span><span class="syn-symbol">)</span> <span class="syn-keyword">return</span><span class="syn-symbol">;</span>
+        <span class="syn-keyword">int</span> <span class="syn-ident">min</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-number">0</span><span class="syn-symbol">],</span> <span class="syn-ident">max</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-number">0</span><span class="syn-symbol">];</span>
+        <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">v</span> <span class="syn-symbol">:</span> <span class="syn-ident">arr</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+            <span class="syn-keyword">if</span> <span class="syn-symbol">(</span><span class="syn-ident">v</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">min</span><span class="syn-symbol">)</span> <span class="syn-ident">min</span> <span class="syn-symbol">=</span> <span class="syn-ident">v</span><span class="syn-symbol">;</span>
+            <span class="syn-keyword">if</span> <span class="syn-symbol">(</span><span class="syn-ident">v</span> <span class="syn-symbol">&gt;</span> <span class="syn-ident">max</span><span class="syn-symbol">)</span> <span class="syn-ident">max</span> <span class="syn-symbol">=</span> <span class="syn-ident">v</span><span class="syn-symbol">;</span>
+        <span class="syn-symbol">}</span>
 
-        int range = max - min + 1;
-        int[] count = new int[range];
-        int[] output = new int[arr.length];
+        <span class="syn-keyword">int</span> <span class="syn-ident">range</span> <span class="syn-symbol">=</span> <span class="syn-ident">max</span> <span class="syn-symbol">-</span> <span class="syn-ident">min</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">;</span>
+        <span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-ident">count</span> <span class="syn-symbol">=</span> <span class="syn-keyword">new</span> <span class="syn-keyword">int</span><span class="syn-symbol">[</span><span class="syn-ident">range</span><span class="syn-symbol">];</span>
+        <span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-ident">output</span> <span class="syn-symbol">=</span> <span class="syn-keyword">new</span> <span class="syn-keyword">int</span><span class="syn-symbol">[</span><span class="syn-ident">arr</span><span class="syn-symbol">.</span><span class="syn-ident">length</span><span class="syn-symbol">];</span>
 
-        for (int v : arr) count[v - min]++;
-        for (int i = 1; i &lt; range; i++) count[i] += count[i - 1];
+        <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">v</span> <span class="syn-symbol">:</span> <span class="syn-ident">arr</span><span class="syn-symbol">)</span> <span class="syn-ident">count</span><span class="syn-symbol">[</span><span class="syn-ident">v</span> <span class="syn-symbol">-</span> <span class="syn-ident">min</span><span class="syn-symbol">]++;</span>
+        <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">i</span> <span class="syn-symbol">=</span> <span class="syn-number">1</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">range</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span><span class="syn-symbol">++)</span> <span class="syn-ident">count</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">]</span> <span class="syn-symbol">+=</span> <span class="syn-ident">count</span><span class="syn-symbol">[</span><span class="syn-ident">i</span> <span class="syn-symbol">-</span> <span class="syn-number">1</span><span class="syn-symbol">];</span>
 
-        // Traverse backwards to preserve stability
-        for (int i = arr.length - 1; i &gt;= 0; i--) {
-            int v = arr[i];
-            output[count[v - min] - 1] = v;
-            count[v - min]--;
-        }
+        <span class="syn-comment">// Traverse backwards to preserve stability</span>
+        <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">i</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">.</span><span class="syn-ident">length</span> <span class="syn-symbol">-</span> <span class="syn-number">1</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span> <span class="syn-symbol">&gt;=</span> <span class="syn-number">0</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span><span class="syn-symbol">--)</span> <span class="syn-symbol">{</span>
+            <span class="syn-keyword">int</span> <span class="syn-ident">v</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">];</span>
+            <span class="syn-ident">output</span><span class="syn-symbol">[</span><span class="syn-ident">count</span><span class="syn-symbol">[</span><span class="syn-ident">v</span> <span class="syn-symbol">-</span> <span class="syn-ident">min</span><span class="syn-symbol">]</span> <span class="syn-symbol">-</span> <span class="syn-number">1</span><span class="syn-symbol">]</span> <span class="syn-symbol">=</span> <span class="syn-ident">v</span><span class="syn-symbol">;</span>
+            <span class="syn-ident">count</span><span class="syn-symbol">[</span><span class="syn-ident">v</span> <span class="syn-symbol">-</span> <span class="syn-ident">min</span><span class="syn-symbol">]--;</span>
+        <span class="syn-symbol">}</span>
 
-        System.arraycopy(output, 0, arr, 0, arr.length);
-    }
-}</code></pre>
+        <span class="syn-type">System</span><span class="syn-symbol">.</span><span class="syn-ident">arraycopy</span><span class="syn-symbol">(</span><span class="syn-ident">output</span><span class="syn-symbol">,</span> <span class="syn-number">0</span><span class="syn-symbol">,</span> <span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-number">0</span><span class="syn-symbol">,</span> <span class="syn-ident">arr</span><span class="syn-symbol">.</span><span class="syn-ident">length</span><span class="syn-symbol">);</span>
+    <span class="syn-symbol">}</span>
+<span class="syn-symbol">}</span></code></pre>
       </div>
     </section>
 
     <!-- Editorial Algorithm Guide & Deep Dive -->
     <section class="algo-editorial-guide">
       <div id="learning-content-container">
-      <!-- 1. Algorithm Overview & How It Works -->
+      <!-- 1. What is Counting Sort & How It Works -->
       <section id="overview-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Algorithm Overview & How It Works</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> What Is Counting Sort &amp; How It Works</h2>
         <p class="editorial-prose">Counting Sort is a non-comparison integer sorting algorithm that runs in linear time by tallying the frequency of distinct key values.</p>
         <p class="editorial-prose">It maps values to indices in an auxiliary frequency count array. By computing prefix sums (cumulative counts), each element’s exact destination index in the output array is determined directly without pairwise comparisons.</p>
       </section>
@@ -530,9 +576,42 @@
         </ol>
       </section>
 
-      <!-- 3. Pseudocode Reference -->
+      <!-- 3. Time & Space Complexity, Stability & Memory -->
+      <section id="complexity-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Time &amp; Space Complexity, Stability &amp; Classification</h2>
+        <p class="editorial-prose">Best, Average, and Worst Case: O(n + k), where n is array size and k is the range of values (max - min + 1). O(n + k) auxiliary space for count array and output buffer.</p>
+        <div class="complexity-breakdown-grid">
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Best-Case Time</span><span class="complexity-breakdown-val">O(n + k)</span></div>
+            <p class="complexity-breakdown-desc">Always counts frequencies across n elements and traverses auxiliary count array of size k = max - min + 1.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Average-Case Time</span><span class="complexity-breakdown-val">O(n + k)</span></div>
+            <p class="complexity-breakdown-desc">Linear time complexity O(n + k). Outperforms comparison sorts when key range k is of comparable scale to n.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Worst-Case Time</span><span class="complexity-breakdown-val">O(n + k)</span></div>
+            <p class="complexity-breakdown-desc">O(n + k). However, if key range k &gt;&gt; n (e.g. k = 10⁹ for n = 10), time and memory overhead become prohibitive.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Auxiliary Space</span><span class="complexity-breakdown-val">O(n + k) (Out-of-Place)</span></div>
+            <p class="complexity-breakdown-desc">Requires auxiliary frequency count array of size k plus output buffer of size n.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Stability &amp; Adaptivity</span><span class="complexity-breakdown-val">Stable · Non-Adaptive</span></div>
+            <p class="complexity-breakdown-desc">Stable: Traversing the input array from right-to-left while placing elements preserves input order.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Implementation Notes</span><span class="complexity-breakdown-val">Non-Comparison / Integer Key Distribution</span></div>
+            <p class="complexity-breakdown-desc">Handles negative values via offset mapping: key = val - min. Applicable only to discrete integer keys.</p>
+          </div>
+        </div>
+        <p class="editorial-prose">Review how stability and auxiliary space bounds affect algorithm selection in the <a href="/learn/" class="inline-text-link">DSA Learning Center</a>.</p>
+      </section>
+
+      <!-- 4. Pseudocode Reference -->
       <section id="pseudocode-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Pseudocode Reference</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Counting Sort Pseudocode</h2>
         <div class="editorial-code-box">
           <div class="editorial-code-header">
             <span>Algorithmic Pseudocode</span>
@@ -555,9 +634,9 @@
         </div>
       </section>
 
-      <!-- 4. Trade-offs & Engineering Considerations -->
+      <!-- 5. Advantages & Disadvantages -->
       <section id="tradeoffs-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Trade-offs & Engineering Considerations</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> Advantages &amp; Disadvantages of Counting Sort</h2>
         <div class="editorial-tradeoffs-grid">
           <div class="tradeoff-col tradeoff-pros">
             <h3 class="tradeoff-title">✓ Advantages</h3>
@@ -576,19 +655,26 @@
         </div>
       </section>
 
-      <!-- 5. Real-World Applications & When To Use -->
+      <!-- 6. Practical Use Cases & Real-World Examples -->
       <section id="applications-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> When Should You Use Counting Sort?</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> Practical Use Cases &amp; Real-World Examples</h2>
+        <h3 class="learn-subsection-title">When to Use Counting Sort</h3>
         <ul class="editorial-list">
           <li>When key values are small bounded integers (e.g. grades 0–100, ages 1–120).</li>
           <li>As the stable digit-sorting subroutine in Radix Sort.</li>
           <li>When sorting millions of items with few distinct discrete keys.</li>
         </ul>
+        <h3 class="learn-subsection-title">Real-World Engineering Examples</h3>
+        <ul class="editorial-list">
+          <li>Sorting bounded discrete records such as exam scores (0–100), HTTP status codes, character histograms, and age brackets.</li>
+          <li>Serving as the stable digit-pass subroutine inside LSD Radix Sort and suffix array construction (SA-IS).</li>
+          <li>Image processing histogram equalization and pixel intensity binning (8-bit values 0–255).</li>
+        </ul>
       </section>
 
-      <!-- 6. Common Pitfalls -->
+      <!-- 7. Common Pitfalls -->
       <section id="pitfalls-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> Common Pitfalls & Edge Cases</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Common Mistakes &amp; Edge Cases</h2>
         <ul class="editorial-list">
           <li>Iterating forward (0 to n - 1) during the output placement pass, which breaks stability.</li>
           <li>Not supporting negative numbers with an offset (min offset mapping).</li>
@@ -596,9 +682,9 @@
         </ul>
       </section>
 
-      <!-- 7. Frequently Asked Questions -->
+      <!-- 8. Frequently Asked Questions -->
       <section id="faq-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Frequently Asked Questions</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Counting Sort Frequently Asked Questions</h2>
         <div class="editorial-faq-stack">
           
           <div class="editorial-faq-item">
@@ -615,13 +701,23 @@
             <h3 class="editorial-faq-q">When does Counting Sort become inefficient compared to comparison sorts?</h3>
             <p class="editorial-faq-a">When the key range k is much larger than n (e.g., k = O(n²)). In that scenario, both runtime O(n + k) and auxiliary count array space become prohibitive compared to O(n log n) comparison sorts.</p>
           </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Can Counting Sort handle negative integers?</h3>
+            <p class="editorial-faq-a">Yes. By subtracting the minimum value (index = val - min), negative integers shift cleanly into zero-based array indices over a count array of size max - min + 1.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">How is Counting Sort related to Radix Sort?</h3>
+            <p class="editorial-faq-a">LSD Radix Sort relies on Counting Sort (with base b = 10 or 256) as its stable subroutine to sort keys one digit or byte at a time.</p>
+          </div>
         </div>
       </section>
 
-      <!-- 8. Related Algorithms -->
+      <!-- 9. Related Algorithms & Learning Resources -->
       <section id="related-algorithms-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Related Algorithms & Next Steps</h2>
-        <p class="editorial-prose">Deepen your algorithmic understanding by comparing Counting Sort with these contextually related sorting algorithms:</p>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">9</span> Related Algorithms &amp; Learning Guides</h2>
+        <p class="editorial-prose">Compare Counting Sort against related algorithms or test it side-by-side in the <a href="/compare/" class="inline-text-link">Comparison Laboratory</a> and <a href="/learn/" class="inline-text-link">DSA Learning Center</a>:</p>
         <div class="related-algos-grid">
           
           <a href="/algorithms/radix-sort/" class="related-algo-card">
@@ -647,6 +743,13 @@
             </div>
             <p class="related-algo-desc">Contrast linear non-comparison tallying with quadratic comparisons.</p>
           </a>
+        </div>
+        <div class="contextual-links-bar" style="margin-top: 20px;">
+          <a href="/compare/" class="contextual-link-pill">Benchmark Counting Sort in Compare Lab</a>
+          <a href="/learn/" class="contextual-link-pill">DSA Stability &amp; Big-O Guide</a>
+          <a href="/compare/counting-sort-vs-radix-sort/" class="contextual-link-pill">Counting Sort vs Radix Sort</a>
+          <a href="/compare/all-sorting-algorithms/" class="contextual-link-pill">Comparison of All 12 Algorithms</a>
+          <a href="/learn/sorting-algorithms-in-java/" class="contextual-link-pill">Sorting Algorithms in Java</a>
         </div>
       </section>
   

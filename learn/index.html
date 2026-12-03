@@ -37,7 +37,7 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "EducationalWebPage",
+        "@type": "WebPage",
         "@id": "https://www.sortinglab.in/learn/#webpage",
         "url": "https://www.sortinglab.in/learn/",
         "name": "DSA Learning Center: Sorting Algorithm Foundations & Guides | SortingLab",
@@ -47,6 +47,28 @@
           "@id": "https://www.sortinglab.in/#website",
           "url": "https://www.sortinglab.in/",
           "name": "SortingLab"
+        },
+        "mainEntity": {
+          "@id": "https://www.sortinglab.in/learn/#resource"
+        }
+      },
+      {
+        "@type": "LearningResource",
+        "@id": "https://www.sortinglab.in/learn/#resource",
+        "name": "DSA Learning Center: The Foundations of Sorting",
+        "description": "Foundational computer science guide covering sorting stability, in-place vs out-of-place memory, decision-tree Ω(n log n) lower bounds, adaptive sorting, and algorithm selection.",
+        "url": "https://www.sortinglab.in/learn/",
+        "learningResourceType": "Educational Guide & Interactive Assessment",
+        "educationalUse": "instruction",
+        "inLanguage": "en",
+        "teaches": [
+          "Sorting algorithm stability",
+          "In-place vs out-of-place auxiliary space complexity",
+          "Asymptotic Big-O bounds and decision tree lower bound",
+          "Adaptive sorting and hybrid algorithms"
+        ],
+        "publisher": {
+          "@id": "https://www.sortinglab.in/#organization"
         }
       },
       {
@@ -66,6 +88,44 @@
             "item": "https://www.sortinglab.in/learn/"
           }
         ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.sortinglab.in/learn/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is Ω(n log n) the lower bound for comparison-based sorting algorithms?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Any comparison sort can be modeled as a binary decision tree with n! leaves representing all permutations of n elements. A binary tree with n! leaves requires a minimum height of ceil(log2(n!)), which grows as Ω(n log n) by Stirling's approximation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between a stable and an unstable sorting algorithm?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A stable sorting algorithm preserves the original relative order of elements with equal keys, whereas an unstable sorting algorithm may reorder equal keys during long-distance swaps or partitioning."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do Counting Sort and Radix Sort run in linear O(n) time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Counting Sort and Radix Sort are non-comparison algorithms that use integer key offsets or digit buckets instead of pairwise element comparisons, bypassing the Ω(n log n) comparison decision-tree limit when key range or digit width is bounded."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which sorting algorithms are used in Python and Java standard libraries?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Python's list.sort() and sorted(), as well as Java's Arrays.sort() for object references, use variants of Tim Sort because it combines O(n log n) worst-case guarantees, stability, and O(n) adaptivity on real-world runs. Java's Arrays.sort() for primitive types uses Dual-Pivot Quicksort."
+            }
+          }
+        ]
       }
     ]
   }
@@ -77,7 +137,8 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="stylesheet" href="/assets/css/learn.css">
@@ -148,14 +209,15 @@
     <article class="topic-card">
       <div class="topic-header">
         <span class="topic-badge">Foundations</span>
-        <h2 class="topic-title">1. Why Sorting Matters</h2>
+        <h2 class="topic-title">1. Why Sorting Matters in Computer Science</h2>
       </div>
       <div class="topic-content">
         <p>
-          Sorting is one of the most fundamental operations in computer science. Beyond simply displaying values in order, sorted data enables binary search in <code>O(log n)</code> time, powers database indexing (B-Trees and LSM-Trees), deduplication, convex hull geometry algorithms, graph algorithms (Kruskal’s MST), and data compression (Burrows-Wheeler Transform).
+          Sorting is one of the most fundamental operations in computer science. Beyond displaying values in order, sorted data enables binary search in <code>O(log n)</code> time, powers database indexing (B-Trees and LSM-Trees), deduplication, convex hull geometry algorithms, graph algorithms (Kruskal’s MST), and data compression (Burrows-Wheeler Transform).
         </p>
+        <h3 class="learn-subsection-title">Hardware Locality and Real-World Performance</h3>
         <p>
-          Efficient sorting algorithms are engineered to optimize instruction cycles, minimize branch mispredictions, maximize CPU cache spatial locality, and respect hardware memory hierarchies.
+          Asymptotic notation hides constant factors that matter in hardware. Algorithms such as <a href="/algorithms/quick-sort/" class="inline-text-link">Quick Sort</a> and <a href="/algorithms/insertion-sort/" class="inline-text-link">Insertion Sort</a> scan contiguous memory sequentially, maximizing CPU cache line hits, whereas pointer-heavy or tree-jumping algorithms like <a href="/algorithms/heap-sort/" class="inline-text-link">Heap Sort</a> can experience more cache misses on large arrays. You can observe these exact step and memory write differences in the <a href="/compare/" class="inline-text-link">Comparison Laboratory</a>.
         </p>
       </div>
     </article>
@@ -164,12 +226,13 @@
     <article class="topic-card">
       <div class="topic-header">
         <span class="topic-badge">Core Concept</span>
-        <h2 class="topic-title">2. Stable vs. Unstable Sorting</h2>
+        <h2 class="topic-title">2. Stable vs. Unstable Sorting Algorithms</h2>
       </div>
       <div class="topic-content">
         <p>
-          A sorting algorithm is declared <strong>Stable</strong> if elements with equal keys maintain their original relative order after sorting. If the input contains duplicate keys <code>[2a, 2b]</code>, a stable sort guarantees that <code>2a</code> will precede <code>2b</code> in the final output.
+          A sorting algorithm is <strong>Stable</strong> if elements with equal keys maintain their original relative order after sorting. If the input contains duplicate keys <code>[2a, 2b]</code>, a stable sort guarantees that <code>2a</code> will precede <code>2b</code> in the final output.
         </p>
+        <h3 class="learn-subsection-title">Comparing Stable and Unstable Algorithms</h3>
         <div class="learn-table-wrap">
           <table class="learn-table">
             <thead>
@@ -187,13 +250,27 @@
               </tr>
               <tr>
                 <td><strong>Examples</strong></td>
-                <td>Bubble Sort, Insertion Sort, Merge Sort, Tim Sort, Counting Sort, Radix Sort, Cocktail Sort</td>
-                <td>Selection Sort, Quick Sort, Heap Sort, Shell Sort</td>
+                <td>
+                  <a href="/algorithms/bubble-sort/" class="inline-text-link">Bubble Sort</a>,
+                  <a href="/algorithms/insertion-sort/" class="inline-text-link">Insertion Sort</a>,
+                  <a href="/algorithms/merge-sort/" class="inline-text-link">Merge Sort</a>,
+                  <a href="/algorithms/tim-sort/" class="inline-text-link">Tim Sort</a>,
+                  <a href="/algorithms/counting-sort/" class="inline-text-link">Counting Sort</a>,
+                  <a href="/algorithms/radix-sort/" class="inline-text-link">Radix Sort</a>,
+                  <a href="/algorithms/bucket-sort/" class="inline-text-link">Bucket Sort</a>,
+                  <a href="/algorithms/cocktail-sort/" class="inline-text-link">Cocktail Sort</a>
+                </td>
+                <td>
+                  <a href="/algorithms/selection-sort/" class="inline-text-link">Selection Sort</a>,
+                  <a href="/algorithms/quick-sort/" class="inline-text-link">Quick Sort</a>,
+                  <a href="/algorithms/heap-sort/" class="inline-text-link">Heap Sort</a>,
+                  <a href="/algorithms/shell-sort/" class="inline-text-link">Shell Sort</a>
+                </td>
               </tr>
               <tr>
                 <td><strong>Primary Use Case</strong></td>
                 <td>Multi-level sorting (e.g., sort by First Name, then stably sort by Last Name)</td>
-                <td>Single primitive arrays where equal elements are indistinguishable</td>
+                <td>Primitive numeric arrays where equal keys carry no secondary payload</td>
               </tr>
             </tbody>
           </table>
@@ -209,11 +286,12 @@
       </div>
       <div class="topic-content">
         <p>
-          An algorithm is <strong>In-Place</strong> if it transforms the input collection without requiring significant auxiliary storage. Formally, an in-place sort uses <code>O(1)</code> (or <code>O(log n)</code> stack pointers for recursion) extra memory.
+          An algorithm is <strong>In-Place</strong> if it transforms the input collection without requiring proportional auxiliary storage. Formally, an in-place sort uses <code>O(1)</code> extra memory (or <code>O(log n)</code> stack frames for balanced recursion).
         </p>
+        <h3 class="learn-subsection-title">Auxiliary Space Trade-offs</h3>
         <p>
-          <strong>In-Place Examples:</strong> Bubble Sort, Selection Sort, Insertion Sort, Quick Sort (<code>O(log n)</code> recursion stack), Heap Sort, Shell Sort, Cocktail Sort.<br>
-          <strong>Out-of-Place Examples:</strong> Merge Sort (requires <code>O(n)</code> buffer), Counting Sort (<code>O(n + k)</code>), Radix Sort (<code>O(n + b)</code>), Bucket Sort (<code>O(n + k)</code>).
+          <strong>In-Place Examples:</strong> <a href="/algorithms/bubble-sort/" class="inline-text-link">Bubble Sort</a>, <a href="/algorithms/selection-sort/" class="inline-text-link">Selection Sort</a>, <a href="/algorithms/insertion-sort/" class="inline-text-link">Insertion Sort</a>, <a href="/algorithms/quick-sort/" class="inline-text-link">Quick Sort</a> (<code>O(log n)</code> recursion stack), <a href="/algorithms/heap-sort/" class="inline-text-link">Heap Sort</a>, <a href="/algorithms/shell-sort/" class="inline-text-link">Shell Sort</a>, and <a href="/algorithms/cocktail-sort/" class="inline-text-link">Cocktail Sort</a>.<br>
+          <strong>Out-of-Place Examples:</strong> <a href="/algorithms/merge-sort/" class="inline-text-link">Merge Sort</a> (<code>O(n)</code> merge buffer), <a href="/algorithms/tim-sort/" class="inline-text-link">Tim Sort</a> (<code>O(n)</code>), <a href="/algorithms/counting-sort/" class="inline-text-link">Counting Sort</a> (<code>O(n + k)</code>), <a href="/algorithms/radix-sort/" class="inline-text-link">Radix Sort</a> (<code>O(n + b)</code>), and <a href="/algorithms/bucket-sort/" class="inline-text-link">Bucket Sort</a> (<code>O(n + k)</code>).
         </p>
       </div>
     </article>
@@ -222,18 +300,60 @@
     <article class="topic-card">
       <div class="topic-header">
         <span class="topic-badge">Complexity Theory</span>
-        <h2 class="topic-title">4. Asymptotic Bounds & Comparison Limit</h2>
+        <h2 class="topic-title">4. Asymptotic Bounds &amp; the Ω(n log n) Comparison Limit</h2>
+      </div>
+      <div class="topic-content">
+        <h3 class="learn-subsection-title">The Binary Decision Tree Lower Bound</h3>
+        <p>
+          Any comparison-based sorting algorithm can be modeled as a binary decision tree. For an array of <code>n</code> distinct elements, there are <code>n!</code> possible permutations (leaves in the decision tree). A binary tree with <code>L</code> leaves has a minimum height of <code>⌈log₂(L)⌉</code>.
+        </p>
+        <p>
+          By Stirling's approximation, <code>log₂(n!) = n log₂ n - n log₂ e + O(log n) = Ω(n log n)</code>. Therefore, no comparison sort can guarantee faster than <code>O(n log n)</code> comparisons in the worst case.
+        </p>
+        <h3 class="learn-subsection-title">Breaking the Barrier with Non-Comparison Sorting</h3>
+        <p>
+          How do <a href="/algorithms/counting-sort/" class="inline-text-link">Counting Sort</a> and <a href="/algorithms/radix-sort/" class="inline-text-link">Radix Sort</a> achieve linear-time bounds? They do not compare pairs of keys against each other; instead, they use integer offsets and digit radix buckets to place elements directly when key ranges or digit widths are bounded.
+        </p>
+      </div>
+    </article>
+
+    <!-- Topic 5: Adaptive & Hybrid Algorithms -->
+    <article class="topic-card">
+      <div class="topic-header">
+        <span class="topic-badge">Real-World Engineering</span>
+        <h2 class="topic-title">5. Adaptive Sorting &amp; Production Hybrid Engines</h2>
       </div>
       <div class="topic-content">
         <p>
-          <strong>The Comparison Lower Bound:</strong> Any comparison-based sorting algorithm can be modeled as a binary decision tree. For an array of <code>n</code> elements, there are <code>n!</code> possible permutations (leaves in the decision tree). A binary tree with <code>L</code> leaves has a minimum height of <code>⌈log₂(L)⌉</code>.
+          An algorithm is <strong>adaptive</strong> if it runs faster on partially sorted inputs than on completely random inputs. For example, <a href="/algorithms/insertion-sort/" class="inline-text-link">Insertion Sort</a> runs in <code>O(n + d)</code> time where <code>d</code> is the number of inversions, dropping to <code>O(n)</code> on sorted arrays—unlike <a href="/algorithms/selection-sort/" class="inline-text-link">Selection Sort</a> or <a href="/algorithms/merge-sort/" class="inline-text-link">Merge Sort</a>.
         </p>
+        <h3 class="learn-subsection-title">How Modern Standard Libraries Combine Algorithms</h3>
         <p>
-          By Stirling's approximation, <code>log₂(n!) = n log₂ n - n log₂ e + O(log n) = Ω(n log n)</code>. Therefore, no comparison sort can ever run faster than <code>O(n log n)</code> in the worst case!
+          Production standard libraries combine strengths from multiple algorithms. <a href="/algorithms/tim-sort/" class="inline-text-link">Tim Sort</a> (used in Python and Java object sorting) detects natural ascending or descending runs, extends short runs with binary insertion sort, and merges them on a balanced stack. Meanwhile, C++ <code>std::sort</code> uses Introsort, combining <a href="/algorithms/quick-sort/" class="inline-text-link">Quick Sort</a>, <a href="/algorithms/heap-sort/" class="inline-text-link">Heap Sort</a> (for worst-case depth fallback), and <a href="/algorithms/insertion-sort/" class="inline-text-link">Insertion Sort</a> for tiny partitions.
         </p>
-        <p>
-          <strong>How do Counting Sort and Radix Sort achieve O(n)?</strong> They are non-comparison sorts! They interpret values as integer indices or digit tokens, bypassing the decision tree comparison barrier completely.
-        </p>
+      </div>
+    </article>
+
+    <!-- Topic 6: Study Paths & FAQ -->
+    <article class="topic-card">
+      <div class="topic-header">
+        <span class="topic-badge">Study Guides</span>
+        <h2 class="topic-title">6. Curated Guides, Comparisons &amp; Key Questions</h2>
+      </div>
+      <div class="topic-content">
+        <h3 class="learn-subsection-title">Frequently Asked Sorting Concepts</h3>
+        <p><strong>Why is Ω(n log n) the lower bound for comparison-based sorting?</strong> Because distinguishing among all <code>n!</code> permutations using binary yes/no comparisons requires a decision tree of height at least <code>⌈log₂(n!)⌉ = Ω(n log n)</code>.</p>
+        <p><strong>Which sorting algorithm should beginners learn first?</strong> Start with <a href="/algorithms/bubble-sort/" class="inline-text-link">Bubble Sort</a>, <a href="/algorithms/selection-sort/" class="inline-text-link">Selection Sort</a>, and <a href="/algorithms/insertion-sort/" class="inline-text-link">Insertion Sort</a>, then progress to <a href="/algorithms/merge-sort/" class="inline-text-link">Merge Sort</a> and <a href="/algorithms/quick-sort/" class="inline-text-link">Quick Sort</a>. Follow our full <a href="/learn/best-sorting-algorithms-for-beginners/" class="inline-text-link">Beginner Sorting Roadmap</a>.</p>
+        <div class="contextual-links-bar">
+          <a href="/learn/best-sorting-algorithms-for-beginners/" class="contextual-link-pill">Best Sorting Algorithms for Beginners</a>
+          <a href="/learn/sorting-algorithms-in-java/" class="contextual-link-pill">Sorting Algorithms in Java</a>
+          <a href="/compare/all-sorting-algorithms/" class="contextual-link-pill">All 12 Algorithms Matrix</a>
+          <a href="/compare/merge-sort-vs-quick-sort/" class="contextual-link-pill">Merge Sort vs Quick Sort</a>
+          <a href="/compare/bubble-sort-vs-selection-sort/" class="contextual-link-pill">Bubble Sort vs Selection Sort</a>
+          <a href="/compare/insertion-sort-vs-bubble-sort/" class="contextual-link-pill">Insertion Sort vs Bubble Sort</a>
+          <a href="/compare/counting-sort-vs-radix-sort/" class="contextual-link-pill">Counting Sort vs Radix Sort</a>
+          <a href="/algorithms/" class="contextual-link-pill">All 12 Visualizers</a>
+        </div>
       </div>
     </article>
 
@@ -251,7 +371,14 @@
       </div>
 
       <div id="challenge-container">
-        <!-- Rendered dynamically by learn-page.js -->
+        <div class="challenge-card">
+          <div class="challenge-header">
+            <span class="challenge-badge">Challenge #1</span>
+            <h3 class="challenge-title">Stability in Sorting</h3>
+          </div>
+          <div class="challenge-scenario">You have a list of students sorted alphabetically by Name. Now you want to sort them by Grade (highest to lowest) without changing the relative alphabetical order of students with equal grades.</div>
+          <div class="challenge-question">Which sorting algorithm must you choose to preserve the alphabetical tie-breaker?</div>
+        </div>
       </div>
     </section>
 

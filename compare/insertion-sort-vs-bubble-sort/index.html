@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insertion Sort vs Bubble Sort — Why Shifting Wins | SortingLab</title>
+  <meta name="description" content="Compare Insertion Sort vs Bubble Sort across memory writes, adaptive O(n) behavior, online streaming support, and hybrid sorting usage.">
+  <meta name="theme-color" content="#090909">
+  <link rel="canonical" href="https://www.sortinglab.in/compare/insertion-sort-vs-bubble-sort/">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8449670486875205"
+     crossorigin="anonymous"></script>
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.sortinglab.in/compare/insertion-sort-vs-bubble-sort/">
+  <meta property="og:site_name" content="SortingLab">
+  <meta property="og:title" content="Insertion Sort vs Bubble Sort — Why Shifting Wins | SortingLab">
+  <meta property="og:description" content="Compare Insertion Sort vs Bubble Sort across memory writes, adaptive O(n) behavior, online streaming support, and hybrid sorting usage.">
+  <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Insertion Sort vs Bubble Sort — SortingLab">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://www.sortinglab.in/compare/insertion-sort-vs-bubble-sort/">
+  <meta name="twitter:title" content="Insertion Sort vs Bubble Sort — Why Shifting Wins | SortingLab">
+  <meta name="twitter:description" content="Compare Insertion Sort vs Bubble Sort across memory writes, adaptive O(n) behavior, online streaming support, and hybrid sorting usage.">
+  <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.sortinglab.in/compare/insertion-sort-vs-bubble-sort/#webpage",
+        "url": "https://www.sortinglab.in/compare/insertion-sort-vs-bubble-sort/",
+        "name": "Insertion Sort vs Bubble Sort — Why Shifting Wins | SortingLab",
+        "description": "Compare Insertion Sort vs Bubble Sort across memory writes, adaptive O(n) behavior, online streaming support, and hybrid sorting usage.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://www.sortinglab.in/#website",
+          "url": "https://www.sortinglab.in/",
+          "name": "SortingLab"
+        },
+        "breadcrumb": {
+          "@id": "https://www.sortinglab.in/compare/insertion-sort-vs-bubble-sort/#breadcrumb"
+        },
+        "mainEntity": {
+          "@id": "https://www.sortinglab.in/compare/insertion-sort-vs-bubble-sort/#article"
+        }
+      },
+      {
+        "@type": [
+          "Article",
+          "LearningResource"
+        ],
+        "@id": "https://www.sortinglab.in/compare/insertion-sort-vs-bubble-sort/#article",
+        "url": "https://www.sortinglab.in/compare/insertion-sort-vs-bubble-sort/",
+        "headline": "Insertion Sort vs Bubble Sort",
+        "name": "Insertion Sort vs Bubble Sort",
+        "description": "Compare Insertion Sort vs Bubble Sort across memory writes, adaptive O(n) behavior, online streaming support, and hybrid sorting usage.",
+        "learningResourceType": "Technical Comparison & Educational Guide",
+        "educationalUse": "instruction",
+        "inLanguage": "en",
+        "mainEntityOfPage": {
+          "@id": "https://www.sortinglab.in/compare/insertion-sort-vs-bubble-sort/#webpage"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.sortinglab.in/#organization",
+          "name": "SortingLab",
+          "url": "https://www.sortinglab.in/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.sortinglab.in/compare/insertion-sort-vs-bubble-sort/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.sortinglab.in/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Compare",
+            "item": "https://www.sortinglab.in/compare/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Insertion Sort vs Bubble Sort",
+            "item": "https://www.sortinglab.in/compare/insertion-sort-vs-bubble-sort/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.sortinglab.in/compare/insertion-sort-vs-bubble-sort/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is Insertion Sort faster than Bubble Sort even though both are O(n²)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Insertion Sort shifts elements directly into place with 1 array write per step, whereas Bubble Sort performs a full 3-assignment swap for every out-of-order adjacent pair and stops scanning only after reaching the unsorted boundary."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Bubble Sort work as an online algorithm like Insertion Sort?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Insertion Sort can insert each newly arriving element into an already sorted prefix without restarting from the beginning, whereas Bubble Sort requires repeated full passes over the list."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which algorithm is used inside Tim Sort and Introsort?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Insertion Sort (specifically Binary Insertion Sort in Tim Sort) is used for small subarrays and short runs because of its minimal constant overhead and cache locality."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are both Insertion Sort and Bubble Sort stable?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Both preserve the relative order of equal elements when strict inequality (> rather than >=) is used in comparisons."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%236366F1%22/><rect x=%2220%22 y=%2250%22 width=%2214%22 height=%2235%22 rx=%224%22 fill=%22%23FFFFFF%22/><rect x=%2243%22 y=%2230%22 width=%2214%22 height=%2255%22 rx=%224%22 fill=%22%23FFFFFF%22/><rect x=%2266%22 y=%2215%22 width=%2214%22 height=%2270%22 rx=%224%22 fill=%22%23FFFFFF%22/></svg>">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/algorithm-page.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <div class="brand-group">
+        <a href="/" style="display: flex; align-items: center; gap: 12px;">
+          <div class="brand-logo-icon">S</div>
+          <div class="brand-wordmark">Sorting<span>Lab</span></div>
+        </a>
+      </div>
+
+      <nav class="desktop-nav">
+        <ul class="nav-links">
+          <li><a href="/" class="nav-link">Home</a></li>
+          <li><a href="/algorithms/" class="nav-link">Algorithms</a></li>
+          <li><a href="/compare/" class="nav-link" style="color: var(--color-accent);">Compare</a></li>
+          <li><a href="/learn/" class="nav-link">Learn</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right-actions">
+        <a href="/compare/" class="btn-cta">Compare Lab</a>
+        <button type="button" class="btn-mobile-menu" id="btn-mobile-menu" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+      <ul class="mobile-nav-links">
+        <li><a href="/" class="mobile-nav-link">Home</a></li>
+        <li><a href="/algorithms/" class="mobile-nav-link">Algorithms Directory</a></li>
+        <li><a href="/compare/" class="mobile-nav-link">Compare Laboratory</a></li>
+        <li><a href="/learn/" class="mobile-nav-link">Learn DSA</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container workspace-container" style="padding-bottom: 56px;">
+    <div class="workspace-top-bar">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="breadcrumb-sep">/</span>
+        <a href="/compare/">Compare</a>
+        <span class="breadcrumb-sep">/</span>
+        <span class="breadcrumb-current">Insertion Sort vs Bubble Sort</span>
+      </nav>
+    </div>
+
+    <section class="algo-editorial-header" style="padding-top: 12px;">
+      <h1 class="algo-page-title">Insertion Sort vs Bubble Sort</h1>
+      <p class="algo-editorial-subtitle" style="margin-bottom: 0;">Both are stable, in-place O(n²) comparison sorts with O(n) best-case complexity, yet Insertion Sort consistently beats Bubble Sort in practice and powers real-world hybrid sorts.</p>
+    </section>
+
+    <article class="algo-editorial-guide" style="margin-top: 24px;">
+      
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Side-by-Side Comparison Table</h2>
+        <div class="seo-table-wrap">
+          <table class="seo-table">
+            <thead>
+              <tr><th>Property</th><th>Insertion Sort</th><th>Bubble Sort</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Best-Case Time</strong></td><td><code>O(n)</code></td><td><code>O(n)</code> (with early-exit flag)</td></tr>
+              <tr><td><strong>Average-Case Time</strong></td><td><code>O(n²)</code> (~<code>n²/4</code> shifts)</td><td><code>O(n²)</code> (~<code>n²/4</code> swaps)</td></tr>
+              <tr><td><strong>Worst-Case Time</strong></td><td><code>O(n²)</code></td><td><code>O(n²)</code></td></tr>
+              <tr><td><strong>Writes per Inversion</strong></td><td>1 shift write (+1 final key placement)</td><td>1 full swap (3 temporary writes)</td></tr>
+              <tr><td><strong>Auxiliary Space</strong></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+              <tr><td><strong>Stability</strong></td><td>Stable</td><td>Stable</td></tr>
+              <tr><td><strong>Online Streaming</strong></td><td>Yes</td><td>No</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="contextual-links-bar">
+          <a href="/algorithms/insertion-sort/" class="contextual-link-pill">Visualize Insertion Sort →</a>
+          <a href="/algorithms/bubble-sort/" class="contextual-link-pill">Visualize Bubble Sort →</a>
+          <a href="/compare/" class="contextual-link-pill">Run Both in Compare Lab →</a>
+        </div>
+      </section>
+
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">2</span> Shifts vs. Swaps &amp; Stopping Early</h2>
+        <p class="editorial-prose">
+          On a nearly sorted array, <a href="/algorithms/insertion-sort/" class="inline-text-link">Insertion Sort</a> stops scanning the sorted prefix as soon as it encounters an element less than or equal to the current <code>key</code>. Every comparison outside inversions terminates immediately, giving an exact runtime of <code>O(n + d)</code> where <code>d</code> is the number of inversions.
+        </p>
+        <p class="editorial-prose">
+          <a href="/algorithms/bubble-sort/" class="inline-text-link">Bubble Sort</a> must still sweep the entire remaining unsorted slice on every pass where at least one swap occurs. Even if only a single element near the end is out of place, Bubble Sort moves it left by only one slot per pass—a bottleneck known as the "turtle problem" that <a href="/algorithms/cocktail-sort/" class="inline-text-link">Cocktail Sort</a> partially mitigates.
+        </p>
+      </section>
+
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Practical Engineering Takeaways</h2>
+        <p class="editorial-prose">
+          In real systems, Insertion Sort is genuinely useful: it serves as the small-array base case inside <a href="/algorithms/tim-sort/" class="inline-text-link">Tim Sort</a> and C++ Introsort, and it generalizes to sub-quadratic <a href="/algorithms/shell-sort/" class="inline-text-link">Shell Sort</a> when run with diminishing gap sequences. Bubble Sort remains primarily a teaching tool for understanding swaps and loop invariants.
+        </p>
+      </section>
+    
+      
+      <section id="faq-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">FAQ</span> Frequently Asked Questions</h2>
+        <div class="editorial-faq-stack">
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Why is Insertion Sort faster than Bubble Sort even though both are O(n²)?</h3>
+            <p class="editorial-faq-a">Insertion Sort shifts elements directly into place with 1 array write per step, whereas Bubble Sort performs a full 3-assignment swap for every out-of-order adjacent pair and stops scanning only after reaching the unsorted boundary.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Can Bubble Sort work as an online algorithm like Insertion Sort?</h3>
+            <p class="editorial-faq-a">No. Insertion Sort can insert each newly arriving element into an already sorted prefix without restarting from the beginning, whereas Bubble Sort requires repeated full passes over the list.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Which algorithm is used inside Tim Sort and Introsort?</h3>
+            <p class="editorial-faq-a">Insertion Sort (specifically Binary Insertion Sort in Tim Sort) is used for small subarrays and short runs because of its minimal constant overhead and cache locality.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Are both Insertion Sort and Bubble Sort stable?</h3>
+            <p class="editorial-faq-a">Yes. Both preserve the relative order of equal elements when strict inequality (&gt; rather than &gt;=) is used in comparisons.</p>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>SortingLab</strong> — Understand Sorting. Visualize Every Step.</div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/algorithms/">Algorithms</a>
+        <a href="/compare/">Compare</a>
+        <a href="/compare/all-sorting-algorithms/">Complexity Table</a>
+        <a href="/learn/">Learn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/assets/js/nav.js"></script>
+</body>
+</html>

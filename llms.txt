@@ -1,0 +1,68 @@
+# SortingLab
+
+> Interactive sorting algorithm visualizer, complexity laboratory, and computer science learning platform.
+> Canonical Domain: https://www.sortinglab.in/
+
+## About SortingLab
+
+SortingLab is a free, browser-based educational laboratory designed to help students, software engineers, technical interview candidates, and computer science educators understand how sorting algorithms work step by step. Instead of opaque autoplay animations, SortingLab uses deterministic operation histories and plain-English reasoning so learners can step forward and backward through every comparison, swap, write, partition, and merge.
+
+## Target Audience
+
+- Computer science students learning Data Structures and Algorithms (DSA)
+- Software engineers preparing for coding interviews and algorithmic trade-off discussions
+- Educators and instructors demonstrating sorting mechanics in lectures or labs
+- Self-taught developers comparing time complexity, auxiliary space, stability, and language implementations
+
+## Interactive Visualizer & NatureView Animation System
+
+- **Manual Step-by-Step Execution**: Learners step forward (`Next Step` / Right Arrow / `N`), backward (`Previous Step` / Left Arrow / `P`), or reset (`Restart` / `R`) across deterministic operation snapshots (`compare`, `swap`, `write`, `pivot`, `range_start`, `auxiliary_write`, `complete`).
+- **NatureView Animation System**: Represents array elements as uniform bird species (Duck, Dove, Eagle, Owl, Parrot, Penguin, Flamingo) perched on proportional pedestals with color-coded state highlights (Unprocessed, Comparing, Swap/Write, Pivot/Range, Sorted).
+- **Algorithm-Aware Auxiliary Views**: Specialized visual displays for Merge Sort subarray partitions, Counting Sort frequency arrays, Radix Sort digit buckets, Bucket Sort range containers, Heap Sort binary tree relations, and Tim Sort natural run stacks.
+- **Input Pattern Laboratory**: Test algorithms on Random, Sorted, Reverse Sorted, Nearly Sorted, Duplicate-Heavy, Few Unique, Mixed Signed (`±`), and custom comma-separated integer arrays.
+- **Plain-English Step Reasoning**: Every step explains what happened, which indices/values were involved, why the algorithm performed the operation, and what happens next.
+
+## Supported Sorting Algorithms (12)
+
+1. **Bubble Sort** — `https://www.sortinglab.in/algorithms/bubble-sort/` (Best: `O(n)`, Avg/Worst: `O(n²)`, Space: `O(1)`, Stable, In-Place)
+2. **Selection Sort** — `https://www.sortinglab.in/algorithms/selection-sort/` (Best/Avg/Worst: `O(n²)`, Space: `O(1)`, Unstable, In-Place, max `n - 1` swaps)
+3. **Insertion Sort** — `https://www.sortinglab.in/algorithms/insertion-sort/` (Best: `O(n)`, Avg/Worst: `O(n²)`, Space: `O(1)`, Stable, In-Place, Adaptive)
+4. **Merge Sort** — `https://www.sortinglab.in/algorithms/merge-sort/` (Best/Avg/Worst: `O(n log n)`, Space: `O(n)`, Stable, Out-of-Place)
+5. **Quick Sort** — `https://www.sortinglab.in/algorithms/quick-sort/` (Best/Avg: `O(n log n)`, Worst: `O(n²)`, Space: `O(log n)`, Unstable, In-Place)
+6. **Heap Sort** — `https://www.sortinglab.in/algorithms/heap-sort/` (Best/Avg/Worst: `O(n log n)`, Space: `O(1)`, Unstable, In-Place)
+7. **Shell Sort** — `https://www.sortinglab.in/algorithms/shell-sort/` (Best: `O(n log n)`, Avg: `O(n^(4/3))`–`O(n^(3/2))`, Worst: `O(n^(3/2))` with Knuth gaps, Space: `O(1)`, Unstable, In-Place)
+8. **Counting Sort** — `https://www.sortinglab.in/algorithms/counting-sort/` (Best/Avg/Worst: `O(n + k)`, Space: `O(n + k)`, Stable, Out-of-Place, Non-Comparison)
+9. **Radix Sort** — `https://www.sortinglab.in/algorithms/radix-sort/` (Best/Avg/Worst: `O(d · (n + b))`, Space: `O(n + b)`, Stable, Out-of-Place, Non-Comparison LSD)
+10. **Bucket Sort** — `https://www.sortinglab.in/algorithms/bucket-sort/` (Best/Avg: `O(n + k)`, Worst: `O(n²)`, Space: `O(n + k)`, Stable with stable subroutine, Out-of-Place)
+11. **Cocktail Sort** — `https://www.sortinglab.in/algorithms/cocktail-sort/` (Best: `O(n)`, Avg/Worst: `O(n²)`, Space: `O(1)`, Stable, In-Place, Bidirectional)
+12. **Tim Sort** — `https://www.sortinglab.in/algorithms/tim-sort/` (Best: `O(n)`, Avg/Worst: `O(n log n)`, Space: `O(n)`, Stable, Out-of-Place, Adaptive Hybrid)
+
+## Supported Programming Languages
+
+Every algorithm page includes syntax-highlighted, tested reference implementations in five languages:
+- Java (`Java 17+`)
+- C (`C99 / C11`)
+- C++ (`C++17 / C++20`)
+- Python (`Python 3.8+`)
+- JavaScript (`ES6+`)
+
+## Complexity Analysis, Side-by-Side Comparison & Interactive Assessments
+
+- **Complexity Analysis**: Detailed best, average, and worst time complexity, auxiliary space complexity, stability, in-place vs. out-of-place classification, adaptivity, pseudocode, common pitfalls, and real-world engineering examples on every algorithm page.
+- **Comparison Laboratory** (`https://www.sortinglab.in/compare/`): Runs 2 to 6 algorithms concurrently on identical array copies, measuring exact comparison, swap, and write counts plus median isolated CPU execution time via `performance.now()`.
+- **Interactive Assessments**: Each of the 12 algorithms includes a 10-question interactive assessment drawn from a 100-question DSA bank with instant explanations and local score tracking, plus foundational challenges in the DSA Learning Center (`https://www.sortinglab.in/learn/`).
+
+## Canonical Learning & Comparison Resources
+
+- Homepage: https://www.sortinglab.in/
+- Algorithms Directory: https://www.sortinglab.in/algorithms/
+- Side-by-Side Comparison Laboratory: https://www.sortinglab.in/compare/
+- DSA Learning Center: https://www.sortinglab.in/learn/
+- Comparison of All 12 Sorting Algorithms: https://www.sortinglab.in/compare/all-sorting-algorithms/
+- Merge Sort vs Quick Sort: https://www.sortinglab.in/compare/merge-sort-vs-quick-sort/
+- Bubble Sort vs Selection Sort: https://www.sortinglab.in/compare/bubble-sort-vs-selection-sort/
+- Insertion Sort vs Bubble Sort: https://www.sortinglab.in/compare/insertion-sort-vs-bubble-sort/
+- Counting Sort vs Radix Sort: https://www.sortinglab.in/compare/counting-sort-vs-radix-sort/
+- Best Sorting Algorithms for Beginners: https://www.sortinglab.in/learn/best-sorting-algorithms-for-beginners/
+- Sorting Algorithms in Java: https://www.sortinglab.in/learn/sorting-algorithms-in-java/
+- XML Sitemap: https://www.sortinglab.in/sitemap.xml

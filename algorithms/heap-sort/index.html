@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Heap Sort — Interactive Visualization & Complexity Guide | SortingLab</title>
-  <meta name="description" content="Understand Heap Sort with interactive binary heap visualizations. Learn max-heapify sift-down operations, in-place guaranteed O(n log n) runtime, and verified code.">
+  <title>Heap Sort Visualizer, Complexity &amp; Code | SortingLab</title>
+  <meta name="description" content="Understand Heap Sort with interactive binary heap animations. Learn max-heapify sift-down, guaranteed O(n log n) time, O(1) in-place space, and Java code.">
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/algorithms/heap-sort/">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -17,8 +17,8 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.sortinglab.in/algorithms/heap-sort/">
   <meta property="og:site_name" content="SortingLab">
-  <meta property="og:title" content="Heap Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta property="og:description" content="Understand Heap Sort with interactive binary heap visualizations. Learn max-heapify sift-down operations, in-place guaranteed O(n log n) runtime, and verified code.">
+  <meta property="og:title" content="Heap Sort Visualizer, Complexity &amp; Code | SortingLab">
+  <meta property="og:description" content="Understand Heap Sort with interactive binary heap animations. Learn max-heapify sift-down, guaranteed O(n log n) time, O(1) in-place space, and Java code.">
   <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,8 +27,8 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.sortinglab.in/algorithms/heap-sort/">
-  <meta name="twitter:title" content="Heap Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta name="twitter:description" content="Understand Heap Sort with interactive binary heap visualizations. Learn max-heapify sift-down operations, in-place guaranteed O(n log n) runtime, and verified code.">
+  <meta name="twitter:title" content="Heap Sort Visualizer, Complexity &amp; Code | SortingLab">
+  <meta name="twitter:description" content="Understand Heap Sort with interactive binary heap animations. Learn max-heapify sift-down, guaranteed O(n log n) time, O(1) in-place space, and Java code.">
   <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
 
   <!-- Structured Data (JSON-LD) -->
@@ -37,19 +37,48 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "TechArticle",
-        "@id": "https://www.sortinglab.in/algorithms/heap-sort/#article",
+        "@type": "WebPage",
+        "@id": "https://www.sortinglab.in/algorithms/heap-sort/#webpage",
         "url": "https://www.sortinglab.in/algorithms/heap-sort/",
-        "headline": "Heap Sort — Interactive Visualization & Complexity Guide | SortingLab",
-        "name": "Heap Sort",
-        "description": "Understand Heap Sort with interactive binary heap visualizations. Learn max-heapify sift-down operations, in-place guaranteed O(n log n) runtime, and verified code.",
-        "articleSection": "Data Structures & Algorithms",
+        "name": "Heap Sort Visualizer, Complexity & Code | SortingLab",
+        "description": "Understand Heap Sort with interactive binary heap animations. Learn max-heapify sift-down, guaranteed O(n log n) time, O(1) in-place space, and Java code.",
         "inLanguage": "en",
         "isPartOf": {
           "@type": "WebSite",
           "@id": "https://www.sortinglab.in/#website",
           "url": "https://www.sortinglab.in/",
           "name": "SortingLab"
+        },
+        "breadcrumb": {
+          "@id": "https://www.sortinglab.in/algorithms/heap-sort/#breadcrumb"
+        },
+        "mainEntity": {
+          "@id": "https://www.sortinglab.in/algorithms/heap-sort/#article"
+        }
+      },
+      {
+        "@type": [
+          "TechArticle",
+          "LearningResource"
+        ],
+        "@id": "https://www.sortinglab.in/algorithms/heap-sort/#article",
+        "url": "https://www.sortinglab.in/algorithms/heap-sort/",
+        "headline": "Heap Sort — How It Works, Complexity Analysis & Java Implementation",
+        "name": "Heap Sort",
+        "description": "Understand Heap Sort with interactive binary heap animations. Learn max-heapify sift-down, guaranteed O(n log n) time, O(1) in-place space, and Java code.",
+        "articleSection": "Data Structures & Algorithms",
+        "learningResourceType": "Interactive Visualizer & Reference Guide",
+        "educationalUse": "instruction",
+        "teaches": "Heap Sort algorithm, time complexity (O(n log n)), space complexity (O(1)), and stability",
+        "inLanguage": "en",
+        "mainEntityOfPage": {
+          "@id": "https://www.sortinglab.in/algorithms/heap-sort/#webpage"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.sortinglab.in/#organization",
+          "name": "SortingLab",
+          "url": "https://www.sortinglab.in/"
         }
       },
       {
@@ -103,6 +132,22 @@
               "@type": "Answer",
               "text": "Heap Sort is unstable because swapping the root maximum element with leaf nodes disrupts the relative order of equal keys. It is strictly in-place because the binary tree structure is mapped directly onto array indices with O(1) extra space."
             }
+          },
+          {
+            "@type": "Question",
+            "name": "How is Heap Sort used inside C++ Introsort?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Introsort begins with Quick Sort for cache speed, but switches to Heap Sort whenever recursion depth exceeds 2 * floor(log2(n)) so worst-case O(n log n) time and bounded stack space are guaranteed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Heap Sort find the k largest elements without sorting the whole array?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. After building a max-heap in O(n) time, extracting the root k times takes O(n + k log n) time, which is faster than a full sort when k is small."
+            }
           }
         ]
       }
@@ -116,7 +161,8 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -478,47 +524,47 @@
           <span id="impl-lang-label">Java Reference Implementation</span>
           <span class="editorial-code-badge" id="impl-lang-badge">Java 17+</span>
         </div>
-        <pre class="editorial-code-pre"><code id="code-display" class="language-java">public class HeapSort {
-    public static void heapSort(int[] arr) {
-        int n = arr.length;
-        // Build max heap
-        for (int i = n / 2 - 1; i &gt;= 0; i--) {
-            heapify(arr, n, i);
-        }
-        // Extract elements one by one from heap
-        for (int i = n - 1; i &gt; 0; i--) {
-            int temp = arr[0];
-            arr[0] = arr[i];
-            arr[i] = temp;
-            heapify(arr, i, 0);
-        }
-    }
+        <pre class="editorial-code-pre"><code id="code-display" class="language-java"><span class="syn-keyword">public</span> <span class="syn-keyword">class</span> <span class="syn-type">HeapSort</span> <span class="syn-symbol">{</span>
+    <span class="syn-keyword">public</span> <span class="syn-keyword">static</span> <span class="syn-keyword">void</span> <span class="syn-ident">heapSort</span><span class="syn-symbol">(</span><span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-ident">arr</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+        <span class="syn-keyword">int</span> <span class="syn-ident">n</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">.</span><span class="syn-ident">length</span><span class="syn-symbol">;</span>
+        <span class="syn-comment">// Build max heap</span>
+        <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">i</span> <span class="syn-symbol">=</span> <span class="syn-ident">n</span> <span class="syn-symbol">/</span> <span class="syn-number">2</span> <span class="syn-symbol">-</span> <span class="syn-number">1</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span> <span class="syn-symbol">&gt;=</span> <span class="syn-number">0</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span><span class="syn-symbol">--)</span> <span class="syn-symbol">{</span>
+            <span class="syn-ident">heapify</span><span class="syn-symbol">(</span><span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-ident">n</span><span class="syn-symbol">,</span> <span class="syn-ident">i</span><span class="syn-symbol">);</span>
+        <span class="syn-symbol">}</span>
+        <span class="syn-comment">// Extract elements one by one from heap</span>
+        <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">i</span> <span class="syn-symbol">=</span> <span class="syn-ident">n</span> <span class="syn-symbol">-</span> <span class="syn-number">1</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span> <span class="syn-symbol">&gt;</span> <span class="syn-number">0</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span><span class="syn-symbol">--)</span> <span class="syn-symbol">{</span>
+            <span class="syn-keyword">int</span> <span class="syn-ident">temp</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-number">0</span><span class="syn-symbol">];</span>
+            <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-number">0</span><span class="syn-symbol">]</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">];</span>
+            <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">]</span> <span class="syn-symbol">=</span> <span class="syn-ident">temp</span><span class="syn-symbol">;</span>
+            <span class="syn-ident">heapify</span><span class="syn-symbol">(</span><span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-ident">i</span><span class="syn-symbol">,</span> <span class="syn-number">0</span><span class="syn-symbol">);</span>
+        <span class="syn-symbol">}</span>
+    <span class="syn-symbol">}</span>
 
-    private static void heapify(int[] arr, int n, int i) {
-        int largest = i;
-        int left = 2 * i + 1;
-        int right = 2 * i + 2;
+    <span class="syn-keyword">private</span> <span class="syn-keyword">static</span> <span class="syn-keyword">void</span> <span class="syn-ident">heapify</span><span class="syn-symbol">(</span><span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-keyword">int</span> <span class="syn-ident">n</span><span class="syn-symbol">,</span> <span class="syn-keyword">int</span> <span class="syn-ident">i</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+        <span class="syn-keyword">int</span> <span class="syn-ident">largest</span> <span class="syn-symbol">=</span> <span class="syn-ident">i</span><span class="syn-symbol">;</span>
+        <span class="syn-keyword">int</span> <span class="syn-ident">left</span> <span class="syn-symbol">=</span> <span class="syn-number">2</span> <span class="syn-symbol">*</span> <span class="syn-ident">i</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">;</span>
+        <span class="syn-keyword">int</span> <span class="syn-ident">right</span> <span class="syn-symbol">=</span> <span class="syn-number">2</span> <span class="syn-symbol">*</span> <span class="syn-ident">i</span> <span class="syn-symbol">+</span> <span class="syn-number">2</span><span class="syn-symbol">;</span>
 
-        if (left &lt; n &amp;&amp; arr[left] &gt; arr[largest]) largest = left;
-        if (right &lt; n &amp;&amp; arr[right] &gt; arr[largest]) largest = right;
+        <span class="syn-keyword">if</span> <span class="syn-symbol">(</span><span class="syn-ident">left</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">n</span> <span class="syn-symbol">&amp;&amp;</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">left</span><span class="syn-symbol">]</span> <span class="syn-symbol">&gt;</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">largest</span><span class="syn-symbol">])</span> <span class="syn-ident">largest</span> <span class="syn-symbol">=</span> <span class="syn-ident">left</span><span class="syn-symbol">;</span>
+        <span class="syn-keyword">if</span> <span class="syn-symbol">(</span><span class="syn-ident">right</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">n</span> <span class="syn-symbol">&amp;&amp;</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">right</span><span class="syn-symbol">]</span> <span class="syn-symbol">&gt;</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">largest</span><span class="syn-symbol">])</span> <span class="syn-ident">largest</span> <span class="syn-symbol">=</span> <span class="syn-ident">right</span><span class="syn-symbol">;</span>
 
-        if (largest != i) {
-            int swap = arr[i];
-            arr[i] = arr[largest];
-            arr[largest] = swap;
-            heapify(arr, n, largest);
-        }
-    }
-}</code></pre>
+        <span class="syn-keyword">if</span> <span class="syn-symbol">(</span><span class="syn-ident">largest</span> <span class="syn-symbol">!=</span> <span class="syn-ident">i</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+            <span class="syn-keyword">int</span> <span class="syn-ident">swap</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">];</span>
+            <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">]</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">largest</span><span class="syn-symbol">];</span>
+            <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">largest</span><span class="syn-symbol">]</span> <span class="syn-symbol">=</span> <span class="syn-ident">swap</span><span class="syn-symbol">;</span>
+            <span class="syn-ident">heapify</span><span class="syn-symbol">(</span><span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-ident">n</span><span class="syn-symbol">,</span> <span class="syn-ident">largest</span><span class="syn-symbol">);</span>
+        <span class="syn-symbol">}</span>
+    <span class="syn-symbol">}</span>
+<span class="syn-symbol">}</span></code></pre>
       </div>
     </section>
 
     <!-- Editorial Algorithm Guide & Deep Dive -->
     <section class="algo-editorial-guide">
       <div id="learning-content-container">
-      <!-- 1. Algorithm Overview & How It Works -->
+      <!-- 1. What is Heap Sort & How It Works -->
       <section id="overview-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Algorithm Overview & How It Works</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> What Is Heap Sort &amp; How It Works</h2>
         <p class="editorial-prose">Heap Sort is an elegant comparison-based sorting technique based on a Binary Heap data structure. It combines the O(1) auxiliary space of Selection Sort with the O(n log n) efficiency of Merge Sort.</p>
         <p class="editorial-prose">The array is first converted into a Max-Heap in O(n) time. The root (maximum element) is repeatedly swapped with the last element of the heap, the effective heap size is decreased by one, and heapify is invoked on the root to restore the heap property.</p>
       </section>
@@ -536,9 +582,42 @@
         </ol>
       </section>
 
-      <!-- 3. Pseudocode Reference -->
+      <!-- 3. Time & Space Complexity, Stability & Memory -->
+      <section id="complexity-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Time &amp; Space Complexity, Stability &amp; Classification</h2>
+        <p class="editorial-prose">Best, Average, and Worst Case: O(n log n). Heap construction takes O(n) time, followed by n extractions of O(log n) each. O(1) auxiliary space. Entirely in-place binary tree representation.</p>
+        <div class="complexity-breakdown-grid">
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Best-Case Time</span><span class="complexity-breakdown-val">O(n log n)</span></div>
+            <p class="complexity-breakdown-desc">Heap construction takes O(n) time; subsequent n - 1 extractions each require O(log n) sift-down steps.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Average-Case Time</span><span class="complexity-breakdown-val">O(n log n)</span></div>
+            <p class="complexity-breakdown-desc">Performs ~2n log₂ n comparisons in the worst and average cases with virtually zero cache sensitivity.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Worst-Case Time</span><span class="complexity-breakdown-val">O(n log n)</span></div>
+            <p class="complexity-breakdown-desc">Guaranteed O(n log n) upper bound with strict O(1) auxiliary space, making it ideal for real-time systems.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Auxiliary Space</span><span class="complexity-breakdown-val">O(1) (In-Place)</span></div>
+            <p class="complexity-breakdown-desc">Strictly in-place O(1) auxiliary space. Binary heap is mapped directly onto the zero-indexed array.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Stability &amp; Adaptivity</span><span class="complexity-breakdown-val">Unstable · Non-Adaptive</span></div>
+            <p class="complexity-breakdown-desc">Unstable: Sift-down operations and root-to-leaf exchanges disrupt the initial relative ordering of equal elements.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Implementation Notes</span><span class="complexity-breakdown-val">Comparison / Selection via Binary Heap</span></div>
+            <p class="complexity-breakdown-desc">Array-backed binary max-heap. All nodes follow 2i + 1 (left) and 2i + 2 (right) indexing.</p>
+          </div>
+        </div>
+        <p class="editorial-prose">Review how stability and auxiliary space bounds affect algorithm selection in the <a href="/learn/" class="inline-text-link">DSA Learning Center</a>.</p>
+      </section>
+
+      <!-- 4. Pseudocode Reference -->
       <section id="pseudocode-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Pseudocode Reference</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Heap Sort Pseudocode</h2>
         <div class="editorial-code-box">
           <div class="editorial-code-header">
             <span>Algorithmic Pseudocode</span>
@@ -556,9 +635,9 @@
         </div>
       </section>
 
-      <!-- 4. Trade-offs & Engineering Considerations -->
+      <!-- 5. Advantages & Disadvantages -->
       <section id="tradeoffs-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Trade-offs & Engineering Considerations</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> Advantages &amp; Disadvantages of Heap Sort</h2>
         <div class="editorial-tradeoffs-grid">
           <div class="tradeoff-col tradeoff-pros">
             <h3 class="tradeoff-title">✓ Advantages</h3>
@@ -579,19 +658,26 @@
         </div>
       </section>
 
-      <!-- 5. Real-World Applications & When To Use -->
+      <!-- 6. Practical Use Cases & Real-World Examples -->
       <section id="applications-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> When Should You Use Heap Sort?</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> Practical Use Cases &amp; Real-World Examples</h2>
+        <h3 class="learn-subsection-title">When to Use Heap Sort</h3>
         <ul class="editorial-list">
           <li>When strict O(n log n) runtime guarantees are needed without any risk of quadratic degradation.</li>
           <li>When auxiliary memory allocation is restricted to O(1) in-place storage.</li>
           <li>Inside embedded real-time systems or priority queue structures.</li>
         </ul>
+        <h3 class="learn-subsection-title">Real-World Engineering Examples</h3>
+        <ul class="editorial-list">
+          <li>Fallback safety algorithm in C++ std::sort (Introsort) to prevent quadratic worst-case attacks.</li>
+          <li>Real-time and safety-critical embedded systems (avionics, kernel schedulers) requiring O(n log n) worst-case time and O(1) memory.</li>
+          <li>Priority queue and top-K selection pipelines where elements are extracted incrementally.</li>
+        </ul>
       </section>
 
-      <!-- 6. Common Pitfalls -->
+      <!-- 7. Common Pitfalls -->
       <section id="pitfalls-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> Common Pitfalls & Edge Cases</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Common Mistakes &amp; Edge Cases</h2>
         <ul class="editorial-list">
           <li>Building the heap top-down with n calls to insert (takes O(n log n)) instead of bottom-up heapify (takes O(n)).</li>
           <li>Forgetting that array indexes are 0-based: left is 2i + 1, right is 2i + 2, parent is (i - 1) / 2.</li>
@@ -599,9 +685,9 @@
         </ul>
       </section>
 
-      <!-- 7. Frequently Asked Questions -->
+      <!-- 8. Frequently Asked Questions -->
       <section id="faq-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Frequently Asked Questions</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Heap Sort Frequently Asked Questions</h2>
         <div class="editorial-faq-stack">
           
           <div class="editorial-faq-item">
@@ -618,13 +704,23 @@
             <h3 class="editorial-faq-q">Is Heap Sort stable, and why is it considered strictly in-place?</h3>
             <p class="editorial-faq-a">Heap Sort is unstable because swapping the root maximum element with leaf nodes disrupts the relative order of equal keys. It is strictly in-place because the binary tree structure is mapped directly onto array indices with O(1) extra space.</p>
           </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">How is Heap Sort used inside C++ Introsort?</h3>
+            <p class="editorial-faq-a">Introsort begins with Quick Sort for cache speed, but switches to Heap Sort whenever recursion depth exceeds 2 * floor(log2(n)) so worst-case O(n log n) time and bounded stack space are guaranteed.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Can Heap Sort find the k largest elements without sorting the whole array?</h3>
+            <p class="editorial-faq-a">Yes. After building a max-heap in O(n) time, extracting the root k times takes O(n + k log n) time, which is faster than a full sort when k is small.</p>
+          </div>
         </div>
       </section>
 
-      <!-- 8. Related Algorithms -->
+      <!-- 9. Related Algorithms & Learning Resources -->
       <section id="related-algorithms-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Related Algorithms & Next Steps</h2>
-        <p class="editorial-prose">Deepen your algorithmic understanding by comparing Heap Sort with these contextually related sorting algorithms:</p>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">9</span> Related Algorithms &amp; Learning Guides</h2>
+        <p class="editorial-prose">Compare Heap Sort against related algorithms or test it side-by-side in the <a href="/compare/" class="inline-text-link">Comparison Laboratory</a> and <a href="/learn/" class="inline-text-link">DSA Learning Center</a>:</p>
         <div class="related-algos-grid">
           
           <a href="/algorithms/selection-sort/" class="related-algo-card">
@@ -650,6 +746,13 @@
             </div>
             <p class="related-algo-desc">Stable O(n log n) alternative when extra space is permissible.</p>
           </a>
+        </div>
+        <div class="contextual-links-bar" style="margin-top: 20px;">
+          <a href="/compare/" class="contextual-link-pill">Benchmark Heap Sort in Compare Lab</a>
+          <a href="/learn/" class="contextual-link-pill">DSA Stability &amp; Big-O Guide</a>
+          <a href="/compare/all-sorting-algorithms/" class="contextual-link-pill">Comparison of All 12 Algorithms</a>
+          <a href="/compare/merge-sort-vs-quick-sort/" class="contextual-link-pill">Merge Sort vs Quick Sort</a>
+          <a href="/learn/sorting-algorithms-in-java/" class="contextual-link-pill">Sorting Algorithms in Java</a>
         </div>
       </section>
   

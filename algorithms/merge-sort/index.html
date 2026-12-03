@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Merge Sort — Interactive Visualization & Complexity Guide | SortingLab</title>
-  <meta name="description" content="Visualize Merge Sort with divide-and-conquer animations. Study guaranteed O(n log n) recursive splitting, stable two-way merging, O(n) space complexity, and verified code.">
+  <title>Merge Sort Visualizer, Complexity &amp; Code | SortingLab</title>
+  <meta name="description" content="Visualize Merge Sort with divide-and-conquer animations. Study guaranteed O(n log n) recursive splitting, stable two-way merging, O(n) space, and Java code.">
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/algorithms/merge-sort/">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -17,8 +17,8 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.sortinglab.in/algorithms/merge-sort/">
   <meta property="og:site_name" content="SortingLab">
-  <meta property="og:title" content="Merge Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta property="og:description" content="Visualize Merge Sort with divide-and-conquer animations. Study guaranteed O(n log n) recursive splitting, stable two-way merging, O(n) space complexity, and verified code.">
+  <meta property="og:title" content="Merge Sort Visualizer, Complexity &amp; Code | SortingLab">
+  <meta property="og:description" content="Visualize Merge Sort with divide-and-conquer animations. Study guaranteed O(n log n) recursive splitting, stable two-way merging, O(n) space, and Java code.">
   <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,8 +27,8 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.sortinglab.in/algorithms/merge-sort/">
-  <meta name="twitter:title" content="Merge Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta name="twitter:description" content="Visualize Merge Sort with divide-and-conquer animations. Study guaranteed O(n log n) recursive splitting, stable two-way merging, O(n) space complexity, and verified code.">
+  <meta name="twitter:title" content="Merge Sort Visualizer, Complexity &amp; Code | SortingLab">
+  <meta name="twitter:description" content="Visualize Merge Sort with divide-and-conquer animations. Study guaranteed O(n log n) recursive splitting, stable two-way merging, O(n) space, and Java code.">
   <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
 
   <!-- Structured Data (JSON-LD) -->
@@ -37,19 +37,48 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "TechArticle",
-        "@id": "https://www.sortinglab.in/algorithms/merge-sort/#article",
+        "@type": "WebPage",
+        "@id": "https://www.sortinglab.in/algorithms/merge-sort/#webpage",
         "url": "https://www.sortinglab.in/algorithms/merge-sort/",
-        "headline": "Merge Sort — Interactive Visualization & Complexity Guide | SortingLab",
-        "name": "Merge Sort",
-        "description": "Visualize Merge Sort with divide-and-conquer animations. Study guaranteed O(n log n) recursive splitting, stable two-way merging, O(n) space complexity, and verified code.",
-        "articleSection": "Data Structures & Algorithms",
+        "name": "Merge Sort Visualizer, Complexity & Code | SortingLab",
+        "description": "Visualize Merge Sort with divide-and-conquer animations. Study guaranteed O(n log n) recursive splitting, stable two-way merging, O(n) space, and Java code.",
         "inLanguage": "en",
         "isPartOf": {
           "@type": "WebSite",
           "@id": "https://www.sortinglab.in/#website",
           "url": "https://www.sortinglab.in/",
           "name": "SortingLab"
+        },
+        "breadcrumb": {
+          "@id": "https://www.sortinglab.in/algorithms/merge-sort/#breadcrumb"
+        },
+        "mainEntity": {
+          "@id": "https://www.sortinglab.in/algorithms/merge-sort/#article"
+        }
+      },
+      {
+        "@type": [
+          "TechArticle",
+          "LearningResource"
+        ],
+        "@id": "https://www.sortinglab.in/algorithms/merge-sort/#article",
+        "url": "https://www.sortinglab.in/algorithms/merge-sort/",
+        "headline": "Merge Sort — How It Works, Complexity Analysis & Java Implementation",
+        "name": "Merge Sort",
+        "description": "Visualize Merge Sort with divide-and-conquer animations. Study guaranteed O(n log n) recursive splitting, stable two-way merging, O(n) space, and Java code.",
+        "articleSection": "Data Structures & Algorithms",
+        "learningResourceType": "Interactive Visualizer & Reference Guide",
+        "educationalUse": "instruction",
+        "teaches": "Merge Sort algorithm, time complexity (O(n log n)), space complexity (O(n)), and stability",
+        "inLanguage": "en",
+        "mainEntityOfPage": {
+          "@id": "https://www.sortinglab.in/algorithms/merge-sort/#webpage"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.sortinglab.in/#organization",
+          "name": "SortingLab",
+          "url": "https://www.sortinglab.in/"
         }
       },
       {
@@ -85,7 +114,7 @@
             "name": "Why is Merge Sort preferred for Linked Lists instead of Quick Sort?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Linked lists allow O(1) node pointer rewiring during the merge step without requiring O(n) auxiliary arrays. Furthermore, sequential traversal matches linked list properties, whereas Quick Sort requires random access."
+              "text": "Linked lists allow O(1) node pointer rewiring during the merge step without requiring O(n) auxiliary arrays. Furthermore, sequential traversal matches linked list properties, whereas Quick Sort benefits from contiguous random access."
             }
           },
           {
@@ -93,7 +122,7 @@
             "name": "Can Merge Sort be made in-place for arrays?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, in-place merge sort algorithms exist (e.g. block merge sort), but they either increase the runtime complexity or carry significantly complex code overhead."
+              "text": "Yes, in-place merge sort algorithms exist (such as block merge sort), but they add significant implementation complexity and higher constant factors."
             }
           },
           {
@@ -101,7 +130,23 @@
             "name": "How does the auxiliary space requirement O(n) impact Merge Sort on large datasets?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Merge Sort requires an additional temporary buffer of size n. In memory-constrained systems or datasets exceeding RAM, this overhead can trigger disk paging. However, for external sorting where data resides on disk, Merge Sort sequential streaming is optimal."
+              "text": "Merge Sort requires an additional temporary buffer of size n. In memory-constrained environments this increases RAM footprint, though for external sorting on disk its sequential streaming I/O is ideal."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What makes Merge Sort guaranteed O(n log n) in all cases?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because Merge Sort always splits the array at the midpoint regardless of element values, the recursion tree always has O(log n) levels and each level performs O(n) linear merging work."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can Merge Sort be used to count inversions in an array?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "During the merge step, whenever an element from the right subarray is smaller than the current element in the left subarray, it forms inversions with all remaining unmerged elements in the left half, allowing O(n log n) inversion counting."
             }
           }
         ]
@@ -116,7 +161,8 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -478,47 +524,47 @@
           <span id="impl-lang-label">Java Reference Implementation</span>
           <span class="editorial-code-badge" id="impl-lang-badge">Java 17+</span>
         </div>
-        <pre class="editorial-code-pre"><code id="code-display" class="language-java">public class MergeSort {
-    public static void mergeSort(int[] arr, int left, int right) {
-        if (left &lt; right) {
-            int mid = left + (right - left) / 2;
-            mergeSort(arr, left, mid);
-            mergeSort(arr, mid + 1, right);
-            merge(arr, left, mid, right);
-        }
-    }
+        <pre class="editorial-code-pre"><code id="code-display" class="language-java"><span class="syn-keyword">public</span> <span class="syn-keyword">class</span> <span class="syn-type">MergeSort</span> <span class="syn-symbol">{</span>
+    <span class="syn-keyword">public</span> <span class="syn-keyword">static</span> <span class="syn-keyword">void</span> <span class="syn-ident">mergeSort</span><span class="syn-symbol">(</span><span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-keyword">int</span> <span class="syn-ident">left</span><span class="syn-symbol">,</span> <span class="syn-keyword">int</span> <span class="syn-ident">right</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+        <span class="syn-keyword">if</span> <span class="syn-symbol">(</span><span class="syn-ident">left</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">right</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+            <span class="syn-keyword">int</span> <span class="syn-ident">mid</span> <span class="syn-symbol">=</span> <span class="syn-ident">left</span> <span class="syn-symbol">+</span> <span class="syn-symbol">(</span><span class="syn-ident">right</span> <span class="syn-symbol">-</span> <span class="syn-ident">left</span><span class="syn-symbol">)</span> <span class="syn-symbol">/</span> <span class="syn-number">2</span><span class="syn-symbol">;</span>
+            <span class="syn-ident">mergeSort</span><span class="syn-symbol">(</span><span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-ident">left</span><span class="syn-symbol">,</span> <span class="syn-ident">mid</span><span class="syn-symbol">);</span>
+            <span class="syn-ident">mergeSort</span><span class="syn-symbol">(</span><span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-ident">mid</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">,</span> <span class="syn-ident">right</span><span class="syn-symbol">);</span>
+            <span class="syn-ident">merge</span><span class="syn-symbol">(</span><span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-ident">left</span><span class="syn-symbol">,</span> <span class="syn-ident">mid</span><span class="syn-symbol">,</span> <span class="syn-ident">right</span><span class="syn-symbol">);</span>
+        <span class="syn-symbol">}</span>
+    <span class="syn-symbol">}</span>
 
-    private static void merge(int[] arr, int left, int mid, int right) {
-        int n1 = mid - left + 1;
-        int n2 = right - mid;
+    <span class="syn-keyword">private</span> <span class="syn-keyword">static</span> <span class="syn-keyword">void</span> <span class="syn-ident">merge</span><span class="syn-symbol">(</span><span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-keyword">int</span> <span class="syn-ident">left</span><span class="syn-symbol">,</span> <span class="syn-keyword">int</span> <span class="syn-ident">mid</span><span class="syn-symbol">,</span> <span class="syn-keyword">int</span> <span class="syn-ident">right</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+        <span class="syn-keyword">int</span> <span class="syn-ident">n1</span> <span class="syn-symbol">=</span> <span class="syn-ident">mid</span> <span class="syn-symbol">-</span> <span class="syn-ident">left</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">;</span>
+        <span class="syn-keyword">int</span> <span class="syn-ident">n2</span> <span class="syn-symbol">=</span> <span class="syn-ident">right</span> <span class="syn-symbol">-</span> <span class="syn-ident">mid</span><span class="syn-symbol">;</span>
 
-        int[] L = new int[n1];
-        int[] R = new int[n2];
+        <span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-type">L</span> <span class="syn-symbol">=</span> <span class="syn-keyword">new</span> <span class="syn-keyword">int</span><span class="syn-symbol">[</span><span class="syn-ident">n1</span><span class="syn-symbol">];</span>
+        <span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-type">R</span> <span class="syn-symbol">=</span> <span class="syn-keyword">new</span> <span class="syn-keyword">int</span><span class="syn-symbol">[</span><span class="syn-ident">n2</span><span class="syn-symbol">];</span>
 
-        System.arraycopy(arr, left, L, 0, n1);
-        System.arraycopy(arr, mid + 1, R, 0, n2);
+        <span class="syn-type">System</span><span class="syn-symbol">.</span><span class="syn-ident">arraycopy</span><span class="syn-symbol">(</span><span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-ident">left</span><span class="syn-symbol">,</span> <span class="syn-type">L</span><span class="syn-symbol">,</span> <span class="syn-number">0</span><span class="syn-symbol">,</span> <span class="syn-ident">n1</span><span class="syn-symbol">);</span>
+        <span class="syn-type">System</span><span class="syn-symbol">.</span><span class="syn-ident">arraycopy</span><span class="syn-symbol">(</span><span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-ident">mid</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">,</span> <span class="syn-type">R</span><span class="syn-symbol">,</span> <span class="syn-number">0</span><span class="syn-symbol">,</span> <span class="syn-ident">n2</span><span class="syn-symbol">);</span>
 
-        int i = 0, j = 0, k = left;
-        while (i &lt; n1 &amp;&amp; j &lt; n2) {
-            if (L[i] &lt;= R[j]) { // &#039;&lt;=&#039; ensures stability
-                arr[k++] = L[i++];
-            } else {
-                arr[k++] = R[j++];
-            }
-        }
-        while (i &lt; n1) arr[k++] = L[i++];
-        while (j &lt; n2) arr[k++] = R[j++];
-    }
-}</code></pre>
+        <span class="syn-keyword">int</span> <span class="syn-ident">i</span> <span class="syn-symbol">=</span> <span class="syn-number">0</span><span class="syn-symbol">,</span> <span class="syn-ident">j</span> <span class="syn-symbol">=</span> <span class="syn-number">0</span><span class="syn-symbol">,</span> <span class="syn-ident">k</span> <span class="syn-symbol">=</span> <span class="syn-ident">left</span><span class="syn-symbol">;</span>
+        <span class="syn-keyword">while</span> <span class="syn-symbol">(</span><span class="syn-ident">i</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">n1</span> <span class="syn-symbol">&amp;&amp;</span> <span class="syn-ident">j</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">n2</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+            <span class="syn-keyword">if</span> <span class="syn-symbol">(</span><span class="syn-type">L</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">]</span> <span class="syn-symbol">&lt;=</span> <span class="syn-type">R</span><span class="syn-symbol">[</span><span class="syn-ident">j</span><span class="syn-symbol">])</span> <span class="syn-symbol">{</span> <span class="syn-comment">// '&lt;=' ensures stability</span>
+                <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">k</span><span class="syn-symbol">++]</span> <span class="syn-symbol">=</span> <span class="syn-type">L</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">++];</span>
+            <span class="syn-symbol">}</span> <span class="syn-keyword">else</span> <span class="syn-symbol">{</span>
+                <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">k</span><span class="syn-symbol">++]</span> <span class="syn-symbol">=</span> <span class="syn-type">R</span><span class="syn-symbol">[</span><span class="syn-ident">j</span><span class="syn-symbol">++];</span>
+            <span class="syn-symbol">}</span>
+        <span class="syn-symbol">}</span>
+        <span class="syn-keyword">while</span> <span class="syn-symbol">(</span><span class="syn-ident">i</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">n1</span><span class="syn-symbol">)</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">k</span><span class="syn-symbol">++]</span> <span class="syn-symbol">=</span> <span class="syn-type">L</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">++];</span>
+        <span class="syn-keyword">while</span> <span class="syn-symbol">(</span><span class="syn-ident">j</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">n2</span><span class="syn-symbol">)</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">k</span><span class="syn-symbol">++]</span> <span class="syn-symbol">=</span> <span class="syn-type">R</span><span class="syn-symbol">[</span><span class="syn-ident">j</span><span class="syn-symbol">++];</span>
+    <span class="syn-symbol">}</span>
+<span class="syn-symbol">}</span></code></pre>
       </div>
     </section>
 
     <!-- Editorial Algorithm Guide & Deep Dive -->
     <section class="algo-editorial-guide">
       <div id="learning-content-container">
-      <!-- 1. Algorithm Overview & How It Works -->
+      <!-- 1. What is Merge Sort & How It Works -->
       <section id="overview-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Algorithm Overview & How It Works</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> What Is Merge Sort &amp; How It Works</h2>
         <p class="editorial-prose">Merge Sort is an archetype of the divide-and-conquer algorithmic design pattern. Invented by John von Neumann in 1945, it provides guaranteed O(n log n) time complexity across all inputs.</p>
         <p class="editorial-prose">Merge Sort recursively halves the input array until single-element subproblems remain (which are trivially sorted). It then systematically merges pairs of sorted subarrays into larger sorted subarrays using an auxiliary buffer.</p>
       </section>
@@ -535,9 +581,42 @@
         </ol>
       </section>
 
-      <!-- 3. Pseudocode Reference -->
+      <!-- 3. Time & Space Complexity, Stability & Memory -->
+      <section id="complexity-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Time &amp; Space Complexity, Stability &amp; Classification</h2>
+        <p class="editorial-prose">Best, Average, and Worst Case: Strictly O(n log n). The recursion tree always has log₂ n levels, each requiring O(n) total merge work. O(n) auxiliary space required for temporary merge buffers.</p>
+        <div class="complexity-breakdown-grid">
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Best-Case Time</span><span class="complexity-breakdown-val">O(n log n)</span></div>
+            <p class="complexity-breakdown-desc">Recursion tree always divides array in halves (log n levels) and performs linear merging at each level regardless of initial order.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Average-Case Time</span><span class="complexity-breakdown-val">O(n log n)</span></div>
+            <p class="complexity-breakdown-desc">Uniform O(n log n) comparisons across all inputs. Guaranteed predictable worst-case upper bound.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Worst-Case Time</span><span class="complexity-breakdown-val">O(n log n)</span></div>
+            <p class="complexity-breakdown-desc">Guaranteed O(n log n). No adversarial input can degrade time complexity beyond this bound.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Auxiliary Space</span><span class="complexity-breakdown-val">O(n) (Out-of-Place)</span></div>
+            <p class="complexity-breakdown-desc">Requires O(n) auxiliary memory for buffer allocations during merge operations in array-based implementations.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Stability &amp; Adaptivity</span><span class="complexity-breakdown-val">Stable · Non-Adaptive</span></div>
+            <p class="complexity-breakdown-desc">Stable: Merging prioritizes left partition elements on equality (left &lt;= right), preserving original order.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Implementation Notes</span><span class="complexity-breakdown-val">Comparison / Divide and Conquer</span></div>
+            <p class="complexity-breakdown-desc">Standard 2-way top-down merge sort. In-place merge variants exist but sacrifice runtime speed or stability.</p>
+          </div>
+        </div>
+        <p class="editorial-prose">Review how stability and auxiliary space bounds affect algorithm selection in the <a href="/learn/" class="inline-text-link">DSA Learning Center</a>.</p>
+      </section>
+
+      <!-- 4. Pseudocode Reference -->
       <section id="pseudocode-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Pseudocode Reference</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Merge Sort Pseudocode</h2>
         <div class="editorial-code-box">
           <div class="editorial-code-header">
             <span>Algorithmic Pseudocode</span>
@@ -564,9 +643,9 @@ function merge(arr, left, mid, right):
         </div>
       </section>
 
-      <!-- 4. Trade-offs & Engineering Considerations -->
+      <!-- 5. Advantages & Disadvantages -->
       <section id="tradeoffs-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Trade-offs & Engineering Considerations</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> Advantages &amp; Disadvantages of Merge Sort</h2>
         <div class="editorial-tradeoffs-grid">
           <div class="tradeoff-col tradeoff-pros">
             <h3 class="tradeoff-title">✓ Advantages</h3>
@@ -586,52 +665,69 @@ function merge(arr, left, mid, right):
         </div>
       </section>
 
-      <!-- 5. Real-World Applications & When To Use -->
+      <!-- 6. Practical Use Cases & Real-World Examples -->
       <section id="applications-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> When Should You Use Merge Sort?</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> Practical Use Cases &amp; Real-World Examples</h2>
+        <h3 class="learn-subsection-title">When to Use Merge Sort</h3>
         <ul class="editorial-list">
           <li>When guaranteed O(n log n) worst-case performance is required without risk of degradation.</li>
           <li>When stability is strictly mandatory for composite or multi-keyed records.</li>
           <li>For external sorting of huge files on disk or distributed storage.</li>
         </ul>
-      </section>
-
-      <!-- 6. Common Pitfalls -->
-      <section id="pitfalls-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> Common Pitfalls & Edge Cases</h2>
+        <h3 class="learn-subsection-title">Real-World Engineering Examples</h3>
         <ul class="editorial-list">
-          <li>Using (left + right) / 2 which can integer-overflow for massive arrays instead of left + (right - left) / 2.</li>
-          <li>Copying arrays at every recursive invocation rather than allocating one reusable auxiliary buffer.</li>
-          <li>Breaking stability by writing leftCopy[i] < rightCopy[j] instead of <=.</li>
+          <li>External k-way merge sorting in database engines (PostgreSQL, Spark, MapReduce) when datasets exceed available RAM.</li>
+          <li>Sorting singly or doubly linked lists in standard libraries where pointer relinking requires zero extra array memory.</li>
+          <li>Multi-key table sorting and inversion-count analytics where guaranteed O(n log n) stability is mandatory.</li>
         </ul>
       </section>
 
-      <!-- 7. Frequently Asked Questions -->
+      <!-- 7. Common Pitfalls -->
+      <section id="pitfalls-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Common Mistakes &amp; Edge Cases</h2>
+        <ul class="editorial-list">
+          <li>Using (left + right) / 2 which can integer-overflow for massive arrays instead of left + (right - left) / 2.</li>
+          <li>Copying arrays at every recursive invocation rather than allocating one reusable auxiliary buffer.</li>
+          <li>Breaking stability by writing leftCopy[i] &lt; rightCopy[j] instead of &lt;=.</li>
+        </ul>
+      </section>
+
+      <!-- 8. Frequently Asked Questions -->
       <section id="faq-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Frequently Asked Questions</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Merge Sort Frequently Asked Questions</h2>
         <div class="editorial-faq-stack">
           
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Why is Merge Sort preferred for Linked Lists instead of Quick Sort?</h3>
-            <p class="editorial-faq-a">Linked lists allow O(1) node pointer rewiring during the merge step without requiring O(n) auxiliary arrays. Furthermore, sequential traversal matches linked list properties, whereas Quick Sort requires random access.</p>
+            <p class="editorial-faq-a">Linked lists allow O(1) node pointer rewiring during the merge step without requiring O(n) auxiliary arrays. Furthermore, sequential traversal matches linked list properties, whereas Quick Sort benefits from contiguous random access.</p>
           </div>
           
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Can Merge Sort be made in-place for arrays?</h3>
-            <p class="editorial-faq-a">Yes, in-place merge sort algorithms exist (e.g. block merge sort), but they either increase the runtime complexity or carry significantly complex code overhead.</p>
+            <p class="editorial-faq-a">Yes, in-place merge sort algorithms exist (such as block merge sort), but they add significant implementation complexity and higher constant factors.</p>
           </div>
           
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">How does the auxiliary space requirement O(n) impact Merge Sort on large datasets?</h3>
-            <p class="editorial-faq-a">Merge Sort requires an additional temporary buffer of size n. In memory-constrained systems or datasets exceeding RAM, this overhead can trigger disk paging. However, for external sorting where data resides on disk, Merge Sort sequential streaming is optimal.</p>
+            <p class="editorial-faq-a">Merge Sort requires an additional temporary buffer of size n. In memory-constrained environments this increases RAM footprint, though for external sorting on disk its sequential streaming I/O is ideal.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">What makes Merge Sort guaranteed O(n log n) in all cases?</h3>
+            <p class="editorial-faq-a">Because Merge Sort always splits the array at the midpoint regardless of element values, the recursion tree always has O(log n) levels and each level performs O(n) linear merging work.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">How can Merge Sort be used to count inversions in an array?</h3>
+            <p class="editorial-faq-a">During the merge step, whenever an element from the right subarray is smaller than the current element in the left subarray, it forms inversions with all remaining unmerged elements in the left half, allowing O(n log n) inversion counting.</p>
           </div>
         </div>
       </section>
 
-      <!-- 8. Related Algorithms -->
+      <!-- 9. Related Algorithms & Learning Resources -->
       <section id="related-algorithms-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Related Algorithms & Next Steps</h2>
-        <p class="editorial-prose">Deepen your algorithmic understanding by comparing Merge Sort with these contextually related sorting algorithms:</p>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">9</span> Related Algorithms &amp; Learning Guides</h2>
+        <p class="editorial-prose">Compare Merge Sort against related algorithms or test it side-by-side in the <a href="/compare/" class="inline-text-link">Comparison Laboratory</a> and <a href="/learn/" class="inline-text-link">DSA Learning Center</a>:</p>
         <div class="related-algos-grid">
           
           <a href="/algorithms/tim-sort/" class="related-algo-card">
@@ -657,6 +753,13 @@ function merge(arr, left, mid, right):
             </div>
             <p class="related-algo-desc">Guaranteed O(n log n) comparison baseline with strict O(1) space.</p>
           </a>
+        </div>
+        <div class="contextual-links-bar" style="margin-top: 20px;">
+          <a href="/compare/" class="contextual-link-pill">Benchmark Merge Sort in Compare Lab</a>
+          <a href="/learn/" class="contextual-link-pill">DSA Stability &amp; Big-O Guide</a>
+          <a href="/compare/merge-sort-vs-quick-sort/" class="contextual-link-pill">Merge Sort vs Quick Sort</a>
+          <a href="/learn/sorting-algorithms-in-java/" class="contextual-link-pill">Sorting Algorithms in Java</a>
+          <a href="/compare/all-sorting-algorithms/" class="contextual-link-pill">Comparison of All 12 Algorithms</a>
         </div>
       </section>
   

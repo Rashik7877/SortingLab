@@ -15,8 +15,23 @@ const MIME_TYPES = {
   '.txt': 'text/plain; charset=utf-8'
 };
 
+const PORT = Number(process.env.PORT) || 3000;
+
 const server = http.createServer((req, res) => {
-  let p = req.url.split('?')[0];
+  const [rawPath, query] = req.url.split('?');
+  const qs = query ? `?${query}` : '';
+
+  // Mirror trailing-slash 301 redirect for directory routes without file extension
+  if (rawPath !== '/' && !rawPath.endsWith('/') && !path.extname(rawPath)) {
+    const dirIndex = path.join(process.cwd(), rawPath, 'index.html');
+    if (fs.existsSync(dirIndex) && fs.statSync(dirIndex).isFile()) {
+      res.writeHead(301, { Location: `${rawPath}/${qs}` });
+      res.end();
+      return;
+    }
+  }
+
+  let p = rawPath;
   if (p.endsWith('/')) p += 'index.html';
   const full = path.join(process.cwd(), p);
 
@@ -26,11 +41,17 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': contentType });
     fs.createReadStream(full).pipe(res);
   } else {
-    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end('Not found');
+    const notFoundPath = path.join(process.cwd(), '404.html');
+    if (fs.existsSync(notFoundPath)) {
+      res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+      fs.createReadStream(notFoundPath).pipe(res);
+    } else {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Not found');
+    }
   }
 });
 
-server.listen(3000, () => {
-  console.log('Dev server running on http://localhost:3000');
+server.listen(PORT, () => {
+  console.log(`Dev server running on http://localhost:${PORT}`);
 });

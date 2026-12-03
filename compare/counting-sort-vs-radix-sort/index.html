@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Counting Sort vs Radix Sort — Linear Non-Comparison | SortingLab</title>
+  <meta name="description" content="Compare Counting Sort vs Radix Sort across O(n + k) vs O(d·(n+b)) complexity, key range limits, memory overhead, and digit-by-digit passes.">
+  <meta name="theme-color" content="#090909">
+  <link rel="canonical" href="https://www.sortinglab.in/compare/counting-sort-vs-radix-sort/">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8449670486875205"
+     crossorigin="anonymous"></script>
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.sortinglab.in/compare/counting-sort-vs-radix-sort/">
+  <meta property="og:site_name" content="SortingLab">
+  <meta property="og:title" content="Counting Sort vs Radix Sort — Linear Non-Comparison | SortingLab">
+  <meta property="og:description" content="Compare Counting Sort vs Radix Sort across O(n + k) vs O(d·(n+b)) complexity, key range limits, memory overhead, and digit-by-digit passes.">
+  <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Counting Sort vs Radix Sort — SortingLab">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://www.sortinglab.in/compare/counting-sort-vs-radix-sort/">
+  <meta name="twitter:title" content="Counting Sort vs Radix Sort — Linear Non-Comparison | SortingLab">
+  <meta name="twitter:description" content="Compare Counting Sort vs Radix Sort across O(n + k) vs O(d·(n+b)) complexity, key range limits, memory overhead, and digit-by-digit passes.">
+  <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.sortinglab.in/compare/counting-sort-vs-radix-sort/#webpage",
+        "url": "https://www.sortinglab.in/compare/counting-sort-vs-radix-sort/",
+        "name": "Counting Sort vs Radix Sort — Linear Non-Comparison | SortingLab",
+        "description": "Compare Counting Sort vs Radix Sort across O(n + k) vs O(d·(n+b)) complexity, key range limits, memory overhead, and digit-by-digit passes.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://www.sortinglab.in/#website",
+          "url": "https://www.sortinglab.in/",
+          "name": "SortingLab"
+        },
+        "breadcrumb": {
+          "@id": "https://www.sortinglab.in/compare/counting-sort-vs-radix-sort/#breadcrumb"
+        },
+        "mainEntity": {
+          "@id": "https://www.sortinglab.in/compare/counting-sort-vs-radix-sort/#article"
+        }
+      },
+      {
+        "@type": [
+          "Article",
+          "LearningResource"
+        ],
+        "@id": "https://www.sortinglab.in/compare/counting-sort-vs-radix-sort/#article",
+        "url": "https://www.sortinglab.in/compare/counting-sort-vs-radix-sort/",
+        "headline": "Counting Sort vs Radix Sort",
+        "name": "Counting Sort vs Radix Sort",
+        "description": "Compare Counting Sort vs Radix Sort across O(n + k) vs O(d·(n+b)) complexity, key range limits, memory overhead, and digit-by-digit passes.",
+        "learningResourceType": "Technical Comparison & Educational Guide",
+        "educationalUse": "instruction",
+        "inLanguage": "en",
+        "mainEntityOfPage": {
+          "@id": "https://www.sortinglab.in/compare/counting-sort-vs-radix-sort/#webpage"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.sortinglab.in/#organization",
+          "name": "SortingLab",
+          "url": "https://www.sortinglab.in/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.sortinglab.in/compare/counting-sort-vs-radix-sort/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.sortinglab.in/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Compare",
+            "item": "https://www.sortinglab.in/compare/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Counting Sort vs Radix Sort",
+            "item": "https://www.sortinglab.in/compare/counting-sort-vs-radix-sort/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.sortinglab.in/compare/counting-sort-vs-radix-sort/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How are Counting Sort and Radix Sort connected?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Least Significant Digit (LSD) Radix Sort uses Counting Sort as its stable subroutine on each individual digit (base b, such as 10 or 256) so it does not have to allocate a count array of size max - min + 1."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When should you use Counting Sort instead of Radix Sort?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use Counting Sort when the integer key range k = max - min + 1 is small or comparable to n (for example, sorting exam scores 0–100), because it completes in a single pass without multiple digit iterations."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When does Radix Sort outperform Counting Sort?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Radix Sort outperforms Counting Sort when keys span a huge numeric range (such as 32-bit IDs or values up to 10⁹) where Counting Sort would exhaust memory allocating a count array of size k."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are both Counting Sort and Radix Sort stable?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Counting Sort preserves stability by placing elements from right to left using prefix sums, and LSD Radix Sort relies on that stability across every digit pass."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%236366F1%22/><rect x=%2220%22 y=%2250%22 width=%2214%22 height=%2235%22 rx=%224%22 fill=%22%23FFFFFF%22/><rect x=%2243%22 y=%2230%22 width=%2214%22 height=%2255%22 rx=%224%22 fill=%22%23FFFFFF%22/><rect x=%2266%22 y=%2215%22 width=%2214%22 height=%2270%22 rx=%224%22 fill=%22%23FFFFFF%22/></svg>">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/algorithm-page.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <div class="brand-group">
+        <a href="/" style="display: flex; align-items: center; gap: 12px;">
+          <div class="brand-logo-icon">S</div>
+          <div class="brand-wordmark">Sorting<span>Lab</span></div>
+        </a>
+      </div>
+
+      <nav class="desktop-nav">
+        <ul class="nav-links">
+          <li><a href="/" class="nav-link">Home</a></li>
+          <li><a href="/algorithms/" class="nav-link">Algorithms</a></li>
+          <li><a href="/compare/" class="nav-link" style="color: var(--color-accent);">Compare</a></li>
+          <li><a href="/learn/" class="nav-link">Learn</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right-actions">
+        <a href="/compare/" class="btn-cta">Compare Lab</a>
+        <button type="button" class="btn-mobile-menu" id="btn-mobile-menu" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+      <ul class="mobile-nav-links">
+        <li><a href="/" class="mobile-nav-link">Home</a></li>
+        <li><a href="/algorithms/" class="mobile-nav-link">Algorithms Directory</a></li>
+        <li><a href="/compare/" class="mobile-nav-link">Compare Laboratory</a></li>
+        <li><a href="/learn/" class="mobile-nav-link">Learn DSA</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container workspace-container" style="padding-bottom: 56px;">
+    <div class="workspace-top-bar">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="breadcrumb-sep">/</span>
+        <a href="/compare/">Compare</a>
+        <span class="breadcrumb-sep">/</span>
+        <span class="breadcrumb-current">Counting Sort vs Radix Sort</span>
+      </nav>
+    </div>
+
+    <section class="algo-editorial-header" style="padding-top: 12px;">
+      <h1 class="algo-page-title">Counting Sort vs Radix Sort</h1>
+      <p class="algo-editorial-subtitle" style="margin-bottom: 0;">Both bypass the Ω(n log n) comparison sorting lower bound, with Radix Sort repeatedly applying Counting Sort digit-by-digit to handle much larger integer ranges.</p>
+    </section>
+
+    <article class="algo-editorial-guide" style="margin-top: 24px;">
+      
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Side-by-Side Comparison Table</h2>
+        <div class="seo-table-wrap">
+          <table class="seo-table">
+            <thead>
+              <tr><th>Property</th><th>Counting Sort</th><th>Radix Sort (LSD)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Time Complexity</strong></td><td><code>O(n + k)</code></td><td><code>O(d · (n + b))</code></td></tr>
+              <tr><td><strong>Auxiliary Space</strong></td><td><code>O(n + k)</code></td><td><code>O(n + b)</code></td></tr>
+              <tr><td><strong>Key Variables</strong></td><td><code>k = max - min + 1</code></td><td><code>d = digits</code>, <code>b = base</code></td></tr>
+              <tr><td><strong>Stability</strong></td><td>Stable</td><td>Stable</td></tr>
+              <tr><td><strong>In-Place</strong></td><td>No</td><td>No</td></tr>
+              <tr><td><strong>Best Input Shape</strong></td><td>Small dense integer range (<code>k ≤ O(n)</code>)</td><td>Fixed-width multi-digit integers or strings</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="contextual-links-bar">
+          <a href="/algorithms/counting-sort/" class="contextual-link-pill">Visualize Counting Sort →</a>
+          <a href="/algorithms/radix-sort/" class="contextual-link-pill">Visualize Radix Sort →</a>
+          <a href="/compare/" class="contextual-link-pill">Compare Both in Compare Lab →</a>
+        </div>
+      </section>
+
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">2</span> Why Radix Sort Exists to Fix Counting Sort’s Range Limit</h2>
+        <p class="editorial-prose">
+          <a href="/algorithms/counting-sort/" class="inline-text-link">Counting Sort</a> directly maps every distinct integer key into an auxiliary frequency array of length <code>k = max - min + 1</code>. That is fast when sorting 100,000 test scores between 0 and 100, but impractical if sorting 1,000 integers whose values reach <code>1,000,000,000</code>—allocating a billion-entry count array wastes gigabytes of RAM.
+        </p>
+        <p class="editorial-prose">
+          <a href="/algorithms/radix-sort/" class="inline-text-link">Radix Sort</a> solves this by decomposing each number into <code>d</code> digits in base <code>b</code> (e.g., base 10 or base 256). Instead of one huge count array of size <code>k</code>, it runs <code>d</code> passes of stable Counting Sort over a tiny count array of size <code>b</code>, keeping auxiliary memory strictly <code>O(n + b)</code>.
+        </p>
+      </section>
+
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Handling Negatives &amp; Choosing Bucket Sort</h2>
+        <p class="editorial-prose">
+          Both algorithms support negative integers cleanly: Counting Sort shifts indices via <code>val - min</code>, while Radix Sort partitions negative and non-negative values separately before recombining. If your keys are uniformly distributed continuous floating-point numbers rather than discrete integers, consider <a href="/algorithms/bucket-sort/" class="inline-text-link">Bucket Sort</a> instead.
+        </p>
+      </section>
+    
+      
+      <section id="faq-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">FAQ</span> Frequently Asked Questions</h2>
+        <div class="editorial-faq-stack">
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">How are Counting Sort and Radix Sort connected?</h3>
+            <p class="editorial-faq-a">Least Significant Digit (LSD) Radix Sort uses Counting Sort as its stable subroutine on each individual digit (base b, such as 10 or 256) so it does not have to allocate a count array of size max - min + 1.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">When should you use Counting Sort instead of Radix Sort?</h3>
+            <p class="editorial-faq-a">Use Counting Sort when the integer key range k = max - min + 1 is small or comparable to n (for example, sorting exam scores 0–100), because it completes in a single pass without multiple digit iterations.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">When does Radix Sort outperform Counting Sort?</h3>
+            <p class="editorial-faq-a">Radix Sort outperforms Counting Sort when keys span a huge numeric range (such as 32-bit IDs or values up to 10⁹) where Counting Sort would exhaust memory allocating a count array of size k.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Are both Counting Sort and Radix Sort stable?</h3>
+            <p class="editorial-faq-a">Yes. Counting Sort preserves stability by placing elements from right to left using prefix sums, and LSD Radix Sort relies on that stability across every digit pass.</p>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>SortingLab</strong> — Understand Sorting. Visualize Every Step.</div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/algorithms/">Algorithms</a>
+        <a href="/compare/">Compare</a>
+        <a href="/compare/all-sorting-algorithms/">Complexity Table</a>
+        <a href="/learn/">Learn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/assets/js/nav.js"></script>
+</body>
+</html>

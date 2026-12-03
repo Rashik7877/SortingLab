@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shell Sort — Interactive Visualization & Complexity Guide | SortingLab</title>
-  <meta name="description" content="Visualize Shell Sort with interactive diminishing gap sequences. Learn how Knuth intervals eliminate distant inversions to bridge Insertion and Quick Sort performance.">
+  <title>Shell Sort Visualizer, Complexity &amp; Code | SortingLab</title>
+  <meta name="description" content="Visualize Shell Sort with diminishing Knuth gap sequences. Learn how gapped insertion passes eliminate distant inversions in O(1) space with Java code.">
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/algorithms/shell-sort/">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -17,8 +17,8 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.sortinglab.in/algorithms/shell-sort/">
   <meta property="og:site_name" content="SortingLab">
-  <meta property="og:title" content="Shell Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta property="og:description" content="Visualize Shell Sort with interactive diminishing gap sequences. Learn how Knuth intervals eliminate distant inversions to bridge Insertion and Quick Sort performance.">
+  <meta property="og:title" content="Shell Sort Visualizer, Complexity &amp; Code | SortingLab">
+  <meta property="og:description" content="Visualize Shell Sort with diminishing Knuth gap sequences. Learn how gapped insertion passes eliminate distant inversions in O(1) space with Java code.">
   <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,8 +27,8 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.sortinglab.in/algorithms/shell-sort/">
-  <meta name="twitter:title" content="Shell Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta name="twitter:description" content="Visualize Shell Sort with interactive diminishing gap sequences. Learn how Knuth intervals eliminate distant inversions to bridge Insertion and Quick Sort performance.">
+  <meta name="twitter:title" content="Shell Sort Visualizer, Complexity &amp; Code | SortingLab">
+  <meta name="twitter:description" content="Visualize Shell Sort with diminishing Knuth gap sequences. Learn how gapped insertion passes eliminate distant inversions in O(1) space with Java code.">
   <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
 
   <!-- Structured Data (JSON-LD) -->
@@ -37,19 +37,48 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "TechArticle",
-        "@id": "https://www.sortinglab.in/algorithms/shell-sort/#article",
+        "@type": "WebPage",
+        "@id": "https://www.sortinglab.in/algorithms/shell-sort/#webpage",
         "url": "https://www.sortinglab.in/algorithms/shell-sort/",
-        "headline": "Shell Sort — Interactive Visualization & Complexity Guide | SortingLab",
-        "name": "Shell Sort",
-        "description": "Visualize Shell Sort with interactive diminishing gap sequences. Learn how Knuth intervals eliminate distant inversions to bridge Insertion and Quick Sort performance.",
-        "articleSection": "Data Structures & Algorithms",
+        "name": "Shell Sort Visualizer, Complexity & Code | SortingLab",
+        "description": "Visualize Shell Sort with diminishing Knuth gap sequences. Learn how gapped insertion passes eliminate distant inversions in O(1) space with Java code.",
         "inLanguage": "en",
         "isPartOf": {
           "@type": "WebSite",
           "@id": "https://www.sortinglab.in/#website",
           "url": "https://www.sortinglab.in/",
           "name": "SortingLab"
+        },
+        "breadcrumb": {
+          "@id": "https://www.sortinglab.in/algorithms/shell-sort/#breadcrumb"
+        },
+        "mainEntity": {
+          "@id": "https://www.sortinglab.in/algorithms/shell-sort/#article"
+        }
+      },
+      {
+        "@type": [
+          "TechArticle",
+          "LearningResource"
+        ],
+        "@id": "https://www.sortinglab.in/algorithms/shell-sort/#article",
+        "url": "https://www.sortinglab.in/algorithms/shell-sort/",
+        "headline": "Shell Sort — How It Works, Complexity Analysis & Java Implementation",
+        "name": "Shell Sort",
+        "description": "Visualize Shell Sort with diminishing Knuth gap sequences. Learn how gapped insertion passes eliminate distant inversions in O(1) space with Java code.",
+        "articleSection": "Data Structures & Algorithms",
+        "learningResourceType": "Interactive Visualizer & Reference Guide",
+        "educationalUse": "instruction",
+        "teaches": "Shell Sort algorithm, time complexity (O(n^(4/3)) - O(n^(3/2))), space complexity (O(1)), and stability",
+        "inLanguage": "en",
+        "mainEntityOfPage": {
+          "@id": "https://www.sortinglab.in/algorithms/shell-sort/#webpage"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.sortinglab.in/#organization",
+          "name": "SortingLab",
+          "url": "https://www.sortinglab.in/"
         }
       },
       {
@@ -103,6 +132,22 @@
               "@type": "Answer",
               "text": "Shell Sort is unstable because long-distance gap comparisons can jump equal elements past each other. It requires zero recursion and runs entirely with iterative loops, consuming strict O(1) auxiliary memory."
             }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the time complexity of Shell Sort?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Shell Sort complexity depends on the gap sequence: Knuth gaps give O(n^(3/2)) worst-case time, while best-case performance on nearly sorted data approaches O(n log n)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When should you choose Shell Sort instead of Quick Sort?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Choose Shell Sort in constrained embedded systems or firmware where recursive call stacks are disallowed and a compact, iterative, in-place algorithm faster than O(n²) sorts is needed."
+            }
           }
         ]
       }
@@ -116,7 +161,8 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -478,38 +524,38 @@
           <span id="impl-lang-label">Java Reference Implementation</span>
           <span class="editorial-code-badge" id="impl-lang-badge">Java 17+</span>
         </div>
-        <pre class="editorial-code-pre"><code id="code-display" class="language-java">public class ShellSort {
-    public static void shellSort(int[] arr) {
-        int n = arr.length;
-        // Knuth&#039;s gap sequence: 1, 4, 13, 40...
-        int gap = 1;
-        while (gap &lt;= n / 3) {
-            gap = gap * 3 + 1;
-        }
+        <pre class="editorial-code-pre"><code id="code-display" class="language-java"><span class="syn-keyword">public</span> <span class="syn-keyword">class</span> <span class="syn-type">ShellSort</span> <span class="syn-symbol">{</span>
+    <span class="syn-keyword">public</span> <span class="syn-keyword">static</span> <span class="syn-keyword">void</span> <span class="syn-ident">shellSort</span><span class="syn-symbol">(</span><span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-ident">arr</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+        <span class="syn-keyword">int</span> <span class="syn-ident">n</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">.</span><span class="syn-ident">length</span><span class="syn-symbol">;</span>
+        <span class="syn-comment">// Knuth's gap sequence: 1, 4, 13, 40...</span>
+        <span class="syn-keyword">int</span> <span class="syn-ident">gap</span> <span class="syn-symbol">=</span> <span class="syn-number">1</span><span class="syn-symbol">;</span>
+        <span class="syn-keyword">while</span> <span class="syn-symbol">(</span><span class="syn-ident">gap</span> <span class="syn-symbol">&lt;=</span> <span class="syn-ident">n</span> <span class="syn-symbol">/</span> <span class="syn-number">3</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+            <span class="syn-ident">gap</span> <span class="syn-symbol">=</span> <span class="syn-ident">gap</span> <span class="syn-symbol">*</span> <span class="syn-number">3</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">;</span>
+        <span class="syn-symbol">}</span>
 
-        while (gap &gt; 0) {
-            for (int i = gap; i &lt; n; i++) {
-                int temp = arr[i];
-                int j = i;
-                while (j &gt;= gap &amp;&amp; arr[j - gap] &gt; temp) {
-                    arr[j] = arr[j - gap];
-                    j -= gap;
-                }
-                arr[j] = temp;
-            }
-            gap = (gap - 1) / 3;
-        }
-    }
-}</code></pre>
+        <span class="syn-keyword">while</span> <span class="syn-symbol">(</span><span class="syn-ident">gap</span> <span class="syn-symbol">&gt;</span> <span class="syn-number">0</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+            <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">i</span> <span class="syn-symbol">=</span> <span class="syn-ident">gap</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">n</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span><span class="syn-symbol">++)</span> <span class="syn-symbol">{</span>
+                <span class="syn-keyword">int</span> <span class="syn-ident">temp</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">];</span>
+                <span class="syn-keyword">int</span> <span class="syn-ident">j</span> <span class="syn-symbol">=</span> <span class="syn-ident">i</span><span class="syn-symbol">;</span>
+                <span class="syn-keyword">while</span> <span class="syn-symbol">(</span><span class="syn-ident">j</span> <span class="syn-symbol">&gt;=</span> <span class="syn-ident">gap</span> <span class="syn-symbol">&amp;&amp;</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">j</span> <span class="syn-symbol">-</span> <span class="syn-ident">gap</span><span class="syn-symbol">]</span> <span class="syn-symbol">&gt;</span> <span class="syn-ident">temp</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+                    <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">j</span><span class="syn-symbol">]</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">j</span> <span class="syn-symbol">-</span> <span class="syn-ident">gap</span><span class="syn-symbol">];</span>
+                    <span class="syn-ident">j</span> <span class="syn-symbol">-=</span> <span class="syn-ident">gap</span><span class="syn-symbol">;</span>
+                <span class="syn-symbol">}</span>
+                <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">j</span><span class="syn-symbol">]</span> <span class="syn-symbol">=</span> <span class="syn-ident">temp</span><span class="syn-symbol">;</span>
+            <span class="syn-symbol">}</span>
+            <span class="syn-ident">gap</span> <span class="syn-symbol">=</span> <span class="syn-symbol">(</span><span class="syn-ident">gap</span> <span class="syn-symbol">-</span> <span class="syn-number">1</span><span class="syn-symbol">)</span> <span class="syn-symbol">/</span> <span class="syn-number">3</span><span class="syn-symbol">;</span>
+        <span class="syn-symbol">}</span>
+    <span class="syn-symbol">}</span>
+<span class="syn-symbol">}</span></code></pre>
       </div>
     </section>
 
     <!-- Editorial Algorithm Guide & Deep Dive -->
     <section class="algo-editorial-guide">
       <div id="learning-content-container">
-      <!-- 1. Algorithm Overview & How It Works -->
+      <!-- 1. What is Shell Sort & How It Works -->
       <section id="overview-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Algorithm Overview & How It Works</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> What Is Shell Sort &amp; How It Works</h2>
         <p class="editorial-prose">Invented by Donald Shell in 1959, Shell Sort is a generalization of Insertion Sort that eliminates the quadratic bottleneck of moving elements only one position at a time.</p>
         <p class="editorial-prose">It sorts pairs of elements separated by a gap h. The gap decreases in successive passes according to a chosen gap sequence (such as Knuth’s h = 3h + 1). By the time the gap reduces to 1, the array is nearly sorted, enabling the final Insertion Sort pass to finish in linear time.</p>
       </section>
@@ -526,9 +572,42 @@
         </ol>
       </section>
 
-      <!-- 3. Pseudocode Reference -->
+      <!-- 3. Time & Space Complexity, Stability & Memory -->
+      <section id="complexity-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Time &amp; Space Complexity, Stability &amp; Classification</h2>
+        <p class="editorial-prose">Best Case: O(n log n). Average Case: ~O(n^(3/2)) to O(n^(4/3)) with Knuth sequence. Worst Case: O(n^(3/2)). O(1) auxiliary space. In-place modification.</p>
+        <div class="complexity-breakdown-grid">
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Best-Case Time</span><span class="complexity-breakdown-val">O(n log n)</span></div>
+            <p class="complexity-breakdown-desc">Nearly sorted inputs allow gapped insertion passes to execute with minimal shifts, approaching O(n log n).</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Average-Case Time</span><span class="complexity-breakdown-val">O(n^(4/3)) - O(n^(3/2))</span></div>
+            <p class="complexity-breakdown-desc">Depends directly on the gap sequence. Knuth’s sequence (h = 3h + 1) achieves ~O(n^(3/2)) or O(n^(4/3)).</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Worst-Case Time</span><span class="complexity-breakdown-val">O(n^(3/2))</span></div>
+            <p class="complexity-breakdown-desc">For Knuth gap sequence, worst case bound is O(n^(3/2)). Ciura/Pratt sequences achieve O(n log² n).</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Auxiliary Space</span><span class="complexity-breakdown-val">O(1) (In-Place)</span></div>
+            <p class="complexity-breakdown-desc">O(1) auxiliary storage. Operates directly on the input array by interleaving sublists at gap offsets.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Stability &amp; Adaptivity</span><span class="complexity-breakdown-val">Unstable · Adaptive</span></div>
+            <p class="complexity-breakdown-desc">Unstable: Long-distance jumping across gap intervals can easily disrupt equal element order.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Implementation Notes</span><span class="complexity-breakdown-val">Comparison / Diminishing Increment Sort</span></div>
+            <p class="complexity-breakdown-desc">Implements Donald Knuth’s gap sequence h = (3^k - 1) / 2. Shell’s original n/2 sequence yields worse O(n²) bound.</p>
+          </div>
+        </div>
+        <p class="editorial-prose">Review how stability and auxiliary space bounds affect algorithm selection in the <a href="/learn/" class="inline-text-link">DSA Learning Center</a>.</p>
+      </section>
+
+      <!-- 4. Pseudocode Reference -->
       <section id="pseudocode-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Pseudocode Reference</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Shell Sort Pseudocode</h2>
         <div class="editorial-code-box">
           <div class="editorial-code-header">
             <span>Algorithmic Pseudocode</span>
@@ -552,9 +631,9 @@
         </div>
       </section>
 
-      <!-- 4. Trade-offs & Engineering Considerations -->
+      <!-- 5. Advantages & Disadvantages -->
       <section id="tradeoffs-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Trade-offs & Engineering Considerations</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> Advantages &amp; Disadvantages of Shell Sort</h2>
         <div class="editorial-tradeoffs-grid">
           <div class="tradeoff-col tradeoff-pros">
             <h3 class="tradeoff-title">✓ Advantages</h3>
@@ -574,19 +653,26 @@
         </div>
       </section>
 
-      <!-- 5. Real-World Applications & When To Use -->
+      <!-- 6. Practical Use Cases & Real-World Examples -->
       <section id="applications-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> When Should You Use Shell Sort?</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> Practical Use Cases &amp; Real-World Examples</h2>
+        <h3 class="learn-subsection-title">When to Use Shell Sort</h3>
         <ul class="editorial-list">
           <li>In embedded systems where call-stack memory for recursion is non-existent or dangerous.</li>
-          <li>For medium-sized arrays (n < 5,000) where its simple non-recursive loops run fast.</li>
+          <li>For medium-sized arrays (n &lt; 5,000) where its simple non-recursive loops run fast.</li>
           <li>In legacy standard C libraries where simplicity and speed were balanced.</li>
+        </ul>
+        <h3 class="learn-subsection-title">Real-World Engineering Examples</h3>
+        <ul class="editorial-list">
+          <li>Embedded microcontrollers and RTOS firmware (such as legacy uClibc and Linux kernel subsystems) where recursion is avoided to protect small stacks.</li>
+          <li>In-place compression preprocessing and medium-sized lookup table initialization in C.</li>
+          <li>Teaching how diminishing increments bridge quadratic Insertion Sort to sub-quadratic performance.</li>
         </ul>
       </section>
 
-      <!-- 6. Common Pitfalls -->
+      <!-- 7. Common Pitfalls -->
       <section id="pitfalls-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> Common Pitfalls & Edge Cases</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Common Mistakes &amp; Edge Cases</h2>
         <ul class="editorial-list">
           <li>Using the original Shell gap sequence (n/2, n/4...) which can degrade to O(n²) on certain inputs.</li>
           <li>Off-by-one errors in gapped index stepping (j -= gap).</li>
@@ -594,9 +680,9 @@
         </ul>
       </section>
 
-      <!-- 7. Frequently Asked Questions -->
+      <!-- 8. Frequently Asked Questions -->
       <section id="faq-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Frequently Asked Questions</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Shell Sort Frequently Asked Questions</h2>
         <div class="editorial-faq-stack">
           
           <div class="editorial-faq-item">
@@ -613,13 +699,23 @@
             <h3 class="editorial-faq-q">Is Shell Sort stable, and does it require recursive call stacks?</h3>
             <p class="editorial-faq-a">Shell Sort is unstable because long-distance gap comparisons can jump equal elements past each other. It requires zero recursion and runs entirely with iterative loops, consuming strict O(1) auxiliary memory.</p>
           </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">What is the time complexity of Shell Sort?</h3>
+            <p class="editorial-faq-a">Shell Sort complexity depends on the gap sequence: Knuth gaps give O(n^(3/2)) worst-case time, while best-case performance on nearly sorted data approaches O(n log n).</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">When should you choose Shell Sort instead of Quick Sort?</h3>
+            <p class="editorial-faq-a">Choose Shell Sort in constrained embedded systems or firmware where recursive call stacks are disallowed and a compact, iterative, in-place algorithm faster than O(n²) sorts is needed.</p>
+          </div>
         </div>
       </section>
 
-      <!-- 8. Related Algorithms -->
+      <!-- 9. Related Algorithms & Learning Resources -->
       <section id="related-algorithms-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Related Algorithms & Next Steps</h2>
-        <p class="editorial-prose">Deepen your algorithmic understanding by comparing Shell Sort with these contextually related sorting algorithms:</p>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">9</span> Related Algorithms &amp; Learning Guides</h2>
+        <p class="editorial-prose">Compare Shell Sort against related algorithms or test it side-by-side in the <a href="/compare/" class="inline-text-link">Comparison Laboratory</a> and <a href="/learn/" class="inline-text-link">DSA Learning Center</a>:</p>
         <div class="related-algos-grid">
           
           <a href="/algorithms/insertion-sort/" class="related-algo-card">
@@ -645,6 +741,13 @@
             </div>
             <p class="related-algo-desc">Modern hybrid algorithm outperforming classic gap sequences.</p>
           </a>
+        </div>
+        <div class="contextual-links-bar" style="margin-top: 20px;">
+          <a href="/compare/" class="contextual-link-pill">Benchmark Shell Sort in Compare Lab</a>
+          <a href="/learn/" class="contextual-link-pill">DSA Stability &amp; Big-O Guide</a>
+          <a href="/compare/all-sorting-algorithms/" class="contextual-link-pill">Comparison of All 12 Algorithms</a>
+          <a href="/compare/insertion-sort-vs-bubble-sort/" class="contextual-link-pill">Insertion Sort vs Bubble Sort</a>
+          <a href="/learn/sorting-algorithms-in-java/" class="contextual-link-pill">Sorting Algorithms in Java</a>
         </div>
       </section>
   

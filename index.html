@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SortingLab – Interactive Sorting Algorithm Visualizer & Learning Laboratory</title>
-  <meta name="description" content="Master sorting algorithms visually with SortingLab. Explore Bubble, Selection, Insertion, Merge, Quick, Heap, Shell, Counting, Radix, Bucket, Cocktail, and Tim Sort with NatureView animations, step-by-step reasoning, verified 5-language code, and interactive assessments.">
+  <meta name="description" content="Visualize 12 sorting algorithms step-by-step with NatureView animations, Big-O complexity guides, 5-language code, side-by-side benchmarks, and quizzes.">
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -18,7 +18,7 @@
   <meta property="og:url" content="https://www.sortinglab.in/">
   <meta property="og:site_name" content="SortingLab">
   <meta property="og:title" content="SortingLab – Interactive Sorting Algorithm Visualizer & Learning Laboratory">
-  <meta property="og:description" content="Master sorting algorithms visually with SortingLab. Explore Bubble, Selection, Insertion, Merge, Quick, Heap, and more with NatureView animations, verified code in 5 languages, and interactive assessments.">
+  <meta property="og:description" content="Visualize 12 sorting algorithms step-by-step with NatureView animations, Big-O complexity guides, 5-language code, side-by-side benchmarks, and quizzes.">
   <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -28,7 +28,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.sortinglab.in/">
   <meta name="twitter:title" content="SortingLab – Interactive Sorting Algorithm Visualizer & Learning Laboratory">
-  <meta name="twitter:description" content="Master sorting algorithms visually with SortingLab. Explore Bubble, Selection, Insertion, Merge, Quick, Heap, and more with NatureView animations, verified code in 5 languages, and interactive assessments.">
+  <meta name="twitter:description" content="Visualize 12 sorting algorithms step-by-step with NatureView animations, Big-O complexity guides, 5-language code, side-by-side benchmarks, and quizzes.">
   <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
 
   <!-- Structured Data (JSON-LD) -->
@@ -42,6 +42,7 @@
         "url": "https://www.sortinglab.in/",
         "name": "SortingLab",
         "description": "Interactive Sorting Algorithm Visualizer & Learning Laboratory",
+        "inLanguage": "en",
         "publisher": {
           "@id": "https://www.sortinglab.in/#organization"
         }
@@ -51,7 +52,25 @@
         "@id": "https://www.sortinglab.in/#organization",
         "name": "SortingLab",
         "url": "https://www.sortinglab.in/",
-        "logo": "https://www.sortinglab.in/assets/images/og-image.png"
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.sortinglab.in/assets/images/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://www.sortinglab.in/#webpage",
+        "url": "https://www.sortinglab.in/",
+        "name": "SortingLab – Interactive Sorting Algorithm Visualizer & Learning Laboratory",
+        "description": "Visualize 12 sorting algorithms step-by-step with NatureView animations, Big-O complexity guides, 5-language code, side-by-side benchmarks, and quizzes.",
+        "isPartOf": {
+          "@id": "https://www.sortinglab.in/#website"
+        },
+        "about": {
+          "@id": "https://www.sortinglab.in/#application"
+        }
       },
       {
         "@type": "SoftwareApplication",
@@ -59,8 +78,10 @@
         "name": "SortingLab",
         "url": "https://www.sortinglab.in/",
         "applicationCategory": "EducationalApplication",
-        "operatingSystem": "All",
-        "description": "Interactive sorting algorithm visualizer with step-by-step execution, NatureView animations, Big-O complexity analysis, and multi-language verified reference implementations.",
+        "operatingSystem": "Web Browser",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "description": "Interactive sorting algorithm visualizer with step-by-step execution, NatureView animations, Big-O complexity analysis, side-by-side benchmarks, and 5-language verified implementations.",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -77,12 +98,14 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="stylesheet" href="/assets/css/visualizer.css">
-  <link rel="stylesheet" href="/assets/css/algorithm-page.css">
+  <link rel="stylesheet" href="/assets/css/algorithm-page.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="/assets/css/algorithm-page.css"></noscript>
   <link rel="stylesheet" href="/assets/css/responsive.css">
 
   <style>
@@ -235,7 +258,7 @@
       gap: 8px;
     }
     .btn-hero-step {
-      background: var(--color-accent);
+      background: #3b5fe2;
       color: #FFFFFF;
       border: none;
       padding: 6px 14px;
@@ -780,19 +803,19 @@
       <div class="home-assessment-wrap">
         <div class="assessment-selector-bar">
           <span class="assessment-selector-label">Select Algorithm Challenge:</span>
-          <div class="assessment-algo-chips" role="tablist">
-            <button type="button" class="assessment-algo-chip active" data-algo="bubble">Bubble Sort</button>
-            <button type="button" class="assessment-algo-chip" data-algo="selection">Selection Sort</button>
-            <button type="button" class="assessment-algo-chip" data-algo="insertion">Insertion Sort</button>
-            <button type="button" class="assessment-algo-chip" data-algo="merge">Merge Sort</button>
-            <button type="button" class="assessment-algo-chip" data-algo="quick">Quick Sort</button>
-            <button type="button" class="assessment-algo-chip" data-algo="heap">Heap Sort</button>
-            <button type="button" class="assessment-algo-chip" data-algo="shell">Shell Sort</button>
-            <button type="button" class="assessment-algo-chip" data-algo="counting">Counting Sort</button>
-            <button type="button" class="assessment-algo-chip" data-algo="radix">Radix Sort</button>
-            <button type="button" class="assessment-algo-chip" data-algo="bucket">Bucket Sort</button>
-            <button type="button" class="assessment-algo-chip" data-algo="cocktail">Cocktail Sort</button>
-            <button type="button" class="assessment-algo-chip" data-algo="tim">Tim Sort</button>
+          <div class="assessment-algo-chips" role="tablist" aria-label="Algorithm Assessment Selector">
+            <button type="button" role="tab" aria-selected="true" class="assessment-algo-chip active" data-algo="bubble">Bubble Sort</button>
+            <button type="button" role="tab" aria-selected="false" class="assessment-algo-chip" data-algo="selection">Selection Sort</button>
+            <button type="button" role="tab" aria-selected="false" class="assessment-algo-chip" data-algo="insertion">Insertion Sort</button>
+            <button type="button" role="tab" aria-selected="false" class="assessment-algo-chip" data-algo="merge">Merge Sort</button>
+            <button type="button" role="tab" aria-selected="false" class="assessment-algo-chip" data-algo="quick">Quick Sort</button>
+            <button type="button" role="tab" aria-selected="false" class="assessment-algo-chip" data-algo="heap">Heap Sort</button>
+            <button type="button" role="tab" aria-selected="false" class="assessment-algo-chip" data-algo="shell">Shell Sort</button>
+            <button type="button" role="tab" aria-selected="false" class="assessment-algo-chip" data-algo="counting">Counting Sort</button>
+            <button type="button" role="tab" aria-selected="false" class="assessment-algo-chip" data-algo="radix">Radix Sort</button>
+            <button type="button" role="tab" aria-selected="false" class="assessment-algo-chip" data-algo="bucket">Bucket Sort</button>
+            <button type="button" role="tab" aria-selected="false" class="assessment-algo-chip" data-algo="cocktail">Cocktail Sort</button>
+            <button type="button" role="tab" aria-selected="false" class="assessment-algo-chip" data-algo="tim">Tim Sort</button>
           </div>
         </div>
 
@@ -880,9 +903,76 @@
       </div>
     </section>
 
+    <!-- 5. Comparison Guides & DSA Learning Paths -->
+    <section class="home-section" id="guides-section">
+      <div class="home-section-header">
+        <span class="home-section-kicker">Guides &amp; comparisons</span>
+        <h2 class="home-section-title">Algorithm Comparisons &amp; Study Guides</h2>
+        <p class="home-section-desc">Explore head-to-head complexity trade-offs, beginner-friendly tracks, and verified Java sorting implementations.</p>
+      </div>
+
+      <div class="guide-cards-grid">
+        <a href="/compare/all-sorting-algorithms/" class="guide-card">
+          <span class="guide-card-kicker">Complete Matrix</span>
+          <h3 class="guide-card-title">Comparison of All 12 Sorting Algorithms</h3>
+          <p class="guide-card-desc">Side-by-side table of best, average, and worst time complexity, auxiliary space, stability, and when to choose each algorithm.</p>
+          <span class="guide-card-cta">Read full comparison →</span>
+        </a>
+
+        <a href="/compare/merge-sort-vs-quick-sort/" class="guide-card">
+          <span class="guide-card-kicker">Divide &amp; Conquer</span>
+          <h3 class="guide-card-title">Merge Sort vs Quick Sort</h3>
+          <p class="guide-card-desc">Compare guaranteed O(n log n) stability against in-place cache locality, recursion stack bounds, and pivot selection.</p>
+          <span class="guide-card-cta">Compare Merge vs Quick →</span>
+        </a>
+
+        <a href="/compare/bubble-sort-vs-selection-sort/" class="guide-card">
+          <span class="guide-card-kicker">Elementary Sorts</span>
+          <h3 class="guide-card-title">Bubble Sort vs Selection Sort</h3>
+          <p class="guide-card-desc">Contrast adaptive early termination and adjacent swaps against O(n) maximum memory writes and stability differences.</p>
+          <span class="guide-card-cta">Compare Bubble vs Selection →</span>
+        </a>
+
+        <a href="/compare/insertion-sort-vs-bubble-sort/" class="guide-card">
+          <span class="guide-card-kicker">Adaptive O(n²)</span>
+          <h3 class="guide-card-title">Insertion Sort vs Bubble Sort</h3>
+          <p class="guide-card-desc">Understand why Insertion Sort shifts keys with fewer writes and powers hybrid engines like Tim Sort.</p>
+          <span class="guide-card-cta">Compare Insertion vs Bubble →</span>
+        </a>
+
+        <a href="/compare/counting-sort-vs-radix-sort/" class="guide-card">
+          <span class="guide-card-kicker">Non-Comparison</span>
+          <h3 class="guide-card-title">Counting Sort vs Radix Sort</h3>
+          <p class="guide-card-desc">Learn how integer key range k versus digit count d determines linear-time memory and speed trade-offs.</p>
+          <span class="guide-card-cta">Compare Counting vs Radix →</span>
+        </a>
+
+        <a href="/learn/best-sorting-algorithms-for-beginners/" class="guide-card">
+          <span class="guide-card-kicker">Study Roadmap</span>
+          <h3 class="guide-card-title">Best Sorting Algorithms for Beginners</h3>
+          <p class="guide-card-desc">A step-by-step learning progression from Bubble, Selection, and Insertion Sort to Merge, Quick, and Tim Sort.</p>
+          <span class="guide-card-cta">Start beginner path →</span>
+        </a>
+
+        <a href="/learn/sorting-algorithms-in-java/" class="guide-card">
+          <span class="guide-card-kicker">Java Reference</span>
+          <h3 class="guide-card-title">Sorting Algorithms in Java</h3>
+          <p class="guide-card-desc">Explore Java implementations across all 12 algorithms, Dual-Pivot Quicksort vs TimSort in Arrays.sort, and key tips.</p>
+          <span class="guide-card-cta">Explore Java sorting →</span>
+        </a>
+
+        <a href="/learn/" class="guide-card">
+          <span class="guide-card-kicker">DSA Foundations</span>
+          <h3 class="guide-card-title">Stability, Space &amp; Comparison Lower Bounds</h3>
+          <p class="guide-card-desc">Deep dive into Ω(n log n) decision trees, stability invariants, in-place memory, and interactive DSA challenges.</p>
+          <span class="guide-card-cta">Visit Learning Center →</span>
+        </a>
+      </div>
+    </section>
+
   </main>
 
-  <!-- 5. Footer -->
+  <!-- 6. Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
@@ -892,7 +982,9 @@
         <a href="/">Home</a>
         <a href="/algorithms/">Algorithms</a>
         <a href="/compare/">Compare</a>
+        <a href="/compare/all-sorting-algorithms/">Complexity Table</a>
         <a href="/learn/">Learn</a>
+        <a href="/learn/sorting-algorithms-in-java/">Java Sorting</a>
         <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>

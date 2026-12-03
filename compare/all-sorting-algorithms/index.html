@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comparison of All 12 Sorting Algorithms — Big-O Matrix | SortingLab</title>
+  <meta name="description" content="Complete comparison of all 12 sorting algorithms: best, average, and worst time complexity, space complexity, stability, adaptivity, and use cases.">
+  <meta name="theme-color" content="#090909">
+  <link rel="canonical" href="https://www.sortinglab.in/compare/all-sorting-algorithms/">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8449670486875205"
+     crossorigin="anonymous"></script>
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.sortinglab.in/compare/all-sorting-algorithms/">
+  <meta property="og:site_name" content="SortingLab">
+  <meta property="og:title" content="Comparison of All 12 Sorting Algorithms — Big-O Matrix | SortingLab">
+  <meta property="og:description" content="Complete comparison of all 12 sorting algorithms: best, average, and worst time complexity, space complexity, stability, adaptivity, and use cases.">
+  <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Comparison of All 12 Sorting Algorithms — SortingLab">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://www.sortinglab.in/compare/all-sorting-algorithms/">
+  <meta name="twitter:title" content="Comparison of All 12 Sorting Algorithms — Big-O Matrix | SortingLab">
+  <meta name="twitter:description" content="Complete comparison of all 12 sorting algorithms: best, average, and worst time complexity, space complexity, stability, adaptivity, and use cases.">
+  <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.sortinglab.in/compare/all-sorting-algorithms/#webpage",
+        "url": "https://www.sortinglab.in/compare/all-sorting-algorithms/",
+        "name": "Comparison of All 12 Sorting Algorithms — Big-O Matrix | SortingLab",
+        "description": "Complete comparison of all 12 sorting algorithms: best, average, and worst time complexity, space complexity, stability, adaptivity, and use cases.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://www.sortinglab.in/#website",
+          "url": "https://www.sortinglab.in/",
+          "name": "SortingLab"
+        },
+        "breadcrumb": {
+          "@id": "https://www.sortinglab.in/compare/all-sorting-algorithms/#breadcrumb"
+        },
+        "mainEntity": {
+          "@id": "https://www.sortinglab.in/compare/all-sorting-algorithms/#article"
+        }
+      },
+      {
+        "@type": [
+          "Article",
+          "LearningResource"
+        ],
+        "@id": "https://www.sortinglab.in/compare/all-sorting-algorithms/#article",
+        "url": "https://www.sortinglab.in/compare/all-sorting-algorithms/",
+        "headline": "Comparison of All 12 Sorting Algorithms",
+        "name": "Comparison of All 12 Sorting Algorithms",
+        "description": "Complete comparison of all 12 sorting algorithms: best, average, and worst time complexity, space complexity, stability, adaptivity, and use cases.",
+        "learningResourceType": "Technical Comparison & Educational Guide",
+        "educationalUse": "instruction",
+        "inLanguage": "en",
+        "mainEntityOfPage": {
+          "@id": "https://www.sortinglab.in/compare/all-sorting-algorithms/#webpage"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.sortinglab.in/#organization",
+          "name": "SortingLab",
+          "url": "https://www.sortinglab.in/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.sortinglab.in/compare/all-sorting-algorithms/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.sortinglab.in/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Compare",
+            "item": "https://www.sortinglab.in/compare/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Comparison of All 12 Sorting Algorithms",
+            "item": "https://www.sortinglab.in/compare/all-sorting-algorithms/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.sortinglab.in/compare/all-sorting-algorithms/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which sorting algorithm has the best overall time and space balance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No single algorithm wins every scenario. Quick Sort is fastest on average for in-memory primitives, Merge Sort guarantees O(n log n) stability, Heap Sort guarantees O(n log n) in O(1) space, Tim Sort excels on real-world partially ordered runs, and Counting/Radix Sort run in linear time for bounded integers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which sorting algorithms are both stable and O(n log n) in the worst case?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Merge Sort and Tim Sort both guarantee O(n log n) worst-case time complexity while preserving the relative order of equal keys, at the cost of O(n) auxiliary space."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which sorting algorithms run in O(1) auxiliary space?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bubble Sort, Selection Sort, Insertion Sort, Cocktail Sort, Shell Sort, and Heap Sort operate strictly in-place using O(1) extra memory."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which sorting algorithms can run in O(n) linear time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Counting Sort O(n + k), Radix Sort O(d·(n+b)), and Bucket Sort O(n + k) run in linear time under their input assumptions. Adaptive comparison sorts (Bubble, Insertion, Cocktail, and Tim Sort) also achieve O(n) best-case time on already sorted inputs."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%236366F1%22/><rect x=%2220%22 y=%2250%22 width=%2214%22 height=%2235%22 rx=%224%22 fill=%22%23FFFFFF%22/><rect x=%2243%22 y=%2230%22 width=%2214%22 height=%2255%22 rx=%224%22 fill=%22%23FFFFFF%22/><rect x=%2266%22 y=%2215%22 width=%2214%22 height=%2270%22 rx=%224%22 fill=%22%23FFFFFF%22/></svg>">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/algorithm-page.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <div class="brand-group">
+        <a href="/" style="display: flex; align-items: center; gap: 12px;">
+          <div class="brand-logo-icon">S</div>
+          <div class="brand-wordmark">Sorting<span>Lab</span></div>
+        </a>
+      </div>
+
+      <nav class="desktop-nav">
+        <ul class="nav-links">
+          <li><a href="/" class="nav-link">Home</a></li>
+          <li><a href="/algorithms/" class="nav-link">Algorithms</a></li>
+          <li><a href="/compare/" class="nav-link" style="color: var(--color-accent);">Compare</a></li>
+          <li><a href="/learn/" class="nav-link">Learn</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right-actions">
+        <a href="/compare/" class="btn-cta">Compare Lab</a>
+        <button type="button" class="btn-mobile-menu" id="btn-mobile-menu" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+      <ul class="mobile-nav-links">
+        <li><a href="/" class="mobile-nav-link">Home</a></li>
+        <li><a href="/algorithms/" class="mobile-nav-link">Algorithms Directory</a></li>
+        <li><a href="/compare/" class="mobile-nav-link">Compare Laboratory</a></li>
+        <li><a href="/learn/" class="mobile-nav-link">Learn DSA</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container workspace-container" style="padding-bottom: 56px;">
+    <div class="workspace-top-bar">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="breadcrumb-sep">/</span>
+        <a href="/compare/">Compare</a>
+        <span class="breadcrumb-sep">/</span>
+        <span class="breadcrumb-current">Comparison of All 12 Sorting Algorithms</span>
+      </nav>
+    </div>
+
+    <section class="algo-editorial-header" style="padding-top: 12px;">
+      <h1 class="algo-page-title">Comparison of All 12 Sorting Algorithms</h1>
+      <p class="algo-editorial-subtitle" style="margin-bottom: 0;">A unified technical reference comparing every sorting algorithm in SortingLab across asymptotic runtime, auxiliary space, stability, in-place execution, and practical selection criteria.</p>
+    </section>
+
+    <article class="algo-editorial-guide" style="margin-top: 24px;">
+      
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Complete 12-Algorithm Complexity Matrix</h2>
+        <p class="editorial-prose">
+          Click any algorithm name below to launch its interactive NatureView step-by-step visualizer, or open the <a href="/compare/" class="inline-text-link">Side-by-Side Comparison Laboratory</a> to benchmark 2 to 6 algorithms live on identical datasets.
+        </p>
+        
+    <div class="seo-table-wrap">
+      <table class="seo-table">
+        <thead>
+          <tr>
+            <th>Algorithm</th>
+            <th>Family</th>
+            <th>Best</th>
+            <th>Average</th>
+            <th>Worst</th>
+            <th>Space</th>
+            <th>Stability</th>
+            <th>Memory</th>
+            <th>Adaptivity</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+      <tr>
+        <td><a href="/algorithms/bubble-sort/" class="inline-text-link"><strong>Bubble Sort</strong></a></td>
+        <td>Comparison / Exchange Sort</td>
+        <td><code>O(n)</code></td>
+        <td><code>O(n²)</code></td>
+        <td><code>O(n²)</code></td>
+        <td><code>O(1)</code></td>
+        <td>Stable</td>
+        <td>In-Place</td>
+        <td>Adaptive</td>
+      </tr>
+
+      <tr>
+        <td><a href="/algorithms/selection-sort/" class="inline-text-link"><strong>Selection Sort</strong></a></td>
+        <td>Comparison / Selection Sort</td>
+        <td><code>O(n²)</code></td>
+        <td><code>O(n²)</code></td>
+        <td><code>O(n²)</code></td>
+        <td><code>O(1)</code></td>
+        <td>Unstable</td>
+        <td>In-Place</td>
+        <td>Non-Adaptive</td>
+      </tr>
+
+      <tr>
+        <td><a href="/algorithms/insertion-sort/" class="inline-text-link"><strong>Insertion Sort</strong></a></td>
+        <td>Comparison / Insertion Sort</td>
+        <td><code>O(n)</code></td>
+        <td><code>O(n²)</code></td>
+        <td><code>O(n²)</code></td>
+        <td><code>O(1)</code></td>
+        <td>Stable</td>
+        <td>In-Place</td>
+        <td>Adaptive</td>
+      </tr>
+
+      <tr>
+        <td><a href="/algorithms/merge-sort/" class="inline-text-link"><strong>Merge Sort</strong></a></td>
+        <td>Comparison / Divide and Conquer</td>
+        <td><code>O(n log n)</code></td>
+        <td><code>O(n log n)</code></td>
+        <td><code>O(n log n)</code></td>
+        <td><code>O(n)</code></td>
+        <td>Stable</td>
+        <td>Out-of-Place</td>
+        <td>Non-Adaptive</td>
+      </tr>
+
+      <tr>
+        <td><a href="/algorithms/quick-sort/" class="inline-text-link"><strong>Quick Sort</strong></a></td>
+        <td>Comparison / Divide and Conquer</td>
+        <td><code>O(n log n)</code></td>
+        <td><code>O(n log n)</code></td>
+        <td><code>O(n²)</code></td>
+        <td><code>O(log n)</code></td>
+        <td>Unstable</td>
+        <td>In-Place</td>
+        <td>Non-Adaptive</td>
+      </tr>
+
+      <tr>
+        <td><a href="/algorithms/heap-sort/" class="inline-text-link"><strong>Heap Sort</strong></a></td>
+        <td>Comparison / Selection via Binary Heap</td>
+        <td><code>O(n log n)</code></td>
+        <td><code>O(n log n)</code></td>
+        <td><code>O(n log n)</code></td>
+        <td><code>O(1)</code></td>
+        <td>Unstable</td>
+        <td>In-Place</td>
+        <td>Non-Adaptive</td>
+      </tr>
+
+      <tr>
+        <td><a href="/algorithms/shell-sort/" class="inline-text-link"><strong>Shell Sort</strong></a></td>
+        <td>Comparison / Diminishing Increment Sort</td>
+        <td><code>O(n log n)</code></td>
+        <td><code>O(n^(4/3)) - O(n^(3/2))</code></td>
+        <td><code>O(n^(3/2))</code></td>
+        <td><code>O(1)</code></td>
+        <td>Unstable</td>
+        <td>In-Place</td>
+        <td>Adaptive</td>
+      </tr>
+
+      <tr>
+        <td><a href="/algorithms/counting-sort/" class="inline-text-link"><strong>Counting Sort</strong></a></td>
+        <td>Non-Comparison / Integer Key Distribution</td>
+        <td><code>O(n + k)</code></td>
+        <td><code>O(n + k)</code></td>
+        <td><code>O(n + k)</code></td>
+        <td><code>O(n + k)</code></td>
+        <td>Stable</td>
+        <td>Out-of-Place</td>
+        <td>Non-Adaptive</td>
+      </tr>
+
+      <tr>
+        <td><a href="/algorithms/radix-sort/" class="inline-text-link"><strong>Radix Sort</strong></a></td>
+        <td>Non-Comparison / Digit-by-Digit Distribution</td>
+        <td><code>O(d · (n + b))</code></td>
+        <td><code>O(d · (n + b))</code></td>
+        <td><code>O(d · (n + b))</code></td>
+        <td><code>O(n + b)</code></td>
+        <td>Stable</td>
+        <td>Out-of-Place</td>
+        <td>Non-Adaptive</td>
+      </tr>
+
+      <tr>
+        <td><a href="/algorithms/bucket-sort/" class="inline-text-link"><strong>Bucket Sort</strong></a></td>
+        <td>Distribution / Scatter-Gather Partitioning</td>
+        <td><code>O(n + k)</code></td>
+        <td><code>O(n + k)</code></td>
+        <td><code>O(n²)</code></td>
+        <td><code>O(n + k)</code></td>
+        <td>Stable</td>
+        <td>Out-of-Place</td>
+        <td>Non-Adaptive</td>
+      </tr>
+
+      <tr>
+        <td><a href="/algorithms/cocktail-sort/" class="inline-text-link"><strong>Cocktail Sort</strong></a></td>
+        <td>Comparison / Bidirectional Exchange Sort</td>
+        <td><code>O(n)</code></td>
+        <td><code>O(n²)</code></td>
+        <td><code>O(n²)</code></td>
+        <td><code>O(1)</code></td>
+        <td>Stable</td>
+        <td>In-Place</td>
+        <td>Adaptive</td>
+      </tr>
+
+      <tr>
+        <td><a href="/algorithms/tim-sort/" class="inline-text-link"><strong>Tim Sort</strong></a></td>
+        <td>Hybrid / Adaptive Natural Run Merge Sort</td>
+        <td><code>O(n)</code></td>
+        <td><code>O(n log n)</code></td>
+        <td><code>O(n log n)</code></td>
+        <td><code>O(n)</code></td>
+        <td>Stable</td>
+        <td>Out-of-Place</td>
+        <td>Adaptive</td>
+      </tr>
+        </tbody>
+      </table>
+    </div>
+      </section>
+
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">2</span> Choosing by Engineering Constraint</h2>
+        <div class="complexity-breakdown-grid">
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Fastest Average In-Memory Primitives</span><span class="complexity-breakdown-val">Quick Sort</span></div>
+            <p class="complexity-breakdown-desc">Strong CPU cache locality and O(log n) stack space. Pair with Heap Sort fallback (Introsort) to prevent O(n²) pivot worst cases. <a href="/algorithms/quick-sort/" class="inline-text-link">Explore Quick Sort</a></p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Real-World Object &amp; Partially Sorted Data</span><span class="complexity-breakdown-val">Tim Sort</span></div>
+            <p class="complexity-breakdown-desc">Exploits natural ascending/descending runs for O(n) best-case speed with strict O(n log n) stability. <a href="/algorithms/tim-sort/" class="inline-text-link">Explore Tim Sort</a></p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Guaranteed O(n log n) &amp; Stability</span><span class="complexity-breakdown-val">Merge Sort</span></div>
+            <p class="complexity-breakdown-desc">Ideal for linked lists, external disk sorting, and multi-key records where O(n) buffer memory is acceptable. <a href="/algorithms/merge-sort/" class="inline-text-link">Explore Merge Sort</a></p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Strict O(1) RAM &amp; O(n log n) Bound</span><span class="complexity-breakdown-val">Heap Sort</span></div>
+            <p class="complexity-breakdown-desc">Zero recursion stack risk and zero O(n²) degradation for embedded real-time systems. <a href="/algorithms/heap-sort/" class="inline-text-link">Explore Heap Sort</a></p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Tiny or Nearly Sorted Arrays</span><span class="complexity-breakdown-val">Insertion Sort</span></div>
+            <p class="complexity-breakdown-desc">Minimal constant overhead and O(n + d) adaptive shifting. Used as the base case in hybrid sorters. <a href="/algorithms/insertion-sort/" class="inline-text-link">Explore Insertion Sort</a></p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Bounded Integers &amp; Fixed Keys</span><span class="complexity-breakdown-val">Counting / Radix</span></div>
+            <p class="complexity-breakdown-desc">Bypass the Ω(n log n) comparison barrier via frequency tallying or digit buckets. <a href="/compare/counting-sort-vs-radix-sort/" class="inline-text-link">Compare Counting vs Radix</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Focused Head-to-Head Comparisons</h2>
+        <div class="contextual-links-bar">
+          <a href="/compare/merge-sort-vs-quick-sort/" class="contextual-link-pill">Merge Sort vs Quick Sort</a>
+          <a href="/compare/bubble-sort-vs-selection-sort/" class="contextual-link-pill">Bubble Sort vs Selection Sort</a>
+          <a href="/compare/insertion-sort-vs-bubble-sort/" class="contextual-link-pill">Insertion Sort vs Bubble Sort</a>
+          <a href="/compare/counting-sort-vs-radix-sort/" class="contextual-link-pill">Counting Sort vs Radix Sort</a>
+          <a href="/learn/best-sorting-algorithms-for-beginners/" class="contextual-link-pill">Best Sorting Algorithms for Beginners</a>
+          <a href="/learn/sorting-algorithms-in-java/" class="contextual-link-pill">Sorting Algorithms in Java</a>
+        </div>
+      </section>
+    
+      
+      <section id="faq-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">FAQ</span> Frequently Asked Questions</h2>
+        <div class="editorial-faq-stack">
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Which sorting algorithm has the best overall time and space balance?</h3>
+            <p class="editorial-faq-a">No single algorithm wins every scenario. Quick Sort is fastest on average for in-memory primitives, Merge Sort guarantees O(n log n) stability, Heap Sort guarantees O(n log n) in O(1) space, Tim Sort excels on real-world partially ordered runs, and Counting/Radix Sort run in linear time for bounded integers.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Which sorting algorithms are both stable and O(n log n) in the worst case?</h3>
+            <p class="editorial-faq-a">Merge Sort and Tim Sort both guarantee O(n log n) worst-case time complexity while preserving the relative order of equal keys, at the cost of O(n) auxiliary space.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Which sorting algorithms run in O(1) auxiliary space?</h3>
+            <p class="editorial-faq-a">Bubble Sort, Selection Sort, Insertion Sort, Cocktail Sort, Shell Sort, and Heap Sort operate strictly in-place using O(1) extra memory.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Which sorting algorithms can run in O(n) linear time?</h3>
+            <p class="editorial-faq-a">Counting Sort O(n + k), Radix Sort O(d·(n+b)), and Bucket Sort O(n + k) run in linear time under their input assumptions. Adaptive comparison sorts (Bubble, Insertion, Cocktail, and Tim Sort) also achieve O(n) best-case time on already sorted inputs.</p>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>SortingLab</strong> — Understand Sorting. Visualize Every Step.</div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/algorithms/">Algorithms</a>
+        <a href="/compare/">Compare</a>
+        <a href="/compare/all-sorting-algorithms/">Complexity Table</a>
+        <a href="/learn/">Learn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/assets/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bubble Sort vs Selection Sort — Complexity &amp; Swaps | SortingLab</title>
+  <meta name="description" content="Compare Bubble Sort vs Selection Sort across best-case O(n) adaptivity, O(n) maximum swaps, stability, memory writes, and interactive visualizers.">
+  <meta name="theme-color" content="#090909">
+  <link rel="canonical" href="https://www.sortinglab.in/compare/bubble-sort-vs-selection-sort/">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8449670486875205"
+     crossorigin="anonymous"></script>
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.sortinglab.in/compare/bubble-sort-vs-selection-sort/">
+  <meta property="og:site_name" content="SortingLab">
+  <meta property="og:title" content="Bubble Sort vs Selection Sort — Complexity &amp; Swaps | SortingLab">
+  <meta property="og:description" content="Compare Bubble Sort vs Selection Sort across best-case O(n) adaptivity, O(n) maximum swaps, stability, memory writes, and interactive visualizers.">
+  <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bubble Sort vs Selection Sort — SortingLab">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://www.sortinglab.in/compare/bubble-sort-vs-selection-sort/">
+  <meta name="twitter:title" content="Bubble Sort vs Selection Sort — Complexity &amp; Swaps | SortingLab">
+  <meta name="twitter:description" content="Compare Bubble Sort vs Selection Sort across best-case O(n) adaptivity, O(n) maximum swaps, stability, memory writes, and interactive visualizers.">
+  <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.sortinglab.in/compare/bubble-sort-vs-selection-sort/#webpage",
+        "url": "https://www.sortinglab.in/compare/bubble-sort-vs-selection-sort/",
+        "name": "Bubble Sort vs Selection Sort — Complexity & Swaps | SortingLab",
+        "description": "Compare Bubble Sort vs Selection Sort across best-case O(n) adaptivity, O(n) maximum swaps, stability, memory writes, and interactive visualizers.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://www.sortinglab.in/#website",
+          "url": "https://www.sortinglab.in/",
+          "name": "SortingLab"
+        },
+        "breadcrumb": {
+          "@id": "https://www.sortinglab.in/compare/bubble-sort-vs-selection-sort/#breadcrumb"
+        },
+        "mainEntity": {
+          "@id": "https://www.sortinglab.in/compare/bubble-sort-vs-selection-sort/#article"
+        }
+      },
+      {
+        "@type": [
+          "Article",
+          "LearningResource"
+        ],
+        "@id": "https://www.sortinglab.in/compare/bubble-sort-vs-selection-sort/#article",
+        "url": "https://www.sortinglab.in/compare/bubble-sort-vs-selection-sort/",
+        "headline": "Bubble Sort vs Selection Sort",
+        "name": "Bubble Sort vs Selection Sort",
+        "description": "Compare Bubble Sort vs Selection Sort across best-case O(n) adaptivity, O(n) maximum swaps, stability, memory writes, and interactive visualizers.",
+        "learningResourceType": "Technical Comparison & Educational Guide",
+        "educationalUse": "instruction",
+        "inLanguage": "en",
+        "mainEntityOfPage": {
+          "@id": "https://www.sortinglab.in/compare/bubble-sort-vs-selection-sort/#webpage"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.sortinglab.in/#organization",
+          "name": "SortingLab",
+          "url": "https://www.sortinglab.in/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.sortinglab.in/compare/bubble-sort-vs-selection-sort/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.sortinglab.in/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Compare",
+            "item": "https://www.sortinglab.in/compare/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Bubble Sort vs Selection Sort",
+            "item": "https://www.sortinglab.in/compare/bubble-sort-vs-selection-sort/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.sortinglab.in/compare/bubble-sort-vs-selection-sort/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which is better on an already sorted array: Bubble Sort or Selection Sort?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bubble Sort with an early-exit swapped flag is better on an already sorted array because it finishes in a single O(n) pass with 0 swaps, whereas Selection Sort still performs n(n - 1) / 2 comparisons."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does Selection Sort perform fewer swaps than Bubble Sort?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Selection Sort scans the entire unsorted suffix to find the minimum index before executing at most one swap per outer pass (at most n - 1 swaps total). Bubble Sort swaps adjacent pairs whenever they are inverted, up to n(n - 1) / 2 swaps."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which algorithm is stable: Bubble Sort or Selection Sort?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bubble Sort is stable because it swaps adjacent elements only when arr[j] > arr[j + 1]. Standard array Selection Sort is unstable because long-distance swaps can move an equal key past its duplicate."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When would a developer choose Selection Sort over Bubble Sort?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Selection Sort is chosen when memory writes are far more expensive than reads—such as flash or EEPROM storage—or when deterministic O(n) write count matters."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%236366F1%22/><rect x=%2220%22 y=%2250%22 width=%2214%22 height=%2235%22 rx=%224%22 fill=%22%23FFFFFF%22/><rect x=%2243%22 y=%2230%22 width=%2214%22 height=%2255%22 rx=%224%22 fill=%22%23FFFFFF%22/><rect x=%2266%22 y=%2215%22 width=%2214%22 height=%2270%22 rx=%224%22 fill=%22%23FFFFFF%22/></svg>">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/algorithm-page.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <div class="brand-group">
+        <a href="/" style="display: flex; align-items: center; gap: 12px;">
+          <div class="brand-logo-icon">S</div>
+          <div class="brand-wordmark">Sorting<span>Lab</span></div>
+        </a>
+      </div>
+
+      <nav class="desktop-nav">
+        <ul class="nav-links">
+          <li><a href="/" class="nav-link">Home</a></li>
+          <li><a href="/algorithms/" class="nav-link">Algorithms</a></li>
+          <li><a href="/compare/" class="nav-link" style="color: var(--color-accent);">Compare</a></li>
+          <li><a href="/learn/" class="nav-link">Learn</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right-actions">
+        <a href="/compare/" class="btn-cta">Compare Lab</a>
+        <button type="button" class="btn-mobile-menu" id="btn-mobile-menu" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+      <ul class="mobile-nav-links">
+        <li><a href="/" class="mobile-nav-link">Home</a></li>
+        <li><a href="/algorithms/" class="mobile-nav-link">Algorithms Directory</a></li>
+        <li><a href="/compare/" class="mobile-nav-link">Compare Laboratory</a></li>
+        <li><a href="/learn/" class="mobile-nav-link">Learn DSA</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container workspace-container" style="padding-bottom: 56px;">
+    <div class="workspace-top-bar">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="breadcrumb-sep">/</span>
+        <a href="/compare/">Compare</a>
+        <span class="breadcrumb-sep">/</span>
+        <span class="breadcrumb-current">Bubble Sort vs Selection Sort</span>
+      </nav>
+    </div>
+
+    <section class="algo-editorial-header" style="padding-top: 12px;">
+      <h1 class="algo-page-title">Bubble Sort vs Selection Sort</h1>
+      <p class="algo-editorial-subtitle" style="margin-bottom: 0;">Both are elementary O(n²) comparison sorts using O(1) extra memory, yet they optimize opposite costs: Bubble Sort adapts to sorted data and stays stable, while Selection Sort strictly bounds writes to at most n - 1 swaps.</p>
+    </section>
+
+    <article class="algo-editorial-guide" style="margin-top: 24px;">
+      
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Side-by-Side Comparison Table</h2>
+        <div class="seo-table-wrap">
+          <table class="seo-table">
+            <thead>
+              <tr><th>Property</th><th>Bubble Sort</th><th>Selection Sort</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Best-Case Time</strong></td><td><code>O(n)</code> (with early-exit flag)</td><td><code>O(n²)</code></td></tr>
+              <tr><td><strong>Average-Case Time</strong></td><td><code>O(n²)</code></td><td><code>O(n²)</code></td></tr>
+              <tr><td><strong>Worst-Case Time</strong></td><td><code>O(n²)</code></td><td><code>O(n²)</code></td></tr>
+              <tr><td><strong>Auxiliary Space</strong></td><td><code>O(1)</code> (In-Place)</td><td><code>O(1)</code> (In-Place)</td></tr>
+              <tr><td><strong>Maximum Swaps</strong></td><td><code>n(n - 1) / 2</code></td><td><code>n - 1</code></td></tr>
+              <tr><td><strong>Stability</strong></td><td>Stable</td><td>Unstable</td></tr>
+              <tr><td><strong>Adaptivity</strong></td><td>Adaptive</td><td>Non-Adaptive</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="contextual-links-bar">
+          <a href="/algorithms/bubble-sort/" class="contextual-link-pill">Visualize Bubble Sort →</a>
+          <a href="/algorithms/selection-sort/" class="contextual-link-pill">Visualize Selection Sort →</a>
+          <a href="/compare/" class="contextual-link-pill">Run Both in Compare Lab →</a>
+        </div>
+      </section>
+
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">2</span> Core Mechanical Differences</h2>
+        <p class="editorial-prose">
+          <a href="/algorithms/bubble-sort/" class="inline-text-link">Bubble Sort</a> inspects adjacent pairs and swaps them immediately whenever <code>arr[j] &gt; arr[j + 1]</code>. Each pass pushes the largest remaining value to the right boundary. Because a boolean flag can detect whether any swap occurred during a pass, Bubble Sort exits early in linear <code>O(n)</code> time when given already sorted data.
+        </p>
+        <p class="editorial-prose">
+          <a href="/algorithms/selection-sort/" class="inline-text-link">Selection Sort</a> avoids repeated intermediate swaps. Instead, it scans the remaining unsorted subarray to track <code>minIdx</code>, performing a single swap at the end of the pass only if <code>minIdx != i</code>. The trade-off is that it cannot tell whether the suffix is already sorted without scanning every element, locking its best case to <code>O(n²)</code> comparisons.
+        </p>
+      </section>
+
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Stability vs. Write Count Trade-Off</h2>
+        <p class="editorial-prose">
+          Because Bubble Sort only transposes neighboring values when one is strictly larger, two equal values never cross one another—making it naturally <strong>stable</strong>. Selection Sort swaps across arbitrary distances: in <code>[4a, 4b, 1]</code>, swapping <code>4a</code> with <code>1</code> produces <code>[1, 4b, 4a]</code>, reversing the order of the two <code>4</code>s.
+        </p>
+        <p class="editorial-prose">
+          However, when sorting records in write-limited memory (such as EEPROM or non-volatile flash cells), Selection Sort's upper bound of <code>n - 1</code> swaps makes it strictly superior to Bubble Sort's quadratic swap count. For general-purpose small arrays where both stability and low write counts are desired, <a href="/algorithms/insertion-sort/" class="inline-text-link">Insertion Sort</a> usually outperforms both.
+        </p>
+      </section>
+    
+      
+      <section id="faq-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">FAQ</span> Frequently Asked Questions</h2>
+        <div class="editorial-faq-stack">
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Which is better on an already sorted array: Bubble Sort or Selection Sort?</h3>
+            <p class="editorial-faq-a">Bubble Sort with an early-exit swapped flag is better on an already sorted array because it finishes in a single O(n) pass with 0 swaps, whereas Selection Sort still performs n(n - 1) / 2 comparisons.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Why does Selection Sort perform fewer swaps than Bubble Sort?</h3>
+            <p class="editorial-faq-a">Selection Sort scans the entire unsorted suffix to find the minimum index before executing at most one swap per outer pass (at most n - 1 swaps total). Bubble Sort swaps adjacent pairs whenever they are inverted, up to n(n - 1) / 2 swaps.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Which algorithm is stable: Bubble Sort or Selection Sort?</h3>
+            <p class="editorial-faq-a">Bubble Sort is stable because it swaps adjacent elements only when arr[j] &gt; arr[j + 1]. Standard array Selection Sort is unstable because long-distance swaps can move an equal key past its duplicate.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">When would a developer choose Selection Sort over Bubble Sort?</h3>
+            <p class="editorial-faq-a">Selection Sort is chosen when memory writes are far more expensive than reads—such as flash or EEPROM storage—or when deterministic O(n) write count matters.</p>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>SortingLab</strong> — Understand Sorting. Visualize Every Step.</div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/algorithms/">Algorithms</a>
+        <a href="/compare/">Compare</a>
+        <a href="/compare/all-sorting-algorithms/">Complexity Table</a>
+        <a href="/learn/">Learn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/assets/js/nav.js"></script>
+</body>
+</html>

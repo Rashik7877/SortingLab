@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quick Sort — Interactive Visualization & Complexity Guide | SortingLab</title>
-  <meta name="description" content="Master Quick Sort with interactive partitioning visualizers. Learn Lomuto and Hoare pivot strategies, O(n log n) average runtime, cache efficiency, and verified code.">
+  <title>Quick Sort Visualizer, Complexity &amp; Code | SortingLab</title>
+  <meta name="description" content="Master Quick Sort with interactive partitioning animations. Learn pivot selection, O(n log n) average runtime, O(log n) stack space, and verified Java code.">
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/algorithms/quick-sort/">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -17,8 +17,8 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.sortinglab.in/algorithms/quick-sort/">
   <meta property="og:site_name" content="SortingLab">
-  <meta property="og:title" content="Quick Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta property="og:description" content="Master Quick Sort with interactive partitioning visualizers. Learn Lomuto and Hoare pivot strategies, O(n log n) average runtime, cache efficiency, and verified code.">
+  <meta property="og:title" content="Quick Sort Visualizer, Complexity &amp; Code | SortingLab">
+  <meta property="og:description" content="Master Quick Sort with interactive partitioning animations. Learn pivot selection, O(n log n) average runtime, O(log n) stack space, and verified Java code.">
   <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,8 +27,8 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.sortinglab.in/algorithms/quick-sort/">
-  <meta name="twitter:title" content="Quick Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta name="twitter:description" content="Master Quick Sort with interactive partitioning visualizers. Learn Lomuto and Hoare pivot strategies, O(n log n) average runtime, cache efficiency, and verified code.">
+  <meta name="twitter:title" content="Quick Sort Visualizer, Complexity &amp; Code | SortingLab">
+  <meta name="twitter:description" content="Master Quick Sort with interactive partitioning animations. Learn pivot selection, O(n log n) average runtime, O(log n) stack space, and verified Java code.">
   <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
 
   <!-- Structured Data (JSON-LD) -->
@@ -37,19 +37,48 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "TechArticle",
-        "@id": "https://www.sortinglab.in/algorithms/quick-sort/#article",
+        "@type": "WebPage",
+        "@id": "https://www.sortinglab.in/algorithms/quick-sort/#webpage",
         "url": "https://www.sortinglab.in/algorithms/quick-sort/",
-        "headline": "Quick Sort — Interactive Visualization & Complexity Guide | SortingLab",
-        "name": "Quick Sort",
-        "description": "Master Quick Sort with interactive partitioning visualizers. Learn Lomuto and Hoare pivot strategies, O(n log n) average runtime, cache efficiency, and verified code.",
-        "articleSection": "Data Structures & Algorithms",
+        "name": "Quick Sort Visualizer, Complexity & Code | SortingLab",
+        "description": "Master Quick Sort with interactive partitioning animations. Learn pivot selection, O(n log n) average runtime, O(log n) stack space, and verified Java code.",
         "inLanguage": "en",
         "isPartOf": {
           "@type": "WebSite",
           "@id": "https://www.sortinglab.in/#website",
           "url": "https://www.sortinglab.in/",
           "name": "SortingLab"
+        },
+        "breadcrumb": {
+          "@id": "https://www.sortinglab.in/algorithms/quick-sort/#breadcrumb"
+        },
+        "mainEntity": {
+          "@id": "https://www.sortinglab.in/algorithms/quick-sort/#article"
+        }
+      },
+      {
+        "@type": [
+          "TechArticle",
+          "LearningResource"
+        ],
+        "@id": "https://www.sortinglab.in/algorithms/quick-sort/#article",
+        "url": "https://www.sortinglab.in/algorithms/quick-sort/",
+        "headline": "Quick Sort — How It Works, Complexity Analysis & Java Implementation",
+        "name": "Quick Sort",
+        "description": "Master Quick Sort with interactive partitioning animations. Learn pivot selection, O(n log n) average runtime, O(log n) stack space, and verified Java code.",
+        "articleSection": "Data Structures & Algorithms",
+        "learningResourceType": "Interactive Visualizer & Reference Guide",
+        "educationalUse": "instruction",
+        "teaches": "Quick Sort algorithm, time complexity (O(n log n)), space complexity (O(log n)), and stability",
+        "inLanguage": "en",
+        "mainEntityOfPage": {
+          "@id": "https://www.sortinglab.in/algorithms/quick-sort/#webpage"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.sortinglab.in/#organization",
+          "name": "SortingLab",
+          "url": "https://www.sortinglab.in/"
         }
       },
       {
@@ -93,7 +122,7 @@
             "name": "Why is Quick Sort faster than Merge Sort in practice despite both having O(n log n) average time?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Quick Sort operates in-place with outstanding CPU cache spatial locality, fewer memory read/write cycles, and much smaller constant factors in its inner comparison loop."
+              "text": "Quick Sort operates in-place with strong CPU cache spatial locality, avoids allocating O(n) temporary merge buffers, and executes a compact inner comparison loop."
             }
           },
           {
@@ -101,7 +130,23 @@
             "name": "What is the difference between Lomuto and Hoare partitioning schemes?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Lomuto partitioning scans with a single index and performs roughly three times more swaps than Hoare partitioning. Hoare partitioning uses two pointers converging from both ends and handles duplicate elements more efficiently."
+              "text": "Lomuto partitioning scans from one end and swaps whenever an element is less than the pivot, whereas Hoare partitioning converges two pointers from both ends and swaps only inverted pairs, resulting in fewer swaps on average and better handling of duplicates."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the space complexity of Quick Sort?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Quick Sort partitions in-place without an auxiliary array, but recursion consumes O(log n) call stack space on balanced splits and O(n) in the worst case unless tail-call optimization recurses on the smaller partition first."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Quick Sort stable?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Standard in-place Quick Sort is unstable because swapping elements across the pivot partition boundary can change the relative order of duplicate keys."
             }
           }
         ]
@@ -116,7 +161,8 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -478,41 +524,41 @@
           <span id="impl-lang-label">Java Reference Implementation</span>
           <span class="editorial-code-badge" id="impl-lang-badge">Java 17+</span>
         </div>
-        <pre class="editorial-code-pre"><code id="code-display" class="language-java">public class QuickSort {
-    public static void quickSort(int[] arr, int low, int high) {
-        if (low &lt; high) {
-            int pi = partition(arr, low, high);
-            quickSort(arr, low, pi - 1);
-            quickSort(arr, pi + 1, high);
-        }
-    }
+        <pre class="editorial-code-pre"><code id="code-display" class="language-java"><span class="syn-keyword">public</span> <span class="syn-keyword">class</span> <span class="syn-type">QuickSort</span> <span class="syn-symbol">{</span>
+    <span class="syn-keyword">public</span> <span class="syn-keyword">static</span> <span class="syn-keyword">void</span> <span class="syn-ident">quickSort</span><span class="syn-symbol">(</span><span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-keyword">int</span> <span class="syn-ident">low</span><span class="syn-symbol">,</span> <span class="syn-keyword">int</span> <span class="syn-ident">high</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+        <span class="syn-keyword">if</span> <span class="syn-symbol">(</span><span class="syn-ident">low</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">high</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+            <span class="syn-keyword">int</span> <span class="syn-ident">pi</span> <span class="syn-symbol">=</span> <span class="syn-ident">partition</span><span class="syn-symbol">(</span><span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-ident">low</span><span class="syn-symbol">,</span> <span class="syn-ident">high</span><span class="syn-symbol">);</span>
+            <span class="syn-ident">quickSort</span><span class="syn-symbol">(</span><span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-ident">low</span><span class="syn-symbol">,</span> <span class="syn-ident">pi</span> <span class="syn-symbol">-</span> <span class="syn-number">1</span><span class="syn-symbol">);</span>
+            <span class="syn-ident">quickSort</span><span class="syn-symbol">(</span><span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-ident">pi</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">,</span> <span class="syn-ident">high</span><span class="syn-symbol">);</span>
+        <span class="syn-symbol">}</span>
+    <span class="syn-symbol">}</span>
 
-    private static int partition(int[] arr, int low, int high) {
-        int pivot = arr[high]; // Lomuto partition scheme
-        int i = low - 1;
-        for (int j = low; j &lt; high; j++) {
-            if (arr[j] &lt;= pivot) {
-                i++;
-                int temp = arr[i];
-                arr[i] = arr[j];
-                arr[j] = temp;
-            }
-        }
-        int temp = arr[i + 1];
-        arr[i + 1] = arr[high];
-        arr[high] = temp;
-        return i + 1;
-    }
-}</code></pre>
+    <span class="syn-keyword">private</span> <span class="syn-keyword">static</span> <span class="syn-keyword">int</span> <span class="syn-ident">partition</span><span class="syn-symbol">(</span><span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-keyword">int</span> <span class="syn-ident">low</span><span class="syn-symbol">,</span> <span class="syn-keyword">int</span> <span class="syn-ident">high</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+        <span class="syn-keyword">int</span> <span class="syn-ident">pivot</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">high</span><span class="syn-symbol">];</span> <span class="syn-comment">// Lomuto partition scheme</span>
+        <span class="syn-keyword">int</span> <span class="syn-ident">i</span> <span class="syn-symbol">=</span> <span class="syn-ident">low</span> <span class="syn-symbol">-</span> <span class="syn-number">1</span><span class="syn-symbol">;</span>
+        <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">j</span> <span class="syn-symbol">=</span> <span class="syn-ident">low</span><span class="syn-symbol">;</span> <span class="syn-ident">j</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">high</span><span class="syn-symbol">;</span> <span class="syn-ident">j</span><span class="syn-symbol">++)</span> <span class="syn-symbol">{</span>
+            <span class="syn-keyword">if</span> <span class="syn-symbol">(</span><span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">j</span><span class="syn-symbol">]</span> <span class="syn-symbol">&lt;=</span> <span class="syn-ident">pivot</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+                <span class="syn-ident">i</span><span class="syn-symbol">++;</span>
+                <span class="syn-keyword">int</span> <span class="syn-ident">temp</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">];</span>
+                <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">]</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">j</span><span class="syn-symbol">];</span>
+                <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">j</span><span class="syn-symbol">]</span> <span class="syn-symbol">=</span> <span class="syn-ident">temp</span><span class="syn-symbol">;</span>
+            <span class="syn-symbol">}</span>
+        <span class="syn-symbol">}</span>
+        <span class="syn-keyword">int</span> <span class="syn-ident">temp</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">i</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">];</span>
+        <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">i</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">]</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">high</span><span class="syn-symbol">];</span>
+        <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">high</span><span class="syn-symbol">]</span> <span class="syn-symbol">=</span> <span class="syn-ident">temp</span><span class="syn-symbol">;</span>
+        <span class="syn-keyword">return</span> <span class="syn-ident">i</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">;</span>
+    <span class="syn-symbol">}</span>
+<span class="syn-symbol">}</span></code></pre>
       </div>
     </section>
 
     <!-- Editorial Algorithm Guide & Deep Dive -->
     <section class="algo-editorial-guide">
       <div id="learning-content-container">
-      <!-- 1. Algorithm Overview & How It Works -->
+      <!-- 1. What is Quick Sort & How It Works -->
       <section id="overview-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Algorithm Overview & How It Works</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> What Is Quick Sort &amp; How It Works</h2>
         <p class="editorial-prose">Developed by Tony Hoare in 1959, Quick Sort is one of the most widely deployed sorting algorithms due to its superior cache locality and minimal constant overhead.</p>
         <p class="editorial-prose">Quick Sort chooses a pivot element and partitions the array around it, such that all values smaller than the pivot appear before it and all values greater appear after it. The subarrays to the left and right are then recursively sorted.</p>
       </section>
@@ -522,16 +568,49 @@
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">2</span> Step-by-Step Execution Walkthrough</h2>
         <ol class="editorial-list">
           <li>Select a pivot element (e.g. Lomuto selects the rightmost element).</li>
-          <li>Partition the array: reorder elements so items < pivot are moved left of partition boundary.</li>
+          <li>Partition the array: reorder elements so items &lt; pivot are moved left of partition boundary.</li>
           <li>Place the pivot into its final sorted position between the two partitions.</li>
           <li>Recursively apply Quick Sort to the subarray left of the pivot.</li>
           <li>Recursively apply Quick Sort to the subarray right of the pivot.</li>
         </ol>
       </section>
 
-      <!-- 3. Pseudocode Reference -->
+      <!-- 3. Time & Space Complexity, Stability & Memory -->
+      <section id="complexity-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Time &amp; Space Complexity, Stability &amp; Classification</h2>
+        <p class="editorial-prose">Best and Average Case: O(n log n). Worst Case: O(n²) when pivot repeatedly isolates unbalanced partitions (e.g. sorted input with end pivot). O(log n) auxiliary stack space for recursion (degrades to O(n) in worst case).</p>
+        <div class="complexity-breakdown-grid">
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Best-Case Time</span><span class="complexity-breakdown-val">O(n log n)</span></div>
+            <p class="complexity-breakdown-desc">Pivot consistently partitions the array into two equal halves at every recursion level.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Average-Case Time</span><span class="complexity-breakdown-val">O(n log n)</span></div>
+            <p class="complexity-breakdown-desc">Expected recursion depth is 1.39 log₂ n on random inputs, with lower constant factor than Merge Sort.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Worst-Case Time</span><span class="complexity-breakdown-val">O(n²)</span></div>
+            <p class="complexity-breakdown-desc">Occurs when the chosen pivot is repeatedly the smallest or largest element (e.g. Lomuto partition on sorted array).</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Auxiliary Space</span><span class="complexity-breakdown-val">O(log n) (In-Place)</span></div>
+            <p class="complexity-breakdown-desc">O(log n) auxiliary stack space for recursion in balanced partitioning; degrades to O(n) in degenerate unbalanced trees.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Stability &amp; Adaptivity</span><span class="complexity-breakdown-val">Unstable · Non-Adaptive</span></div>
+            <p class="complexity-breakdown-desc">Unstable: Swapping elements around the pivot can change the relative positions of duplicate keys.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Implementation Notes</span><span class="complexity-breakdown-val">Comparison / Divide and Conquer</span></div>
+            <p class="complexity-breakdown-desc">Uses Lomuto partition scheme with rightmost element as pivot. Randomized or median-of-three pivots mitigate worst case.</p>
+          </div>
+        </div>
+        <p class="editorial-prose">Review how stability and auxiliary space bounds affect algorithm selection in the <a href="/learn/" class="inline-text-link">DSA Learning Center</a>.</p>
+      </section>
+
+      <!-- 4. Pseudocode Reference -->
       <section id="pseudocode-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Pseudocode Reference</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Quick Sort Pseudocode</h2>
         <div class="editorial-code-box">
           <div class="editorial-code-header">
             <span>Algorithmic Pseudocode</span>
@@ -555,9 +634,9 @@ function partition(arr, low, high):
         </div>
       </section>
 
-      <!-- 4. Trade-offs & Engineering Considerations -->
+      <!-- 5. Advantages & Disadvantages -->
       <section id="tradeoffs-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Trade-offs & Engineering Considerations</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> Advantages &amp; Disadvantages of Quick Sort</h2>
         <div class="editorial-tradeoffs-grid">
           <div class="tradeoff-col tradeoff-pros">
             <h3 class="tradeoff-title">✓ Advantages</h3>
@@ -577,19 +656,26 @@ function partition(arr, low, high):
         </div>
       </section>
 
-      <!-- 5. Real-World Applications & When To Use -->
+      <!-- 6. Practical Use Cases & Real-World Examples -->
       <section id="applications-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> When Should You Use Quick Sort?</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> Practical Use Cases &amp; Real-World Examples</h2>
+        <h3 class="learn-subsection-title">When to Use Quick Sort</h3>
         <ul class="editorial-list">
           <li>When general-purpose in-memory sorting speed is paramount.</li>
           <li>When O(1) to O(log n) auxiliary space is required and instability is acceptable.</li>
           <li>As the primary engine in hybrid introspection algorithms (e.g., C++ std::sort).</li>
         </ul>
+        <h3 class="learn-subsection-title">Real-World Engineering Examples</h3>
+        <ul class="editorial-list">
+          <li>C standard library qsort implementations and C++ std::sort (Introsort, which starts with Quick Sort before falling back to Heap Sort).</li>
+          <li>Java Arrays.sort() for primitive arrays (int[], double[]), which uses Dual-Pivot Quicksort for high cache throughput.</li>
+          <li>In-memory analytical query engines sorting primitive numeric columns where stability is unnecessary.</li>
+        </ul>
       </section>
 
-      <!-- 6. Common Pitfalls -->
+      <!-- 7. Common Pitfalls -->
       <section id="pitfalls-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> Common Pitfalls & Edge Cases</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Common Mistakes &amp; Edge Cases</h2>
         <ul class="editorial-list">
           <li>Always picking the first or last element as pivot on already sorted data, causing O(n²) degradation.</li>
           <li>Incorrect recursion boundaries (e.g. including the pivot in subsequent recursive calls).</li>
@@ -597,9 +683,9 @@ function partition(arr, low, high):
         </ul>
       </section>
 
-      <!-- 7. Frequently Asked Questions -->
+      <!-- 8. Frequently Asked Questions -->
       <section id="faq-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Frequently Asked Questions</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Quick Sort Frequently Asked Questions</h2>
         <div class="editorial-faq-stack">
           
           <div class="editorial-faq-item">
@@ -609,20 +695,30 @@ function partition(arr, low, high):
           
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Why is Quick Sort faster than Merge Sort in practice despite both having O(n log n) average time?</h3>
-            <p class="editorial-faq-a">Quick Sort operates in-place with outstanding CPU cache spatial locality, fewer memory read/write cycles, and much smaller constant factors in its inner comparison loop.</p>
+            <p class="editorial-faq-a">Quick Sort operates in-place with strong CPU cache spatial locality, avoids allocating O(n) temporary merge buffers, and executes a compact inner comparison loop.</p>
           </div>
           
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">What is the difference between Lomuto and Hoare partitioning schemes?</h3>
-            <p class="editorial-faq-a">Lomuto partitioning scans with a single index and performs roughly three times more swaps than Hoare partitioning. Hoare partitioning uses two pointers converging from both ends and handles duplicate elements more efficiently.</p>
+            <p class="editorial-faq-a">Lomuto partitioning scans from one end and swaps whenever an element is less than the pivot, whereas Hoare partitioning converges two pointers from both ends and swaps only inverted pairs, resulting in fewer swaps on average and better handling of duplicates.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">What is the space complexity of Quick Sort?</h3>
+            <p class="editorial-faq-a">Quick Sort partitions in-place without an auxiliary array, but recursion consumes O(log n) call stack space on balanced splits and O(n) in the worst case unless tail-call optimization recurses on the smaller partition first.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Is Quick Sort stable?</h3>
+            <p class="editorial-faq-a">Standard in-place Quick Sort is unstable because swapping elements across the pivot partition boundary can change the relative order of duplicate keys.</p>
           </div>
         </div>
       </section>
 
-      <!-- 8. Related Algorithms -->
+      <!-- 9. Related Algorithms & Learning Resources -->
       <section id="related-algorithms-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Related Algorithms & Next Steps</h2>
-        <p class="editorial-prose">Deepen your algorithmic understanding by comparing Quick Sort with these contextually related sorting algorithms:</p>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">9</span> Related Algorithms &amp; Learning Guides</h2>
+        <p class="editorial-prose">Compare Quick Sort against related algorithms or test it side-by-side in the <a href="/compare/" class="inline-text-link">Comparison Laboratory</a> and <a href="/learn/" class="inline-text-link">DSA Learning Center</a>:</p>
         <div class="related-algos-grid">
           
           <a href="/algorithms/merge-sort/" class="related-algo-card">
@@ -648,6 +744,13 @@ function partition(arr, low, high):
             </div>
             <p class="related-algo-desc">Sub-quadratic in-place sort with zero recursion call stack overhead.</p>
           </a>
+        </div>
+        <div class="contextual-links-bar" style="margin-top: 20px;">
+          <a href="/compare/" class="contextual-link-pill">Benchmark Quick Sort in Compare Lab</a>
+          <a href="/learn/" class="contextual-link-pill">DSA Stability &amp; Big-O Guide</a>
+          <a href="/compare/merge-sort-vs-quick-sort/" class="contextual-link-pill">Merge Sort vs Quick Sort</a>
+          <a href="/learn/sorting-algorithms-in-java/" class="contextual-link-pill">Sorting Algorithms in Java</a>
+          <a href="/compare/all-sorting-algorithms/" class="contextual-link-pill">Comparison of All 12 Algorithms</a>
         </div>
       </section>
   

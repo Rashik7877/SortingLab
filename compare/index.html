@@ -47,7 +47,22 @@
           "@id": "https://www.sortinglab.in/#website",
           "url": "https://www.sortinglab.in/",
           "name": "SortingLab"
+        },
+        "mainEntity": {
+          "@id": "https://www.sortinglab.in/compare/#itemlist"
         }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://www.sortinglab.in/compare/#itemlist",
+        "name": "Sorting Algorithm Comparison Guides",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Comparison of All 12 Sorting Algorithms", "url": "https://www.sortinglab.in/compare/all-sorting-algorithms/" },
+          { "@type": "ListItem", "position": 2, "name": "Merge Sort vs Quick Sort", "url": "https://www.sortinglab.in/compare/merge-sort-vs-quick-sort/" },
+          { "@type": "ListItem", "position": 3, "name": "Bubble Sort vs Selection Sort", "url": "https://www.sortinglab.in/compare/bubble-sort-vs-selection-sort/" },
+          { "@type": "ListItem", "position": 4, "name": "Insertion Sort vs Bubble Sort", "url": "https://www.sortinglab.in/compare/insertion-sort-vs-bubble-sort/" },
+          { "@type": "ListItem", "position": 5, "name": "Counting Sort vs Radix Sort", "url": "https://www.sortinglab.in/compare/counting-sort-vs-radix-sort/" }
+        ]
       },
       {
         "@type": "BreadcrumbList",
@@ -77,7 +92,8 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -154,8 +170,8 @@
     }
   </style>
 
-  <!-- Chart.js CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Chart.js CDN (deferred so initial render is non-blocking) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
 </head>
 <body>
 
@@ -304,7 +320,34 @@
 
     <!-- Side-by-Side Mini Visualizer Cards Grid -->
     <div id="comparison-cards-grid" class="comparison-grid">
-      <!-- Populated dynamically -->
+      <div class="comparison-card">
+        <div class="comp-card-header"><div><div class="comp-card-title">Bubble Sort</div><div class="comp-card-category">Comparison / Exchange Sort</div></div></div>
+        <div class="comp-metrics-table">
+          <div class="metric-row"><span>Theoretical Average:</span><span class="badge-pill">O(n²)</span></div>
+          <div class="metric-row"><span>Space Complexity:</span><span class="badge-pill">O(1)</span></div>
+        </div>
+      </div>
+      <div class="comparison-card">
+        <div class="comp-card-header"><div><div class="comp-card-title">Insertion Sort</div><div class="comp-card-category">Comparison / Insertion Sort</div></div></div>
+        <div class="comp-metrics-table">
+          <div class="metric-row"><span>Theoretical Average:</span><span class="badge-pill">O(n²) · Best O(n)</span></div>
+          <div class="metric-row"><span>Space Complexity:</span><span class="badge-pill">O(1)</span></div>
+        </div>
+      </div>
+      <div class="comparison-card">
+        <div class="comp-card-header"><div><div class="comp-card-title">Merge Sort</div><div class="comp-card-category">Comparison / Divide and Conquer</div></div></div>
+        <div class="comp-metrics-table">
+          <div class="metric-row"><span>Theoretical Average:</span><span class="badge-pill">O(n log n)</span></div>
+          <div class="metric-row"><span>Space Complexity:</span><span class="badge-pill">O(n)</span></div>
+        </div>
+      </div>
+      <div class="comparison-card">
+        <div class="comp-card-header"><div><div class="comp-card-title">Quick Sort</div><div class="comp-card-category">Comparison / Divide and Conquer</div></div></div>
+        <div class="comp-metrics-table">
+          <div class="metric-row"><span>Theoretical Average:</span><span class="badge-pill">O(n log n)</span></div>
+          <div class="metric-row"><span>Space Complexity:</span><span class="badge-pill">O(log n)</span></div>
+        </div>
+      </div>
     </div>
 
     <!-- Chart Comparison Graph -->
@@ -324,9 +367,61 @@
     </div>
 
     <!-- Fairness Methodology Note -->
-    <div class="benchmark-methodology-note" style="margin-bottom: 48px;">
-      <strong>Fairness & Methodology Note:</strong> Each algorithm operates on an independent, identical copy of the current original array. Measured runtime is determined via median CPU execution time using high-precision <code>performance.now()</code> timers across repeated runs. For small inputs (N &lt; 20), CPU measurements reflect browser scheduling noise, whereas logical operation counters (comparisons, swaps, writes) provide mathematically exact comparisons.
+    <div class="benchmark-methodology-note" style="margin-bottom: 40px;">
+      <strong>Fairness &amp; Methodology Note:</strong> Each algorithm operates on an independent, identical copy of the current original array. Measured runtime is determined via median CPU execution time using high-precision <code>performance.now()</code> timers across repeated runs. For small inputs (N &lt; 20), CPU measurements reflect browser scheduling noise, whereas logical operation counters (comparisons, swaps, writes) provide mathematically exact comparisons.
     </div>
+
+    <!-- In-Depth Comparison Guides -->
+    <section class="seo-editorial-section" aria-label="In-Depth Sorting Comparison Guides">
+      <h2 class="seo-section-heading">Head-to-Head Sorting Algorithm Comparison Guides</h2>
+      <p class="seo-section-lead">
+        Pair live side-by-side benchmarks with deep architectural breakdowns. Explore how elementary, divide-and-conquer, and non-comparison algorithms differ across random, sorted, reverse-sorted, and duplicate-heavy datasets.
+      </p>
+
+      <div class="guide-cards-grid">
+        <a href="/compare/all-sorting-algorithms/" class="guide-card">
+          <span class="guide-card-kicker">Full 12-Algorithm Matrix</span>
+          <h3 class="guide-card-title">Comparison of All 12 Sorting Algorithms</h3>
+          <p class="guide-card-desc">Compare every algorithm in SortingLab by best/average/worst Big-O runtime, auxiliary memory, stability, and practical use cases.</p>
+          <span class="guide-card-cta">View full matrix →</span>
+        </a>
+
+        <a href="/compare/merge-sort-vs-quick-sort/" class="guide-card">
+          <span class="guide-card-kicker">O(n log n) Rivals</span>
+          <h3 class="guide-card-title">Merge Sort vs Quick Sort</h3>
+          <p class="guide-card-desc">Understand when guaranteed O(n log n) stability outweighs Quick Sort's in-place cache locality and vice versa.</p>
+          <span class="guide-card-cta">Compare Merge vs Quick →</span>
+        </a>
+
+        <a href="/compare/bubble-sort-vs-selection-sort/" class="guide-card">
+          <span class="guide-card-kicker">Elementary Comparison</span>
+          <h3 class="guide-card-title">Bubble Sort vs Selection Sort</h3>
+          <p class="guide-card-desc">Contrast early-exit O(n) best-case detection and stability against Selection Sort's O(n) maximum writes.</p>
+          <span class="guide-card-cta">Compare Bubble vs Selection →</span>
+        </a>
+
+        <a href="/compare/insertion-sort-vs-bubble-sort/" class="guide-card">
+          <span class="guide-card-kicker">Adaptive Sorts</span>
+          <h3 class="guide-card-title">Insertion Sort vs Bubble Sort</h3>
+          <p class="guide-card-desc">See why shifting keys beats repeated adjacent swaps on nearly sorted inputs and small subarrays.</p>
+          <span class="guide-card-cta">Compare Insertion vs Bubble →</span>
+        </a>
+
+        <a href="/compare/counting-sort-vs-radix-sort/" class="guide-card">
+          <span class="guide-card-kicker">Linear Non-Comparison</span>
+          <h3 class="guide-card-title">Counting Sort vs Radix Sort</h3>
+          <p class="guide-card-desc">Examine how range k vs digit count d determines memory usage and throughput for integer sorting.</p>
+          <span class="guide-card-cta">Compare Counting vs Radix →</span>
+        </a>
+      </div>
+
+      <div class="contextual-links-bar" style="margin-top: 24px;">
+        <a href="/algorithms/" class="contextual-link-pill">Browse All 12 Visualizers</a>
+        <a href="/learn/" class="contextual-link-pill">DSA Foundations &amp; Decision Trees</a>
+        <a href="/learn/best-sorting-algorithms-for-beginners/" class="contextual-link-pill">Best Algorithms for Beginners</a>
+        <a href="/learn/sorting-algorithms-in-java/" class="contextual-link-pill">Sorting Algorithms in Java</a>
+      </div>
+    </section>
 
   </main>
 

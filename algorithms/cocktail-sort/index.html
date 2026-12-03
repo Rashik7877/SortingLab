@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cocktail Sort — Interactive Visualization & Complexity Guide | SortingLab</title>
-  <meta name="description" content="Visualize Cocktail Sort (bidirectional bubble sort). Understand alternating left-to-right and right-to-left passes to eliminate turtles and improve swap efficiency.">
+  <title>Cocktail Sort Visualizer, Complexity &amp; Code | SortingLab</title>
+  <meta name="description" content="Visualize Cocktail Sort (bidirectional bubble sort). Learn how alternating forward and backward passes resolve trailing small elements with Java code.">
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/algorithms/cocktail-sort/">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -17,8 +17,8 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.sortinglab.in/algorithms/cocktail-sort/">
   <meta property="og:site_name" content="SortingLab">
-  <meta property="og:title" content="Cocktail Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta property="og:description" content="Visualize Cocktail Sort (bidirectional bubble sort). Understand alternating left-to-right and right-to-left passes to eliminate turtles and improve swap efficiency.">
+  <meta property="og:title" content="Cocktail Sort Visualizer, Complexity &amp; Code | SortingLab">
+  <meta property="og:description" content="Visualize Cocktail Sort (bidirectional bubble sort). Learn how alternating forward and backward passes resolve trailing small elements with Java code.">
   <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,8 +27,8 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.sortinglab.in/algorithms/cocktail-sort/">
-  <meta name="twitter:title" content="Cocktail Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta name="twitter:description" content="Visualize Cocktail Sort (bidirectional bubble sort). Understand alternating left-to-right and right-to-left passes to eliminate turtles and improve swap efficiency.">
+  <meta name="twitter:title" content="Cocktail Sort Visualizer, Complexity &amp; Code | SortingLab">
+  <meta name="twitter:description" content="Visualize Cocktail Sort (bidirectional bubble sort). Learn how alternating forward and backward passes resolve trailing small elements with Java code.">
   <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
 
   <!-- Structured Data (JSON-LD) -->
@@ -37,19 +37,48 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "TechArticle",
-        "@id": "https://www.sortinglab.in/algorithms/cocktail-sort/#article",
+        "@type": "WebPage",
+        "@id": "https://www.sortinglab.in/algorithms/cocktail-sort/#webpage",
         "url": "https://www.sortinglab.in/algorithms/cocktail-sort/",
-        "headline": "Cocktail Sort — Interactive Visualization & Complexity Guide | SortingLab",
-        "name": "Cocktail Sort",
-        "description": "Visualize Cocktail Sort (bidirectional bubble sort). Understand alternating left-to-right and right-to-left passes to eliminate turtles and improve swap efficiency.",
-        "articleSection": "Data Structures & Algorithms",
+        "name": "Cocktail Sort Visualizer, Complexity & Code | SortingLab",
+        "description": "Visualize Cocktail Sort (bidirectional bubble sort). Learn how alternating forward and backward passes resolve trailing small elements with Java code.",
         "inLanguage": "en",
         "isPartOf": {
           "@type": "WebSite",
           "@id": "https://www.sortinglab.in/#website",
           "url": "https://www.sortinglab.in/",
           "name": "SortingLab"
+        },
+        "breadcrumb": {
+          "@id": "https://www.sortinglab.in/algorithms/cocktail-sort/#breadcrumb"
+        },
+        "mainEntity": {
+          "@id": "https://www.sortinglab.in/algorithms/cocktail-sort/#article"
+        }
+      },
+      {
+        "@type": [
+          "TechArticle",
+          "LearningResource"
+        ],
+        "@id": "https://www.sortinglab.in/algorithms/cocktail-sort/#article",
+        "url": "https://www.sortinglab.in/algorithms/cocktail-sort/",
+        "headline": "Cocktail Sort — How It Works, Complexity Analysis & Java Implementation",
+        "name": "Cocktail Sort",
+        "description": "Visualize Cocktail Sort (bidirectional bubble sort). Learn how alternating forward and backward passes resolve trailing small elements with Java code.",
+        "articleSection": "Data Structures & Algorithms",
+        "learningResourceType": "Interactive Visualizer & Reference Guide",
+        "educationalUse": "instruction",
+        "teaches": "Cocktail Sort algorithm, time complexity (O(n²)), space complexity (O(1)), and stability",
+        "inLanguage": "en",
+        "mainEntityOfPage": {
+          "@id": "https://www.sortinglab.in/algorithms/cocktail-sort/#webpage"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.sortinglab.in/#organization",
+          "name": "SortingLab",
+          "url": "https://www.sortinglab.in/"
         }
       },
       {
@@ -90,10 +119,10 @@
           },
           {
             "@type": "Question",
-            "name": "How much faster is Cocktail Sort than standard Bubble Sort on average?",
+            "name": "How does Cocktail Sort improve upon standard Bubble Sort?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cocktail Sort shares the same asymptotic worst-case O(n²) bound as Bubble Sort, but bidirectional passes resolve misplaced boundary elements much faster, typically executing 15% to 33% fewer passes on partially scrambled inputs."
+              "text": "Cocktail Sort shares the same O(n²) worst-case asymptotic bound as Bubble Sort, but its backward pass moves small trailing elements (\"turtles\") directly toward the front in each iteration rather than one slot per pass, reducing pass count on inputs with displaced boundary elements."
             }
           },
           {
@@ -102,6 +131,22 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes, Cocktail Sort is strictly stable and in-place. Because it only swaps adjacent elements when one is strictly greater than its neighbor in both forward and backward passes, the relative order of identical elements is preserved with O(1) memory."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the best-case time complexity of Cocktail Sort?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On an already sorted array, Cocktail Sort completes in O(n) time because the first forward pass performs n - 1 comparisons with zero swaps and exits early."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does Insertion Sort still outperform Cocktail Sort on nearly sorted data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Insertion Sort shifts elements directly into place with one write per move instead of swapping pairs back and forth, resulting in fewer memory writes and better cache efficiency."
             }
           }
         ]
@@ -116,7 +161,8 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -478,52 +524,52 @@
           <span id="impl-lang-label">Java Reference Implementation</span>
           <span class="editorial-code-badge" id="impl-lang-badge">Java 17+</span>
         </div>
-        <pre class="editorial-code-pre"><code id="code-display" class="language-java">public class CocktailSort {
-    public static void cocktailSort(int[] arr) {
-        boolean swapped = true;
-        int start = 0;
-        int end = arr.length - 1;
+        <pre class="editorial-code-pre"><code id="code-display" class="language-java"><span class="syn-keyword">public</span> <span class="syn-keyword">class</span> <span class="syn-type">CocktailSort</span> <span class="syn-symbol">{</span>
+    <span class="syn-keyword">public</span> <span class="syn-keyword">static</span> <span class="syn-keyword">void</span> <span class="syn-ident">cocktailSort</span><span class="syn-symbol">(</span><span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-ident">arr</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+        <span class="syn-keyword">boolean</span> <span class="syn-ident">swapped</span> <span class="syn-symbol">=</span> <span class="syn-keyword">true</span><span class="syn-symbol">;</span>
+        <span class="syn-keyword">int</span> <span class="syn-ident">start</span> <span class="syn-symbol">=</span> <span class="syn-number">0</span><span class="syn-symbol">;</span>
+        <span class="syn-keyword">int</span> <span class="syn-ident">end</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">.</span><span class="syn-ident">length</span> <span class="syn-symbol">-</span> <span class="syn-number">1</span><span class="syn-symbol">;</span>
 
-        while (swapped) {
-            swapped = false;
-            // Forward pass (left to right)
-            for (int i = start; i &lt; end; i++) {
-                if (arr[i] &gt; arr[i + 1]) {
-                    int temp = arr[i];
-                    arr[i] = arr[i + 1];
-                    arr[i + 1] = temp;
-                    swapped = true;
-                }
-            }
-            if (!swapped) break;
+        <span class="syn-keyword">while</span> <span class="syn-symbol">(</span><span class="syn-ident">swapped</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+            <span class="syn-ident">swapped</span> <span class="syn-symbol">=</span> <span class="syn-keyword">false</span><span class="syn-symbol">;</span>
+            <span class="syn-comment">// Forward pass (left to right)</span>
+            <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">i</span> <span class="syn-symbol">=</span> <span class="syn-ident">start</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">end</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span><span class="syn-symbol">++)</span> <span class="syn-symbol">{</span>
+                <span class="syn-keyword">if</span> <span class="syn-symbol">(</span><span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">]</span> <span class="syn-symbol">&gt;</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">i</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">])</span> <span class="syn-symbol">{</span>
+                    <span class="syn-keyword">int</span> <span class="syn-ident">temp</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">];</span>
+                    <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">]</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">i</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">];</span>
+                    <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">i</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">]</span> <span class="syn-symbol">=</span> <span class="syn-ident">temp</span><span class="syn-symbol">;</span>
+                    <span class="syn-ident">swapped</span> <span class="syn-symbol">=</span> <span class="syn-keyword">true</span><span class="syn-symbol">;</span>
+                <span class="syn-symbol">}</span>
+            <span class="syn-symbol">}</span>
+            <span class="syn-keyword">if</span> <span class="syn-symbol">(!</span><span class="syn-ident">swapped</span><span class="syn-symbol">)</span> <span class="syn-keyword">break</span><span class="syn-symbol">;</span>
 
-            swapped = false;
-            end--;
+            <span class="syn-ident">swapped</span> <span class="syn-symbol">=</span> <span class="syn-keyword">false</span><span class="syn-symbol">;</span>
+            <span class="syn-ident">end</span><span class="syn-symbol">--;</span>
 
-            // Backward pass (right to left)
-            for (int i = end - 1; i &gt;= start; i--) {
-                if (arr[i] &gt; arr[i + 1]) {
-                    int temp = arr[i];
-                    arr[i] = arr[i + 1];
-                    arr[i + 1] = temp;
-                    swapped = true;
-                }
-            }
-            start++;
-        }
-    }
-}</code></pre>
+            <span class="syn-comment">// Backward pass (right to left)</span>
+            <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">i</span> <span class="syn-symbol">=</span> <span class="syn-ident">end</span> <span class="syn-symbol">-</span> <span class="syn-number">1</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span> <span class="syn-symbol">&gt;=</span> <span class="syn-ident">start</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span><span class="syn-symbol">--)</span> <span class="syn-symbol">{</span>
+                <span class="syn-keyword">if</span> <span class="syn-symbol">(</span><span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">]</span> <span class="syn-symbol">&gt;</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">i</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">])</span> <span class="syn-symbol">{</span>
+                    <span class="syn-keyword">int</span> <span class="syn-ident">temp</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">];</span>
+                    <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">]</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">i</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">];</span>
+                    <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">i</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">]</span> <span class="syn-symbol">=</span> <span class="syn-ident">temp</span><span class="syn-symbol">;</span>
+                    <span class="syn-ident">swapped</span> <span class="syn-symbol">=</span> <span class="syn-keyword">true</span><span class="syn-symbol">;</span>
+                <span class="syn-symbol">}</span>
+            <span class="syn-symbol">}</span>
+            <span class="syn-ident">start</span><span class="syn-symbol">++;</span>
+        <span class="syn-symbol">}</span>
+    <span class="syn-symbol">}</span>
+<span class="syn-symbol">}</span></code></pre>
       </div>
     </section>
 
     <!-- Editorial Algorithm Guide & Deep Dive -->
     <section class="algo-editorial-guide">
       <div id="learning-content-container">
-      <!-- 1. Algorithm Overview & How It Works -->
+      <!-- 1. What is Cocktail Sort & How It Works -->
       <section id="overview-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Algorithm Overview & How It Works</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> What Is Cocktail Sort &amp; How It Works</h2>
         <p class="editorial-prose">Cocktail Sort (also known as Bidirectional Bubble Sort, Cocktail Shaker Sort, or Ripple Sort) is a variation of Bubble Sort that traverses the array in both directions alternately.</p>
-        <p class="editorial-prose">While standard Bubble Sort only moves from left to right, Cocktail Sort alternates: a forward pass bubbles the largest unsorted element to the end, followed by a backward pass bubbling the smallest unsorted element to the beginning. This solves the "turtle problem" where small values at the end of the array move very slowly.</p>
+        <p class="editorial-prose">While standard Bubble Sort only moves from left to right, Cocktail Sort alternates: a forward pass bubbles the largest unsorted element to the end, followed by a backward pass bubbling the smallest unsorted element to the beginning. This solves the &quot;turtle problem&quot; where small values at the end of the array move very slowly.</p>
       </section>
 
       <!-- 2. Step-by-Step Execution Walkthrough -->
@@ -538,9 +584,42 @@
         </ol>
       </section>
 
-      <!-- 3. Pseudocode Reference -->
+      <!-- 3. Time & Space Complexity, Stability & Memory -->
+      <section id="complexity-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Time &amp; Space Complexity, Stability &amp; Classification</h2>
+        <p class="editorial-prose">Best Case: O(n) when array is already sorted. Average and Worst Case: O(n²) comparisons and swaps. O(1) auxiliary space. In-place bidirectional swaps.</p>
+        <div class="complexity-breakdown-grid">
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Best-Case Time</span><span class="complexity-breakdown-val">O(n)</span></div>
+            <p class="complexity-breakdown-desc">Array already sorted: completes in one forward pass of n - 1 comparisons with 0 swaps before early-exit terminates.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Average-Case Time</span><span class="complexity-breakdown-val">O(n²)</span></div>
+            <p class="complexity-breakdown-desc">Slightly faster in practice than standard Bubble Sort by mitigating the &quot;turtle problem&quot; (small elements near end).</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Worst-Case Time</span><span class="complexity-breakdown-val">O(n²)</span></div>
+            <p class="complexity-breakdown-desc">Reverse-sorted array still requires n(n - 1) / 2 comparisons and swaps.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Auxiliary Space</span><span class="complexity-breakdown-val">O(1) (In-Place)</span></div>
+            <p class="complexity-breakdown-desc">O(1) auxiliary space. Swaps occur directly between adjacent array slots.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Stability &amp; Adaptivity</span><span class="complexity-breakdown-val">Stable · Adaptive</span></div>
+            <p class="complexity-breakdown-desc">Stable: Elements are swapped only when strictly out of order across alternating passes.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Implementation Notes</span><span class="complexity-breakdown-val">Comparison / Bidirectional Exchange Sort</span></div>
+            <p class="complexity-breakdown-desc">Bidirectional variant of Bubble Sort with early-exit flag and shrinking double-ended boundary markers.</p>
+          </div>
+        </div>
+        <p class="editorial-prose">Review how stability and auxiliary space bounds affect algorithm selection in the <a href="/learn/" class="inline-text-link">DSA Learning Center</a>.</p>
+      </section>
+
+      <!-- 4. Pseudocode Reference -->
       <section id="pseudocode-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Pseudocode Reference</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Cocktail Sort Pseudocode</h2>
         <div class="editorial-code-box">
           <div class="editorial-code-header">
             <span>Algorithmic Pseudocode</span>
@@ -565,14 +644,14 @@
         </div>
       </section>
 
-      <!-- 4. Trade-offs & Engineering Considerations -->
+      <!-- 5. Advantages & Disadvantages -->
       <section id="tradeoffs-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Trade-offs & Engineering Considerations</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> Advantages &amp; Disadvantages of Cocktail Sort</h2>
         <div class="editorial-tradeoffs-grid">
           <div class="tradeoff-col tradeoff-pros">
             <h3 class="tradeoff-title">✓ Advantages</h3>
             <ul class="editorial-list">
-              <li>Alleviates the "turtle problem" in Bubble Sort where small elements at the end take many passes to travel to the front.</li>
+              <li>Alleviates the &quot;turtle problem&quot; in Bubble Sort where small elements at the end take many passes to travel to the front.</li>
               <li>Stable in-place sorting.</li>
               <li>Adaptive to pre-sorted elements.</li>
             </ul>
@@ -587,27 +666,34 @@
         </div>
       </section>
 
-      <!-- 5. Real-World Applications & When To Use -->
+      <!-- 6. Practical Use Cases & Real-World Examples -->
       <section id="applications-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> When Should You Use Cocktail Sort?</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> Practical Use Cases &amp; Real-World Examples</h2>
+        <h3 class="learn-subsection-title">When to Use Cocktail Sort</h3>
         <ul class="editorial-list">
           <li>When teaching directional comparison mechanics.</li>
           <li>On lists where extreme values occur near the wrong boundary.</li>
         </ul>
+        <h3 class="learn-subsection-title">Real-World Engineering Examples</h3>
+        <ul class="editorial-list">
+          <li>Algorithmic pedagogy demonstrating bidirectional boundary shrinking and symmetry in exchange sorts.</li>
+          <li>Small nearly ordered lists where a single small outlier resides at the tail end (e.g., [2, 3, 4, 5, 1]).</li>
+          <li>Hardware or visual demonstrations contrasting unidirectional vs. bidirectional pass propagation.</li>
+        </ul>
       </section>
 
-      <!-- 6. Common Pitfalls -->
+      <!-- 7. Common Pitfalls -->
       <section id="pitfalls-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> Common Pitfalls & Edge Cases</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Common Mistakes &amp; Edge Cases</h2>
         <ul class="editorial-list">
           <li>Forgetting to reset the swapped flag between forward and backward passes.</li>
           <li>Incorrect boundary updates for start and end.</li>
         </ul>
       </section>
 
-      <!-- 7. Frequently Asked Questions -->
+      <!-- 8. Frequently Asked Questions -->
       <section id="faq-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Frequently Asked Questions</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Cocktail Sort Frequently Asked Questions</h2>
         <div class="editorial-faq-stack">
           
           <div class="editorial-faq-item">
@@ -616,21 +702,31 @@
           </div>
           
           <div class="editorial-faq-item">
-            <h3 class="editorial-faq-q">How much faster is Cocktail Sort than standard Bubble Sort on average?</h3>
-            <p class="editorial-faq-a">Cocktail Sort shares the same asymptotic worst-case O(n²) bound as Bubble Sort, but bidirectional passes resolve misplaced boundary elements much faster, typically executing 15% to 33% fewer passes on partially scrambled inputs.</p>
+            <h3 class="editorial-faq-q">How does Cocktail Sort improve upon standard Bubble Sort?</h3>
+            <p class="editorial-faq-a">Cocktail Sort shares the same O(n²) worst-case asymptotic bound as Bubble Sort, but its backward pass moves small trailing elements (&quot;turtles&quot;) directly toward the front in each iteration rather than one slot per pass, reducing pass count on inputs with displaced boundary elements.</p>
           </div>
           
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Is Cocktail Sort stable and in-place?</h3>
             <p class="editorial-faq-a">Yes, Cocktail Sort is strictly stable and in-place. Because it only swaps adjacent elements when one is strictly greater than its neighbor in both forward and backward passes, the relative order of identical elements is preserved with O(1) memory.</p>
           </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">What is the best-case time complexity of Cocktail Sort?</h3>
+            <p class="editorial-faq-a">On an already sorted array, Cocktail Sort completes in O(n) time because the first forward pass performs n - 1 comparisons with zero swaps and exits early.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Why does Insertion Sort still outperform Cocktail Sort on nearly sorted data?</h3>
+            <p class="editorial-faq-a">Insertion Sort shifts elements directly into place with one write per move instead of swapping pairs back and forth, resulting in fewer memory writes and better cache efficiency.</p>
+          </div>
         </div>
       </section>
 
-      <!-- 8. Related Algorithms -->
+      <!-- 9. Related Algorithms & Learning Resources -->
       <section id="related-algorithms-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Related Algorithms & Next Steps</h2>
-        <p class="editorial-prose">Deepen your algorithmic understanding by comparing Cocktail Sort with these contextually related sorting algorithms:</p>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">9</span> Related Algorithms &amp; Learning Guides</h2>
+        <p class="editorial-prose">Compare Cocktail Sort against related algorithms or test it side-by-side in the <a href="/compare/" class="inline-text-link">Comparison Laboratory</a> and <a href="/learn/" class="inline-text-link">DSA Learning Center</a>:</p>
         <div class="related-algos-grid">
           
           <a href="/algorithms/bubble-sort/" class="related-algo-card">
@@ -656,6 +752,13 @@
             </div>
             <p class="related-algo-desc">Gap-based sort also designed to eliminate turtle elements quickly.</p>
           </a>
+        </div>
+        <div class="contextual-links-bar" style="margin-top: 20px;">
+          <a href="/compare/" class="contextual-link-pill">Benchmark Cocktail Sort in Compare Lab</a>
+          <a href="/learn/" class="contextual-link-pill">DSA Stability &amp; Big-O Guide</a>
+          <a href="/compare/bubble-sort-vs-selection-sort/" class="contextual-link-pill">Bubble Sort vs Selection Sort</a>
+          <a href="/compare/insertion-sort-vs-bubble-sort/" class="contextual-link-pill">Insertion Sort vs Bubble Sort</a>
+          <a href="/learn/best-sorting-algorithms-for-beginners/" class="contextual-link-pill">Best Sorting Algorithms for Beginners</a>
         </div>
       </section>
   

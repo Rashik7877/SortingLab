@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bucket Sort — Interactive Visualization & Complexity Guide | SortingLab</title>
-  <meta name="description" content="Learn Bucket Sort with interactive scatter-gather visualizers. Explore interval hashing, individual bucket sorting, linear O(n + k) average performance, and verified code.">
+  <title>Bucket Sort Visualizer, Complexity &amp; Code | SortingLab</title>
+  <meta name="description" content="Learn Bucket Sort with scatter-gather range animations. Explore interval hashing, per-bucket insertion sorting, O(n + k) average time, and Java code.">
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/algorithms/bucket-sort/">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -17,8 +17,8 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.sortinglab.in/algorithms/bucket-sort/">
   <meta property="og:site_name" content="SortingLab">
-  <meta property="og:title" content="Bucket Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta property="og:description" content="Learn Bucket Sort with interactive scatter-gather visualizers. Explore interval hashing, individual bucket sorting, linear O(n + k) average performance, and verified code.">
+  <meta property="og:title" content="Bucket Sort Visualizer, Complexity &amp; Code | SortingLab">
+  <meta property="og:description" content="Learn Bucket Sort with scatter-gather range animations. Explore interval hashing, per-bucket insertion sorting, O(n + k) average time, and Java code.">
   <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,8 +27,8 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.sortinglab.in/algorithms/bucket-sort/">
-  <meta name="twitter:title" content="Bucket Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta name="twitter:description" content="Learn Bucket Sort with interactive scatter-gather visualizers. Explore interval hashing, individual bucket sorting, linear O(n + k) average performance, and verified code.">
+  <meta name="twitter:title" content="Bucket Sort Visualizer, Complexity &amp; Code | SortingLab">
+  <meta name="twitter:description" content="Learn Bucket Sort with scatter-gather range animations. Explore interval hashing, per-bucket insertion sorting, O(n + k) average time, and Java code.">
   <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
 
   <!-- Structured Data (JSON-LD) -->
@@ -37,19 +37,48 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "TechArticle",
-        "@id": "https://www.sortinglab.in/algorithms/bucket-sort/#article",
+        "@type": "WebPage",
+        "@id": "https://www.sortinglab.in/algorithms/bucket-sort/#webpage",
         "url": "https://www.sortinglab.in/algorithms/bucket-sort/",
-        "headline": "Bucket Sort — Interactive Visualization & Complexity Guide | SortingLab",
-        "name": "Bucket Sort",
-        "description": "Learn Bucket Sort with interactive scatter-gather visualizers. Explore interval hashing, individual bucket sorting, linear O(n + k) average performance, and verified code.",
-        "articleSection": "Data Structures & Algorithms",
+        "name": "Bucket Sort Visualizer, Complexity & Code | SortingLab",
+        "description": "Learn Bucket Sort with scatter-gather range animations. Explore interval hashing, per-bucket insertion sorting, O(n + k) average time, and Java code.",
         "inLanguage": "en",
         "isPartOf": {
           "@type": "WebSite",
           "@id": "https://www.sortinglab.in/#website",
           "url": "https://www.sortinglab.in/",
           "name": "SortingLab"
+        },
+        "breadcrumb": {
+          "@id": "https://www.sortinglab.in/algorithms/bucket-sort/#breadcrumb"
+        },
+        "mainEntity": {
+          "@id": "https://www.sortinglab.in/algorithms/bucket-sort/#article"
+        }
+      },
+      {
+        "@type": [
+          "TechArticle",
+          "LearningResource"
+        ],
+        "@id": "https://www.sortinglab.in/algorithms/bucket-sort/#article",
+        "url": "https://www.sortinglab.in/algorithms/bucket-sort/",
+        "headline": "Bucket Sort — How It Works, Complexity Analysis & Java Implementation",
+        "name": "Bucket Sort",
+        "description": "Learn Bucket Sort with scatter-gather range animations. Explore interval hashing, per-bucket insertion sorting, O(n + k) average time, and Java code.",
+        "articleSection": "Data Structures & Algorithms",
+        "learningResourceType": "Interactive Visualizer & Reference Guide",
+        "educationalUse": "instruction",
+        "teaches": "Bucket Sort algorithm, time complexity (O(n + k)), space complexity (O(n + k)), and stability",
+        "inLanguage": "en",
+        "mainEntityOfPage": {
+          "@id": "https://www.sortinglab.in/algorithms/bucket-sort/#webpage"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.sortinglab.in/#organization",
+          "name": "SortingLab",
+          "url": "https://www.sortinglab.in/"
         }
       },
       {
@@ -103,6 +132,22 @@
               "@type": "Answer",
               "text": "Counting Sort tallies exact discrete integer values into precise count bins with zero collisions. Bucket Sort maps continuous or floating-point values into range intervals, requiring each non-empty bucket to be sorted independently before concatenation."
             }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Bucket Sort stable and in-place?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bucket Sort is out-of-place because it requires O(n + k) auxiliary bucket storage. It is stable as long as elements are appended to buckets in input order and each bucket is sorted with a stable algorithm such as Insertion Sort."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is Bucket Sort well suited for parallel or distributed systems?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Once elements are partitioned into disjoint value-range buckets, every bucket can be sorted independently on separate CPU threads or cluster worker nodes without synchronization."
+            }
           }
         ]
       }
@@ -116,7 +161,8 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -478,47 +524,47 @@
           <span id="impl-lang-label">Java Reference Implementation</span>
           <span class="editorial-code-badge" id="impl-lang-badge">Java 17+</span>
         </div>
-        <pre class="editorial-code-pre"><code id="code-display" class="language-java">public class BucketSort {
-    public static void bucketSort(int[] arr) {
-        if (arr.length &lt;= 1) return;
-        int min = arr[0], max = arr[0];
-        for (int v : arr) {
-            if (v &lt; min) min = v;
-            if (v &gt; max) max = v;
-        }
-        if (min == max) return;
+        <pre class="editorial-code-pre"><code id="code-display" class="language-java"><span class="syn-keyword">public</span> <span class="syn-keyword">class</span> <span class="syn-type">BucketSort</span> <span class="syn-symbol">{</span>
+    <span class="syn-keyword">public</span> <span class="syn-keyword">static</span> <span class="syn-keyword">void</span> <span class="syn-ident">bucketSort</span><span class="syn-symbol">(</span><span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-ident">arr</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+        <span class="syn-keyword">if</span> <span class="syn-symbol">(</span><span class="syn-ident">arr</span><span class="syn-symbol">.</span><span class="syn-ident">length</span> <span class="syn-symbol">&lt;=</span> <span class="syn-number">1</span><span class="syn-symbol">)</span> <span class="syn-keyword">return</span><span class="syn-symbol">;</span>
+        <span class="syn-keyword">int</span> <span class="syn-ident">min</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-number">0</span><span class="syn-symbol">],</span> <span class="syn-ident">max</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-number">0</span><span class="syn-symbol">];</span>
+        <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">v</span> <span class="syn-symbol">:</span> <span class="syn-ident">arr</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+            <span class="syn-keyword">if</span> <span class="syn-symbol">(</span><span class="syn-ident">v</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">min</span><span class="syn-symbol">)</span> <span class="syn-ident">min</span> <span class="syn-symbol">=</span> <span class="syn-ident">v</span><span class="syn-symbol">;</span>
+            <span class="syn-keyword">if</span> <span class="syn-symbol">(</span><span class="syn-ident">v</span> <span class="syn-symbol">&gt;</span> <span class="syn-ident">max</span><span class="syn-symbol">)</span> <span class="syn-ident">max</span> <span class="syn-symbol">=</span> <span class="syn-ident">v</span><span class="syn-symbol">;</span>
+        <span class="syn-symbol">}</span>
+        <span class="syn-keyword">if</span> <span class="syn-symbol">(</span><span class="syn-ident">min</span> <span class="syn-symbol">==</span> <span class="syn-ident">max</span><span class="syn-symbol">)</span> <span class="syn-keyword">return</span><span class="syn-symbol">;</span>
 
-        int bucketCount = Math.max(1, arr.length / 2);
-        java.util.List&lt;java.util.List&lt;Integer&gt;&gt; buckets = new java.util.ArrayList&lt;&gt;();
-        for (int i = 0; i &lt; bucketCount; i++) {
-            buckets.add(new java.util.ArrayList&lt;&gt;());
-        }
+        <span class="syn-keyword">int</span> <span class="syn-ident">bucketCount</span> <span class="syn-symbol">=</span> <span class="syn-type">Math</span><span class="syn-symbol">.</span><span class="syn-ident">max</span><span class="syn-symbol">(</span><span class="syn-number">1</span><span class="syn-symbol">,</span> <span class="syn-ident">arr</span><span class="syn-symbol">.</span><span class="syn-ident">length</span> <span class="syn-symbol">/</span> <span class="syn-number">2</span><span class="syn-symbol">);</span>
+        <span class="syn-ident">java</span><span class="syn-symbol">.</span><span class="syn-ident">util</span><span class="syn-symbol">.</span><span class="syn-type">List</span><span class="syn-symbol">&lt;</span><span class="syn-ident">java</span><span class="syn-symbol">.</span><span class="syn-ident">util</span><span class="syn-symbol">.</span><span class="syn-type">List</span><span class="syn-symbol">&lt;</span><span class="syn-type">Integer</span><span class="syn-symbol">&gt;&gt;</span> <span class="syn-ident">buckets</span> <span class="syn-symbol">=</span> <span class="syn-keyword">new</span> <span class="syn-ident">java</span><span class="syn-symbol">.</span><span class="syn-ident">util</span><span class="syn-symbol">.</span><span class="syn-type">ArrayList</span><span class="syn-symbol">&lt;&gt;();</span>
+        <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">i</span> <span class="syn-symbol">=</span> <span class="syn-number">0</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">bucketCount</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span><span class="syn-symbol">++)</span> <span class="syn-symbol">{</span>
+            <span class="syn-ident">buckets</span><span class="syn-symbol">.</span><span class="syn-ident">add</span><span class="syn-symbol">(</span><span class="syn-keyword">new</span> <span class="syn-ident">java</span><span class="syn-symbol">.</span><span class="syn-ident">util</span><span class="syn-symbol">.</span><span class="syn-type">ArrayList</span><span class="syn-symbol">&lt;&gt;());</span>
+        <span class="syn-symbol">}</span>
 
-        // Scatter elements into buckets
-        double range = (double)(max - min + 1) / bucketCount;
-        for (int v : arr) {
-            int bIdx = (int)((v - min) / range);
-            if (bIdx &gt;= bucketCount) bIdx = bucketCount - 1;
-            buckets.get(bIdx).add(v);
-        }
+        <span class="syn-comment">// Scatter elements into buckets</span>
+        <span class="syn-keyword">double</span> <span class="syn-ident">range</span> <span class="syn-symbol">=</span> <span class="syn-symbol">(</span><span class="syn-keyword">double</span><span class="syn-symbol">)(</span><span class="syn-ident">max</span> <span class="syn-symbol">-</span> <span class="syn-ident">min</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">)</span> <span class="syn-symbol">/</span> <span class="syn-ident">bucketCount</span><span class="syn-symbol">;</span>
+        <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">v</span> <span class="syn-symbol">:</span> <span class="syn-ident">arr</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+            <span class="syn-keyword">int</span> <span class="syn-ident">bIdx</span> <span class="syn-symbol">=</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span><span class="syn-symbol">)((</span><span class="syn-ident">v</span> <span class="syn-symbol">-</span> <span class="syn-ident">min</span><span class="syn-symbol">)</span> <span class="syn-symbol">/</span> <span class="syn-ident">range</span><span class="syn-symbol">);</span>
+            <span class="syn-keyword">if</span> <span class="syn-symbol">(</span><span class="syn-ident">bIdx</span> <span class="syn-symbol">&gt;=</span> <span class="syn-ident">bucketCount</span><span class="syn-symbol">)</span> <span class="syn-ident">bIdx</span> <span class="syn-symbol">=</span> <span class="syn-ident">bucketCount</span> <span class="syn-symbol">-</span> <span class="syn-number">1</span><span class="syn-symbol">;</span>
+            <span class="syn-ident">buckets</span><span class="syn-symbol">.</span><span class="syn-ident">get</span><span class="syn-symbol">(</span><span class="syn-ident">bIdx</span><span class="syn-symbol">).</span><span class="syn-ident">add</span><span class="syn-symbol">(</span><span class="syn-ident">v</span><span class="syn-symbol">);</span>
+        <span class="syn-symbol">}</span>
 
-        // Sort each individual bucket and gather
-        int idx = 0;
-        for (java.util.List&lt;Integer&gt; b : buckets) {
-            java.util.Collections.sort(b);
-            for (int v : b) arr[idx++] = v;
-        }
-    }
-}</code></pre>
+        <span class="syn-comment">// Sort each individual bucket and gather</span>
+        <span class="syn-keyword">int</span> <span class="syn-ident">idx</span> <span class="syn-symbol">=</span> <span class="syn-number">0</span><span class="syn-symbol">;</span>
+        <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-ident">java</span><span class="syn-symbol">.</span><span class="syn-ident">util</span><span class="syn-symbol">.</span><span class="syn-type">List</span><span class="syn-symbol">&lt;</span><span class="syn-type">Integer</span><span class="syn-symbol">&gt;</span> <span class="syn-ident">b</span> <span class="syn-symbol">:</span> <span class="syn-ident">buckets</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+            <span class="syn-ident">java</span><span class="syn-symbol">.</span><span class="syn-ident">util</span><span class="syn-symbol">.</span><span class="syn-type">Collections</span><span class="syn-symbol">.</span><span class="syn-ident">sort</span><span class="syn-symbol">(</span><span class="syn-ident">b</span><span class="syn-symbol">);</span>
+            <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">v</span> <span class="syn-symbol">:</span> <span class="syn-ident">b</span><span class="syn-symbol">)</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">idx</span><span class="syn-symbol">++]</span> <span class="syn-symbol">=</span> <span class="syn-ident">v</span><span class="syn-symbol">;</span>
+        <span class="syn-symbol">}</span>
+    <span class="syn-symbol">}</span>
+<span class="syn-symbol">}</span></code></pre>
       </div>
     </section>
 
     <!-- Editorial Algorithm Guide & Deep Dive -->
     <section class="algo-editorial-guide">
       <div id="learning-content-container">
-      <!-- 1. Algorithm Overview & How It Works -->
+      <!-- 1. What is Bucket Sort & How It Works -->
       <section id="overview-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Algorithm Overview & How It Works</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> What Is Bucket Sort &amp; How It Works</h2>
         <p class="editorial-prose">Bucket Sort distributes elements into a series of distinct buckets based on value intervals. Each bucket is then sorted individually using an auxiliary algorithm (typically Insertion Sort) and concatenated.</p>
         <p class="editorial-prose">The algorithm normalizes each input value across the range [min..max] to compute its corresponding bucket index. Assuming values are uniformly distributed, each bucket contains a small number of elements that sort in near-linear time.</p>
       </section>
@@ -536,9 +582,42 @@
         </ol>
       </section>
 
-      <!-- 3. Pseudocode Reference -->
+      <!-- 3. Time & Space Complexity, Stability & Memory -->
+      <section id="complexity-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Time &amp; Space Complexity, Stability &amp; Classification</h2>
+        <p class="editorial-prose">Best and Average Case: O(n + k) on uniformly distributed data. Worst Case: O(n²) if all elements cluster into a single bucket. O(n + k) auxiliary space for bucket containers.</p>
+        <div class="complexity-breakdown-grid">
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Best-Case Time</span><span class="complexity-breakdown-val">O(n + k)</span></div>
+            <p class="complexity-breakdown-desc">Elements are uniformly distributed across k buckets. Each bucket contains ~n/k elements, sorting in linear total time.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Average-Case Time</span><span class="complexity-breakdown-val">O(n + k)</span></div>
+            <p class="complexity-breakdown-desc">Expected time is linear O(n) assuming uniform independent input distribution over the numerical domain.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Worst-Case Time</span><span class="complexity-breakdown-val">O(n²)</span></div>
+            <p class="complexity-breakdown-desc">Occurs when all elements cluster into a single bucket, collapsing performance into the subroutine sort O(n²).</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Auxiliary Space</span><span class="complexity-breakdown-val">O(n + k) (Out-of-Place)</span></div>
+            <p class="complexity-breakdown-desc">Requires allocation of k bucket lists holding a cumulative total of n items.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Stability &amp; Adaptivity</span><span class="complexity-breakdown-val">Stable · Non-Adaptive</span></div>
+            <p class="complexity-breakdown-desc">Stable when individual buckets are sorted using a stable subroutine (e.g. insertion sort) and preserved during concat.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Implementation Notes</span><span class="complexity-breakdown-val">Distribution / Scatter-Gather Partitioning</span></div>
+            <p class="complexity-breakdown-desc">Assumes uniform value distribution between min and max. Negative numbers supported via min-max normalization.</p>
+          </div>
+        </div>
+        <p class="editorial-prose">Review how stability and auxiliary space bounds affect algorithm selection in the <a href="/learn/" class="inline-text-link">DSA Learning Center</a>.</p>
+      </section>
+
+      <!-- 4. Pseudocode Reference -->
       <section id="pseudocode-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Pseudocode Reference</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Bucket Sort Pseudocode</h2>
         <div class="editorial-code-box">
           <div class="editorial-code-header">
             <span>Algorithmic Pseudocode</span>
@@ -556,9 +635,9 @@
         </div>
       </section>
 
-      <!-- 4. Trade-offs & Engineering Considerations -->
+      <!-- 5. Advantages & Disadvantages -->
       <section id="tradeoffs-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Trade-offs & Engineering Considerations</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> Advantages &amp; Disadvantages of Bucket Sort</h2>
         <div class="editorial-tradeoffs-grid">
           <div class="tradeoff-col tradeoff-pros">
             <h3 class="tradeoff-title">✓ Advantages</h3>
@@ -577,27 +656,34 @@
         </div>
       </section>
 
-      <!-- 5. Real-World Applications & When To Use -->
+      <!-- 6. Practical Use Cases & Real-World Examples -->
       <section id="applications-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> When Should You Use Bucket Sort?</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> Practical Use Cases &amp; Real-World Examples</h2>
+        <h3 class="learn-subsection-title">When to Use Bucket Sort</h3>
         <ul class="editorial-list">
           <li>When inputs are uniformly distributed floating-point numbers or scores over a known range.</li>
           <li>In distributed computing systems (MapReduce partition phases).</li>
         </ul>
+        <h3 class="learn-subsection-title">Real-World Engineering Examples</h3>
+        <ul class="editorial-list">
+          <li>Sorting normalized floating-point scores, probabilities [0.0, 1.0), and uniform sensor telemetry.</li>
+          <li>Distributed range partitioning in Apache Spark, Hadoop TeraSort, and MapReduce shuffle stages.</li>
+          <li>Spatial hashing and bounding-box binning in computational geometry and collision detection.</li>
+        </ul>
       </section>
 
-      <!-- 6. Common Pitfalls -->
+      <!-- 7. Common Pitfalls -->
       <section id="pitfalls-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> Common Pitfalls & Edge Cases</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Common Mistakes &amp; Edge Cases</h2>
         <ul class="editorial-list">
           <li>Index out of bounds when normalizing val == max (must clamp to k - 1).</li>
           <li>Applying Bucket Sort to heavily skewed or clustered data, degrading to O(n²).</li>
         </ul>
       </section>
 
-      <!-- 7. Frequently Asked Questions -->
+      <!-- 8. Frequently Asked Questions -->
       <section id="faq-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Frequently Asked Questions</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Bucket Sort Frequently Asked Questions</h2>
         <div class="editorial-faq-stack">
           
           <div class="editorial-faq-item">
@@ -614,13 +700,23 @@
             <h3 class="editorial-faq-q">How does Bucket Sort differ from Counting Sort?</h3>
             <p class="editorial-faq-a">Counting Sort tallies exact discrete integer values into precise count bins with zero collisions. Bucket Sort maps continuous or floating-point values into range intervals, requiring each non-empty bucket to be sorted independently before concatenation.</p>
           </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Is Bucket Sort stable and in-place?</h3>
+            <p class="editorial-faq-a">Bucket Sort is out-of-place because it requires O(n + k) auxiliary bucket storage. It is stable as long as elements are appended to buckets in input order and each bucket is sorted with a stable algorithm such as Insertion Sort.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Why is Bucket Sort well suited for parallel or distributed systems?</h3>
+            <p class="editorial-faq-a">Once elements are partitioned into disjoint value-range buckets, every bucket can be sorted independently on separate CPU threads or cluster worker nodes without synchronization.</p>
+          </div>
         </div>
       </section>
 
-      <!-- 8. Related Algorithms -->
+      <!-- 9. Related Algorithms & Learning Resources -->
       <section id="related-algorithms-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Related Algorithms & Next Steps</h2>
-        <p class="editorial-prose">Deepen your algorithmic understanding by comparing Bucket Sort with these contextually related sorting algorithms:</p>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">9</span> Related Algorithms &amp; Learning Guides</h2>
+        <p class="editorial-prose">Compare Bucket Sort against related algorithms or test it side-by-side in the <a href="/compare/" class="inline-text-link">Comparison Laboratory</a> and <a href="/learn/" class="inline-text-link">DSA Learning Center</a>:</p>
         <div class="related-algos-grid">
           
           <a href="/algorithms/counting-sort/" class="related-algo-card">
@@ -646,6 +742,13 @@
             </div>
             <p class="related-algo-desc">The standard algorithm used to sort individual bucket lists.</p>
           </a>
+        </div>
+        <div class="contextual-links-bar" style="margin-top: 20px;">
+          <a href="/compare/" class="contextual-link-pill">Benchmark Bucket Sort in Compare Lab</a>
+          <a href="/learn/" class="contextual-link-pill">DSA Stability &amp; Big-O Guide</a>
+          <a href="/compare/counting-sort-vs-radix-sort/" class="contextual-link-pill">Counting Sort vs Radix Sort</a>
+          <a href="/compare/all-sorting-algorithms/" class="contextual-link-pill">Comparison of All 12 Algorithms</a>
+          <a href="/learn/sorting-algorithms-in-java/" class="contextual-link-pill">Sorting Algorithms in Java</a>
         </div>
       </section>
   

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tim Sort — Interactive Visualization & Complexity Guide | SortingLab</title>
-  <meta name="description" content="Master Tim Sort with interactive natural run visualizers. Discover Python and Java standard hybrid sorting algorithm combining binary insertion sort with merge sort.">
+  <title>Tim Sort Visualizer, Complexity &amp; Code | SortingLab</title>
+  <meta name="description" content="Master Tim Sort with natural run animations. Discover the adaptive O(n log n) hybrid algorithm behind Python and Java combining Insertion and Merge Sort.">
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/algorithms/tim-sort/">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -17,8 +17,8 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.sortinglab.in/algorithms/tim-sort/">
   <meta property="og:site_name" content="SortingLab">
-  <meta property="og:title" content="Tim Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta property="og:description" content="Master Tim Sort with interactive natural run visualizers. Discover Python and Java standard hybrid sorting algorithm combining binary insertion sort with merge sort.">
+  <meta property="og:title" content="Tim Sort Visualizer, Complexity &amp; Code | SortingLab">
+  <meta property="og:description" content="Master Tim Sort with natural run animations. Discover the adaptive O(n log n) hybrid algorithm behind Python and Java combining Insertion and Merge Sort.">
   <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,8 +27,8 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.sortinglab.in/algorithms/tim-sort/">
-  <meta name="twitter:title" content="Tim Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta name="twitter:description" content="Master Tim Sort with interactive natural run visualizers. Discover Python and Java standard hybrid sorting algorithm combining binary insertion sort with merge sort.">
+  <meta name="twitter:title" content="Tim Sort Visualizer, Complexity &amp; Code | SortingLab">
+  <meta name="twitter:description" content="Master Tim Sort with natural run animations. Discover the adaptive O(n log n) hybrid algorithm behind Python and Java combining Insertion and Merge Sort.">
   <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
 
   <!-- Structured Data (JSON-LD) -->
@@ -37,19 +37,48 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "TechArticle",
-        "@id": "https://www.sortinglab.in/algorithms/tim-sort/#article",
+        "@type": "WebPage",
+        "@id": "https://www.sortinglab.in/algorithms/tim-sort/#webpage",
         "url": "https://www.sortinglab.in/algorithms/tim-sort/",
-        "headline": "Tim Sort — Interactive Visualization & Complexity Guide | SortingLab",
-        "name": "Tim Sort",
-        "description": "Master Tim Sort with interactive natural run visualizers. Discover Python and Java standard hybrid sorting algorithm combining binary insertion sort with merge sort.",
-        "articleSection": "Data Structures & Algorithms",
+        "name": "Tim Sort Visualizer, Complexity & Code | SortingLab",
+        "description": "Master Tim Sort with natural run animations. Discover the adaptive O(n log n) hybrid algorithm behind Python and Java combining Insertion and Merge Sort.",
         "inLanguage": "en",
         "isPartOf": {
           "@type": "WebSite",
           "@id": "https://www.sortinglab.in/#website",
           "url": "https://www.sortinglab.in/",
           "name": "SortingLab"
+        },
+        "breadcrumb": {
+          "@id": "https://www.sortinglab.in/algorithms/tim-sort/#breadcrumb"
+        },
+        "mainEntity": {
+          "@id": "https://www.sortinglab.in/algorithms/tim-sort/#article"
+        }
+      },
+      {
+        "@type": [
+          "TechArticle",
+          "LearningResource"
+        ],
+        "@id": "https://www.sortinglab.in/algorithms/tim-sort/#article",
+        "url": "https://www.sortinglab.in/algorithms/tim-sort/",
+        "headline": "Tim Sort — How It Works, Complexity Analysis & Java Implementation",
+        "name": "Tim Sort",
+        "description": "Master Tim Sort with natural run animations. Discover the adaptive O(n log n) hybrid algorithm behind Python and Java combining Insertion and Merge Sort.",
+        "articleSection": "Data Structures & Algorithms",
+        "learningResourceType": "Interactive Visualizer & Reference Guide",
+        "educationalUse": "instruction",
+        "teaches": "Tim Sort algorithm, time complexity (O(n log n)), space complexity (O(n)), and stability",
+        "inLanguage": "en",
+        "mainEntityOfPage": {
+          "@id": "https://www.sortinglab.in/algorithms/tim-sort/#webpage"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.sortinglab.in/#organization",
+          "name": "SortingLab",
+          "url": "https://www.sortinglab.in/"
         }
       },
       {
@@ -85,7 +114,7 @@
             "name": "Why was TimSort adopted by Python and Java as their default sorting algorithm?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Because real-world data is rarely randomly ordered. It typically contains pre-sorted or partially-sorted runs. TimSort exploits this pattern to run in near O(n) time while maintaining strict O(n log n) worst-case stability."
+              "text": "Because real-world data is rarely uniformly random; it typically contains pre-sorted or partially-sorted runs. TimSort exploits this pattern to approach O(n) time on structured data while preserving strict O(n log n) worst-case stability."
             }
           },
           {
@@ -101,7 +130,23 @@
             "name": "What is the minrun parameter in TimSort and why is it chosen between 32 and 64?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The minrun is calculated so that n / minrun is at or slightly less than a power of 2, ensuring balanced two-way merges on the stack. Between 32 and 64 elements, binary insertion sort operates with optimal CPU cache performance."
+              "text": "The minrun is calculated so that n / minrun is at or slightly less than a power of 2, ensuring balanced two-way merges on the stack. Between 32 and 64 elements, binary insertion sort operates with strong CPU cache locality."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the space complexity of Tim Sort and is it stable?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tim Sort is stable and requires O(n) auxiliary space (up to n/2 temporary slots in the worst-case merge) to consolidate runs without breaking relative order."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does galloping mode optimize merging in Tim Sort?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When one run repeatedly wins consecutive comparisons during a merge, Tim Sort switches to exponential (galloping) search followed by binary search to copy entire blocks of elements at once."
             }
           }
         ]
@@ -116,7 +161,8 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -478,69 +524,69 @@
           <span id="impl-lang-label">Java Reference Implementation</span>
           <span class="editorial-code-badge" id="impl-lang-badge">Java 17+</span>
         </div>
-        <pre class="editorial-code-pre"><code id="code-display" class="language-java">public class TimSort {
-    private static final int RUN = 32;
+        <pre class="editorial-code-pre"><code id="code-display" class="language-java"><span class="syn-keyword">public</span> <span class="syn-keyword">class</span> <span class="syn-type">TimSort</span> <span class="syn-symbol">{</span>
+    <span class="syn-keyword">private</span> <span class="syn-keyword">static</span> <span class="syn-keyword">final</span> <span class="syn-keyword">int</span> <span class="syn-type">RUN</span> <span class="syn-symbol">=</span> <span class="syn-number">32</span><span class="syn-symbol">;</span>
 
-    public static void timSort(int[] arr) {
-        int n = arr.length;
+    <span class="syn-keyword">public</span> <span class="syn-keyword">static</span> <span class="syn-keyword">void</span> <span class="syn-ident">timSort</span><span class="syn-symbol">(</span><span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-ident">arr</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+        <span class="syn-keyword">int</span> <span class="syn-ident">n</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">.</span><span class="syn-ident">length</span><span class="syn-symbol">;</span>
 
-        // 1. Sort individual runs of size RUN using Insertion Sort
-        for (int i = 0; i &lt; n; i += RUN) {
-            insertionSort(arr, i, Math.min(i + RUN - 1, n - 1));
-        }
+        <span class="syn-comment">// 1. Sort individual runs of size RUN using Insertion Sort</span>
+        <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">i</span> <span class="syn-symbol">=</span> <span class="syn-number">0</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">n</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span> <span class="syn-symbol">+=</span> <span class="syn-type">RUN</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+            <span class="syn-ident">insertionSort</span><span class="syn-symbol">(</span><span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-ident">i</span><span class="syn-symbol">,</span> <span class="syn-type">Math</span><span class="syn-symbol">.</span><span class="syn-ident">min</span><span class="syn-symbol">(</span><span class="syn-ident">i</span> <span class="syn-symbol">+</span> <span class="syn-type">RUN</span> <span class="syn-symbol">-</span> <span class="syn-number">1</span><span class="syn-symbol">,</span> <span class="syn-ident">n</span> <span class="syn-symbol">-</span> <span class="syn-number">1</span><span class="syn-symbol">));</span>
+        <span class="syn-symbol">}</span>
 
-        // 2. Merge runs doubling size each iteration
-        for (int size = RUN; size &lt; n; size *= 2) {
-            for (int left = 0; left &lt; n; left += 2 * size) {
-                int mid = left + size - 1;
-                int right = Math.min(left + 2 * size - 1, n - 1);
-                if (mid &lt; right) {
-                    merge(arr, left, mid, right);
-                }
-            }
-        }
-    }
+        <span class="syn-comment">// 2. Merge runs doubling size each iteration</span>
+        <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">size</span> <span class="syn-symbol">=</span> <span class="syn-type">RUN</span><span class="syn-symbol">;</span> <span class="syn-ident">size</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">n</span><span class="syn-symbol">;</span> <span class="syn-ident">size</span> <span class="syn-symbol">*=</span> <span class="syn-number">2</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+            <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">left</span> <span class="syn-symbol">=</span> <span class="syn-number">0</span><span class="syn-symbol">;</span> <span class="syn-ident">left</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">n</span><span class="syn-symbol">;</span> <span class="syn-ident">left</span> <span class="syn-symbol">+=</span> <span class="syn-number">2</span> <span class="syn-symbol">*</span> <span class="syn-ident">size</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+                <span class="syn-keyword">int</span> <span class="syn-ident">mid</span> <span class="syn-symbol">=</span> <span class="syn-ident">left</span> <span class="syn-symbol">+</span> <span class="syn-ident">size</span> <span class="syn-symbol">-</span> <span class="syn-number">1</span><span class="syn-symbol">;</span>
+                <span class="syn-keyword">int</span> <span class="syn-ident">right</span> <span class="syn-symbol">=</span> <span class="syn-type">Math</span><span class="syn-symbol">.</span><span class="syn-ident">min</span><span class="syn-symbol">(</span><span class="syn-ident">left</span> <span class="syn-symbol">+</span> <span class="syn-number">2</span> <span class="syn-symbol">*</span> <span class="syn-ident">size</span> <span class="syn-symbol">-</span> <span class="syn-number">1</span><span class="syn-symbol">,</span> <span class="syn-ident">n</span> <span class="syn-symbol">-</span> <span class="syn-number">1</span><span class="syn-symbol">);</span>
+                <span class="syn-keyword">if</span> <span class="syn-symbol">(</span><span class="syn-ident">mid</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">right</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+                    <span class="syn-ident">merge</span><span class="syn-symbol">(</span><span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-ident">left</span><span class="syn-symbol">,</span> <span class="syn-ident">mid</span><span class="syn-symbol">,</span> <span class="syn-ident">right</span><span class="syn-symbol">);</span>
+                <span class="syn-symbol">}</span>
+            <span class="syn-symbol">}</span>
+        <span class="syn-symbol">}</span>
+    <span class="syn-symbol">}</span>
 
-    private static void insertionSort(int[] arr, int left, int right) {
-        for (int i = left + 1; i &lt;= right; i++) {
-            int key = arr[i];
-            int j = i - 1;
-            while (j &gt;= left &amp;&amp; arr[j] &gt; key) {
-                arr[j + 1] = arr[j];
-                j--;
-            }
-            arr[j + 1] = key;
-        }
-    }
+    <span class="syn-keyword">private</span> <span class="syn-keyword">static</span> <span class="syn-keyword">void</span> <span class="syn-ident">insertionSort</span><span class="syn-symbol">(</span><span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-keyword">int</span> <span class="syn-ident">left</span><span class="syn-symbol">,</span> <span class="syn-keyword">int</span> <span class="syn-ident">right</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+        <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">i</span> <span class="syn-symbol">=</span> <span class="syn-ident">left</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span> <span class="syn-symbol">&lt;=</span> <span class="syn-ident">right</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span><span class="syn-symbol">++)</span> <span class="syn-symbol">{</span>
+            <span class="syn-keyword">int</span> <span class="syn-ident">key</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">];</span>
+            <span class="syn-keyword">int</span> <span class="syn-ident">j</span> <span class="syn-symbol">=</span> <span class="syn-ident">i</span> <span class="syn-symbol">-</span> <span class="syn-number">1</span><span class="syn-symbol">;</span>
+            <span class="syn-keyword">while</span> <span class="syn-symbol">(</span><span class="syn-ident">j</span> <span class="syn-symbol">&gt;=</span> <span class="syn-ident">left</span> <span class="syn-symbol">&amp;&amp;</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">j</span><span class="syn-symbol">]</span> <span class="syn-symbol">&gt;</span> <span class="syn-ident">key</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+                <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">j</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">]</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">j</span><span class="syn-symbol">];</span>
+                <span class="syn-ident">j</span><span class="syn-symbol">--;</span>
+            <span class="syn-symbol">}</span>
+            <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">j</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">]</span> <span class="syn-symbol">=</span> <span class="syn-ident">key</span><span class="syn-symbol">;</span>
+        <span class="syn-symbol">}</span>
+    <span class="syn-symbol">}</span>
 
-    private static void merge(int[] arr, int l, int m, int r) {
-        int len1 = m - l + 1, len2 = r - m;
-        int[] left = new int[len1];
-        int[] right = new int[len2];
+    <span class="syn-keyword">private</span> <span class="syn-keyword">static</span> <span class="syn-keyword">void</span> <span class="syn-ident">merge</span><span class="syn-symbol">(</span><span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-keyword">int</span> <span class="syn-ident">l</span><span class="syn-symbol">,</span> <span class="syn-keyword">int</span> <span class="syn-ident">m</span><span class="syn-symbol">,</span> <span class="syn-keyword">int</span> <span class="syn-ident">r</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+        <span class="syn-keyword">int</span> <span class="syn-ident">len1</span> <span class="syn-symbol">=</span> <span class="syn-ident">m</span> <span class="syn-symbol">-</span> <span class="syn-ident">l</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">,</span> <span class="syn-ident">len2</span> <span class="syn-symbol">=</span> <span class="syn-ident">r</span> <span class="syn-symbol">-</span> <span class="syn-ident">m</span><span class="syn-symbol">;</span>
+        <span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-ident">left</span> <span class="syn-symbol">=</span> <span class="syn-keyword">new</span> <span class="syn-keyword">int</span><span class="syn-symbol">[</span><span class="syn-ident">len1</span><span class="syn-symbol">];</span>
+        <span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-ident">right</span> <span class="syn-symbol">=</span> <span class="syn-keyword">new</span> <span class="syn-keyword">int</span><span class="syn-symbol">[</span><span class="syn-ident">len2</span><span class="syn-symbol">];</span>
 
-        System.arraycopy(arr, l, left, 0, len1);
-        System.arraycopy(arr, m + 1, right, 0, len2);
+        <span class="syn-type">System</span><span class="syn-symbol">.</span><span class="syn-ident">arraycopy</span><span class="syn-symbol">(</span><span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-ident">l</span><span class="syn-symbol">,</span> <span class="syn-ident">left</span><span class="syn-symbol">,</span> <span class="syn-number">0</span><span class="syn-symbol">,</span> <span class="syn-ident">len1</span><span class="syn-symbol">);</span>
+        <span class="syn-type">System</span><span class="syn-symbol">.</span><span class="syn-ident">arraycopy</span><span class="syn-symbol">(</span><span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-ident">m</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">,</span> <span class="syn-ident">right</span><span class="syn-symbol">,</span> <span class="syn-number">0</span><span class="syn-symbol">,</span> <span class="syn-ident">len2</span><span class="syn-symbol">);</span>
 
-        int i = 0, j = 0, k = l;
-        while (i &lt; len1 &amp;&amp; j &lt; len2) {
-            if (left[i] &lt;= right[j]) arr[k++] = left[i++];
-            else arr[k++] = right[j++];
-        }
-        while (i &lt; len1) arr[k++] = left[i++];
-        while (j &lt; len2) arr[k++] = right[j++];
-    }
-}</code></pre>
+        <span class="syn-keyword">int</span> <span class="syn-ident">i</span> <span class="syn-symbol">=</span> <span class="syn-number">0</span><span class="syn-symbol">,</span> <span class="syn-ident">j</span> <span class="syn-symbol">=</span> <span class="syn-number">0</span><span class="syn-symbol">,</span> <span class="syn-ident">k</span> <span class="syn-symbol">=</span> <span class="syn-ident">l</span><span class="syn-symbol">;</span>
+        <span class="syn-keyword">while</span> <span class="syn-symbol">(</span><span class="syn-ident">i</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">len1</span> <span class="syn-symbol">&amp;&amp;</span> <span class="syn-ident">j</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">len2</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+            <span class="syn-keyword">if</span> <span class="syn-symbol">(</span><span class="syn-ident">left</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">]</span> <span class="syn-symbol">&lt;=</span> <span class="syn-ident">right</span><span class="syn-symbol">[</span><span class="syn-ident">j</span><span class="syn-symbol">])</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">k</span><span class="syn-symbol">++]</span> <span class="syn-symbol">=</span> <span class="syn-ident">left</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">++];</span>
+            <span class="syn-keyword">else</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">k</span><span class="syn-symbol">++]</span> <span class="syn-symbol">=</span> <span class="syn-ident">right</span><span class="syn-symbol">[</span><span class="syn-ident">j</span><span class="syn-symbol">++];</span>
+        <span class="syn-symbol">}</span>
+        <span class="syn-keyword">while</span> <span class="syn-symbol">(</span><span class="syn-ident">i</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">len1</span><span class="syn-symbol">)</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">k</span><span class="syn-symbol">++]</span> <span class="syn-symbol">=</span> <span class="syn-ident">left</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">++];</span>
+        <span class="syn-keyword">while</span> <span class="syn-symbol">(</span><span class="syn-ident">j</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">len2</span><span class="syn-symbol">)</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">k</span><span class="syn-symbol">++]</span> <span class="syn-symbol">=</span> <span class="syn-ident">right</span><span class="syn-symbol">[</span><span class="syn-ident">j</span><span class="syn-symbol">++];</span>
+    <span class="syn-symbol">}</span>
+<span class="syn-symbol">}</span></code></pre>
       </div>
     </section>
 
     <!-- Editorial Algorithm Guide & Deep Dive -->
     <section class="algo-editorial-guide">
       <div id="learning-content-container">
-      <!-- 1. Algorithm Overview & How It Works -->
+      <!-- 1. What is Tim Sort & How It Works -->
       <section id="overview-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Algorithm Overview & How It Works</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> What Is Tim Sort &amp; How It Works</h2>
         <p class="editorial-prose">Invented by Tim Peters in 2002 for the Python programming language, Tim Sort is a high-performance, adaptive hybrid sorting algorithm derived from Merge Sort and Insertion Sort.</p>
-        <p class="editorial-prose">Real-world data often contains pre-existing ascending or descending segments ("natural runs"). TimSort identifies these runs, reverses strictly descending runs to ascending in linear time, extends short runs to a threshold minRun using Insertion Sort, and pushes runs onto a stack where they are merged using balanced invariants.</p>
+        <p class="editorial-prose">Real-world data often contains pre-existing ascending or descending segments (&quot;natural runs&quot;). TimSort identifies these runs, reverses strictly descending runs to ascending in linear time, extends short runs to a threshold minRun using Insertion Sort, and pushes runs onto a stack where they are merged using balanced invariants.</p>
       </section>
 
       <!-- 2. Step-by-Step Execution Walkthrough -->
@@ -557,9 +603,42 @@
         </ol>
       </section>
 
-      <!-- 3. Pseudocode Reference -->
+      <!-- 3. Time & Space Complexity, Stability & Memory -->
+      <section id="complexity-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Time &amp; Space Complexity, Stability &amp; Classification</h2>
+        <p class="editorial-prose">Best Case: O(n) on pre-sorted data. Average and Worst Case: O(n log n) with superior real-world constant factors. O(n) auxiliary space for temporary merge buffers.</p>
+        <div class="complexity-breakdown-grid">
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Best-Case Time</span><span class="complexity-breakdown-val">O(n)</span></div>
+            <p class="complexity-breakdown-desc">Already sorted or reverse-sorted array is recognized as one natural run (reversed in O(n) if descending) with 0 merges needed.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Average-Case Time</span><span class="complexity-breakdown-val">O(n log n)</span></div>
+            <p class="complexity-breakdown-desc">Takes massive advantage of real-world partially sorted sublists (&quot;runs&quot;), consistently beating Quick and Merge Sort.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Worst-Case Time</span><span class="complexity-breakdown-val">O(n log n)</span></div>
+            <p class="complexity-breakdown-desc">Strictly O(n log n). The run stack maintains balanced merge invariants similar to an AVL tree.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Auxiliary Space</span><span class="complexity-breakdown-val">O(n) (Out-of-Place)</span></div>
+            <p class="complexity-breakdown-desc">Requires O(n) auxiliary memory for temporary run buffers during merge phases.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Stability &amp; Adaptivity</span><span class="complexity-breakdown-val">Stable · Adaptive</span></div>
+            <p class="complexity-breakdown-desc">Stable: Natural runs preserve order, insertion sort is stable, and merge routine respects left/right precedence.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Implementation Notes</span><span class="complexity-breakdown-val">Hybrid / Adaptive Natural Run Merge Sort</span></div>
+            <p class="complexity-breakdown-desc">Standard default sorting algorithm in Python, Java (Arrays.sort for objects), and Android. Uses adaptive minRun calculation.</p>
+          </div>
+        </div>
+        <p class="editorial-prose">Review how stability and auxiliary space bounds affect algorithm selection in the <a href="/learn/" class="inline-text-link">DSA Learning Center</a>.</p>
+      </section>
+
+      <!-- 4. Pseudocode Reference -->
       <section id="pseudocode-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Pseudocode Reference</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Tim Sort Pseudocode</h2>
         <div class="editorial-code-box">
           <div class="editorial-code-header">
             <span>Algorithmic Pseudocode</span>
@@ -579,9 +658,9 @@
         </div>
       </section>
 
-      <!-- 4. Trade-offs & Engineering Considerations -->
+      <!-- 5. Advantages & Disadvantages -->
       <section id="tradeoffs-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Trade-offs & Engineering Considerations</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> Advantages &amp; Disadvantages of Tim Sort</h2>
         <div class="editorial-tradeoffs-grid">
           <div class="tradeoff-col tradeoff-pros">
             <h3 class="tradeoff-title">✓ Advantages</h3>
@@ -601,33 +680,40 @@
         </div>
       </section>
 
-      <!-- 5. Real-World Applications & When To Use -->
+      <!-- 6. Practical Use Cases & Real-World Examples -->
       <section id="applications-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> When Should You Use Tim Sort?</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> Practical Use Cases &amp; Real-World Examples</h2>
+        <h3 class="learn-subsection-title">When to Use Tim Sort</h3>
         <ul class="editorial-list">
           <li>When sorting real-world reference types or complex datasets.</li>
           <li>When stability and guaranteed O(n log n) are needed with exceptional adaptive speeds.</li>
           <li>Default standard in Python (list.sort) and Java (Arrays.sort(Object[])).</li>
         </ul>
+        <h3 class="learn-subsection-title">Real-World Engineering Examples</h3>
+        <ul class="editorial-list">
+          <li>Python built-in list.sort() and sorted() functions (originally designed by Tim Peters in 2002).</li>
+          <li>Java Arrays.sort(Object[]) and Collections.sort() for reference types requiring guaranteed stability.</li>
+          <li>Android OS (Java runtime) and V8 JavaScript Array.prototype.sort() (which uses a TimSort variant for spec-compliant stability).</li>
+        </ul>
       </section>
 
-      <!-- 6. Common Pitfalls -->
+      <!-- 7. Common Pitfalls -->
       <section id="pitfalls-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> Common Pitfalls & Edge Cases</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Common Mistakes &amp; Edge Cases</h2>
         <ul class="editorial-list">
           <li>Using arbitrary minRun sizes; minRun should be chosen in [32, 64] such that n / minRun is at or slightly less than a power of 2.</li>
           <li>Assuming TimSort is merely MergeSort renamed; genuine TimSort requires natural run detection and short run extension.</li>
         </ul>
       </section>
 
-      <!-- 7. Frequently Asked Questions -->
+      <!-- 8. Frequently Asked Questions -->
       <section id="faq-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Frequently Asked Questions</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Tim Sort Frequently Asked Questions</h2>
         <div class="editorial-faq-stack">
           
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Why was TimSort adopted by Python and Java as their default sorting algorithm?</h3>
-            <p class="editorial-faq-a">Because real-world data is rarely randomly ordered. It typically contains pre-sorted or partially-sorted runs. TimSort exploits this pattern to run in near O(n) time while maintaining strict O(n log n) worst-case stability.</p>
+            <p class="editorial-faq-a">Because real-world data is rarely uniformly random; it typically contains pre-sorted or partially-sorted runs. TimSort exploits this pattern to approach O(n) time on structured data while preserving strict O(n log n) worst-case stability.</p>
           </div>
           
           <div class="editorial-faq-item">
@@ -637,15 +723,25 @@
           
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">What is the minrun parameter in TimSort and why is it chosen between 32 and 64?</h3>
-            <p class="editorial-faq-a">The minrun is calculated so that n / minrun is at or slightly less than a power of 2, ensuring balanced two-way merges on the stack. Between 32 and 64 elements, binary insertion sort operates with optimal CPU cache performance.</p>
+            <p class="editorial-faq-a">The minrun is calculated so that n / minrun is at or slightly less than a power of 2, ensuring balanced two-way merges on the stack. Between 32 and 64 elements, binary insertion sort operates with strong CPU cache locality.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">What is the space complexity of Tim Sort and is it stable?</h3>
+            <p class="editorial-faq-a">Tim Sort is stable and requires O(n) auxiliary space (up to n/2 temporary slots in the worst-case merge) to consolidate runs without breaking relative order.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">How does galloping mode optimize merging in Tim Sort?</h3>
+            <p class="editorial-faq-a">When one run repeatedly wins consecutive comparisons during a merge, Tim Sort switches to exponential (galloping) search followed by binary search to copy entire blocks of elements at once.</p>
           </div>
         </div>
       </section>
 
-      <!-- 8. Related Algorithms -->
+      <!-- 9. Related Algorithms & Learning Resources -->
       <section id="related-algorithms-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Related Algorithms & Next Steps</h2>
-        <p class="editorial-prose">Deepen your algorithmic understanding by comparing Tim Sort with these contextually related sorting algorithms:</p>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">9</span> Related Algorithms &amp; Learning Guides</h2>
+        <p class="editorial-prose">Compare Tim Sort against related algorithms or test it side-by-side in the <a href="/compare/" class="inline-text-link">Comparison Laboratory</a> and <a href="/learn/" class="inline-text-link">DSA Learning Center</a>:</p>
         <div class="related-algos-grid">
           
           <a href="/algorithms/merge-sort/" class="related-algo-card">
@@ -671,6 +767,13 @@
             </div>
             <p class="related-algo-desc">The primary general-purpose rival in language standard libraries.</p>
           </a>
+        </div>
+        <div class="contextual-links-bar" style="margin-top: 20px;">
+          <a href="/compare/" class="contextual-link-pill">Benchmark Tim Sort in Compare Lab</a>
+          <a href="/learn/" class="contextual-link-pill">DSA Stability &amp; Big-O Guide</a>
+          <a href="/learn/sorting-algorithms-in-java/" class="contextual-link-pill">Sorting Algorithms in Java</a>
+          <a href="/compare/merge-sort-vs-quick-sort/" class="contextual-link-pill">Merge Sort vs Quick Sort</a>
+          <a href="/compare/all-sorting-algorithms/" class="contextual-link-pill">Comparison of All 12 Algorithms</a>
         </div>
       </section>
   

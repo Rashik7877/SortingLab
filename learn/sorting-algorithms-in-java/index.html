@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorting Algorithms in Java — Verified Code &amp; Guide | SortingLab</title>
+  <meta name="description" content="Learn sorting algorithms in Java with tested Java 17+ implementations for Insertion, Merge, Quick, Heap, Counting, and Tim Sort, plus Arrays.sort.">
+  <meta name="theme-color" content="#090909">
+  <link rel="canonical" href="https://www.sortinglab.in/learn/sorting-algorithms-in-java/">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8449670486875205"
+     crossorigin="anonymous"></script>
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.sortinglab.in/learn/sorting-algorithms-in-java/">
+  <meta property="og:site_name" content="SortingLab">
+  <meta property="og:title" content="Sorting Algorithms in Java — Verified Code &amp; Guide | SortingLab">
+  <meta property="og:description" content="Learn sorting algorithms in Java with tested Java 17+ implementations for Insertion, Merge, Quick, Heap, Counting, and Tim Sort, plus Arrays.sort.">
+  <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sorting Algorithms in Java — SortingLab">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://www.sortinglab.in/learn/sorting-algorithms-in-java/">
+  <meta name="twitter:title" content="Sorting Algorithms in Java — Verified Code &amp; Guide | SortingLab">
+  <meta name="twitter:description" content="Learn sorting algorithms in Java with tested Java 17+ implementations for Insertion, Merge, Quick, Heap, Counting, and Tim Sort, plus Arrays.sort.">
+  <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.sortinglab.in/learn/sorting-algorithms-in-java/#webpage",
+        "url": "https://www.sortinglab.in/learn/sorting-algorithms-in-java/",
+        "name": "Sorting Algorithms in Java — Verified Code & Guide | SortingLab",
+        "description": "Learn sorting algorithms in Java with tested Java 17+ implementations for Insertion, Merge, Quick, Heap, Counting, and Tim Sort, plus Arrays.sort.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://www.sortinglab.in/#website",
+          "url": "https://www.sortinglab.in/",
+          "name": "SortingLab"
+        },
+        "breadcrumb": {
+          "@id": "https://www.sortinglab.in/learn/sorting-algorithms-in-java/#breadcrumb"
+        },
+        "mainEntity": {
+          "@id": "https://www.sortinglab.in/learn/sorting-algorithms-in-java/#article"
+        }
+      },
+      {
+        "@type": [
+          "Article",
+          "LearningResource"
+        ],
+        "@id": "https://www.sortinglab.in/learn/sorting-algorithms-in-java/#article",
+        "url": "https://www.sortinglab.in/learn/sorting-algorithms-in-java/",
+        "headline": "Sorting Algorithms in Java",
+        "name": "Sorting Algorithms in Java",
+        "description": "Learn sorting algorithms in Java with tested Java 17+ implementations for Insertion, Merge, Quick, Heap, Counting, and Tim Sort, plus Arrays.sort.",
+        "learningResourceType": "Technical Comparison & Educational Guide",
+        "educationalUse": "instruction",
+        "inLanguage": "en",
+        "mainEntityOfPage": {
+          "@id": "https://www.sortinglab.in/learn/sorting-algorithms-in-java/#webpage"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.sortinglab.in/#organization",
+          "name": "SortingLab",
+          "url": "https://www.sortinglab.in/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.sortinglab.in/learn/sorting-algorithms-in-java/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.sortinglab.in/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Learn",
+            "item": "https://www.sortinglab.in/learn/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Sorting Algorithms in Java",
+            "item": "https://www.sortinglab.in/learn/sorting-algorithms-in-java/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.sortinglab.in/learn/sorting-algorithms-in-java/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which sorting algorithm does Java Arrays.sort() use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In OpenJDK, Arrays.sort() uses Dual-Pivot Quicksort for primitive arrays (such as int[] and double[]) and TimSort for object reference arrays (such as String[] or custom Comparable objects) where stability is guaranteed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does Java use TimSort for objects and Quicksort for primitives?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Primitive values have no secondary fields, so reordering equal ints is invisible and Dual-Pivot Quicksort maximizes in-place cache speed. Object references may hold multi-field payloads, so Java guarantees stability via TimSort."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you avoid integer overflow when calculating the midpoint in Java Merge Sort?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Write int mid = left + (right - left) / 2 instead of (left + right) / 2 so very large array indices cannot overflow signed 32-bit int."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where can I find all 12 Java sorting implementations on SortingLab?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every individual algorithm page in SortingLab pre-renders a tested Java 17+ implementation alongside C, C++, Python, and JavaScript tabs and interactive step-by-step visualization."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%236366F1%22/><rect x=%2220%22 y=%2250%22 width=%2214%22 height=%2235%22 rx=%224%22 fill=%22%23FFFFFF%22/><rect x=%2243%22 y=%2230%22 width=%2214%22 height=%2255%22 rx=%224%22 fill=%22%23FFFFFF%22/><rect x=%2266%22 y=%2215%22 width=%2214%22 height=%2270%22 rx=%224%22 fill=%22%23FFFFFF%22/></svg>">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/algorithm-page.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <div class="brand-group">
+        <a href="/" style="display: flex; align-items: center; gap: 12px;">
+          <div class="brand-logo-icon">S</div>
+          <div class="brand-wordmark">Sorting<span>Lab</span></div>
+        </a>
+      </div>
+
+      <nav class="desktop-nav">
+        <ul class="nav-links">
+          <li><a href="/" class="nav-link">Home</a></li>
+          <li><a href="/algorithms/" class="nav-link">Algorithms</a></li>
+          <li><a href="/compare/" class="nav-link">Compare</a></li>
+          <li><a href="/learn/" class="nav-link" style="color: var(--color-accent);">Learn</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right-actions">
+        <a href="/compare/" class="btn-cta">Compare Lab</a>
+        <button type="button" class="btn-mobile-menu" id="btn-mobile-menu" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+      <ul class="mobile-nav-links">
+        <li><a href="/" class="mobile-nav-link">Home</a></li>
+        <li><a href="/algorithms/" class="mobile-nav-link">Algorithms Directory</a></li>
+        <li><a href="/compare/" class="mobile-nav-link">Compare Laboratory</a></li>
+        <li><a href="/learn/" class="mobile-nav-link">Learn DSA</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container workspace-container" style="padding-bottom: 56px;">
+    <div class="workspace-top-bar">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="breadcrumb-sep">/</span>
+        <a href="/learn/">Learn</a>
+        <span class="breadcrumb-sep">/</span>
+        <span class="breadcrumb-current">Sorting Algorithms in Java</span>
+      </nav>
+    </div>
+
+    <section class="algo-editorial-header" style="padding-top: 12px;">
+      <h1 class="algo-page-title">Sorting Algorithms in Java</h1>
+      <p class="algo-editorial-subtitle" style="margin-bottom: 0;">Verified Java 17+ reference implementations, complexity trade-offs, and how Java’s standard library Arrays.sort() and Collections.sort() choose between Dual-Pivot Quicksort and TimSort.</p>
+    </section>
+
+    <article class="algo-editorial-guide" style="margin-top: 24px;">
+      
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> How Java’s Standard Library Sorts Data</h2>
+        <p class="editorial-prose">
+          Before implementing a custom sort in Java, note how the JDK handles built-in sorting. For primitive arrays (<code>int[]</code>, <code>long[]</code>, <code>double[]</code>), <code>Arrays.sort()</code> uses Dual-Pivot Quicksort (unstable, in-place, high cache locality). For object arrays (<code>Object[]</code>) and <code>Collections.sort()</code>, Java uses <a href="/algorithms/tim-sort/" class="inline-text-link">Tim Sort</a>, guaranteeing <code>O(n log n)</code> worst-case runtime and strict stability.
+        </p>
+        <p class="editorial-prose">
+          Studying custom Java implementations builds deep intuition for interviews, embedded constraints, and linear-time integer algorithms like <a href="/algorithms/counting-sort/" class="inline-text-link">Counting Sort</a> and <a href="/algorithms/radix-sort/" class="inline-text-link">Radix Sort</a> that the JDK does not expose directly.
+        </p>
+      </section>
+
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">2</span> Core Java Sorting Implementations</h2>
+        
+    <div style="margin-bottom: 24px;">
+      <h3 class="learn-subsection-title">Insertion Sort in Java (Adaptive O(n) Best Case)</h3>
+      <p class="editorial-prose">Ideal for small arrays and nearly sorted slices with zero extra heap allocation. <a href="/algorithms/insertion-sort/" class="inline-text-link">Open Insertion Sort Visualizer →</a></p>
+      <div class="editorial-code-box">
+        <div class="editorial-code-header">
+          <span>Insertion Sort — Java 17+ Implementation</span>
+          <span class="editorial-code-badge">O(n²) · O(1)</span>
+        </div>
+        <pre class="editorial-code-pre"><code class="language-java"><span class="syn-keyword">public</span> <span class="syn-keyword">class</span> <span class="syn-type">InsertionSort</span> <span class="syn-symbol">{</span>
+    <span class="syn-keyword">public</span> <span class="syn-keyword">static</span> <span class="syn-keyword">void</span> <span class="syn-ident">insertionSort</span><span class="syn-symbol">(</span><span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-ident">arr</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+        <span class="syn-keyword">int</span> <span class="syn-ident">n</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">.</span><span class="syn-ident">length</span><span class="syn-symbol">;</span>
+        <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">i</span> <span class="syn-symbol">=</span> <span class="syn-number">1</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">n</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span><span class="syn-symbol">++)</span> <span class="syn-symbol">{</span>
+            <span class="syn-keyword">int</span> <span class="syn-ident">key</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">];</span>
+            <span class="syn-keyword">int</span> <span class="syn-ident">j</span> <span class="syn-symbol">=</span> <span class="syn-ident">i</span> <span class="syn-symbol">-</span> <span class="syn-number">1</span><span class="syn-symbol">;</span>
+            <span class="syn-keyword">while</span> <span class="syn-symbol">(</span><span class="syn-ident">j</span> <span class="syn-symbol">&gt;=</span> <span class="syn-number">0</span> <span class="syn-symbol">&amp;&amp;</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">j</span><span class="syn-symbol">]</span> <span class="syn-symbol">&gt;</span> <span class="syn-ident">key</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+                <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">j</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">]</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">j</span><span class="syn-symbol">];</span>
+                <span class="syn-ident">j</span><span class="syn-symbol">--;</span>
+            <span class="syn-symbol">}</span>
+            <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">j</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">]</span> <span class="syn-symbol">=</span> <span class="syn-ident">key</span><span class="syn-symbol">;</span>
+        <span class="syn-symbol">}</span>
+    <span class="syn-symbol">}</span>
+<span class="syn-symbol">}</span></code></pre>
+      </div>
+    </div>
+        
+    <div style="margin-bottom: 24px;">
+      <h3 class="learn-subsection-title">Merge Sort in Java (Guaranteed O(n log n) &amp; Stable)</h3>
+      <p class="editorial-prose">Uses <code>left + (right - left) / 2</code> to prevent 32-bit midpoint overflow and <code>&lt;=</code> to preserve stability. <a href="/algorithms/merge-sort/" class="inline-text-link">Open Merge Sort Visualizer →</a></p>
+      <div class="editorial-code-box">
+        <div class="editorial-code-header">
+          <span>Merge Sort — Java 17+ Implementation</span>
+          <span class="editorial-code-badge">O(n log n) · O(n)</span>
+        </div>
+        <pre class="editorial-code-pre"><code class="language-java"><span class="syn-keyword">public</span> <span class="syn-keyword">class</span> <span class="syn-type">MergeSort</span> <span class="syn-symbol">{</span>
+    <span class="syn-keyword">public</span> <span class="syn-keyword">static</span> <span class="syn-keyword">void</span> <span class="syn-ident">mergeSort</span><span class="syn-symbol">(</span><span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-keyword">int</span> <span class="syn-ident">left</span><span class="syn-symbol">,</span> <span class="syn-keyword">int</span> <span class="syn-ident">right</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+        <span class="syn-keyword">if</span> <span class="syn-symbol">(</span><span class="syn-ident">left</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">right</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+            <span class="syn-keyword">int</span> <span class="syn-ident">mid</span> <span class="syn-symbol">=</span> <span class="syn-ident">left</span> <span class="syn-symbol">+</span> <span class="syn-symbol">(</span><span class="syn-ident">right</span> <span class="syn-symbol">-</span> <span class="syn-ident">left</span><span class="syn-symbol">)</span> <span class="syn-symbol">/</span> <span class="syn-number">2</span><span class="syn-symbol">;</span>
+            <span class="syn-ident">mergeSort</span><span class="syn-symbol">(</span><span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-ident">left</span><span class="syn-symbol">,</span> <span class="syn-ident">mid</span><span class="syn-symbol">);</span>
+            <span class="syn-ident">mergeSort</span><span class="syn-symbol">(</span><span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-ident">mid</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">,</span> <span class="syn-ident">right</span><span class="syn-symbol">);</span>
+            <span class="syn-ident">merge</span><span class="syn-symbol">(</span><span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-ident">left</span><span class="syn-symbol">,</span> <span class="syn-ident">mid</span><span class="syn-symbol">,</span> <span class="syn-ident">right</span><span class="syn-symbol">);</span>
+        <span class="syn-symbol">}</span>
+    <span class="syn-symbol">}</span>
+
+    <span class="syn-keyword">private</span> <span class="syn-keyword">static</span> <span class="syn-keyword">void</span> <span class="syn-ident">merge</span><span class="syn-symbol">(</span><span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-keyword">int</span> <span class="syn-ident">left</span><span class="syn-symbol">,</span> <span class="syn-keyword">int</span> <span class="syn-ident">mid</span><span class="syn-symbol">,</span> <span class="syn-keyword">int</span> <span class="syn-ident">right</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+        <span class="syn-keyword">int</span> <span class="syn-ident">n1</span> <span class="syn-symbol">=</span> <span class="syn-ident">mid</span> <span class="syn-symbol">-</span> <span class="syn-ident">left</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">;</span>
+        <span class="syn-keyword">int</span> <span class="syn-ident">n2</span> <span class="syn-symbol">=</span> <span class="syn-ident">right</span> <span class="syn-symbol">-</span> <span class="syn-ident">mid</span><span class="syn-symbol">;</span>
+
+        <span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-type">L</span> <span class="syn-symbol">=</span> <span class="syn-keyword">new</span> <span class="syn-keyword">int</span><span class="syn-symbol">[</span><span class="syn-ident">n1</span><span class="syn-symbol">];</span>
+        <span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-type">R</span> <span class="syn-symbol">=</span> <span class="syn-keyword">new</span> <span class="syn-keyword">int</span><span class="syn-symbol">[</span><span class="syn-ident">n2</span><span class="syn-symbol">];</span>
+
+        <span class="syn-type">System</span><span class="syn-symbol">.</span><span class="syn-ident">arraycopy</span><span class="syn-symbol">(</span><span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-ident">left</span><span class="syn-symbol">,</span> <span class="syn-type">L</span><span class="syn-symbol">,</span> <span class="syn-number">0</span><span class="syn-symbol">,</span> <span class="syn-ident">n1</span><span class="syn-symbol">);</span>
+        <span class="syn-type">System</span><span class="syn-symbol">.</span><span class="syn-ident">arraycopy</span><span class="syn-symbol">(</span><span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-ident">mid</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">,</span> <span class="syn-type">R</span><span class="syn-symbol">,</span> <span class="syn-number">0</span><span class="syn-symbol">,</span> <span class="syn-ident">n2</span><span class="syn-symbol">);</span>
+
+        <span class="syn-keyword">int</span> <span class="syn-ident">i</span> <span class="syn-symbol">=</span> <span class="syn-number">0</span><span class="syn-symbol">,</span> <span class="syn-ident">j</span> <span class="syn-symbol">=</span> <span class="syn-number">0</span><span class="syn-symbol">,</span> <span class="syn-ident">k</span> <span class="syn-symbol">=</span> <span class="syn-ident">left</span><span class="syn-symbol">;</span>
+        <span class="syn-keyword">while</span> <span class="syn-symbol">(</span><span class="syn-ident">i</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">n1</span> <span class="syn-symbol">&amp;&amp;</span> <span class="syn-ident">j</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">n2</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+            <span class="syn-keyword">if</span> <span class="syn-symbol">(</span><span class="syn-type">L</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">]</span> <span class="syn-symbol">&lt;=</span> <span class="syn-type">R</span><span class="syn-symbol">[</span><span class="syn-ident">j</span><span class="syn-symbol">])</span> <span class="syn-symbol">{</span> <span class="syn-comment">// '&lt;=' ensures stability</span>
+                <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">k</span><span class="syn-symbol">++]</span> <span class="syn-symbol">=</span> <span class="syn-type">L</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">++];</span>
+            <span class="syn-symbol">}</span> <span class="syn-keyword">else</span> <span class="syn-symbol">{</span>
+                <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">k</span><span class="syn-symbol">++]</span> <span class="syn-symbol">=</span> <span class="syn-type">R</span><span class="syn-symbol">[</span><span class="syn-ident">j</span><span class="syn-symbol">++];</span>
+            <span class="syn-symbol">}</span>
+        <span class="syn-symbol">}</span>
+        <span class="syn-keyword">while</span> <span class="syn-symbol">(</span><span class="syn-ident">i</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">n1</span><span class="syn-symbol">)</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">k</span><span class="syn-symbol">++]</span> <span class="syn-symbol">=</span> <span class="syn-type">L</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">++];</span>
+        <span class="syn-keyword">while</span> <span class="syn-symbol">(</span><span class="syn-ident">j</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">n2</span><span class="syn-symbol">)</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">k</span><span class="syn-symbol">++]</span> <span class="syn-symbol">=</span> <span class="syn-type">R</span><span class="syn-symbol">[</span><span class="syn-ident">j</span><span class="syn-symbol">++];</span>
+    <span class="syn-symbol">}</span>
+<span class="syn-symbol">}</span></code></pre>
+      </div>
+    </div>
+        
+    <div style="margin-bottom: 24px;">
+      <h3 class="learn-subsection-title">Quick Sort in Java (In-Place Partitioning)</h3>
+      <p class="editorial-prose">Partitions around a pivot with <code>O(log n)</code> average stack space. <a href="/algorithms/quick-sort/" class="inline-text-link">Open Quick Sort Visualizer →</a></p>
+      <div class="editorial-code-box">
+        <div class="editorial-code-header">
+          <span>Quick Sort — Java 17+ Implementation</span>
+          <span class="editorial-code-badge">O(n log n) · O(log n)</span>
+        </div>
+        <pre class="editorial-code-pre"><code class="language-java"><span class="syn-keyword">public</span> <span class="syn-keyword">class</span> <span class="syn-type">QuickSort</span> <span class="syn-symbol">{</span>
+    <span class="syn-keyword">public</span> <span class="syn-keyword">static</span> <span class="syn-keyword">void</span> <span class="syn-ident">quickSort</span><span class="syn-symbol">(</span><span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-keyword">int</span> <span class="syn-ident">low</span><span class="syn-symbol">,</span> <span class="syn-keyword">int</span> <span class="syn-ident">high</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+        <span class="syn-keyword">if</span> <span class="syn-symbol">(</span><span class="syn-ident">low</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">high</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+            <span class="syn-keyword">int</span> <span class="syn-ident">pi</span> <span class="syn-symbol">=</span> <span class="syn-ident">partition</span><span class="syn-symbol">(</span><span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-ident">low</span><span class="syn-symbol">,</span> <span class="syn-ident">high</span><span class="syn-symbol">);</span>
+            <span class="syn-ident">quickSort</span><span class="syn-symbol">(</span><span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-ident">low</span><span class="syn-symbol">,</span> <span class="syn-ident">pi</span> <span class="syn-symbol">-</span> <span class="syn-number">1</span><span class="syn-symbol">);</span>
+            <span class="syn-ident">quickSort</span><span class="syn-symbol">(</span><span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-ident">pi</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">,</span> <span class="syn-ident">high</span><span class="syn-symbol">);</span>
+        <span class="syn-symbol">}</span>
+    <span class="syn-symbol">}</span>
+
+    <span class="syn-keyword">private</span> <span class="syn-keyword">static</span> <span class="syn-keyword">int</span> <span class="syn-ident">partition</span><span class="syn-symbol">(</span><span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-keyword">int</span> <span class="syn-ident">low</span><span class="syn-symbol">,</span> <span class="syn-keyword">int</span> <span class="syn-ident">high</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+        <span class="syn-keyword">int</span> <span class="syn-ident">pivot</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">high</span><span class="syn-symbol">];</span> <span class="syn-comment">// Lomuto partition scheme</span>
+        <span class="syn-keyword">int</span> <span class="syn-ident">i</span> <span class="syn-symbol">=</span> <span class="syn-ident">low</span> <span class="syn-symbol">-</span> <span class="syn-number">1</span><span class="syn-symbol">;</span>
+        <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">j</span> <span class="syn-symbol">=</span> <span class="syn-ident">low</span><span class="syn-symbol">;</span> <span class="syn-ident">j</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">high</span><span class="syn-symbol">;</span> <span class="syn-ident">j</span><span class="syn-symbol">++)</span> <span class="syn-symbol">{</span>
+            <span class="syn-keyword">if</span> <span class="syn-symbol">(</span><span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">j</span><span class="syn-symbol">]</span> <span class="syn-symbol">&lt;=</span> <span class="syn-ident">pivot</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+                <span class="syn-ident">i</span><span class="syn-symbol">++;</span>
+                <span class="syn-keyword">int</span> <span class="syn-ident">temp</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">];</span>
+                <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">]</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">j</span><span class="syn-symbol">];</span>
+                <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">j</span><span class="syn-symbol">]</span> <span class="syn-symbol">=</span> <span class="syn-ident">temp</span><span class="syn-symbol">;</span>
+            <span class="syn-symbol">}</span>
+        <span class="syn-symbol">}</span>
+        <span class="syn-keyword">int</span> <span class="syn-ident">temp</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">i</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">];</span>
+        <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">i</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">]</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">high</span><span class="syn-symbol">];</span>
+        <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">high</span><span class="syn-symbol">]</span> <span class="syn-symbol">=</span> <span class="syn-ident">temp</span><span class="syn-symbol">;</span>
+        <span class="syn-keyword">return</span> <span class="syn-ident">i</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">;</span>
+    <span class="syn-symbol">}</span>
+<span class="syn-symbol">}</span></code></pre>
+      </div>
+    </div>
+        
+    <div style="margin-bottom: 24px;">
+      <h3 class="learn-subsection-title">Counting Sort in Java (Linear O(n + k) Integer Sort)</h3>
+      <p class="editorial-prose">Supports negative numbers via minimum-value offset mapping and reverse traversal for stability. <a href="/algorithms/counting-sort/" class="inline-text-link">Open Counting Sort Visualizer →</a></p>
+      <div class="editorial-code-box">
+        <div class="editorial-code-header">
+          <span>Counting Sort — Java 17+ Implementation</span>
+          <span class="editorial-code-badge">O(n + k) · O(n + k)</span>
+        </div>
+        <pre class="editorial-code-pre"><code class="language-java"><span class="syn-keyword">public</span> <span class="syn-keyword">class</span> <span class="syn-type">CountingSort</span> <span class="syn-symbol">{</span>
+    <span class="syn-keyword">public</span> <span class="syn-keyword">static</span> <span class="syn-keyword">void</span> <span class="syn-ident">countingSort</span><span class="syn-symbol">(</span><span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-ident">arr</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+        <span class="syn-keyword">if</span> <span class="syn-symbol">(</span><span class="syn-ident">arr</span><span class="syn-symbol">.</span><span class="syn-ident">length</span> <span class="syn-symbol">&lt;=</span> <span class="syn-number">1</span><span class="syn-symbol">)</span> <span class="syn-keyword">return</span><span class="syn-symbol">;</span>
+        <span class="syn-keyword">int</span> <span class="syn-ident">min</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-number">0</span><span class="syn-symbol">],</span> <span class="syn-ident">max</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-number">0</span><span class="syn-symbol">];</span>
+        <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">v</span> <span class="syn-symbol">:</span> <span class="syn-ident">arr</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+            <span class="syn-keyword">if</span> <span class="syn-symbol">(</span><span class="syn-ident">v</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">min</span><span class="syn-symbol">)</span> <span class="syn-ident">min</span> <span class="syn-symbol">=</span> <span class="syn-ident">v</span><span class="syn-symbol">;</span>
+            <span class="syn-keyword">if</span> <span class="syn-symbol">(</span><span class="syn-ident">v</span> <span class="syn-symbol">&gt;</span> <span class="syn-ident">max</span><span class="syn-symbol">)</span> <span class="syn-ident">max</span> <span class="syn-symbol">=</span> <span class="syn-ident">v</span><span class="syn-symbol">;</span>
+        <span class="syn-symbol">}</span>
+
+        <span class="syn-keyword">int</span> <span class="syn-ident">range</span> <span class="syn-symbol">=</span> <span class="syn-ident">max</span> <span class="syn-symbol">-</span> <span class="syn-ident">min</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">;</span>
+        <span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-ident">count</span> <span class="syn-symbol">=</span> <span class="syn-keyword">new</span> <span class="syn-keyword">int</span><span class="syn-symbol">[</span><span class="syn-ident">range</span><span class="syn-symbol">];</span>
+        <span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-ident">output</span> <span class="syn-symbol">=</span> <span class="syn-keyword">new</span> <span class="syn-keyword">int</span><span class="syn-symbol">[</span><span class="syn-ident">arr</span><span class="syn-symbol">.</span><span class="syn-ident">length</span><span class="syn-symbol">];</span>
+
+        <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">v</span> <span class="syn-symbol">:</span> <span class="syn-ident">arr</span><span class="syn-symbol">)</span> <span class="syn-ident">count</span><span class="syn-symbol">[</span><span class="syn-ident">v</span> <span class="syn-symbol">-</span> <span class="syn-ident">min</span><span class="syn-symbol">]++;</span>
+        <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">i</span> <span class="syn-symbol">=</span> <span class="syn-number">1</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">range</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span><span class="syn-symbol">++)</span> <span class="syn-ident">count</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">]</span> <span class="syn-symbol">+=</span> <span class="syn-ident">count</span><span class="syn-symbol">[</span><span class="syn-ident">i</span> <span class="syn-symbol">-</span> <span class="syn-number">1</span><span class="syn-symbol">];</span>
+
+        <span class="syn-comment">// Traverse backwards to preserve stability</span>
+        <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">i</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">.</span><span class="syn-ident">length</span> <span class="syn-symbol">-</span> <span class="syn-number">1</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span> <span class="syn-symbol">&gt;=</span> <span class="syn-number">0</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span><span class="syn-symbol">--)</span> <span class="syn-symbol">{</span>
+            <span class="syn-keyword">int</span> <span class="syn-ident">v</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">i</span><span class="syn-symbol">];</span>
+            <span class="syn-ident">output</span><span class="syn-symbol">[</span><span class="syn-ident">count</span><span class="syn-symbol">[</span><span class="syn-ident">v</span> <span class="syn-symbol">-</span> <span class="syn-ident">min</span><span class="syn-symbol">]</span> <span class="syn-symbol">-</span> <span class="syn-number">1</span><span class="syn-symbol">]</span> <span class="syn-symbol">=</span> <span class="syn-ident">v</span><span class="syn-symbol">;</span>
+            <span class="syn-ident">count</span><span class="syn-symbol">[</span><span class="syn-ident">v</span> <span class="syn-symbol">-</span> <span class="syn-ident">min</span><span class="syn-symbol">]--;</span>
+        <span class="syn-symbol">}</span>
+
+        <span class="syn-type">System</span><span class="syn-symbol">.</span><span class="syn-ident">arraycopy</span><span class="syn-symbol">(</span><span class="syn-ident">output</span><span class="syn-symbol">,</span> <span class="syn-number">0</span><span class="syn-symbol">,</span> <span class="syn-ident">arr</span><span class="syn-symbol">,</span> <span class="syn-number">0</span><span class="syn-symbol">,</span> <span class="syn-ident">arr</span><span class="syn-symbol">.</span><span class="syn-ident">length</span><span class="syn-symbol">);</span>
+    <span class="syn-symbol">}</span>
+<span class="syn-symbol">}</span></code></pre>
+      </div>
+    </div>
+      </section>
+
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Explore All 12 Java Implementations Visually</h2>
+        <p class="editorial-prose">
+          All 12 sorting algorithms on SortingLab include tested Java 17+ source code paired with interactive NatureView step-by-step animations and C, C++, Python, and JavaScript tabs:
+        </p>
+        <div class="contextual-links-bar">
+          <a href="/algorithms/bubble-sort/" class="contextual-link-pill">Bubble Sort in Java</a>
+          <a href="/algorithms/selection-sort/" class="contextual-link-pill">Selection Sort in Java</a>
+          <a href="/algorithms/insertion-sort/" class="contextual-link-pill">Insertion Sort in Java</a>
+          <a href="/algorithms/merge-sort/" class="contextual-link-pill">Merge Sort in Java</a>
+          <a href="/algorithms/quick-sort/" class="contextual-link-pill">Quick Sort in Java</a>
+          <a href="/algorithms/heap-sort/" class="contextual-link-pill">Heap Sort in Java</a>
+          <a href="/algorithms/shell-sort/" class="contextual-link-pill">Shell Sort in Java</a>
+          <a href="/algorithms/counting-sort/" class="contextual-link-pill">Counting Sort in Java</a>
+          <a href="/algorithms/radix-sort/" class="contextual-link-pill">Radix Sort in Java</a>
+          <a href="/algorithms/bucket-sort/" class="contextual-link-pill">Bucket Sort in Java</a>
+          <a href="/algorithms/cocktail-sort/" class="contextual-link-pill">Cocktail Sort in Java</a>
+          <a href="/algorithms/tim-sort/" class="contextual-link-pill">Tim Sort in Java</a>
+        </div>
+      </section>
+    
+      
+      <section id="faq-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">FAQ</span> Frequently Asked Questions</h2>
+        <div class="editorial-faq-stack">
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Which sorting algorithm does Java Arrays.sort() use?</h3>
+            <p class="editorial-faq-a">In OpenJDK, Arrays.sort() uses Dual-Pivot Quicksort for primitive arrays (such as int[] and double[]) and TimSort for object reference arrays (such as String[] or custom Comparable objects) where stability is guaranteed.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Why does Java use TimSort for objects and Quicksort for primitives?</h3>
+            <p class="editorial-faq-a">Primitive values have no secondary fields, so reordering equal ints is invisible and Dual-Pivot Quicksort maximizes in-place cache speed. Object references may hold multi-field payloads, so Java guarantees stability via TimSort.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">How do you avoid integer overflow when calculating the midpoint in Java Merge Sort?</h3>
+            <p class="editorial-faq-a">Write int mid = left + (right - left) / 2 instead of (left + right) / 2 so very large array indices cannot overflow signed 32-bit int.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Where can I find all 12 Java sorting implementations on SortingLab?</h3>
+            <p class="editorial-faq-a">Every individual algorithm page in SortingLab pre-renders a tested Java 17+ implementation alongside C, C++, Python, and JavaScript tabs and interactive step-by-step visualization.</p>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>SortingLab</strong> — Understand Sorting. Visualize Every Step.</div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/algorithms/">Algorithms</a>
+        <a href="/compare/">Compare</a>
+        <a href="/compare/all-sorting-algorithms/">Complexity Table</a>
+        <a href="/learn/">Learn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/assets/js/nav.js"></script>
+</body>
+</html>

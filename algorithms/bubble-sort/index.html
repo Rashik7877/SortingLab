@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bubble Sort — Interactive Visualization & Complexity Guide | SortingLab</title>
-  <meta name="description" content="Master Bubble Sort with step-by-step interactive animations. Explore adjacent swap mechanics, early-exit flag optimization, O(n) to O(n²) Big-O complexity, and verified code.">
+  <title>Bubble Sort Visualizer, Complexity &amp; Code | SortingLab</title>
+  <meta name="description" content="Visualize Bubble Sort step-by-step with NatureView animations. Learn adjacent swap mechanics, early-exit O(n) best case, O(n²) bounds, stability, and Java code.">
   <meta name="theme-color" content="#090909">
   <link rel="canonical" href="https://www.sortinglab.in/algorithms/bubble-sort/">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -17,8 +17,8 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.sortinglab.in/algorithms/bubble-sort/">
   <meta property="og:site_name" content="SortingLab">
-  <meta property="og:title" content="Bubble Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta property="og:description" content="Master Bubble Sort with step-by-step interactive animations. Explore adjacent swap mechanics, early-exit flag optimization, O(n) to O(n²) Big-O complexity, and verified code.">
+  <meta property="og:title" content="Bubble Sort Visualizer, Complexity &amp; Code | SortingLab">
+  <meta property="og:description" content="Visualize Bubble Sort step-by-step with NatureView animations. Learn adjacent swap mechanics, early-exit O(n) best case, O(n²) bounds, stability, and Java code.">
   <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,8 +27,8 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.sortinglab.in/algorithms/bubble-sort/">
-  <meta name="twitter:title" content="Bubble Sort — Interactive Visualization & Complexity Guide | SortingLab">
-  <meta name="twitter:description" content="Master Bubble Sort with step-by-step interactive animations. Explore adjacent swap mechanics, early-exit flag optimization, O(n) to O(n²) Big-O complexity, and verified code.">
+  <meta name="twitter:title" content="Bubble Sort Visualizer, Complexity &amp; Code | SortingLab">
+  <meta name="twitter:description" content="Visualize Bubble Sort step-by-step with NatureView animations. Learn adjacent swap mechanics, early-exit O(n) best case, O(n²) bounds, stability, and Java code.">
   <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
 
   <!-- Structured Data (JSON-LD) -->
@@ -37,19 +37,48 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "TechArticle",
-        "@id": "https://www.sortinglab.in/algorithms/bubble-sort/#article",
+        "@type": "WebPage",
+        "@id": "https://www.sortinglab.in/algorithms/bubble-sort/#webpage",
         "url": "https://www.sortinglab.in/algorithms/bubble-sort/",
-        "headline": "Bubble Sort — Interactive Visualization & Complexity Guide | SortingLab",
-        "name": "Bubble Sort",
-        "description": "Master Bubble Sort with step-by-step interactive animations. Explore adjacent swap mechanics, early-exit flag optimization, O(n) to O(n²) Big-O complexity, and verified code.",
-        "articleSection": "Data Structures & Algorithms",
+        "name": "Bubble Sort Visualizer, Complexity & Code | SortingLab",
+        "description": "Visualize Bubble Sort step-by-step with NatureView animations. Learn adjacent swap mechanics, early-exit O(n) best case, O(n²) bounds, stability, and Java code.",
         "inLanguage": "en",
         "isPartOf": {
           "@type": "WebSite",
           "@id": "https://www.sortinglab.in/#website",
           "url": "https://www.sortinglab.in/",
           "name": "SortingLab"
+        },
+        "breadcrumb": {
+          "@id": "https://www.sortinglab.in/algorithms/bubble-sort/#breadcrumb"
+        },
+        "mainEntity": {
+          "@id": "https://www.sortinglab.in/algorithms/bubble-sort/#article"
+        }
+      },
+      {
+        "@type": [
+          "TechArticle",
+          "LearningResource"
+        ],
+        "@id": "https://www.sortinglab.in/algorithms/bubble-sort/#article",
+        "url": "https://www.sortinglab.in/algorithms/bubble-sort/",
+        "headline": "Bubble Sort — How It Works, Complexity Analysis & Java Implementation",
+        "name": "Bubble Sort",
+        "description": "Visualize Bubble Sort step-by-step with NatureView animations. Learn adjacent swap mechanics, early-exit O(n) best case, O(n²) bounds, stability, and Java code.",
+        "articleSection": "Data Structures & Algorithms",
+        "learningResourceType": "Interactive Visualizer & Reference Guide",
+        "educationalUse": "instruction",
+        "teaches": "Bubble Sort algorithm, time complexity (O(n²)), space complexity (O(1)), and stability",
+        "inLanguage": "en",
+        "mainEntityOfPage": {
+          "@id": "https://www.sortinglab.in/algorithms/bubble-sort/#webpage"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.sortinglab.in/#organization",
+          "name": "SortingLab",
+          "url": "https://www.sortinglab.in/"
         }
       },
       {
@@ -90,10 +119,10 @@
           },
           {
             "@type": "Question",
-            "name": "Is Bubble Sort stable? Why?",
+            "name": "Is Bubble Sort stable and in-place?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, Bubble Sort is stable because adjacent elements are only swapped when one is strictly greater than the other (arr[j] > arr[j+1]). Equal elements are never transposed."
+              "text": "Yes, Bubble Sort is both stable and in-place. Adjacent elements are only swapped when one is strictly greater than the other (arr[j] > arr[j+1]), preserving the relative order of equal keys using only O(1) extra memory."
             }
           },
           {
@@ -102,6 +131,22 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "For a reverse-sorted array, every pair of elements forms an inversion. The total number of swaps is n(n - 1) / 2."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is Bubble Sort rarely used in production software?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Its O(n²) average and worst-case time complexity and high volume of adjacent memory writes make it orders of magnitude slower than O(n log n) algorithms like Merge Sort, Quick Sort, or Tim Sort on non-trivial datasets."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between Bubble Sort and Cocktail Sort?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Standard Bubble Sort scans in one direction per pass, whereas Cocktail Sort alternates forward and backward passes to move small trailing elements (\"turtles\") toward the front faster."
             }
           }
         ]
@@ -116,7 +161,8 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -478,37 +524,37 @@
           <span id="impl-lang-label">Java Reference Implementation</span>
           <span class="editorial-code-badge" id="impl-lang-badge">Java 17+</span>
         </div>
-        <pre class="editorial-code-pre"><code id="code-display" class="language-java">public class BubbleSort {
-    public static void bubbleSort(int[] arr) {
-        int n = arr.length;
-        boolean swapped;
-        for (int i = 0; i &lt; n - 1; i++) {
-            swapped = false;
-            for (int j = 0; j &lt; n - i - 1; j++) {
-                if (arr[j] &gt; arr[j + 1]) {
-                    // Swap adjacent elements
-                    int temp = arr[j];
-                    arr[j] = arr[j + 1];
-                    arr[j + 1] = temp;
-                    swapped = true;
-                }
-            }
-            // Early termination: array is already sorted
-            if (!swapped) break;
-        }
-    }
-}</code></pre>
+        <pre class="editorial-code-pre"><code id="code-display" class="language-java"><span class="syn-keyword">public</span> <span class="syn-keyword">class</span> <span class="syn-type">BubbleSort</span> <span class="syn-symbol">{</span>
+    <span class="syn-keyword">public</span> <span class="syn-keyword">static</span> <span class="syn-keyword">void</span> <span class="syn-ident">bubbleSort</span><span class="syn-symbol">(</span><span class="syn-keyword">int</span><span class="syn-symbol">[]</span> <span class="syn-ident">arr</span><span class="syn-symbol">)</span> <span class="syn-symbol">{</span>
+        <span class="syn-keyword">int</span> <span class="syn-ident">n</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">.</span><span class="syn-ident">length</span><span class="syn-symbol">;</span>
+        <span class="syn-keyword">boolean</span> <span class="syn-ident">swapped</span><span class="syn-symbol">;</span>
+        <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">i</span> <span class="syn-symbol">=</span> <span class="syn-number">0</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">n</span> <span class="syn-symbol">-</span> <span class="syn-number">1</span><span class="syn-symbol">;</span> <span class="syn-ident">i</span><span class="syn-symbol">++)</span> <span class="syn-symbol">{</span>
+            <span class="syn-ident">swapped</span> <span class="syn-symbol">=</span> <span class="syn-keyword">false</span><span class="syn-symbol">;</span>
+            <span class="syn-keyword">for</span> <span class="syn-symbol">(</span><span class="syn-keyword">int</span> <span class="syn-ident">j</span> <span class="syn-symbol">=</span> <span class="syn-number">0</span><span class="syn-symbol">;</span> <span class="syn-ident">j</span> <span class="syn-symbol">&lt;</span> <span class="syn-ident">n</span> <span class="syn-symbol">-</span> <span class="syn-ident">i</span> <span class="syn-symbol">-</span> <span class="syn-number">1</span><span class="syn-symbol">;</span> <span class="syn-ident">j</span><span class="syn-symbol">++)</span> <span class="syn-symbol">{</span>
+                <span class="syn-keyword">if</span> <span class="syn-symbol">(</span><span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">j</span><span class="syn-symbol">]</span> <span class="syn-symbol">&gt;</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">j</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">])</span> <span class="syn-symbol">{</span>
+                    <span class="syn-comment">// Swap adjacent elements</span>
+                    <span class="syn-keyword">int</span> <span class="syn-ident">temp</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">j</span><span class="syn-symbol">];</span>
+                    <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">j</span><span class="syn-symbol">]</span> <span class="syn-symbol">=</span> <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">j</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">];</span>
+                    <span class="syn-ident">arr</span><span class="syn-symbol">[</span><span class="syn-ident">j</span> <span class="syn-symbol">+</span> <span class="syn-number">1</span><span class="syn-symbol">]</span> <span class="syn-symbol">=</span> <span class="syn-ident">temp</span><span class="syn-symbol">;</span>
+                    <span class="syn-ident">swapped</span> <span class="syn-symbol">=</span> <span class="syn-keyword">true</span><span class="syn-symbol">;</span>
+                <span class="syn-symbol">}</span>
+            <span class="syn-symbol">}</span>
+            <span class="syn-comment">// Early termination: array is already sorted</span>
+            <span class="syn-keyword">if</span> <span class="syn-symbol">(!</span><span class="syn-ident">swapped</span><span class="syn-symbol">)</span> <span class="syn-keyword">break</span><span class="syn-symbol">;</span>
+        <span class="syn-symbol">}</span>
+    <span class="syn-symbol">}</span>
+<span class="syn-symbol">}</span></code></pre>
       </div>
     </section>
 
     <!-- Editorial Algorithm Guide & Deep Dive -->
     <section class="algo-editorial-guide">
       <div id="learning-content-container">
-      <!-- 1. Algorithm Overview & How It Works -->
+      <!-- 1. What is Bubble Sort & How It Works -->
       <section id="overview-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Algorithm Overview & How It Works</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> What Is Bubble Sort &amp; How It Works</h2>
         <p class="editorial-prose">Bubble Sort is one of the most fundamental comparison-based sorting algorithms. It works by repeatedly traversing the array, comparing adjacent elements, and swapping them if they are in the wrong order.</p>
-        <p class="editorial-prose">In every pass, the largest remaining element "bubbles up" to its correct position at the end of the array, similar to an air bubble rising through water. With the early-exit optimization, if a full pass completes without any swaps, the algorithm recognizes the array is sorted and terminates early.</p>
+        <p class="editorial-prose">In every pass, the largest remaining element &quot;bubbles up&quot; to its correct position at the end of the array, similar to an air bubble rising through water. With the early-exit optimization, if a full pass completes without any swaps, the algorithm recognizes the array is sorted and terminates early.</p>
       </section>
 
       <!-- 2. Step-by-Step Execution Walkthrough -->
@@ -516,16 +562,49 @@
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">2</span> Step-by-Step Execution Walkthrough</h2>
         <ol class="editorial-list">
           <li>Start at the first pair of elements (index 0 and 1).</li>
-          <li>Compare arr[j] and arr[j + 1]. If arr[j] > arr[j + 1], swap them.</li>
+          <li>Compare arr[j] and arr[j + 1]. If arr[j] &gt; arr[j + 1], swap them.</li>
           <li>Move to the next adjacent pair and repeat until reaching the end of the unsorted segment.</li>
           <li>After pass i, the last i elements are guaranteed to be in their final sorted positions.</li>
           <li>If no swaps occurred throughout the pass, terminate early; otherwise repeat.</li>
         </ol>
       </section>
 
-      <!-- 3. Pseudocode Reference -->
+      <!-- 3. Time & Space Complexity, Stability & Memory -->
+      <section id="complexity-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Time &amp; Space Complexity, Stability &amp; Classification</h2>
+        <p class="editorial-prose">Best Case: O(n) when array is already sorted (one pass with 0 swaps). Average &amp; Worst Case: O(n²) comparisons and swaps when array is randomly ordered or reversed. O(1) auxiliary space. In-place algorithm requiring only a few primitive integer variables.</p>
+        <div class="complexity-breakdown-grid">
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Best-Case Time</span><span class="complexity-breakdown-val">O(n)</span></div>
+            <p class="complexity-breakdown-desc">Array is already sorted. The early-exit optimization halts execution after a single pass of n - 1 comparisons with 0 swaps.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Average-Case Time</span><span class="complexity-breakdown-val">O(n²)</span></div>
+            <p class="complexity-breakdown-desc">Requires approximately n(n - 1) / 4 comparisons and inversions on random permutations.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Worst-Case Time</span><span class="complexity-breakdown-val">O(n²)</span></div>
+            <p class="complexity-breakdown-desc">Array is reverse-sorted. Every adjacent pair must be swapped on every pass, yielding exactly n(n - 1) / 2 comparisons and swaps.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Auxiliary Space</span><span class="complexity-breakdown-val">O(1) (In-Place)</span></div>
+            <p class="complexity-breakdown-desc">Requires only O(1) auxiliary variables (indices, swap buffer, and flag) without extra dynamic arrays.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Stability &amp; Adaptivity</span><span class="complexity-breakdown-val">Stable · Adaptive</span></div>
+            <p class="complexity-breakdown-desc">Stable: Equal elements never cross each other because swap condition is strictly greater (a &gt; b).</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Implementation Notes</span><span class="complexity-breakdown-val">Comparison / Exchange Sort</span></div>
+            <p class="complexity-breakdown-desc">Assumes standard adjacent bubbling with early-exit flag. Without early-exit, best case would remain O(n²).</p>
+          </div>
+        </div>
+        <p class="editorial-prose">Review how stability and auxiliary space bounds affect algorithm selection in the <a href="/learn/" class="inline-text-link">DSA Learning Center</a>.</p>
+      </section>
+
+      <!-- 4. Pseudocode Reference -->
       <section id="pseudocode-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Pseudocode Reference</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Bubble Sort Pseudocode</h2>
         <div class="editorial-code-box">
           <div class="editorial-code-header">
             <span>Algorithmic Pseudocode</span>
@@ -545,9 +624,9 @@
         </div>
       </section>
 
-      <!-- 4. Trade-offs & Engineering Considerations -->
+      <!-- 5. Advantages & Disadvantages -->
       <section id="tradeoffs-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Trade-offs & Engineering Considerations</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> Advantages &amp; Disadvantages of Bubble Sort</h2>
         <div class="editorial-tradeoffs-grid">
           <div class="tradeoff-col tradeoff-pros">
             <h3 class="tradeoff-title">✓ Advantages</h3>
@@ -568,29 +647,36 @@
         </div>
       </section>
 
-      <!-- 5. Real-World Applications & When To Use -->
+      <!-- 6. Practical Use Cases & Real-World Examples -->
       <section id="applications-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> When Should You Use Bubble Sort?</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> Practical Use Cases &amp; Real-World Examples</h2>
+        <h3 class="learn-subsection-title">When to Use Bubble Sort</h3>
         <ul class="editorial-list">
           <li>In educational settings to introduce sorting mechanics and algorithm analysis.</li>
           <li>When checking if an array is already sorted or nearly sorted with negligible code overhead.</li>
-          <li>When dealing with very small lists (n < 10) where simplicity outweighs asymptotic speed.</li>
+          <li>When dealing with very small lists (n &lt; 10) where simplicity outweighs asymptotic speed.</li>
+        </ul>
+        <h3 class="learn-subsection-title">Real-World Engineering Examples</h3>
+        <ul class="editorial-list">
+          <li>Classroom and introductory computer science exercises teaching loop invariants and inversion counting.</li>
+          <li>Checking whether a tiny hardware buffer or configuration list (fewer than 10 items) is already ordered with minimal code footprint.</li>
+          <li>Computer graphics polygon scanline edge sorting where adjacent edges only occasionally cross between scanlines.</li>
         </ul>
       </section>
 
-      <!-- 6. Common Pitfalls -->
+      <!-- 7. Common Pitfalls -->
       <section id="pitfalls-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> Common Pitfalls & Edge Cases</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Common Mistakes &amp; Edge Cases</h2>
         <ul class="editorial-list">
           <li>Forgetting the early-exit swapped flag, causing the algorithm to always perform O(n²) comparisons even on sorted inputs.</li>
           <li>Looping up to n - 1 on the inner loop instead of n - i - 1, performing redundant comparisons on the already sorted suffix.</li>
-          <li>Swapping elements on greater-than-or-equal (>=), which destroys the algorithm’s stability.</li>
+          <li>Swapping elements on greater-than-or-equal (&gt;=), which destroys the algorithm’s stability.</li>
         </ul>
       </section>
 
-      <!-- 7. Frequently Asked Questions -->
+      <!-- 8. Frequently Asked Questions -->
       <section id="faq-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Frequently Asked Questions</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Bubble Sort Frequently Asked Questions</h2>
         <div class="editorial-faq-stack">
           
           <div class="editorial-faq-item">
@@ -599,21 +685,31 @@
           </div>
           
           <div class="editorial-faq-item">
-            <h3 class="editorial-faq-q">Is Bubble Sort stable? Why?</h3>
-            <p class="editorial-faq-a">Yes, Bubble Sort is stable because adjacent elements are only swapped when one is strictly greater than the other (arr[j] &gt; arr[j+1]). Equal elements are never transposed.</p>
+            <h3 class="editorial-faq-q">Is Bubble Sort stable and in-place?</h3>
+            <p class="editorial-faq-a">Yes, Bubble Sort is both stable and in-place. Adjacent elements are only swapped when one is strictly greater than the other (arr[j] &gt; arr[j+1]), preserving the relative order of equal keys using only O(1) extra memory.</p>
           </div>
           
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">What is the maximum number of swaps Bubble Sort can perform for an array of size n?</h3>
             <p class="editorial-faq-a">For a reverse-sorted array, every pair of elements forms an inversion. The total number of swaps is n(n - 1) / 2.</p>
           </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Why is Bubble Sort rarely used in production software?</h3>
+            <p class="editorial-faq-a">Its O(n²) average and worst-case time complexity and high volume of adjacent memory writes make it orders of magnitude slower than O(n log n) algorithms like Merge Sort, Quick Sort, or Tim Sort on non-trivial datasets.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">What is the difference between Bubble Sort and Cocktail Sort?</h3>
+            <p class="editorial-faq-a">Standard Bubble Sort scans in one direction per pass, whereas Cocktail Sort alternates forward and backward passes to move small trailing elements (&quot;turtles&quot;) toward the front faster.</p>
+          </div>
         </div>
       </section>
 
-      <!-- 8. Related Algorithms -->
+      <!-- 9. Related Algorithms & Learning Resources -->
       <section id="related-algorithms-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Related Algorithms & Next Steps</h2>
-        <p class="editorial-prose">Deepen your algorithmic understanding by comparing Bubble Sort with these contextually related sorting algorithms:</p>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">9</span> Related Algorithms &amp; Learning Guides</h2>
+        <p class="editorial-prose">Compare Bubble Sort against related algorithms or test it side-by-side in the <a href="/compare/" class="inline-text-link">Comparison Laboratory</a> and <a href="/learn/" class="inline-text-link">DSA Learning Center</a>:</p>
         <div class="related-algos-grid">
           
           <a href="/algorithms/cocktail-sort/" class="related-algo-card">
@@ -639,6 +735,13 @@
             </div>
             <p class="related-algo-desc">Alternative elementary comparison sort with strictly O(n) swaps.</p>
           </a>
+        </div>
+        <div class="contextual-links-bar" style="margin-top: 20px;">
+          <a href="/compare/" class="contextual-link-pill">Benchmark Bubble Sort in Compare Lab</a>
+          <a href="/learn/" class="contextual-link-pill">DSA Stability &amp; Big-O Guide</a>
+          <a href="/compare/bubble-sort-vs-selection-sort/" class="contextual-link-pill">Bubble Sort vs Selection Sort</a>
+          <a href="/compare/insertion-sort-vs-bubble-sort/" class="contextual-link-pill">Insertion Sort vs Bubble Sort</a>
+          <a href="/learn/best-sorting-algorithms-for-beginners/" class="contextual-link-pill">Best Sorting Algorithms for Beginners</a>
         </div>
       </section>
   
