@@ -64,6 +64,10 @@ export function cocktailSort(arr, order = 'asc') {
 
     tracker.markSorted(start, `Element at index ${start} (${tracker.currentArray[start]}) is in its final position.`);
     start++;
+
+    if (start >= end) {
+      break;
+    }
   }
 
   tracker.complete('Cocktail Sort finished.');

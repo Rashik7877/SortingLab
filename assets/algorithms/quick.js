@@ -1,5 +1,5 @@
 /**
- * Quick Sort (Lomuto Partition with Explicit Pivot Tracking)
+ * Quick Sort (Lomuto Partition with Median-of-Three Pivot & Tail-Call Optimization)
  */
 import { OperationTracker } from '../js/operation-history.js';
 
@@ -13,7 +13,29 @@ export function quickSort(arr, order = 'asc') {
 
   const shouldPrecedePivot = (val, pivotVal) => order === 'asc' ? val < pivotVal : val > pivotVal;
 
+  function chooseMedianOfThreePivot(low, high) {
+    if (high - low < 2) return;
+    const mid = low + Math.floor((high - low) / 2);
+    const a = tracker.currentArray[low];
+    const b = tracker.currentArray[mid];
+    const c = tracker.currentArray[high];
+
+    // Find index of median value among (low, mid, high)
+    let medianIdx = high;
+    if ((a <= b && b <= c) || (c <= b && b <= a)) {
+      medianIdx = mid;
+    } else if ((b <= a && a <= c) || (c <= a && a <= b)) {
+      medianIdx = low;
+    }
+
+    if (medianIdx !== high) {
+      tracker.swap(medianIdx, high,
+        `Median-of-three pivot selection: moved ${tracker.currentArray[medianIdx]} from index ${medianIdx} to pivot slot ${high}.`);
+    }
+  }
+
   function partition(low, high) {
+    chooseMedianOfThreePivot(low, high);
     const pivotVal = tracker.currentArray[high];
     tracker.pivot(high, `Selected index ${high} (${pivotVal}) as partition pivot.`);
 
@@ -43,14 +65,33 @@ export function quickSort(arr, order = 'asc') {
     return pivotFinalIndex;
   }
 
+  // Tail-call optimized recursion: always recurse into the smaller subarray first
+  // so recursion depth is strictly bounded to O(log n).
   function sortRange(low, high) {
-    if (low < high) {
+    while (low < high) {
       tracker.range(low, high, 'partition_range', `Partitioning range [${low}..${high}].`);
       const pi = partition(low, high);
 
-      sortRange(low, pi - 1);
-      sortRange(pi + 1, high);
-    } else if (low === high) {
+      const leftSize = pi - low;
+      const rightSize = high - pi;
+
+      if (leftSize < rightSize) {
+        if (low < pi - 1) {
+          sortRange(low, pi - 1);
+        } else if (low === pi - 1) {
+          tracker.markSorted(low, `Single element at index ${low} (${tracker.currentArray[low]}) is sorted.`);
+        }
+        low = pi + 1;
+      } else {
+        if (pi + 1 < high) {
+          sortRange(pi + 1, high);
+        } else if (pi + 1 === high) {
+          tracker.markSorted(high, `Single element at index ${high} (${tracker.currentArray[high]}) is sorted.`);
+        }
+        high = pi - 1;
+      }
+    }
+    if (low === high) {
       tracker.markSorted(low, `Single element at index ${low} (${tracker.currentArray[low]}) is sorted.`);
     }
   }

@@ -1,0 +1,25 @@
+{
+  "name": "sortinglab-intro",
+  "version": "1.0.0",
+  "description": "Remotion intro video project for SortingLab (sortinglab.in)",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "capture": "node scripts/capture-clips.mjs",
+    "render": "remotion render src/index.ts SortingLabIntro out/SortingLab_Intro_1080p.mp4 --codec=h264 --crf=16",
+    "render:preview": "remotion still src/index.ts SortingLabIntro out/preview-still.png --frame=360",
+    "build": "remotion bundle src/index.ts"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.250",
+    "@remotion/google-fonts": "^4.0.250",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.250"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "playwright": "^1.50.0",
+    "typescript": "^5.6.3"
+  }
+}

@@ -427,7 +427,8 @@ export class ChallengeEngine {
     const reviewVisBtn = this.container.querySelector('#btn-review-vis');
     if (reviewVisBtn) {
       reviewVisBtn.addEventListener('click', () => {
-        const visSec = document.querySelector('.vis-stage-section');
+        const visSec = document.getElementById('visualizer-section') ||
+          document.querySelector('.workspace-stage-section, .vis-stage-section');
         if (visSec) {
           visSec.scrollIntoView({ behavior: 'smooth' });
         }

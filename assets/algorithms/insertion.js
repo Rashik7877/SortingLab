@@ -27,7 +27,8 @@ export function insertionSort(arr, order = 'asc') {
     let j = i - 1;
     while (j >= 0) {
       tracker.compare(j, j + 1, 
-        `Comparing prefix element index ${j} (${tracker.currentArray[j]}) with key (${key}).`);
+        `Comparing prefix element index ${j} (${tracker.currentArray[j]}) with key (${key}).`,
+        [tracker.currentArray[j], key]);
 
       if (shouldShift(tracker.currentArray[j], key)) {
         // Shift tracker.currentArray[j] right to j + 1

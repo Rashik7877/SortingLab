@@ -13,6 +13,8 @@ export class InputManager {
     this.sizeSliderEl = null;
     this.sizeDisplayEl = null;
     this.orderToggleEl = null;
+    this.maxLength = 64;
+    this._validationTimer = null;
   }
 
   init(elements = {}) {
@@ -21,6 +23,7 @@ export class InputManager {
     this.sizeSliderEl = elements.sizeSlider;
     this.sizeDisplayEl = elements.sizeDisplay;
     this.orderToggleEl = elements.orderToggle;
+    if (elements.maxLength) this.maxLength = elements.maxLength;
 
     this.bindEvents(elements);
     this.updateUIFromState();
@@ -31,6 +34,12 @@ export class InputManager {
       elements.generateRandomBtn.addEventListener('click', () => {
         const size = this.sizeSliderEl ? parseInt(this.sizeSliderEl.value, 10) : 6;
         this.generateRandomArray(size);
+      });
+    }
+
+    if (elements.resetSampleBtn) {
+      elements.resetSampleBtn.addEventListener('click', () => {
+        this.resetToDefaultSample();
       });
     }
 
@@ -94,7 +103,7 @@ export class InputManager {
   }
 
   generateRandomArray(size = 6, min = 10, max = 99) {
-    const clampedSize = Math.max(3, Math.min(64, size));
+    const clampedSize = Math.max(3, Math.min(100, size));
     const randomArr = [];
     for (let i = 0; i < clampedSize; i++) {
       randomArr.push(Math.floor(Math.random() * (max - min + 1)) + min);
@@ -104,7 +113,7 @@ export class InputManager {
   }
 
   generateSortedArray(size = 6) {
-    const clampedSize = Math.max(3, Math.min(64, size));
+    const clampedSize = Math.max(3, Math.min(100, size));
     const step = Math.max(2, Math.floor(90 / clampedSize));
     const arr = [];
     let cur = Math.floor(Math.random() * 5) + 3;
@@ -117,10 +126,10 @@ export class InputManager {
   }
 
   generateReverseSortedArray(size = 6) {
-    const clampedSize = Math.max(3, Math.min(64, size));
+    const clampedSize = Math.max(3, Math.min(100, size));
     const step = Math.max(2, Math.floor(90 / clampedSize));
     const arr = [];
-    let cur = 98 - (Math.floor(Math.random() * 4));
+    let cur = Math.max(98, clampedSize * (step + 2) + 8) - Math.floor(Math.random() * 4);
     for (let i = 0; i < clampedSize; i++) {
       arr.push(Math.max(1, cur));
       cur -= Math.floor(Math.random() * 3) + step;
@@ -130,14 +139,14 @@ export class InputManager {
   }
 
   generateNearlySortedArray(size = 8) {
-    const clampedSize = Math.max(5, Math.min(100, size));
+    const clampedSize = Math.max(3, Math.min(100, size));
     const arr = [];
     let cur = 5;
     for (let i = 0; i < clampedSize; i++) {
       arr.push(cur);
       cur += Math.floor(Math.random() * 6) + 4;
     }
-    // Swap 1 to 2 random adjacent or close pairs
+    // Swap 1 to 3 random adjacent pairs
     const swaps = Math.max(1, Math.min(3, Math.floor(clampedSize / 8)));
     for (let s = 0; s < swaps; s++) {
       const idx = Math.floor(Math.random() * (clampedSize - 1));
@@ -150,7 +159,7 @@ export class InputManager {
   }
 
   generateDuplicateHeavyArray(size = 8) {
-    const clampedSize = Math.max(5, Math.min(100, size));
+    const clampedSize = Math.max(3, Math.min(100, size));
     const pool = [15, 42, 78];
     const arr = [];
     for (let i = 0; i < clampedSize; i++) {
@@ -161,7 +170,7 @@ export class InputManager {
   }
 
   generateFewUniqueArray(size = 8) {
-    const clampedSize = Math.max(5, Math.min(100, size));
+    const clampedSize = Math.max(3, Math.min(100, size));
     const uniqueVals = [10, 25, 60, 85];
     const arr = [];
     for (let i = 0; i < clampedSize; i++) {
@@ -177,7 +186,7 @@ export class InputManager {
   }
 
   generateMixedSignedArray(size = 8) {
-    const clampedSize = Math.max(5, Math.min(100, size));
+    const clampedSize = Math.max(3, Math.min(100, size));
     const arr = [];
     for (let i = 0; i < clampedSize; i++) {
       const sign = Math.random() < 0.5 ? -1 : 1;
@@ -226,8 +235,9 @@ export class InputManager {
       return { valid: false, error: 'Array must contain at least 3 numbers (current: ' + tokens.length + ').' };
     }
 
-    if (tokens.length > 64) {
-      return { valid: false, error: 'Array can have at most 64 numbers (current: ' + tokens.length + ').' };
+    const maxAllowed = this.maxLength || 64;
+    if (tokens.length > maxAllowed) {
+      return { valid: false, error: `Array can have at most ${maxAllowed} numbers (current: ${tokens.length}).` };
     }
 
     const numbers = [];
@@ -290,12 +300,16 @@ export class InputManager {
 
   showValidation(message, type = 'info') {
     if (!this.validationMsgEl) return;
+    if (this._validationTimer) {
+      clearTimeout(this._validationTimer);
+      this._validationTimer = null;
+    }
     this.validationMsgEl.textContent = message;
     this.validationMsgEl.className = `input-validation-msg ${type}`;
     this.validationMsgEl.style.display = 'block';
 
     if (type === 'success' || type === 'info') {
-      setTimeout(() => {
+      this._validationTimer = setTimeout(() => {
         if (this.validationMsgEl && this.validationMsgEl.textContent === message) {
           this.validationMsgEl.style.display = 'none';
         }

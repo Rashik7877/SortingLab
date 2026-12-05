@@ -21,9 +21,10 @@ export class AnimationEngine {
   }
 
   loadEvents(events) {
-    this.stop();
     this.events = events || [];
     this.currentIndex = 0;
+    this.isPlaying = false;
+    AppState.isPlaying = false;
     if (this.events.length > 0) {
       this.notifyStep(0);
     }
@@ -55,10 +56,7 @@ export class AnimationEngine {
         }
       }
     } finally {
-      // Re-enable stepping on next tick to prevent rapid click skipping
-      setTimeout(() => {
-        this._isStepping = false;
-      }, 50);
+      this._isStepping = false;
     }
   }
 
@@ -72,9 +70,7 @@ export class AnimationEngine {
         this.notifyStep(this.currentIndex);
       }
     } finally {
-      setTimeout(() => {
-        this._isStepping = false;
-      }, 50);
+      this._isStepping = false;
     }
   }
 

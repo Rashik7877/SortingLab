@@ -17,32 +17,37 @@ export function heapSort(arr, order = 'asc') {
   const heapType = order === 'asc' ? 'Max-Heap' : 'Min-Heap';
 
   function heapify(size, rootIdx) {
-    let extremumIdx = rootIdx;
-    const left = 2 * rootIdx + 1;
-    const right = 2 * rootIdx + 2;
+    let current = rootIdx;
+    while (true) {
+      let extremumIdx = current;
+      const left = 2 * current + 1;
+      const right = 2 * current + 2;
 
-    if (left < size) {
-      tracker.compare(left, extremumIdx, 
-        `Heapify: Comparing left child index ${left} (${tracker.currentArray[left]}) with root index ${extremumIdx} (${tracker.currentArray[extremumIdx]}).`);
+      if (left < size) {
+        tracker.compare(left, extremumIdx, 
+          `Heapify: Comparing left child index ${left} (${tracker.currentArray[left]}) with root index ${extremumIdx} (${tracker.currentArray[extremumIdx]}).`);
 
-      if (isBetterThan(tracker.currentArray[left], tracker.currentArray[extremumIdx])) {
-        extremumIdx = left;
+        if (isBetterThan(tracker.currentArray[left], tracker.currentArray[extremumIdx])) {
+          extremumIdx = left;
+        }
       }
-    }
 
-    if (right < size) {
-      tracker.compare(right, extremumIdx, 
-        `Heapify: Comparing right child index ${right} (${tracker.currentArray[right]}) with current extreme at index ${extremumIdx} (${tracker.currentArray[extremumIdx]}).`);
+      if (right < size) {
+        tracker.compare(right, extremumIdx, 
+          `Heapify: Comparing right child index ${right} (${tracker.currentArray[right]}) with current extreme at index ${extremumIdx} (${tracker.currentArray[extremumIdx]}).`);
 
-      if (isBetterThan(tracker.currentArray[right], tracker.currentArray[extremumIdx])) {
-        extremumIdx = right;
+        if (isBetterThan(tracker.currentArray[right], tracker.currentArray[extremumIdx])) {
+          extremumIdx = right;
+        }
       }
-    }
 
-    if (extremumIdx !== rootIdx) {
-      tracker.swap(rootIdx, extremumIdx, 
-        `Sift down: Swapped root index ${rootIdx} with child index ${extremumIdx} to maintain ${heapType} property.`);
-      heapify(size, extremumIdx);
+      if (extremumIdx !== current) {
+        tracker.swap(current, extremumIdx, 
+          `Sift down: Swapped root index ${current} with child index ${extremumIdx} to maintain ${heapType} property.`);
+        current = extremumIdx;
+      } else {
+        break;
+      }
     }
   }
 

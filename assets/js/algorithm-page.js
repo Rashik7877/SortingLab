@@ -15,6 +15,16 @@ import { StatisticsManager } from './statistics.js';
 import { generateExplanation } from './explanations.js';
 import { initMobileNav } from './nav.js';
 import { highlightCode } from './syntax-highlighter.js';
+import { SoundEngine } from './sound.js';
+import {
+  buildShareUrl,
+  parseSharedConfig,
+  copyTextToClipboard,
+  triggerNativeShare,
+  isMobileDevice,
+  isWebShareSupported
+} from './share.js';
+import { exportExecutionToPdf } from './pdf-export.js';
 
 export class AlgorithmPageController {
   constructor() {
@@ -27,10 +37,13 @@ export class AlgorithmPageController {
     this.visualizer = null;
     this.animator = null;
     this.statsManager = new StatisticsManager();
+    this.soundEngine = new SoundEngine();
     this.currentTracker = null;
     this.challengeEngine = null;
     this._codeModulePromise = null;
     this._initialJavaCode = '';
+    this._userTriggeredStep = false;
+    this._toastTimer = null;
 
     // Active reference implementation language tab (defaults to Java)
     this.selectedLanguage = 'java';
@@ -58,8 +71,18 @@ export class AlgorithmPageController {
     console.log(`Initializing Algorithm Page for [${this.algo.name}] (${this.currentSlug})...`);
     initMobileNav();
 
-    // 1. Generate 6 initial random values on page open
-    const initialArray = generateRandomArray6();
+    // 1. Check for shared visualization URL parameters before generating defaults
+    const sharedConfig = typeof window !== 'undefined' && window.location
+      ? parseSharedConfig(window.location.search, window.location.hash)
+      : { hasSharedParams: false, valid: true };
+
+    if (sharedConfig.order) {
+      setSortOrder(sharedConfig.order);
+    }
+
+    const initialArray = (sharedConfig.hasSharedParams && Array.isArray(sharedConfig.array))
+      ? sharedConfig.array
+      : generateRandomArray6();
     setOriginalArray(initialArray);
 
     // 3. Render Page Header & Dropdown
@@ -68,10 +91,13 @@ export class AlgorithmPageController {
     // 4. Initialize Input Configuration & Pattern Laboratory
     this.initInputControls();
 
-    // 5. Initialize Visualizer (NatureView mode with random bird)
+    // 5. Initialize Visualizer (NatureView mode with random or shared bird)
     const visArea = document.getElementById('visualizer-workspace');
     const auxArea = document.getElementById('auxiliary-workspace');
     this.visualizer = new Visualizer(visArea, auxArea);
+    if (sharedConfig.bird) {
+      this.visualizer.setBirdSpecies(sharedConfig.bird);
+    }
     this.updateBirdBadge();
 
     // 6. Bind Randomize Array & New Bird Button
@@ -82,6 +108,7 @@ export class AlgorithmPageController {
         this.updateBirdBadge();
         const fresh = generateRandomArray6();
         setOriginalArray(fresh);
+        this.inputManager.updateUIFromState();
       });
     }
 
@@ -103,8 +130,11 @@ export class AlgorithmPageController {
       }
     });
 
-    // 9. Bind Step Navigation Controls (Next Step, Previous Step, Restart)
+    // 9. Bind Step Navigation Controls & Feature Controls (Sound, Share, PDF Export)
     this.bindStepControls();
+    this.bindSoundControl();
+    this.bindShareControl();
+    this.bindPdfExportControl();
 
     // 10. Bind Section Quick Jump Shortcuts
     this.bindQuickJumpShortcuts();
@@ -131,8 +161,19 @@ export class AlgorithmPageController {
     // 16. Bind Keyboard Shortcuts (Left/Right arrow, R to restart)
     this.bindKeyboardShortcuts();
 
-    // 17. Prepare Initial Visualization Run (paused at Step 0, NatureView immediately visible)
+    // 17. Prepare Initial Visualization Run (paused at Step 0 or shared step)
     this.prepareRun();
+
+    if (sharedConfig.hasSharedParams) {
+      if (!sharedConfig.valid && sharedConfig.error) {
+        this.showActionStatus(sharedConfig.error, 'error');
+      } else if (sharedConfig.array) {
+        if (sharedConfig.step > 0 && this.animator.events.length > 1) {
+          this.animator.jumpToStep(sharedConfig.step);
+        }
+        this.showActionStatus('Shared visualization configuration loaded.', 'success');
+      }
+    }
 
     console.log(`${this.algo.name} page ready in manual NatureView mode.`);
   }
@@ -205,8 +246,6 @@ export class AlgorithmPageController {
   }
 
   prepareRun() {
-    this.animator.stop();
-
     const rawCopy = [...AppState.originalArray];
     const order = AppState.sortOrder;
 
@@ -219,6 +258,7 @@ export class AlgorithmPageController {
     const events = this.currentTracker.getEvents();
 
     // Load into animation engine (defaults to step 0)
+    this._userTriggeredStep = false;
     this.animator.loadEvents(events);
     this.updateStatusBadge('READY');
   }
@@ -229,7 +269,13 @@ export class AlgorithmPageController {
     // 1. Render NatureView birds and auxiliary views
     this.visualizer.render(event, this.algo.id);
 
-    // 2. Update real-time statistics counters
+    // 2. Play subtle audio cue only for user-initiated step transitions
+    if (this._userTriggeredStep) {
+      this._userTriggeredStep = false;
+      this.soundEngine.playForEvent(event);
+    }
+
+    // 3. Update real-time statistics counters
     this.statsManager.updateFromEvent(event);
 
     // 3. Update Natural Language Explanation Panel
@@ -304,12 +350,14 @@ export class AlgorithmPageController {
 
     if (prevBtn) {
       prevBtn.addEventListener('click', () => {
+        this._userTriggeredStep = true;
         this.animator.stepBackward();
       });
     }
 
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
+        this._userTriggeredStep = true;
         this.animator.stepForward();
         this.ensureExplanationVisibleOnMobile();
       });
@@ -317,9 +365,202 @@ export class AlgorithmPageController {
 
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
+        this._userTriggeredStep = false;
         this.animator.reset();
       });
     }
+  }
+
+  showActionStatus(message, type = 'info') {
+    const toast = document.getElementById('vis-status-toast');
+    if (!toast) return;
+
+    if (this._toastTimer) {
+      clearTimeout(this._toastTimer);
+      this._toastTimer = null;
+    }
+
+    toast.textContent = message;
+    toast.className = `vis-status-toast visible ${type}`;
+
+    this._toastTimer = setTimeout(() => {
+      toast.classList.remove('visible');
+    }, 4500);
+  }
+
+  bindSoundControl() {
+    const btn = document.getElementById('btn-sound-toggle');
+    if (!btn) return;
+
+    const updateUI = () => {
+      const enabled = this.soundEngine.isEnabled();
+      btn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+      btn.classList.toggle('is-active', enabled);
+      btn.setAttribute('title', enabled ? 'Mute sorting sound effects' : 'Enable subtle sorting sound effects');
+      const label = btn.querySelector('.sound-label');
+      if (label) {
+        label.textContent = enabled ? 'Sound: ON' : 'Sound: OFF';
+      }
+      const iconOff = btn.querySelector('.icon-sound-off');
+      const iconOn = btn.querySelector('.icon-sound-on');
+      if (iconOff) iconOff.style.display = enabled ? 'none' : 'inline';
+      if (iconOn) iconOn.style.display = enabled ? 'inline' : 'none';
+    };
+
+    updateUI();
+
+    btn.addEventListener('click', () => {
+      const next = this.soundEngine.toggle();
+      updateUI();
+      this.showActionStatus(next ? 'Sound effects enabled.' : 'Sound effects muted.', 'info');
+    });
+  }
+
+  bindShareControl() {
+    const shareBtn = document.getElementById('btn-share-vis');
+    const modal = document.getElementById('share-modal-backdrop');
+    const closeBtn = document.getElementById('btn-close-share-modal');
+    const urlInput = document.getElementById('share-url-input');
+    const copyBtn = document.getElementById('btn-copy-share-link');
+    const nativeBtn = document.getElementById('btn-native-share');
+    const modalFeedback = document.getElementById('share-modal-feedback');
+
+    if (!shareBtn) return;
+
+    const getUrl = () => buildShareUrl({
+      slug: this.currentSlug,
+      algoId: this.currentAlgoId,
+      array: [...AppState.originalArray],
+      order: AppState.sortOrder,
+      bird: this.visualizer ? this.visualizer.getBirdSpecies() : null,
+      step: this.animator ? this.animator.currentIndex : 0
+    });
+
+    const setModalFeedback = (msg, type = 'success') => {
+      if (!modalFeedback) return;
+      modalFeedback.textContent = msg;
+      modalFeedback.className = `share-modal-feedback ${type}`;
+    };
+
+    const openModal = (url) => {
+      if (!modal || !urlInput) return;
+      urlInput.value = url;
+      setModalFeedback('');
+      if (nativeBtn) {
+        nativeBtn.style.display = isWebShareSupported() ? 'inline-flex' : 'none';
+      }
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      setTimeout(() => {
+        urlInput.focus();
+        urlInput.select();
+      }, 20);
+    };
+
+    const closeModal = () => {
+      if (!modal) return;
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    };
+
+    shareBtn.addEventListener('click', async () => {
+      const url = getUrl();
+      const shareTitle = `${this.algo.name} Visualization — SortingLab`;
+      const shareText = `Explore ${this.algo.name} (${AppState.sortOrder === 'desc' ? 'descending' : 'ascending'}) on [${AppState.originalArray.join(', ')}]`;
+
+      if (isMobileDevice() && isWebShareSupported()) {
+        const res = await triggerNativeShare({ url, title: shareTitle, text: shareText });
+        if (res.shared) {
+          this.showActionStatus('Visualization link shared!', 'success');
+          return;
+        }
+        if (res.cancelled) {
+          return;
+        }
+      }
+
+      openModal(url);
+    });
+
+    if (copyBtn && urlInput) {
+      copyBtn.addEventListener('click', async () => {
+        const res = await copyTextToClipboard(urlInput.value);
+        if (res.success) {
+          setModalFeedback('Share link copied to clipboard!', 'success');
+          this.showActionStatus('Share link copied to clipboard!', 'success');
+        } else {
+          setModalFeedback('Clipboard access failed. Please select and copy the URL manually.', 'error');
+          this.showActionStatus('Could not copy automatically — please copy the link from the box.', 'error');
+        }
+      });
+    }
+
+    if (nativeBtn && urlInput) {
+      nativeBtn.addEventListener('click', async () => {
+        const res = await triggerNativeShare({
+          url: urlInput.value,
+          title: `${this.algo.name} Visualization — SortingLab`,
+          text: `Explore ${this.algo.name} on [${AppState.originalArray.join(', ')}]`
+        });
+        if (res.shared) {
+          setModalFeedback('Shared via device sheet!', 'success');
+          closeModal();
+        } else if (!res.cancelled) {
+          setModalFeedback('Native share unavailable; use Copy Link instead.', 'error');
+        }
+      });
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closeModal);
+    }
+
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) {
+          closeModal();
+        }
+      });
+    }
+  }
+
+  bindPdfExportControl() {
+    const pdfBtn = document.getElementById('btn-download-pdf');
+    if (!pdfBtn) return;
+
+    pdfBtn.addEventListener('click', async () => {
+      if (!this.currentTracker) {
+        this.showActionStatus('No sorting execution available to export.', 'error');
+        return;
+      }
+
+      const labelEl = pdfBtn.querySelector('.pdf-btn-label');
+      const originalLabel = labelEl ? labelEl.textContent : 'Download PDF';
+      pdfBtn.disabled = true;
+      if (labelEl) labelEl.textContent = 'Generating PDF...';
+
+      try {
+        const result = await exportExecutionToPdf({
+          algorithmName: this.algo.name,
+          algoId: this.algo.id,
+          slug: this.currentSlug,
+          complexity: this.complexity,
+          tracker: this.currentTracker,
+          sortOrder: AppState.sortOrder,
+          measuredRuntimeMs: AppState.measuredRuntimeMs
+        });
+        this.showActionStatus(`PDF exported (${result.pages} page${result.pages > 1 ? 's' : ''}): ${result.filename}`, 'success');
+      } catch (err) {
+        console.error('PDF generation failed:', err);
+        this.showActionStatus(err?.message || 'PDF export failed. Please try again.', 'error');
+      } finally {
+        pdfBtn.disabled = false;
+        if (labelEl) labelEl.textContent = originalLabel;
+      }
+    });
   }
 
   loadCodeModule() {
@@ -526,20 +767,24 @@ export class AlgorithmPageController {
 
   bindKeyboardShortcuts() {
     window.addEventListener('keydown', (e) => {
-      // Don't trigger shortcuts if focus is inside an input field
-      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+      // Don't trigger shortcuts if focus is inside an input field or modal
+      const activeTag = document.activeElement?.tagName;
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(activeTag)) {
         return;
       }
 
       if (e.code === 'ArrowRight' || e.code === 'KeyN') {
         e.preventDefault();
+        this._userTriggeredStep = true;
         this.animator.stepForward();
         this.ensureExplanationVisibleOnMobile();
       } else if (e.code === 'ArrowLeft' || e.code === 'KeyP') {
         e.preventDefault();
+        this._userTriggeredStep = true;
         this.animator.stepBackward();
       } else if (e.code === 'KeyR') {
         e.preventDefault();
+        this._userTriggeredStep = false;
         this.animator.reset();
       }
     });

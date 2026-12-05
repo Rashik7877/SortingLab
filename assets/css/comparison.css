@@ -147,6 +147,8 @@
 .comp-bar.bar-swap, .comp-bar.bar-write { background-color: var(--color-error); }
 .comp-bar.bar-pivot { background-color: var(--color-purple); }
 .comp-bar.bar-sorted { background-color: var(--color-success); }
+.comp-bar.bar-auxiliary { background-color: var(--text-muted); }
+.comp-bar.bar-range { background-color: var(--color-accent); }
 
 /* Metrics Table */
 .comp-metrics-table {

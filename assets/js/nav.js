@@ -1,12 +1,18 @@
 /**
- * SortingLab — Global Responsive Navigation & Mobile Drawer Controller
+ * SortingLab — Global Responsive Navigation, Theme & Mobile Drawer Controller
  */
 
+import { initThemeToggle } from './theme.js';
+
 export function initMobileNav() {
+  initThemeToggle();
+
   const menuBtn = document.getElementById('btn-mobile-menu');
   const drawer = document.getElementById('mobile-nav-drawer');
 
   if (!menuBtn || !drawer) return;
+  if (menuBtn.dataset.navBound === '1') return;
+  menuBtn.dataset.navBound = '1';
 
   function toggleMenu(show) {
     const isExpanded = show !== undefined ? show : menuBtn.getAttribute('aria-expanded') !== 'true';

@@ -37,11 +37,14 @@ export function bucketSort(arr, order = 'asc') {
     buckets: buckets.map(b => [...b])
   }, `Created ${bucketCount} buckets across range [${min}..${max}].`);
 
-  // Distribute elements into buckets
-  const range = max - min;
+  // Distribute elements into buckets using overflow-safe half-scaled normalization
+  const halfMin = min * 0.5;
+  const halfRange = max * 0.5 - halfMin;
   for (let i = 0; i < n; i++) {
     const val = tracker.currentArray[i];
-    let bucketIdx = Math.floor(((val - min) / range) * bucketCount);
+    const ratio = halfRange === 0 ? 0 : (val * 0.5 - halfMin) / halfRange;
+    let bucketIdx = Math.floor(ratio * bucketCount);
+    if (!Number.isFinite(bucketIdx) || bucketIdx < 0) bucketIdx = 0;
     if (bucketIdx >= bucketCount) bucketIdx = bucketCount - 1;
 
     buckets[bucketIdx].push(val);

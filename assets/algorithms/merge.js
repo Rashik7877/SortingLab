@@ -24,8 +24,10 @@ export function mergeSort(arr, order = 'asc') {
       type: 'merge_partitions',
       leftRange: [left, mid],
       rightRange: [mid + 1, right],
-      leftSubarray: [...leftPart],
-      rightSubarray: [...rightPart]
+      leftArray: [...leftPart],
+      rightArray: [...rightPart],
+      leftIndex: 0,
+      rightIndex: 0
     }, `Extracted left subarray (${leftPart.join(', ')}) and right subarray (${rightPart.join(', ')}).`);
 
     let i = 0;
@@ -42,6 +44,15 @@ export function mergeSort(arr, order = 'asc') {
         indices: [left + i, mid + 1 + j],
         values: [valL, valR],
         message: cmpMsg,
+        auxiliary: {
+          type: 'merge_partitions',
+          leftRange: [left, mid],
+          rightRange: [mid + 1, right],
+          leftArray: [...leftPart],
+          rightArray: [...rightPart],
+          leftIndex: i,
+          rightIndex: j
+        },
         highlights: {
           [left + i]: 'comparing',
           [mid + 1 + j]: 'comparing'
@@ -64,6 +75,15 @@ export function mergeSort(arr, order = 'asc') {
 
     while (i < leftPart.length) {
       const valL = leftPart[i];
+      tracker.auxiliaryState = {
+        type: 'merge_partitions',
+        leftRange: [left, mid],
+        rightRange: [mid + 1, right],
+        leftArray: [...leftPart],
+        rightArray: [...rightPart],
+        leftIndex: i,
+        rightIndex: j
+      };
       tracker.write(k, valL, 
         `Flushing remaining element ${valL} from left subarray into index ${k}.`,
         { [k]: 'write' });
@@ -73,6 +93,15 @@ export function mergeSort(arr, order = 'asc') {
 
     while (j < rightPart.length) {
       const valR = rightPart[j];
+      tracker.auxiliaryState = {
+        type: 'merge_partitions',
+        leftRange: [left, mid],
+        rightRange: [mid + 1, right],
+        leftArray: [...leftPart],
+        rightArray: [...rightPart],
+        leftIndex: i,
+        rightIndex: j
+      };
       tracker.write(k, valR, 
         `Flushing remaining element ${valR} from right subarray into index ${k}.`,
         { [k]: 'write' });
@@ -86,7 +115,7 @@ export function mergeSort(arr, order = 'asc') {
   function sortRange(left, right) {
     if (left >= right) return;
 
-    const mid = Math.floor((left + right) / 2);
+    const mid = left + Math.floor((right - left) / 2);
 
     tracker.range(left, mid, 'divide_left', `Splitting left branch [${left}..${mid}].`);
     sortRange(left, mid);

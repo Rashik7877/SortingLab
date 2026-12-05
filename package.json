@@ -7,7 +7,7 @@
     "build": "node scripts/generate-algorithm-pages.js && node scripts/generate-guides.js && node scripts/generate-sitemap.js",
     "seo:validate": "node scripts/validate-seo.js",
     "seo:audit": "node scripts/deep-audit.js",
-    "test": "node tests/sorting-tests.js && node tests/operation-tests.js && node tests/comparison-tests.js && node tests/visualizer-and-step-tests.js && node tests/challenge-tests.js && node tests/test-homepage.js && node tests/verify-all-languages.js && node scripts/validate-seo.js"
+    "test": "node tests/sorting-tests.js && node tests/operation-tests.js && node tests/comparison-tests.js && node tests/visualizer-and-step-tests.js && node tests/new-features-tests.js && node tests/challenge-tests.js && node tests/test-homepage.js && node tests/verify-all-languages.js && node scripts/validate-seo.js"
   },
   "keywords": ["sorting", "algorithms", "visualizer", "education", "dsa", "javascript"],
   "author": "SortingLab Team",

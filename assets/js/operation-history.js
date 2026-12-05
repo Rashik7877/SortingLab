@@ -104,17 +104,20 @@ export class OperationTracker {
   /**
    * Record comparison of elements at index i and index j
    */
-  compare(i, j, customMessage = null) {
+  compare(i, j, customMessage = null, customValues = null) {
     this.comparisonCount++;
     const valA = this.currentArray[i];
     const valB = this.currentArray[j];
+    const values = Array.isArray(customValues) && customValues.length === 2
+      ? [...customValues]
+      : [valA, valB];
     
     const message = customMessage || 
-      `Comparing index ${i} (${valA}) and index ${j} (${valB}).`;
+      `Comparing index ${i} (${values[0]}) and index ${j} (${values[1]}).`;
 
     return this._pushEvent(OperationType.COMPARE, {
       indices: [i, j],
-      values: [valA, valB],
+      values,
       message,
       highlights: {
         [i]: 'comparing',

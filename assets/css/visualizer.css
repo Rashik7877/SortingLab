@@ -231,10 +231,39 @@
   margin-bottom: 8px;
 }
 
-.partition-elements, .run-items {
+.partition-items, .partition-elements, .run-items {
   display: flex;
   gap: 6px;
   flex-wrap: wrap;
+}
+
+.merge-partitions-container {
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.partition-divider {
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 16px;
+  text-align: center;
+}
+
+.aux-pill.active-left {
+  border-color: var(--color-warning);
+  background-color: var(--pill-comparing-bg);
+  color: var(--pill-comparing-text);
+}
+
+.aux-pill.active-right {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent-subtle);
+  color: var(--color-accent-text);
+}
+
+.aux-summary-note {
+  font-size: 13px;
+  color: var(--text-secondary);
 }
 
 /* Counting Sort Grid */
@@ -245,6 +274,7 @@
   padding-bottom: 4px;
 }
 
+.count-cell,
 .counting-cell {
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
@@ -254,20 +284,24 @@
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  min-width: 64px;
+  min-width: 56px;
   transition: all var(--transition-fast);
 }
 
+.count-cell.active-cell,
 .counting-cell.active {
   border-color: var(--color-warning);
-  background-color: rgba(234, 179, 8, 0.1);
+  background-color: var(--status-comparing-bg);
 }
 
+.count-key,
 .cell-val {
   font-size: 11px;
+  font-family: var(--font-mono);
   color: var(--text-secondary);
 }
 
+.count-val,
 .cell-count {
   font-size: 16px;
   font-weight: 700;
@@ -278,6 +312,84 @@
 .cell-key {
   font-size: 10px;
   color: var(--text-muted);
+}
+
+/* Radix & Bucket Sort Containers */
+.bucket-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  gap: 8px;
+}
+
+.bucket-col {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 8px 6px;
+  text-align: center;
+  min-height: 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.bucket-col.active-bucket {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent-subtle);
+}
+
+.bucket-label {
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+.bucket-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  color: var(--text-primary);
+}
+
+.empty-dash {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.visualizer-empty-state {
+  width: 100%;
+  text-align: center;
+  align-self: center;
+  color: var(--text-muted);
+  font-size: 14px;
+  padding: 24px;
+}
+
+@media (max-width: 480px) {
+  .visualizer-birds-wrapper {
+    gap: 4px;
+    padding: 8px 2px 4px;
+  }
+  .bird-slot {
+    flex: 1 1 0;
+    min-width: 12px;
+  }
+  .bird-emoji {
+    font-size: clamp(22px, 7vw, 32px) !important;
+  }
+  .bird-value-pill {
+    font-size: 10px;
+    padding: 1px 4px;
+  }
 }
 
 /* Radix Buckets Grid */
@@ -406,8 +518,8 @@
   flex-wrap: wrap;
   gap: 12px;
   padding: 10px 16px;
-  background-color: #121212;
-  border: 1px solid #262626;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   margin-bottom: 12px;
 }
@@ -554,9 +666,9 @@
   font-size: 11px;
   font-weight: 700;
   font-family: var(--font-mono);
-  color: #FFFFFF;
-  background-color: rgba(0, 0, 0, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--pill-text);
+  background-color: var(--pill-bg);
+  border: 1px solid var(--pill-border);
   padding: 1px 5px;
   border-radius: 4px;
   margin-top: 2px;
@@ -578,11 +690,12 @@
 }
 .bird-state-comparing .bird-pedestal-stem {
   background-color: var(--color-warning);
-  box-shadow: 0 0 12px rgba(234, 179, 8, 0.6);
+  box-shadow: 0 0 12px rgba(234, 179, 8, 0.45);
 }
 .bird-state-comparing .bird-value-pill {
   border-color: var(--color-warning);
-  color: #FEF08A;
+  background-color: var(--pill-comparing-bg);
+  color: var(--pill-comparing-text);
 }
 
 .bird-state-swap {
@@ -593,19 +706,25 @@
 }
 .bird-state-swap .bird-pedestal-stem {
   background-color: var(--color-error);
-  box-shadow: 0 0 14px rgba(239, 68, 68, 0.7);
+  box-shadow: 0 0 14px rgba(239, 68, 68, 0.5);
 }
 .bird-state-swap .bird-value-pill {
   border-color: var(--color-error);
-  color: #FECACA;
+  background-color: var(--pill-swap-bg);
+  color: var(--pill-swap-text);
 }
 
 .bird-state-write .bird-avatar-group {
   transform: translateY(-6px);
 }
 .bird-state-write .bird-pedestal-stem {
-  background-color: #F97316;
-  box-shadow: 0 0 10px rgba(249, 115, 22, 0.6);
+  background-color: #ea580c;
+  box-shadow: 0 0 10px rgba(234, 88, 12, 0.45);
+}
+.bird-state-write .bird-value-pill {
+  border-color: #ea580c;
+  background-color: var(--pill-swap-bg);
+  color: var(--pill-swap-text);
 }
 
 .bird-state-pivot .bird-avatar-group {
@@ -613,20 +732,22 @@
 }
 .bird-state-pivot .bird-pedestal-stem {
   background-color: var(--color-purple);
-  box-shadow: 0 0 12px rgba(168, 85, 247, 0.6);
+  box-shadow: 0 0 12px rgba(124, 58, 237, 0.45);
 }
 .bird-state-pivot .bird-value-pill {
   border-color: var(--color-purple);
-  color: #E9D5FF;
+  background-color: var(--pill-pivot-bg);
+  color: var(--pill-pivot-text);
 }
 
 .bird-state-sorted .bird-pedestal-stem {
   background-color: var(--color-success);
-  box-shadow: 0 0 8px rgba(34, 197, 94, 0.35);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.35);
 }
 .bird-state-sorted .bird-value-pill {
   border-color: var(--color-success);
-  color: #BBF7D0;
+  background-color: var(--pill-sorted-bg);
+  color: var(--pill-sorted-text);
 }
 
 @keyframes birdHop {

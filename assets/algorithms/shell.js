@@ -16,9 +16,9 @@ export function shellSort(arr, order = 'asc') {
 
   const shouldShift = (element, key) => order === 'asc' ? element > key : element < key;
 
-  // Compute largest Knuth gap <= Math.floor(n / 3)
+  // Compute largest Knuth gap < Math.floor(n / 3) (strictly < n)
   let gap = 1;
-  while (gap <= Math.floor(n / 3)) {
+  while (gap < Math.floor(n / 3)) {
     gap = gap * 3 + 1;
   }
 
@@ -41,7 +41,8 @@ export function shellSort(arr, order = 'asc') {
 
       while (j >= gap) {
         tracker.compare(j - gap, j, 
-          `Comparing index ${j - gap} (${tracker.currentArray[j - gap]}) with index ${j} (${tracker.currentArray[j]}) spaced by gap ${gap}.`);
+          `Comparing index ${j - gap} (${tracker.currentArray[j - gap]}) with key (${temp}) spaced by gap ${gap}.`,
+          [tracker.currentArray[j - gap], temp]);
 
         if (shouldShift(tracker.currentArray[j - gap], temp)) {
           const shiftedVal = tracker.currentArray[j - gap];

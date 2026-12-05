@@ -112,7 +112,12 @@ class DirectoryController {
     const comp = this.complexityFilter ? this.complexityFilter.value : 'all';
     if (comp !== 'all') {
       if (comp === 'n') {
-        list = list.filter(item => item.timeAverage.includes('O(n)') || item.timeBest.includes('O(n)'));
+        list = list.filter(item =>
+          item.timeAverage.includes('O(n)') ||
+          item.timeAverage.includes('n + k') ||
+          item.timeAverage.includes('n + b') ||
+          item.timeBest === 'O(n)'
+        );
       } else if (comp === 'nlogn') {
         list = list.filter(item => item.timeAverage.includes('log n') || item.timeAverage.includes('log'));
       } else if (comp === 'n2') {

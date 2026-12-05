@@ -122,7 +122,7 @@ export class Visualizer {
    * NatureView Visualization Mode — Uniform Species Across the Entire Array
    */
   renderNatureView(event, algorithmId) {
-    const arr = event.arraySnapshot;
+    const arr = event.arraySnapshot || [];
     const n = arr.length;
     const highlights = event.highlights || {};
     const sortedSet = new Set(event.sortedIndices || []);
@@ -130,6 +130,17 @@ export class Visualizer {
     const birdObj = NATURE_BIRDS[this.selectedBird] || NATURE_BIRDS.duck;
     const birdEmoji = birdObj.emoji;
     const birdName = birdObj.name;
+
+    this.container.innerHTML = '';
+    this.currentBars = [];
+
+    if (n === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'visualizer-empty-state';
+      empty.textContent = 'Array is empty (0 elements).';
+      this.container.appendChild(empty);
+      return;
+    }
 
     let minVal = Math.min(...arr);
     let maxVal = Math.max(...arr);
@@ -140,9 +151,6 @@ export class Visualizer {
     }
 
     const range = maxVal - minVal;
-
-    this.container.innerHTML = '';
-    this.currentBars = [];
 
     const showIndices = n <= 36;
 
@@ -230,29 +238,35 @@ export class Visualizer {
 
     const aux = event.auxiliary;
 
-    // 1. Merge Sort Subarray Partitions
-    if (aux && aux.type === 'merge_partitions') {
+    // 1. Merge Sort & Tim Sort Subarray Partitions
+    if (aux && (aux.type === 'merge_partitions' || aux.type === 'tim_merge_runs')) {
+      const leftArr = aux.leftArray || aux.leftSubarray || [];
+      const rightArr = aux.rightArray || aux.rightSubarray || [];
+      const leftRange = aux.leftRange || aux.runA || [0, Math.max(0, leftArr.length - 1)];
+      const rightRange = aux.rightRange || aux.runB || [0, Math.max(0, rightArr.length - 1)];
+      const isTim = aux.type === 'tim_merge_runs';
+
       this.auxContainer.style.display = 'block';
       this.auxContainer.innerHTML = `
         <div class="aux-panel merge-panel">
           <div class="aux-header">
-            <span class="aux-title">Merge Subarrays</span>
-            <span class="aux-badge">Active Range: [${aux.leftRange[0]}..${aux.rightRange[1]}]</span>
+            <span class="aux-title">${isTim ? 'Tim Sort Run Merge' : 'Merge Subarrays'}</span>
+            <span class="aux-badge">Active Range: [${leftRange[0]}..${rightRange[1]}]</span>
           </div>
           <div class="merge-partitions-container">
             <div class="partition-box left-partition">
-              <span class="partition-label">Left Buffer:</span>
+              <span class="partition-label">${isTim ? 'Run A Buffer:' : 'Left Buffer:'}</span>
               <div class="partition-items">
-                ${aux.leftArray.map((v, idx) => `
+                ${leftArr.map((v, idx) => `
                   <span class="aux-pill ${idx === aux.leftIndex ? 'active-left' : ''}">${v}</span>
                 `).join('')}
               </div>
             </div>
             <div class="partition-divider">⟷</div>
             <div class="partition-box right-partition">
-              <span class="partition-label">Right Buffer:</span>
+              <span class="partition-label">${isTim ? 'Run B Buffer:' : 'Right Buffer:'}</span>
               <div class="partition-items">
-                ${aux.rightArray.map((v, idx) => `
+                ${rightArr.map((v, idx) => `
                   <span class="aux-pill ${idx === aux.rightIndex ? 'active-right' : ''}">${v}</span>
                 `).join('')}
               </div>
@@ -264,18 +278,21 @@ export class Visualizer {
     }
 
     // 2. Counting Sort Frequency Grid
-    if (aux && aux.type === 'counting') {
+    if (aux && (aux.type === 'counting' || aux.type === 'cumulative_counting')) {
+      const minVal = aux.minVal !== undefined ? aux.minVal : aux.min;
+      const maxVal = aux.maxVal !== undefined ? aux.maxVal : aux.max;
+      const activeIdx = aux.activeCountIndex !== undefined ? aux.activeCountIndex : aux.activeKey;
       this.auxContainer.style.display = 'block';
       this.auxContainer.innerHTML = `
         <div class="aux-panel counting-panel">
           <div class="aux-header">
-            <span class="aux-title">Auxiliary Frequency Table (Offset: ${aux.minVal})</span>
-            <span class="aux-badge">Range [${aux.minVal}..${aux.maxVal}] (Size ${aux.counts.length})</span>
+            <span class="aux-title">${aux.type === 'cumulative_counting' || aux.order ? 'Cumulative Prefix Table' : 'Auxiliary Frequency Table'} (Offset: ${-minVal})</span>
+            <span class="aux-badge">Range [${minVal}..${maxVal}] (Size ${aux.counts.length})</span>
           </div>
           <div class="counting-grid">
             ${aux.counts.map((count, idx) => `
-              <div class="count-cell ${idx === aux.activeCountIndex ? 'active-cell' : ''}">
-                <span class="count-key">${idx + aux.minVal}</span>
+              <div class="count-cell ${idx === activeIdx ? 'active-cell' : ''}">
+                <span class="count-key">${idx + minVal}</span>
                 <span class="count-val">${count}</span>
               </div>
             `).join('')}
@@ -285,13 +302,29 @@ export class Visualizer {
       return;
     }
 
+    // 2b. Counting Sort Sparse / Large-Range Summary
+    if (aux && aux.type === 'counting_summary') {
+      this.auxContainer.style.display = 'block';
+      this.auxContainer.innerHTML = `
+        <div class="aux-panel counting-panel">
+          <div class="aux-header">
+            <span class="aux-title">Sparse Key-Frequency Table</span>
+            <span class="aux-badge">Domain [${aux.minVal}..${aux.maxVal}]</span>
+          </div>
+          <div class="aux-summary-note">Active key: <strong>${aux.activeVal}</strong> · Tracking distinct keys in auxiliary frequency storage.</div>
+        </div>
+      `;
+      return;
+    }
+
     // 3. Radix & Bucket Sort Buckets
-    if (aux && aux.type === 'buckets') {
+    if (aux && (aux.type === 'buckets' || aux.type === 'radix_buckets')) {
+      const passLabel = aux.digitPass || aux.digitPlace || 1;
       this.auxContainer.style.display = 'block';
       this.auxContainer.innerHTML = `
         <div class="aux-panel bucket-panel">
           <div class="aux-header">
-            <span class="aux-title">${algorithmId === 'radix' ? `Radix LSD Buckets (Digit Pass: ${aux.digitPass || 1})` : 'Distribution Buckets'}</span>
+            <span class="aux-title">${algorithmId === 'radix' ? `Radix LSD Buckets (Digit Pass: ${passLabel})` : 'Distribution Buckets'}</span>
             <span class="aux-badge">${aux.buckets.length} Buckets</span>
           </div>
           <div class="bucket-container">

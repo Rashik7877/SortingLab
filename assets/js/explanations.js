@@ -135,6 +135,12 @@ export function generateExplanation(event, algorithmId = 'bubble', sortOrder = '
             : `Next: Move to the next adjacent pair in the current traversal direction.`;
           break;
 
+        case 'tim':
+          algoContext = `Comparing ${v1} (index ${i}) and ${v2} (index ${j}) during Tim Sort run detection/extension or merging.`;
+          meaning = `Tim Sort detects natural runs, extends short runs via stable Insertion Sort, and merges adjacent runs on a balanced stack.`;
+          nextStep = needAction ? `Next: Shift or merge the smaller key into position.` : `Next: Preserve relative order and advance pointer.`;
+          break;
+
         default:
           algoContext = needAction
             ? `Elements ${v1} and ${v2} are out of order for ${sortOrder.toUpperCase()} sorting.`
@@ -226,11 +232,17 @@ export function generateExplanation(event, algorithmId = 'bubble', sortOrder = '
     case OperationType.AUXILIARY_WRITE: {
       let auxDetail = 'Updated auxiliary working memory buffer.';
       if (event.auxiliary) {
-        if (event.auxiliary.type === 'counting') {
-          auxDetail = `Incremented frequency tally for value ${event.auxiliary.activeVal} in count array.`;
-        } else if (event.auxiliary.type === 'buckets') {
-          auxDetail = `Distributed value into normalized Bucket ${event.auxiliary.activeBucket}.`;
-        } else if (event.auxiliary.type === 'merge_partitions') {
+        if (event.auxiliary.type === 'counting' || event.auxiliary.type === 'cumulative_counting') {
+          auxDetail = event.auxiliary.activeVal !== undefined
+            ? `Incremented frequency tally for value ${event.auxiliary.activeVal} in count array.`
+            : `Updated cumulative prefix sums in auxiliary count table.`;
+        } else if (event.auxiliary.type === 'counting_summary') {
+          auxDetail = `Tallied key ${event.auxiliary.activeVal} in sparse frequency map for wide integer domain.`;
+        } else if (event.auxiliary.type === 'buckets' || event.auxiliary.type === 'radix_buckets') {
+          auxDetail = event.auxiliary.activeBucket !== undefined && event.auxiliary.activeBucket >= 0
+            ? `Distributed value into Bucket ${event.auxiliary.activeBucket}.`
+            : `Initialized distribution buckets for pass ${event.auxiliary.digitPass || 1}.`;
+        } else if (event.auxiliary.type === 'merge_partitions' || event.auxiliary.type === 'tim_merge_runs') {
           auxDetail = `Populated left/right merge memory buffers for sequential comparison.`;
         }
       }

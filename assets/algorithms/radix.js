@@ -1,5 +1,5 @@
 /**
- * Radix Sort (LSD Base-10 with Negative and Positive Integer Handling)
+ * Radix Sort (LSD Base-10 with BigInt Safe Arithmetic, Signed Handling & Stability)
  */
 import { OperationTracker } from '../js/operation-history.js';
 
@@ -11,16 +11,17 @@ export function radixSort(arr, order = 'asc') {
     return tracker;
   }
 
-  // Separate negatives and non-negatives to preserve numerical correctness
+  // Separate negatives and non-negatives to preserve numerical correctness and stability
   const negatives = [];
   const nonNegatives = [];
 
   for (let i = 0; i < n; i++) {
     const val = tracker.currentArray[i];
+    const mag = BigInt(Math.trunc(val));
     if (val < 0) {
-      negatives.push({ val: Math.abs(val), originalVal: val, origIdx: i });
+      negatives.push({ mag: -mag, originalVal: val, origIdx: i });
     } else {
-      nonNegatives.push({ val, originalVal: val, origIdx: i });
+      nonNegatives.push({ mag, originalVal: val, origIdx: i });
     }
   }
 
@@ -29,75 +30,87 @@ export function radixSort(arr, order = 'asc') {
     meta: { negCount: negatives.length, posCount: nonNegatives.length }
   });
 
-  // Helper LSD radix on positive integers
-  function lsdRadix(list, isNegativeGroup = false) {
+  /**
+   * LSD radix sort on BigInt magnitudes.
+   * Collects buckets 0..9 for ascending magnitude, or 9..0 for descending magnitude
+   * so that equal-magnitude keys always preserve their original relative order (strict stability).
+   */
+  function lsdRadix(list, isNegativeGroup = false, descendingMagnitude = false) {
     if (list.length <= 1) return list;
 
-    let maxVal = Math.max(...list.map(item => item.val));
-    let exp = 1;
+    let maxMag = list[0].mag;
+    for (let i = 1; i < list.length; i++) {
+      if (list[i].mag > maxMag) maxMag = list[i].mag;
+    }
 
-    while (Math.floor(maxVal / exp) > 0) {
+    let exp = 1n;
+    let pass = 1;
+
+    while (maxMag / exp > 0n) {
       const buckets = Array.from({ length: 10 }, () => []);
-      
+
       tracker.setAuxiliary({
-        type: 'radix_buckets',
-        digitPlace: exp,
+        type: 'buckets',
+        digitPass: pass,
+        digitPlace: exp.toString(),
         group: isNegativeGroup ? 'negative' : 'positive',
+        activeBucket: -1,
         buckets: buckets.map(b => [...b])
-      }, `Processing digit place ${exp} (${isNegativeGroup ? 'Negative values' : 'Non-negative values'}).`);
+      }, `Pass ${pass} (place ${exp.toString()}): Initializing 10 digit buckets for ${isNegativeGroup ? 'negative' : 'non-negative'} values.`);
 
       // Distribute into buckets
       for (let i = 0; i < list.length; i++) {
         const item = list[i];
-        const digit = Math.floor(item.val / exp) % 10;
+        const digit = Number((item.mag / exp) % 10n);
         buckets[digit].push(item);
 
         tracker.setAuxiliary({
-          type: 'radix_buckets',
-          digitPlace: exp,
+          type: 'buckets',
+          digitPass: pass,
+          digitPlace: exp.toString(),
           currentVal: item.originalVal,
-          currentDigit: digit,
+          activeBucket: digit,
           buckets: buckets.map(b => b.map(x => x.originalVal))
-        }, `Distributing ${item.originalVal} into bucket [${digit}] based on digit ${digit}.`);
+        }, `Distributing ${item.originalVal} into bucket [${digit}] (digit ${digit} at place ${exp.toString()}).`);
       }
 
-      // Collect from buckets
+      // Collect from buckets in order that preserves relative order of equal keys
       let idx = 0;
-      for (let d = 0; d < 10; d++) {
-        for (const item of buckets[d]) {
-          list[idx++] = item;
+      if (descendingMagnitude) {
+        for (let d = 9; d >= 0; d--) {
+          for (const item of buckets[d]) {
+            list[idx++] = item;
+          }
+        }
+      } else {
+        for (let d = 0; d < 10; d++) {
+          for (const item of buckets[d]) {
+            list[idx++] = item;
+          }
         }
       }
 
-      exp *= 10;
+      exp *= 10n;
+      pass++;
     }
 
     return list;
   }
 
-  // Sort both groups by magnitude
-  lsdRadix(nonNegatives, false);
-  lsdRadix(negatives, true);
-
-  // Recombine based on order
-  let combined = [];
   if (order === 'asc') {
-    // Negatives in descending absolute value = ascending negative values (e.g. -50, -20, -5)
-    for (let i = negatives.length - 1; i >= 0; i--) {
-      combined.push(negatives[i].originalVal);
-    }
-    for (let i = 0; i < nonNegatives.length; i++) {
-      combined.push(nonNegatives[i].originalVal);
-    }
+    // Ascending: negatives need descending magnitude (-50 before -20 before -5), positives ascending magnitude
+    lsdRadix(negatives, true, true);
+    lsdRadix(nonNegatives, false, false);
   } else {
-    // Descending: positives descending, then negatives ascending in absolute value (-5, -20, -50)
-    for (let i = nonNegatives.length - 1; i >= 0; i--) {
-      combined.push(nonNegatives[i].originalVal);
-    }
-    for (let i = 0; i < negatives.length; i++) {
-      combined.push(negatives[i].originalVal);
-    }
+    // Descending: positives need descending magnitude, negatives ascending magnitude (-5 before -20 before -50)
+    lsdRadix(nonNegatives, false, true);
+    lsdRadix(negatives, true, false);
   }
+
+  // Recombine without reversing so equal elements retain original input order
+  const combined = order === 'asc'
+    ? [...negatives.map(x => x.originalVal), ...nonNegatives.map(x => x.originalVal)]
+    : [...nonNegatives.map(x => x.originalVal), ...negatives.map(x => x.originalVal)];
 
   // Write sorted elements back into the main array
   for (let i = 0; i < n; i++) {

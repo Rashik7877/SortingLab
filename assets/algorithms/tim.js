@@ -42,7 +42,8 @@ export function timSort(arr, order = 'asc') {
 
       while (j >= start) {
         tracker.compare(j, j + 1, 
-          `Run extension: Comparing index ${j} (${tracker.currentArray[j]}) with key (${key}).`);
+          `Run extension: Comparing index ${j} (${tracker.currentArray[j]}) with key (${key}).`,
+          [tracker.currentArray[j], key]);
 
         if (shouldShift(tracker.currentArray[j], key)) {
           const shiftedVal = tracker.currentArray[j];
@@ -73,10 +74,12 @@ export function timSort(arr, order = 'asc') {
 
     tracker.setAuxiliary({
       type: 'tim_merge_runs',
-      runA: [startA, startA + lenA - 1],
-      runB: [startB, startB + lenB - 1],
-      leftSubarray: [...leftPart],
-      rightSubarray: [...rightPart]
+      leftRange: [startA, startA + lenA - 1],
+      rightRange: [startB, startB + lenB - 1],
+      leftArray: [...leftPart],
+      rightArray: [...rightPart],
+      leftIndex: 0,
+      rightIndex: 0
     }, `Extracted Run A and Run B for merging.`);
 
     let i = 0;
@@ -92,6 +95,15 @@ export function timSort(arr, order = 'asc') {
         indices: [startA + i, startB + j],
         values: [valL, valR],
         message: `Merging runs: Comparing ${valL} and ${valR}.`,
+        auxiliary: {
+          type: 'tim_merge_runs',
+          leftRange: [startA, startA + lenA - 1],
+          rightRange: [startB, startB + lenB - 1],
+          leftArray: [...leftPart],
+          rightArray: [...rightPart],
+          leftIndex: i,
+          rightIndex: j
+        },
         highlights: {
           [startA + i]: 'comparing',
           [startB + j]: 'comparing'
@@ -110,6 +122,15 @@ export function timSort(arr, order = 'asc') {
 
     while (i < leftPart.length) {
       const valL = leftPart[i];
+      tracker.auxiliaryState = {
+        type: 'tim_merge_runs',
+        leftRange: [startA, startA + lenA - 1],
+        rightRange: [startB, startB + lenB - 1],
+        leftArray: [...leftPart],
+        rightArray: [...rightPart],
+        leftIndex: i,
+        rightIndex: j
+      };
       tracker.write(k, valL, `Flushed remaining element ${valL} into index ${k}.`, { [k]: 'write' });
       i++;
       k++;
@@ -117,12 +138,46 @@ export function timSort(arr, order = 'asc') {
 
     while (j < rightPart.length) {
       const valR = rightPart[j];
+      tracker.auxiliaryState = {
+        type: 'tim_merge_runs',
+        leftRange: [startA, startA + lenA - 1],
+        rightRange: [startB, startB + lenB - 1],
+        leftArray: [...leftPart],
+        rightArray: [...rightPart],
+        leftIndex: i,
+        rightIndex: j
+      };
       tracker.write(k, valR, `Flushed remaining element ${valR} into index ${k}.`, { [k]: 'write' });
       j++;
       k++;
     }
 
     tracker.setAuxiliary(null, `Merged runs into range [${startA}..${startB + lenB - 1}].`);
+  }
+
+  // TimSort stack invariant merge helper: guarantees O(n log n) worst-case merge balance
+  function mergeAt(stackIdx) {
+    const runA = runs[stackIdx];
+    const runB = runs[stackIdx + 1];
+    mergeRuns(runA.start, runA.len, runB.start, runB.len);
+    runs[stackIdx] = { start: runA.start, len: runA.len + runB.len };
+    runs.splice(stackIdx + 1, 1);
+  }
+
+  function mergeCollapse() {
+    while (runs.length > 1) {
+      let nIdx = runs.length - 2;
+      if (nIdx > 0 && runs[nIdx - 1].len <= runs[nIdx].len + runs[nIdx + 1].len) {
+        if (runs[nIdx - 1].len < runs[nIdx + 1].len) {
+          nIdx--;
+        }
+        mergeAt(nIdx);
+      } else if (runs[nIdx].len <= runs[nIdx + 1].len) {
+        mergeAt(nIdx);
+      } else {
+        break;
+      }
+    }
   }
 
   // 1. Identify natural runs and extend short runs
@@ -136,7 +191,7 @@ export function timSort(arr, order = 'asc') {
     if (i < n - 1) {
       tracker.compare(i, i + 1, `Inspecting natural run start at index ${i}.`);
       if (isStrictlyReverse(tracker.currentArray[i], tracker.currentArray[i + 1])) {
-        // Strictly descending natural run -> reverse it
+        // Strictly descending natural run -> reverse it (strict inequality preserves stability)
         while (i < n - 1 && isStrictlyReverse(tracker.currentArray[i], tracker.currentArray[i + 1])) {
           runLen++;
           i++;
@@ -179,15 +234,17 @@ export function timSort(arr, order = 'asc') {
       meta: { runStart, runLen }
     });
 
+    mergeCollapse();
     i++;
   }
 
-  // 2. Merge runs on the stack until one run remains
+  // 2. Force-collapse remaining runs on the stack
   while (runs.length > 1) {
-    const runB = runs.pop();
-    const runA = runs.pop();
-    mergeRuns(runA.start, runA.len, runB.start, runB.len);
-    runs.push({ start: runA.start, len: runA.len + runB.len });
+    let nIdx = runs.length - 2;
+    if (nIdx > 0 && runs[nIdx - 1].len < runs[nIdx + 1].len) {
+      nIdx--;
+    }
+    mergeAt(nIdx);
   }
 
   for (let k = 0; k < n; k++) {

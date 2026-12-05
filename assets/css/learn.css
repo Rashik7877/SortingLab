@@ -113,7 +113,7 @@
   justify-content: space-between;
   margin-bottom: 20px;
   padding-bottom: 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .challenge-section-title {
@@ -164,7 +164,7 @@
 .challenge-scenario {
   font-size: 14px;
   color: var(--text-secondary);
-  background-color: rgba(255, 255, 255, 0.03);
+  background-color: var(--bg-secondary);
   border-left: 3px solid var(--color-accent);
   padding: 12px 16px;
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
@@ -221,26 +221,26 @@
 
 .challenge-opt-btn.correct {
   border-color: var(--color-success);
-  background-color: rgba(34, 197, 94, 0.12);
-  color: #FFFFFF;
+  background-color: var(--status-sorted-bg);
+  color: var(--text-primary);
 }
 
 .challenge-opt-btn.correct .opt-indicator {
   background-color: var(--color-success);
   border-color: var(--color-success);
-  color: #000000;
+  color: #ffffff;
 }
 
 .challenge-opt-btn.incorrect {
   border-color: var(--color-error);
-  background-color: rgba(239, 68, 68, 0.12);
-  color: #FFFFFF;
+  background-color: var(--status-swapping-bg);
+  color: var(--text-primary);
 }
 
 .challenge-opt-btn.incorrect .opt-indicator {
   background-color: var(--color-error);
   border-color: var(--color-error);
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 .challenge-feedback {
@@ -251,15 +251,15 @@
 }
 
 .correct-feedback {
-  background-color: rgba(34, 197, 94, 0.15);
-  border: 1px solid rgba(34, 197, 94, 0.3);
-  color: #86EFAC;
+  background-color: var(--status-sorted-bg);
+  border: 1px solid var(--color-success);
+  color: var(--status-sorted-fg);
 }
 
 .incorrect-feedback {
-  background-color: rgba(239, 68, 68, 0.15);
-  border: 1px solid rgba(239, 68, 68, 0.3);
-  color: #FCA5A5;
+  background-color: var(--status-swapping-bg);
+  border: 1px solid var(--color-error);
+  color: var(--status-swapping-fg);
 }
 
 .challenge-actions {

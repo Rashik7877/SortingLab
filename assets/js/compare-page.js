@@ -37,7 +37,8 @@ export class ComparePageController {
       resetSampleBtn: document.getElementById('btn-reset-sample'),
       applyCustomBtn: document.getElementById('btn-apply-custom'),
       patternButtons: document.querySelectorAll('[data-pattern]'),
-      patternSelect: document.getElementById('input-pattern-select')
+      patternSelect: document.getElementById('input-pattern-select'),
+      maxLength: 100
     };
 
     this.inputManager.init(inputElements);
@@ -58,12 +59,16 @@ export class ComparePageController {
       }
     });
 
-    // 6. Handle Window Resize for responsive charts
+    // 6. Handle Window Resize & Theme Changes for responsive charts
     window.addEventListener('resize', () => {
       if (this._resizeTimeout) clearTimeout(this._resizeTimeout);
       this._resizeTimeout = setTimeout(() => {
         this.renderComparisonChart();
       }, 150);
+    });
+
+    window.addEventListener('sortinglab:themechange', () => {
+      this.renderComparisonChart();
     });
 
     console.log('Comparison Laboratory ready.');
@@ -97,13 +102,13 @@ export class ComparePageController {
   toggleAlgorithm(id) {
     if (this.selectedAlgos.includes(id)) {
       if (this.selectedAlgos.length <= 2) {
-        alert('Please keep at least 2 algorithms for comparison.');
+        this.inputManager.showValidation('Please keep at least 2 algorithms for comparison.', 'error');
         return;
       }
       this.selectedAlgos = this.selectedAlgos.filter(x => x !== id);
     } else {
       if (this.selectedAlgos.length >= 6) {
-        alert('You can compare up to 6 algorithms concurrently.');
+        this.inputManager.showValidation('You can compare up to 6 algorithms concurrently.', 'error');
         return;
       }
       this.selectedAlgos.push(id);
@@ -115,7 +120,7 @@ export class ComparePageController {
 
   removeAlgorithm(id) {
     if (this.selectedAlgos.length <= 2) {
-      alert('At least two algorithms are required for comparison.');
+      this.inputManager.showValidation('At least two algorithms are required for comparison.', 'error');
       return;
     }
     this.selectedAlgos = this.selectedAlgos.filter(x => x !== id);
@@ -142,11 +147,15 @@ export class ComparePageController {
       // Independent input copy
       const inputCopy = [...baseInput];
 
+      // Warmup pass before isolated benchmark timing
+      algo.sort([...baseInput], order);
+
       // Measure isolated benchmark runtime (median of 7 runs)
       const samples = [];
       for (let r = 0; r < 7; r++) {
+        const copy = [...baseInput];
         const t0 = performance.now();
-        algo.sort([...baseInput], order);
+        algo.sort(copy, order);
         const t1 = performance.now();
         samples.push(t1 - t0);
       }
@@ -297,6 +306,13 @@ export class ComparePageController {
 
   play() {
     if (this.isPlaying) return;
+    // If all runners already completed, reset to step 0 before replaying
+    const allFinished = Array.from(this.runners.values()).every(
+      r => r.currentIndex >= r.events.length - 1
+    );
+    if (allFinished) {
+      this.reset();
+    }
     this.isPlaying = true;
     this.lastTime = performance.now();
     this.loop();
@@ -414,11 +430,27 @@ export class ComparePageController {
     }
   }
 
+  getChartThemeColors() {
+    const cs = typeof window !== 'undefined' && window.getComputedStyle
+      ? window.getComputedStyle(document.documentElement)
+      : null;
+    const readVar = (name, fallback) => (cs ? cs.getPropertyValue(name).trim() : '') || fallback;
+    return {
+      textPrimary: readVar('--text-primary', '#0f172a'),
+      textSecondary: readVar('--text-secondary', '#475569'),
+      textMuted: readVar('--text-muted', '#64748b'),
+      gridLine: readVar('--border-subtle', 'rgba(15, 23, 42, 0.1)'),
+      tooltipBg: readVar('--bg-card', '#ffffff'),
+      tooltipBorder: readVar('--border-focus', 'rgba(15, 23, 42, 0.2)')
+    };
+  }
+
   renderWithChartJs(canvas) {
     const labels = this.benchmarkData.map(d => d.name);
     const comparisons = this.benchmarkData.map(d => d.comparisons);
     const swaps = this.benchmarkData.map(d => d.swaps);
     const writes = this.benchmarkData.map(d => d.writes);
+    const theme = this.getChartThemeColors();
 
     if (this.chartInstance) {
       this.chartInstance.destroy();
@@ -446,7 +478,7 @@ export class ComparePageController {
           {
             label: 'Writes',
             data: writes,
-            backgroundColor: '#6366F1',
+            backgroundColor: '#4F75FF',
             borderRadius: 4
           }
         ]
@@ -460,27 +492,27 @@ export class ComparePageController {
         plugins: {
           legend: {
             labels: {
-              color: '#A1A1AA',
+              color: theme.textSecondary,
               font: { family: 'Inter, system-ui, sans-serif', size: 12 }
             }
           },
           tooltip: {
-            backgroundColor: '#161616',
-            titleColor: '#FFFFFF',
-            bodyColor: '#A1A1AA',
-            borderColor: '#262626',
+            backgroundColor: theme.tooltipBg,
+            titleColor: theme.textPrimary,
+            bodyColor: theme.textSecondary,
+            borderColor: theme.tooltipBorder,
             borderWidth: 1
           }
         },
         scales: {
           x: {
-            ticks: { color: '#A1A1AA' },
-            grid: { color: '#1E1E1E' }
+            ticks: { color: theme.textSecondary },
+            grid: { color: theme.gridLine }
           },
           y: {
             beginAtZero: true,
-            ticks: { color: '#A1A1AA' },
-            grid: { color: '#1E1E1E' }
+            ticks: { color: theme.textSecondary },
+            grid: { color: theme.gridLine }
           }
         }
       }
@@ -492,6 +524,7 @@ export class ComparePageController {
     const wrapper = canvas.parentElement;
     const width = (wrapper && wrapper.clientWidth) ? wrapper.clientWidth : 600;
     const height = 260;
+    const theme = this.getChartThemeColors();
 
     const dpr = window.devicePixelRatio || 1;
     canvas.width = width * dpr;
@@ -516,7 +549,7 @@ export class ComparePageController {
     const plotHeight = Math.max(60, height - paddingTop - paddingBottom);
 
     // Background grid lines
-    ctx.strokeStyle = '#262626';
+    ctx.strokeStyle = theme.gridLine;
     ctx.lineWidth = 1;
     const gridLines = 4;
     for (let i = 0; i <= gridLines; i++) {
@@ -527,7 +560,7 @@ export class ComparePageController {
       ctx.stroke();
 
       const val = Math.round(maxVal - (maxVal / gridLines) * i);
-      ctx.fillStyle = '#71717A';
+      ctx.fillStyle = theme.textMuted;
       ctx.font = '11px Inter, sans-serif';
       ctx.textAlign = 'right';
       ctx.textBaseline = 'middle';
@@ -538,13 +571,13 @@ export class ComparePageController {
     const legends = [
       { label: 'Comparisons', color: '#EAB308' },
       { label: 'Swaps', color: '#EF4444' },
-      { label: 'Writes', color: '#6366F1' }
+      { label: 'Writes', color: '#4F75FF' }
     ];
     let legendX = paddingLeft;
     for (const leg of legends) {
       ctx.fillStyle = leg.color;
       ctx.fillRect(legendX, 12, 10, 10);
-      ctx.fillStyle = '#A1A1AA';
+      ctx.fillStyle = theme.textSecondary;
       ctx.font = '12px Inter, sans-serif';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
@@ -564,7 +597,7 @@ export class ComparePageController {
       const series = [
         { val: d.comparisons, color: '#EAB308' },
         { val: d.swaps, color: '#EF4444' },
-        { val: d.writes, color: '#6366F1' }
+        { val: d.writes, color: '#4F75FF' }
       ];
 
       series.forEach((s, barIdx) => {
@@ -577,7 +610,7 @@ export class ComparePageController {
 
         // Numeric value label if bar is wide enough
         if (barWidth >= 12 && barH > 14) {
-          ctx.fillStyle = '#FFFFFF';
+          ctx.fillStyle = theme.textPrimary;
           ctx.font = '10px JetBrains Mono, monospace';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'bottom';
@@ -586,7 +619,7 @@ export class ComparePageController {
       });
 
       // Algorithm Label
-      ctx.fillStyle = '#FFFFFF';
+      ctx.fillStyle = theme.textPrimary;
       ctx.font = '12px Inter, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
@@ -599,7 +632,7 @@ export class ComparePageController {
 
   renderComparisonSummary() {
     const summaryContainer = document.getElementById('comparison-summary-container');
-    if (!summaryContainer) return;
+    if (!summaryContainer || !this.benchmarkData.length) return;
 
     // Find lowest comparisons and fastest runtime
     const sortedByCmp = [...this.benchmarkData].sort((a, b) => a.comparisons - b.comparisons);
