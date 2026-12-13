@@ -4,6 +4,8 @@
  * Exactly 100 unique questions (q1 to q100) mapped to 12 algorithm challenge sets (10 questions each).
  */
 
+import { CHALLENGE_FEEDBACK } from './challenge-feedback.js';
+
 export const QUESTION_BANK = {
   // ==========================================
   // BUBBLE SORT (q1 - q6)
@@ -164,8 +166,8 @@ if (!swapped) break;`,
       "[11, 25, 12, 22, 64]",
       "[11, 12, 25, 22, 64]"
     ],
-    correctIndex: 1,
-    explanation: "Iteration 1 finds min 11, swaps with 64 -> [11, 25, 12, 22, 64]. Iteration 2 finds min 12 in subarray, swaps with 25 -> [11, 12, 64, 22, 25] wait: [11, 25, 12, 22, 64] -> min is 12 at index 2, swaps with index 1 (25) -> [11, 12, 25, 22, 64] wait, let's trace: [11, 12, 64, 22, 25] or [11, 12, 25, 22, 64].",
+    correctIndex: 3,
+    explanation: "Iteration 1 finds min 11 at index 4 and swaps it with index 0 (64) -> [11, 25, 12, 22, 64]. Iteration 2 scans [25, 12, 22, 64], finds min 12 at index 2, and swaps it with index 1 (25) -> [11, 12, 25, 22, 64].",
     type: "trace",
     difficulty: "intermediate"
   },
@@ -1137,7 +1139,7 @@ if (!swapped) break;`,
     codeSnippet: null,
     options: [
       "Only the Linux Kernel",
-      "Python (sys.sort), Java (Arrays.sort for objects), Android, and V8 (Chrome/Node.js Array.prototype.sort)",
+      "Python (list.sort() and sorted()), Java (Arrays.sort for objects), Android, and V8 (Chrome/Node.js Array.prototype.sort)",
       "C standard library qsort()",
       "PostgreSQL and SQLite internal index engines"
     ],
@@ -1628,6 +1630,13 @@ export const ALGO_CHALLENGE_SETS = {
     'q73', 'q75', 'q85', 'q95'                // 4 concepts: stability, multi-field stability, adaptive, java primitive vs object
   ]
 };
+
+for (const [qid, fb] of Object.entries(CHALLENGE_FEEDBACK)) {
+  if (QUESTION_BANK[qid]) {
+    QUESTION_BANK[qid].optionReasons = fb.optionReasons;
+    QUESTION_BANK[qid].relatedLesson = fb.relatedLesson;
+  }
+}
 
 export function getChallengeForAlgorithm(algoId) {
   const set = ALGO_CHALLENGE_SETS[algoId] || ALGO_CHALLENGE_SETS.bubble;

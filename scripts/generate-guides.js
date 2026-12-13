@@ -4,6 +4,9 @@ import { fileURLToPath } from 'url';
 import { COMPLEXITY_DATA, ALGORITHM_ORDER } from '../assets/js/complexity.js';
 import { CODE_IMPLEMENTATIONS } from '../assets/js/code-implementations.js';
 import { highlightCode } from '../assets/js/syntax-highlighter.js';
+import { renderHeader, renderFooter } from './site-layout.js';
+import { DSA_GUIDES_PART1 } from './data/dsa-guides-part1.js';
+import { DSA_GUIDES_PART2 } from './data/dsa-guides-part2.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -713,53 +716,7 @@ function renderGuideHtml(guide) {
   <link rel="stylesheet" href="/assets/css/responsive.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav-inner">
-      <div class="brand-group">
-        <a href="/" style="display: flex; align-items: center; gap: 12px;">
-          <div class="brand-logo-icon">S</div>
-          <div class="brand-wordmark">Sorting<span>Lab</span></div>
-        </a>
-      </div>
-
-      <nav class="desktop-nav">
-        <ul class="nav-links">
-          <li><a href="/" class="nav-link">Home</a></li>
-          <li><a href="/algorithms/" class="nav-link">Algorithms</a></li>
-          <li><a href="/compare/" class="nav-link"${guide.activeNav === 'compare' ? ' style="color: var(--color-accent);"' : ''}>Compare</a></li>
-          <li><a href="/learn/" class="nav-link"${guide.activeNav === 'learn' ? ' style="color: var(--color-accent);"' : ''}>Learn</a></li>
-        </ul>
-      </nav>
-
-      <div class="nav-right-actions">
-        <button type="button" id="btn-theme-toggle" class="btn-theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark theme">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-          <span class="theme-toggle-text">Dark</span>
-        </button>
-        <a href="https://github.com/Rashik7877/SortingLab" target="_blank" rel="noopener noreferrer" class="btn-github" title="View Source on GitHub">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-          </svg>
-          <span>GitHub</span>
-        </a>
-        <a href="/compare/" class="btn-cta">Compare Lab</a>
-        <button type="button" class="btn-mobile-menu" id="btn-mobile-menu" aria-label="Toggle Navigation Menu" aria-expanded="false">
-          <span class="hamburger-bar"></span>
-          <span class="hamburger-bar"></span>
-          <span class="hamburger-bar"></span>
-        </button>
-      </div>
-    </div>
-
-    <div class="mobile-nav-drawer" id="mobile-nav-drawer">
-      <ul class="mobile-nav-links">
-        <li><a href="/" class="mobile-nav-link">Home</a></li>
-        <li><a href="/algorithms/" class="mobile-nav-link">Algorithms Directory</a></li>
-        <li><a href="/compare/" class="mobile-nav-link">Compare Laboratory</a></li>
-        <li><a href="/learn/" class="mobile-nav-link">Learn DSA</a></li>
-      </ul>
-    </div>
-  </header>
+  ${renderHeader(guide.activeNav, '/compare/', 'Compare Lab')}
 
   <main class="container workspace-container" style="padding-bottom: 56px;">
     <div class="workspace-top-bar">
@@ -783,18 +740,7 @@ function renderGuideHtml(guide) {
     </article>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div><strong>SortingLab</strong> — Understand Sorting. Visualize Every Step.</div>
-      <div class="footer-links">
-        <a href="/">Home</a>
-        <a href="/algorithms/">Algorithms</a>
-        <a href="/compare/">Compare</a>
-        <a href="/compare/all-sorting-algorithms/">Complexity Table</a>
-        <a href="/learn/">Learn</a>
-      </div>
-    </div>
-  </footer>
+  ${renderFooter()}
 
   <script type="module" src="/assets/js/nav.js"></script>
 </body>
@@ -802,7 +748,9 @@ function renderGuideHtml(guide) {
 `;
 }
 
-for (const guide of GUIDES) {
+const ALL_GUIDES = [...GUIDES, ...DSA_GUIDES_PART1, ...DSA_GUIDES_PART2];
+
+for (const guide of ALL_GUIDES) {
   const outPath = path.join(rootDir, guide.file);
   const dir = path.dirname(outPath);
   if (!fs.existsSync(dir)) {

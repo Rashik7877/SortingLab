@@ -1036,15 +1036,16 @@ export function countingSort(arr) {
 }`,
     c: `#include <stdlib.h>
 
-static void countSortForRadix(int arr[], int n, int exp) {
-    int *output = (int*)malloc(n * sizeof(int));
+static void countSortForRadix(long long arr[], int n, long long exp) {
+    long long *output = (long long*)malloc((size_t)n * sizeof(long long));
     int count[10] = {0};
 
     for (int i = 0; i < n; i++) count[(arr[i] / exp) % 10]++;
     for (int i = 1; i < 10; i++) count[i] += count[i - 1];
 
+    // Traverse backwards so LSD passes preserve stability
     for (int i = n - 1; i >= 0; i--) {
-        int digit = (arr[i] / exp) % 10;
+        int digit = (int)((arr[i] / exp) % 10);
         output[count[digit] - 1] = arr[i];
         count[digit]--;
     }
@@ -1053,41 +1054,87 @@ static void countSortForRadix(int arr[], int n, int exp) {
     free(output);
 }
 
-void radixSort(int arr[], int n) {
+static void radixSortNonNeg(long long arr[], int n) {
     if (n <= 1) return;
-    int max = arr[0];
+    long long maxVal = arr[0];
     for (int i = 1; i < n; i++) {
-        if (arr[i] > max) max = arr[i];
+        if (arr[i] > maxVal) maxVal = arr[i];
     }
-    for (int exp = 1; max / exp > 0; exp *= 10) {
+    for (long long exp = 1; maxVal / exp > 0; exp *= 10) {
         countSortForRadix(arr, n, exp);
     }
+}
+
+void radixSort(int arr[], int n) {
+    if (n <= 1) return;
+
+    // Partition negatives and non-negatives so signed values sort cleanly
+    long long *neg = (long long*)malloc((size_t)n * sizeof(long long));
+    long long *pos = (long long*)malloc((size_t)n * sizeof(long long));
+    int negCount = 0, posCount = 0;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] < 0) neg[negCount++] = -(long long)arr[i];
+        else pos[posCount++] = (long long)arr[i];
+    }
+
+    radixSortNonNeg(neg, negCount);
+    radixSortNonNeg(pos, posCount);
+
+    int idx = 0;
+    for (int i = negCount - 1; i >= 0; i--) arr[idx++] = (int)(-neg[i]);
+    for (int i = 0; i < posCount; i++) arr[idx++] = (int)pos[i];
+
+    free(neg);
+    free(pos);
 }`,
     cpp: `#include <vector>
 #include <algorithm>
 
-void countSortForRadix(std::vector<int>& arr, int exp) {
-    int n = arr.size();
-    std::vector<int> output(n);
+void countSortForRadix(std::vector<long long>& arr, long long exp) {
+    int n = static_cast<int>(arr.size());
+    std::vector<long long> output(n);
     int count[10] = {0};
 
-    for (int v : arr) count[(v / exp) % 10]++;
+    for (long long v : arr) count[(v / exp) % 10]++;
     for (int i = 1; i < 10; i++) count[i] += count[i - 1];
 
+    // Traverse backwards to preserve relative order of ties
     for (int i = n - 1; i >= 0; i--) {
-        int digit = (arr[i] / exp) % 10;
+        int digit = static_cast<int>((arr[i] / exp) % 10);
         output[count[digit] - 1] = arr[i];
         count[digit]--;
     }
 
-    arr = output;
+    arr = std::move(output);
+}
+
+void radixSortNonNeg(std::vector<long long>& arr) {
+    if (arr.size() <= 1) return;
+    long long maxVal = *std::max_element(arr.begin(), arr.end());
+    for (long long exp = 1; maxVal / exp > 0; exp *= 10) {
+        countSortForRadix(arr, exp);
+    }
 }
 
 void radixSort(std::vector<int>& arr) {
     if (arr.size() <= 1) return;
-    int max = *std::max_element(arr.begin(), arr.end());
-    for (int exp = 1; max / exp > 0; exp *= 10) {
-        countSortForRadix(arr, exp);
+
+    std::vector<long long> neg, pos;
+    for (int v : arr) {
+        if (v < 0) neg.push_back(-static_cast<long long>(v));
+        else pos.push_back(static_cast<long long>(v));
+    }
+
+    radixSortNonNeg(neg);
+    radixSortNonNeg(pos);
+
+    int idx = 0;
+    for (int i = static_cast<int>(neg.size()) - 1; i >= 0; i--) {
+        arr[idx++] = static_cast<int>(-neg[i]);
+    }
+    for (long long v : pos) {
+        arr[idx++] = static_cast<int>(v);
     }
 }`,
     python: `def radix_sort(arr: list[int]) -> list[int]:
@@ -1184,10 +1231,10 @@ export function radixSort(arr) {
             buckets.add(new java.util.ArrayList<>());
         }
 
-        // Scatter elements into buckets
-        double range = (double)(max - min + 1) / bucketCount;
+        // Scatter elements into buckets (double arithmetic prevents range overflow)
+        double range = ((double)max - (double)min + 1.0) / bucketCount;
         for (int v : arr) {
-            int bIdx = (int)((v - min) / range);
+            int bIdx = (int)(((double)v - (double)min) / range);
             if (bIdx >= bucketCount) bIdx = bucketCount - 1;
             buckets.get(bIdx).add(v);
         }
@@ -1225,9 +1272,9 @@ void bucketSort(int arr[], int n) {
         buckets[i] = (int*)malloc(caps[i] * sizeof(int));
     }
 
-    double range = (double)(max - min + 1) / bucketCount;
+    double range = ((double)max - (double)min + 1.0) / bucketCount;
     for (int i = 0; i < n; i++) {
-        int b = (int)((arr[i] - min) / range);
+        int b = (int)(((double)arr[i] - (double)min) / range);
         if (b >= bucketCount) b = bucketCount - 1;
         if (sizes[b] >= caps[b]) {
             caps[b] *= 2;
@@ -1261,10 +1308,10 @@ void bucketSort(std::vector<int>& arr) {
 
     int bucketCount = std::max(1, n / 2);
     std::vector<std::vector<int>> buckets(bucketCount);
-    double range = static_cast<double>(max - min + 1) / bucketCount;
+    double range = (static_cast<double>(max) - static_cast<double>(min) + 1.0) / bucketCount;
 
     for (int v : arr) {
-        int b = static_cast<int>((v - min) / range);
+        int b = static_cast<int>((static_cast<double>(v) - static_cast<double>(min)) / range);
         if (b >= bucketCount) b = bucketCount - 1;
         buckets[b].push_back(v);
     }

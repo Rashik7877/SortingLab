@@ -6,6 +6,7 @@
 
 import { ALGORITHMS, getAllAlgorithms } from '../algorithms/index.js';
 import { getComplexity } from './complexity.js';
+import { COMPARE_TRADEOFFS } from './compare-tradeoffs.js';
 import { AppState, setOriginalArray, setSortOrder, subscribe } from './state.js';
 import { InputManager } from './input.js';
 import { initMobileNav } from './nav.js';
@@ -257,6 +258,51 @@ export class ComparePageController {
 
     this.renderComparisonChart();
     this.renderComparisonSummary();
+    this.renderTradeoffMatrix();
+  }
+
+  renderTradeoffMatrix() {
+    const mount = document.getElementById('comparison-tradeoff-matrix');
+    if (!mount) return;
+
+    const rows = this.selectedAlgos.map(id => {
+      const c = getComplexity(id);
+      const t = COMPARE_TRADEOFFS[id] || {};
+      return `
+        <tr>
+          <td><a href="/algorithms/${c.slug}/" class="inline-text-link"><strong>${c.name}</strong></a></td>
+          <td><code>${c.timeBest}</code> / <code>${c.timeAverage}</code> / <code>${c.timeWorst}</code></td>
+          <td><code>${c.spaceComplexity}</code></td>
+          <td>${c.stable ? 'Stable' : 'Unstable'}</td>
+          <td>${c.inPlace ? 'In-Place' : 'Out-of-Place'}</td>
+          <td>${t.bestScenario || ''}</td>
+          <td>${t.worstScenario || ''}</td>
+          <td>${t.practicalTradeoff || ''}</td>
+        </tr>
+      `;
+    }).join('');
+
+    mount.innerHTML = `
+      <div class="seo-table-wrap">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Algorithm</th>
+              <th>Time (Best / Avg / Worst)</th>
+              <th>Space</th>
+              <th>Stability</th>
+              <th>Memory Model</th>
+              <th>Best-Use Scenario</th>
+              <th>Worst-Use Scenario</th>
+              <th>Practical Trade-Off &amp; Why Choose It</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows}
+          </tbody>
+        </table>
+      </div>
+    `;
   }
 
   renderRunnerStep(runner, stepIndex) {
@@ -639,25 +685,41 @@ export class ComparePageController {
     const sortedByTime = [...this.benchmarkData].sort((a, b) => a.measuredMs - b.measuredMs);
 
     const lowestCmp = sortedByCmp[0];
+    const lowestWrites = [...this.benchmarkData].sort((a, b) => a.writes - b.writes)[0];
     const fastest = sortedByTime[0];
+    const stableWinner = this.selectedAlgos.find(id => getComplexity(id).stable);
+    const inPlaceWinner = this.selectedAlgos.find(id => getComplexity(id).inPlace);
+    const fastestTradeoff = COMPARE_TRADEOFFS[fastest.id];
 
     summaryContainer.innerHTML = `
       <div class="summary-card">
-        <h3 class="summary-title">Executive Comparison Insight</h3>
+        <h3 class="summary-title">Executive Comparison &amp; Decision Insight</h3>
         <p class="summary-text">
-          On this <strong>${AppState.originalArray.length}-element</strong> input:
-          <strong>${lowestCmp.name}</strong> performed the fewest comparisons (<strong>${lowestCmp.comparisons}</strong>), 
-          while <strong>${fastest.name}</strong> recorded the fastest median CPU runtime (${fastest.measuredMs < 0.01 ? '< 0.01 ms' : `${fastest.measuredMs.toFixed(3)} ms`}).
+          On this <strong>${AppState.originalArray.length}-element</strong> dataset:
+          <strong>${lowestCmp.name}</strong> performed the fewest comparisons (<strong>${lowestCmp.comparisons}</strong>),
+          <strong>${lowestWrites.name}</strong> performed the fewest array writes (<strong>${lowestWrites.writes}</strong>),
+          and <strong>${fastest.name}</strong> recorded the fastest median JS CPU time (${fastest.measuredMs < 0.01 ? '< 0.01 ms' : `${fastest.measuredMs.toFixed(3)} ms`}).
         </p>
+        ${fastestTradeoff ? `<p class="summary-note" style="color: var(--text-secondary); margin-top: 8px;"><strong>Why choose ${fastest.name}:</strong> ${fastestTradeoff.whyPreferable}</p>` : ''}
         <p class="summary-note">
-          Notice how comparison counts reflect asymptotic behavior independently of animation speed or browser thread scheduling.
+          ${stableWinner ? `Need stability? <strong>${getComplexity(stableWinner).name}</strong> preserves equal-key order. ` : 'None of the currently selected algorithms is stable. '}
+          ${inPlaceWinner ? `Need O(1) / O(log n) in-place RAM? <strong>${getComplexity(inPlaceWinner).name}</strong> avoids extra array buffers.` : ''}
+          For large-scale timing across N = 1,000–5,000 elements, launch the <a href="/experiment-lab/" class="inline-text-link">Experiment Lab</a>.
         </p>
       </div>
     `;
   }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+function bootComparePage() {
   const compareLab = new ComparePageController();
   compareLab.init();
-});
+}
+
+if (typeof document !== 'undefined') {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootComparePage);
+  } else {
+    bootComparePage();
+  }
+}

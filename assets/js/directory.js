@@ -239,7 +239,15 @@ class DirectoryController {
   }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+function bootDirectoryPage() {
   const directory = new DirectoryController();
   directory.init();
-});
+}
+
+if (typeof document !== 'undefined') {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootDirectoryPage);
+  } else {
+    bootDirectoryPage();
+  }
+}

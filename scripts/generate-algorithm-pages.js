@@ -4,6 +4,10 @@ import { fileURLToPath } from 'url';
 import { COMPLEXITY_DATA, ALGORITHM_ORDER, getAlgorithmNav } from '../assets/js/complexity.js';
 import { EDUCATIONAL_CONTENT, RELATED_ALGORITHMS } from '../assets/js/educational.js';
 import { highlightCode } from '../assets/js/syntax-highlighter.js';
+import { DEEP_GUIDES_PART1 } from './data/algorithm-guides-part1.js';
+import { DEEP_GUIDES_PART2 } from './data/algorithm-guides-part2.js';
+
+const DEEP_GUIDES = { ...DEEP_GUIDES_PART1, ...DEEP_GUIDES_PART2 };
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -193,10 +197,17 @@ for (const slug of ALGORITHM_ORDER) {
 
   // Pre-render FAQ section
   const faqList = edu.interviewQuestions || [];
+  const deep = DEEP_GUIDES[algoId] || {};
+  const intro = deep.introDetails || {};
+  const how = deep.howItWorksDeep || {};
+  const dry = deep.dryRun || {};
+  const compReasons = deep.complexityReasons || {};
+  const furtherReading = deep.furtherReading || [];
+
   const faqHtml = faqList.length > 0 ? `
-      <!-- 8. Frequently Asked Questions -->
+      <!-- 7. Interview Questions & Frequently Asked Questions -->
       <section id="faq-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> ${data.name} Frequently Asked Questions</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> ${data.name} Interview &amp; Frequently Asked Questions</h2>
         <div class="editorial-faq-stack">
           ${faqList.map(item => `
           <div class="editorial-faq-item">
@@ -206,14 +217,14 @@ for (const slug of ALGORITHM_ORDER) {
         </div>
       </section>` : '';
 
-  // Pre-render Related Algorithms & Contextual Learning Links
+  // Pre-render Related Algorithms, Further Reading & Contextual Learning Links
   const relatedList = RELATED_ALGORITHMS[algoId] || [];
   const guideLinks = ALGO_GUIDE_LINKS[algoId] || [];
   const relatedHtml = `
-      <!-- 9. Related Algorithms & Learning Resources -->
+      <!-- 8. Related Algorithms, Guides & Further Reading -->
       <section id="related-algorithms-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">9</span> Related Algorithms &amp; Learning Guides</h2>
-        <p class="editorial-prose">Compare ${data.name} against related algorithms or test it side-by-side in the <a href="/compare/" class="inline-text-link">Comparison Laboratory</a> and <a href="/learn/" class="inline-text-link">DSA Learning Center</a>:</p>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Related Algorithms, Guides &amp; Further Reading</h2>
+        <p class="editorial-prose">Compare ${data.name} against companion algorithms, test it across large inputs in the <a href="/experiment-lab/" class="inline-text-link">Experiment Lab</a>, or inspect side-by-side metrics in the <a href="/compare/" class="inline-text-link">Comparison Laboratory</a>:</p>
         ${relatedList.length > 0 ? `<div class="related-algos-grid">
           ${relatedList.map(rel => `
           <a href="/algorithms/${rel.slug}/" class="related-algo-card">
@@ -224,9 +235,15 @@ for (const slug of ALGORITHM_ORDER) {
             <p class="related-algo-desc">${escapeHTML(rel.reason)}</p>
           </a>`).join('\n          ')}
         </div>` : ''}
+        ${furtherReading.length > 0 ? `
+        <h3 class="learn-subsection-title" style="margin-top: 22px;">Primary Technical Sources &amp; Further Reading</h3>
+        <ul class="editorial-list">
+          ${furtherReading.map(ref => `<li><a href="${escapeHTML(ref.url)}" target="_blank" rel="noopener noreferrer" class="inline-text-link">${escapeHTML(ref.title)} ↗</a></li>`).join('\n          ')}
+        </ul>` : ''}
         <div class="contextual-links-bar" style="margin-top: 20px;">
-          <a href="/compare/" class="contextual-link-pill">Benchmark ${data.name} in Compare Lab</a>
-          <a href="/learn/" class="contextual-link-pill">DSA Stability &amp; Big-O Guide</a>
+          <a href="/experiment-lab/" class="contextual-link-pill">Benchmark ${data.name} in Experiment Lab</a>
+          <a href="/compare/" class="contextual-link-pill">Compare ${data.name} Side-by-Side</a>
+          <a href="/learn/" class="contextual-link-pill">DSA Learning Center</a>
           ${guideLinks.map(g => `<a href="${g.href}" class="contextual-link-pill">${escapeHTML(g.label)}</a>`).join('\n          ')}
         </div>
       </section>`;
@@ -321,60 +338,115 @@ for (const slug of ALGORITHM_ORDER) {
 
   const jsonLd = `<script type="application/ld+json">\n  ${JSON.stringify(jsonLdObj, null, 2).split('\n').join('\n  ')}\n  </script>`;
 
-  // Pre-render 9-section editorial learning content
+  // Pre-render comprehensive 8-section editorial learning content (Sections A-F)
   const realWorldList = edu.realWorldExamples || edu.useCases || [];
+  const dryRunHtml = dry.steps && dry.steps.length > 0 ? `
+      <!-- 3. Detailed Worked Dry Run -->
+      <section id="dry-run-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Detailed Worked Dry Run</h2>
+        <p class="editorial-prose">${escapeHTML(dry.summary || '')}</p>
+        <div class="dry-run-meta-bar">
+          <span><strong>Initial Array:</strong> <code>[${(dry.initialArray || []).join(', ')}]</code></span>
+          <span><strong>Final Sorted Array:</strong> <code>[${(dry.finalArray || []).join(', ')}]</code></span>
+        </div>
+        <div class="seo-table-wrap">
+          <table class="seo-table dry-run-table">
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>Operation</th>
+                <th>Cmp</th>
+                <th>Moves</th>
+                <th>Array State</th>
+                <th>Why This Operation Occurs</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${dry.steps.map(s => `
+              <tr>
+                <td><strong>${escapeHTML(s.step)}</strong></td>
+                <td>${escapeHTML(s.op)}</td>
+                <td><code>${s.cmp}</code></td>
+                <td><code>${s.moves}</code></td>
+                <td><code>${escapeHTML(s.state)}</code></td>
+                <td>${escapeHTML(s.why)}</td>
+              </tr>`).join('\n              ')}
+            </tbody>
+          </table>
+        </div>
+        ${dry.totalsNote ? `<p class="editorial-prose"><strong>Dry-Run Summary:</strong> ${escapeHTML(dry.totalsNote)}</p>` : ''}
+      </section>` : '';
+
   const eduContentHtml = `
-      <!-- 1. What is ${data.name} & How It Works -->
+      <!-- 1. Algorithm Introduction -->
       <section id="overview-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> What Is ${data.name} &amp; How It Works</h2>
-        <p class="editorial-prose">${escapeHTML(edu.intro || '')}</p>
-        <p class="editorial-prose">${escapeHTML(edu.howItWorks || '')}</p>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> ${data.name} Introduction &amp; Purpose</h2>
+        <p class="editorial-prose">${escapeHTML(intro.whatItDoes || edu.intro || '')}</p>
+        <div class="deep-intro-grid">
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Why It Exists &amp; Problem Solved</span></div>
+            <p class="complexity-breakdown-desc">${escapeHTML(intro.whyItExists || '')} ${escapeHTML(intro.problemSolved || '')}</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>When Useful vs. When Not Suitable</span></div>
+            <p class="complexity-breakdown-desc"><strong>Useful:</strong> ${escapeHTML(intro.whenUseful || '')}<br><strong>Not suitable:</strong> ${escapeHTML(intro.whenNotSuitable || '')}</p>
+          </div>
+        </div>
       </section>
 
-      <!-- 2. Step-by-Step Execution Walkthrough -->
+      <!-- 2. How It Works & Worked Example -->
       <section id="walkthrough-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">2</span> Step-by-Step Execution Walkthrough</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">2</span> How ${data.name} Works</h2>
+        <p class="editorial-prose"><strong>Intuition:</strong> ${escapeHTML(how.simpleLanguage || edu.howItWorks || '')}</p>
+        <p class="editorial-prose"><strong>Internal Logic:</strong> ${escapeHTML(how.internalLogic || '')}</p>
+        ${how.workedExample ? `<p class="editorial-prose"><strong>Worked Example:</strong> ${escapeHTML(how.workedExample)}</p>` : ''}
+        ${how.keyOperations && how.keyOperations.length > 0 ? `
+        <h3 class="learn-subsection-title">Key Operations</h3>
+        <ul class="editorial-list">
+          ${how.keyOperations.map(op => `<li>${escapeHTML(op)}</li>`).join('\n          ')}
+        </ul>` : ''}
+        <h3 class="learn-subsection-title">Algorithmic Steps</h3>
         <ol class="editorial-list">
           ${(edu.stepByStep || []).map(step => `<li>${escapeHTML(step)}</li>`).join('\n          ')}
         </ol>
       </section>
-
-      <!-- 3. Time & Space Complexity, Stability & Memory -->
+${dryRunHtml}
+      <!-- 4. Complexity Analysis & Derivations -->
       <section id="complexity-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Time &amp; Space Complexity, Stability &amp; Classification</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Time &amp; Space Complexity, Stability &amp; In-Place Analysis</h2>
         <p class="editorial-prose">${escapeHTML(edu.timeComplexity || '')} ${escapeHTML(edu.spaceComplexity || '')}</p>
         <div class="complexity-breakdown-grid">
           <div class="complexity-breakdown-card">
             <div class="complexity-breakdown-label"><span>Best-Case Time</span><span class="complexity-breakdown-val">${escapeHTML(data.timeBest)}</span></div>
-            <p class="complexity-breakdown-desc">${escapeHTML(data.bestCaseDesc)}</p>
+            <p class="complexity-breakdown-desc">${escapeHTML(compReasons.bestReason || data.bestCaseDesc)}</p>
           </div>
           <div class="complexity-breakdown-card">
             <div class="complexity-breakdown-label"><span>Average-Case Time</span><span class="complexity-breakdown-val">${escapeHTML(data.timeAverage)}</span></div>
-            <p class="complexity-breakdown-desc">${escapeHTML(data.averageCaseDesc)}</p>
+            <p class="complexity-breakdown-desc">${escapeHTML(compReasons.averageReason || data.averageCaseDesc)}</p>
           </div>
           <div class="complexity-breakdown-card">
             <div class="complexity-breakdown-label"><span>Worst-Case Time</span><span class="complexity-breakdown-val">${escapeHTML(data.timeWorst)}</span></div>
-            <p class="complexity-breakdown-desc">${escapeHTML(data.worstCaseDesc)}</p>
+            <p class="complexity-breakdown-desc">${escapeHTML(compReasons.worstReason || data.worstCaseDesc)}</p>
           </div>
           <div class="complexity-breakdown-card">
-            <div class="complexity-breakdown-label"><span>Auxiliary Space</span><span class="complexity-breakdown-val">${escapeHTML(data.spaceComplexity)} (${data.inPlace ? 'In-Place' : 'Out-of-Place'})</span></div>
-            <p class="complexity-breakdown-desc">${escapeHTML(data.spaceDesc)}</p>
+            <div class="complexity-breakdown-label"><span>Space Complexity</span><span class="complexity-breakdown-val">${escapeHTML(data.spaceComplexity)}</span></div>
+            <p class="complexity-breakdown-desc">${escapeHTML(compReasons.spaceReason || data.spaceDesc)}</p>
           </div>
           <div class="complexity-breakdown-card">
-            <div class="complexity-breakdown-label"><span>Stability &amp; Adaptivity</span><span class="complexity-breakdown-val">${data.stable ? 'Stable' : 'Unstable'} · ${data.adaptive ? 'Adaptive' : 'Non-Adaptive'}</span></div>
-            <p class="complexity-breakdown-desc">${escapeHTML(data.stabilityDesc)}</p>
+            <div class="complexity-breakdown-label"><span>Stability</span><span class="complexity-breakdown-val">${data.stable ? 'Stable' : 'Unstable'}</span></div>
+            <p class="complexity-breakdown-desc">${escapeHTML(compReasons.stabilityReason || data.stabilityDesc)}</p>
           </div>
           <div class="complexity-breakdown-card">
-            <div class="complexity-breakdown-label"><span>Implementation Notes</span><span class="complexity-breakdown-val">${escapeHTML(data.category)}</span></div>
-            <p class="complexity-breakdown-desc">${escapeHTML(data.assumptions)}</p>
+            <div class="complexity-breakdown-label"><span>In-Place Characteristic</span><span class="complexity-breakdown-val">${data.inPlace ? 'In-Place' : 'Out-of-Place'}</span></div>
+            <p class="complexity-breakdown-desc">${escapeHTML(compReasons.inPlaceReason || data.assumptions)}</p>
           </div>
         </div>
-        <p class="editorial-prose">Review how stability and auxiliary space bounds affect algorithm selection in the <a href="/learn/" class="inline-text-link">DSA Learning Center</a>.</p>
+        <p class="editorial-prose">Deepen your asymptotic intuition in the <a href="/learn/time-complexity-explained/" class="inline-text-link">Time Complexity Guide</a> and <a href="/learn/stable-and-unstable-sorting/" class="inline-text-link">Stability Guide</a>.</p>
       </section>
 
-      <!-- 4. Pseudocode Reference -->
+      <!-- 5. Pseudocode Reference -->
       <section id="pseudocode-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> ${data.name} Pseudocode</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> ${data.name} Pseudocode</h2>
         <div class="editorial-code-box">
           <div class="editorial-code-header">
             <span>Algorithmic Pseudocode</span>
@@ -384,9 +456,9 @@ for (const slug of ALGORITHM_ORDER) {
         </div>
       </section>
 
-      <!-- 5. Advantages & Disadvantages -->
-      <section id="tradeoffs-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> Advantages &amp; Disadvantages of ${data.name}</h2>
+      <!-- 6. Practical Learning: Trade-offs, Applications & Common Mistakes -->
+      <section id="applications-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> Practical Learning: Trade-Offs, Applications &amp; Pitfalls</h2>
         <div class="editorial-tradeoffs-grid">
           <div class="tradeoff-col tradeoff-pros">
             <h3 class="tradeoff-title">✓ Advantages</h3>
@@ -401,24 +473,11 @@ for (const slug of ALGORITHM_ORDER) {
             </ul>
           </div>
         </div>
-      </section>
-
-      <!-- 6. Practical Use Cases & Real-World Examples -->
-      <section id="applications-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> Practical Use Cases &amp; Real-World Examples</h2>
-        <h3 class="learn-subsection-title">When to Use ${data.name}</h3>
-        <ul class="editorial-list">
-          ${(edu.whenToUse || []).map(use => `<li>${escapeHTML(use)}</li>`).join('\n          ')}
-        </ul>
-        <h3 class="learn-subsection-title">Real-World Engineering Examples</h3>
+        <h3 class="learn-subsection-title">Real-World Engineering Applications</h3>
         <ul class="editorial-list">
           ${realWorldList.map(ex => `<li>${escapeHTML(ex)}</li>`).join('\n          ')}
         </ul>
-      </section>
-
-      <!-- 7. Common Pitfalls -->
-      <section id="pitfalls-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Common Mistakes &amp; Edge Cases</h2>
+        <h3 class="learn-subsection-title">Common Mistakes &amp; Edge Cases</h3>
         <ul class="editorial-list">
           ${(edu.commonMistakes || []).map(m => `<li>${escapeHTML(m)}</li>`).join('\n          ')}
         </ul>

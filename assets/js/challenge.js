@@ -230,6 +230,12 @@ export class ChallengeEngine {
     if (this.isAnswerSubmitted) {
       const isCorrect = this.selectedOptionIndex === q.correctIndex;
       const isLast = this.currentIndex + 1 === total;
+      const correctOptText = q.options[q.correctIndex] || '';
+      const optionReasons = Array.isArray(q.optionReasons) ? q.optionReasons : [];
+      const wrongBreakdown = q.options
+        .map((opt, idx) => ({ opt, idx, reason: optionReasons[idx] }))
+        .filter(item => item.idx !== q.correctIndex && item.reason);
+      const lesson = q.relatedLesson;
 
       feedbackHtml = `
         <div class="challenge-explanation-card ${isCorrect ? 'exp-correct' : 'exp-incorrect'}">
@@ -237,13 +243,37 @@ export class ChallengeEngine {
             <span class="exp-result-badge ${isCorrect ? 'badge-success' : 'badge-failure'}">
               ${isCorrect ? '✓ Correct Answer' : '✕ Incorrect'}
             </span>
-            <span class="exp-type-tag">${q.type.toUpperCase()}</span>
+            <span class="exp-type-tag">${this.escapeHTML(q.type.toUpperCase())}</span>
           </div>
-          <p class="challenge-exp-text">${this.escapeHTML(q.explanation)}</p>
-          <div class="challenge-next-action">
-            <button type="button" class="btn-next-question" id="btn-next-question">
-              <span>${isLast ? 'Complete Challenge & View Results →' : 'Next Question →'}</span>
-            </button>
+          <div class="challenge-correct-answer-box">
+            <strong>Correct Answer (${String.fromCharCode(65 + q.correctIndex)}):</strong>
+            <span>${this.escapeHTML(correctOptText)}</span>
+          </div>
+          <p class="challenge-exp-text"><strong>Explanation:</strong> ${this.escapeHTML(q.explanation)}</p>
+          ${wrongBreakdown.length > 0 ? `
+            <div class="challenge-distractors-box">
+              <div class="challenge-distractors-title">Why the other choices are incorrect:</div>
+              <ul class="challenge-distractors-list">
+                ${wrongBreakdown.map(item => `
+                  <li>
+                    <span class="distractor-opt-label">${String.fromCharCode(65 + item.idx)} (${this.escapeHTML(item.opt)}):</span>
+                    <span>${this.escapeHTML(item.reason)}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          ` : ''}
+          <div class="challenge-feedback-footer">
+            ${lesson && lesson.url ? `
+              <a href="${this.escapeHTML(lesson.url)}" class="challenge-lesson-link">
+                <span>Related Lesson: ${this.escapeHTML(lesson.label)} →</span>
+              </a>
+            ` : '<span></span>'}
+            <div class="challenge-next-action">
+              <button type="button" class="btn-next-question" id="btn-next-question">
+                <span>${isLast ? 'Complete Challenge & View Results →' : 'Next Question →'}</span>
+              </button>
+            </div>
           </div>
         </div>
       `;
@@ -365,15 +395,28 @@ export class ChallengeEngine {
               <span class="review-label">Your Answer:</span>
               <span class="review-val ${isCorrect ? 'color-correct' : 'color-incorrect'}">${this.escapeHTML(userOpt)}</span>
             </div>
-            ${!isCorrect ? `
-              <div class="review-answer-row">
-                <span class="review-label">Correct Answer:</span>
-                <span class="review-val color-correct">${this.escapeHTML(correctOpt)}</span>
-              </div>
-            ` : ''}
+            <div class="review-answer-row">
+              <span class="review-label">Correct Answer:</span>
+              <span class="review-val color-correct">${this.escapeHTML(correctOpt)}</span>
+            </div>
             <div class="review-exp-box">
               <strong>Technical Explanation:</strong> ${this.escapeHTML(q.explanation)}
             </div>
+            ${Array.isArray(q.optionReasons) ? `
+              <div class="review-distractors-box">
+                <strong>Why other choices are incorrect:</strong>
+                <ul class="challenge-distractors-list">
+                  ${q.options.map((opt, oIdx) => (oIdx !== q.correctIndex && q.optionReasons[oIdx])
+                    ? `<li><span class="distractor-opt-label">${String.fromCharCode(65 + oIdx)}:</span> ${this.escapeHTML(q.optionReasons[oIdx])}</li>`
+                    : '').join('')}
+                </ul>
+              </div>
+            ` : ''}
+            ${q.relatedLesson && q.relatedLesson.url ? `
+              <div class="review-lesson-row">
+                <a href="${this.escapeHTML(q.relatedLesson.url)}" class="challenge-lesson-link">Related Lesson: ${this.escapeHTML(q.relatedLesson.label)} →</a>
+              </div>
+            ` : ''}
           </div>
         </details>
       `;

@@ -145,9 +145,15 @@ export class HomeController {
   }
 }
 
+function bootHomePage() {
+  const home = new HomeController();
+  home.init();
+}
+
 if (typeof document !== 'undefined') {
-  document.addEventListener('DOMContentLoaded', () => {
-    const home = new HomeController();
-    home.init();
-  });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootHomePage);
+  } else {
+    bootHomePage();
+  }
 }

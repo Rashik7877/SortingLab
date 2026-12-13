@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <script>
     (function () {
       try {
@@ -180,7 +180,7 @@
   <link rel="stylesheet" href="/assets/css/algorithm-page.css">
   <link rel="stylesheet" href="/assets/css/responsive.css">
 </head>
-<body>
+<body class="algo-page">
 
   <!-- Navigation -->
   <header class="site-header">
@@ -197,6 +197,7 @@
           <li><a href="/" class="nav-link">Home</a></li>
           <li><a href="/algorithms/" class="nav-link" style="color: var(--color-accent);">Algorithms</a></li>
           <li><a href="/compare/" class="nav-link">Compare</a></li>
+          <li><a href="/experiment-lab/" class="nav-link">Experiment Lab</a></li>
           <li><a href="/learn/" class="nav-link">Learn</a></li>
         </ul>
       </nav>
@@ -229,7 +230,10 @@
         <li><a href="/" class="mobile-nav-link">Home</a></li>
         <li><a href="/algorithms/" class="mobile-nav-link">Algorithms Directory</a></li>
         <li><a href="/compare/" class="mobile-nav-link">Compare Laboratory</a></li>
+        <li><a href="/experiment-lab/" class="mobile-nav-link">Experiment Lab</a></li>
         <li><a href="/learn/" class="mobile-nav-link">Learn DSA</a></li>
+        <li><a href="/about/" class="mobile-nav-link">About</a></li>
+        <li><a href="/contact/" class="mobile-nav-link">Contact</a></li>
         <li><a href="https://github.com/Rashik7877/SortingLab" target="_blank" rel="noopener noreferrer" class="mobile-nav-link">GitHub Source ↗</a></li>
       </ul>
     </div>
@@ -580,16 +584,36 @@
     <!-- Editorial Algorithm Guide & Deep Dive -->
     <section class="algo-editorial-guide">
       <div id="learning-content-container">
-      <!-- 1. What is Insertion Sort & How It Works -->
+      <!-- 1. Algorithm Introduction -->
       <section id="overview-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> What Is Insertion Sort &amp; How It Works</h2>
-        <p class="editorial-prose">Insertion Sort builds the final sorted array one item at a time. It works similarly to the way most people naturally sort playing cards in their hands.</p>
-        <p class="editorial-prose">The algorithm picks an element (the &quot;key&quot;) and compares it with elements in the sorted subarray to its left, shifting greater elements one position to the right to create an opening, and then drops the key into its proper position.</p>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Insertion Sort Introduction &amp; Purpose</h2>
+        <p class="editorial-prose">Insertion Sort grows a sorted prefix from left to right by taking each next element (the key), shifting larger sorted elements one position right, and dropping the key into the vacated slot.</p>
+        <div class="deep-intro-grid">
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Why It Exists &amp; Problem Solved</span></div>
+            <p class="complexity-breakdown-desc">It exploits partial order directly: instead of blind quadratic passes, work scales with the actual number of inversions d in the input. Delivers fast adaptive sorting in O(n + d) time with tiny constant overhead, serving as the small-array engine inside Tim Sort and Introsort.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>When Useful vs. When Not Suitable</span></div>
+            <p class="complexity-breakdown-desc"><strong>Useful:</strong> Small arrays (typically n &lt;= 32), nearly sorted telemetry streams, or online sorting where elements arrive one at a time.<br><strong>Not suitable:</strong> Large unsorted or reverse-sorted arrays where each key shifts across half the array on average.</p>
+          </div>
+        </div>
       </section>
 
-      <!-- 2. Step-by-Step Execution Walkthrough -->
+      <!-- 2. How It Works & Worked Example -->
       <section id="walkthrough-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">2</span> Step-by-Step Execution Walkthrough</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">2</span> How Insertion Sort Works</h2>
+        <p class="editorial-prose"><strong>Intuition:</strong> Just like sorting a hand of playing cards: you hold sorted cards on the left, pick up the next card, slide bigger cards right, and tuck the new card into place.</p>
+        <p class="editorial-prose"><strong>Internal Logic:</strong> Starting at i = 1, save key = arr[i]. While j &gt;= 0 and arr[j] &gt; key, copy arr[j] to arr[j + 1] and decrement j. Once arr[j] &lt;= key (or j = -1), write key into arr[j + 1]. Shifting uses 1 write per move instead of 3 writes for a full swap.</p>
+        <p class="editorial-prose"><strong>Worked Example:</strong> Take [9, 5, 1, 4]. When i=2 (key=1), the sorted prefix is [5, 9]. Comparing 1 &lt; 9 shifts 9 right, 1 &lt; 5 shifts 5 right, and 1 drops into index 0 -&gt; [1, 5, 9, 4].</p>
+        
+        <h3 class="learn-subsection-title">Key Operations</h3>
+        <ul class="editorial-list">
+          <li>Key extraction: stores arr[i] in a temporary register before shifting.</li>
+          <li>Rightward shift: moves arr[j] -&gt; arr[j+1] in a single write whenever arr[j] &gt; key.</li>
+          <li>Ordered insertion: places key at j + 1; using strict &gt; preserves duplicate stability.</li>
+        </ul>
+        <h3 class="learn-subsection-title">Algorithmic Steps</h3>
         <ol class="editorial-list">
           <li>Treat the first element (index 0) as an initial sorted subarray of length 1.</li>
           <li>Select the next element at index i as the key.</li>
@@ -600,42 +624,104 @@
         </ol>
       </section>
 
-      <!-- 3. Time & Space Complexity, Stability & Memory -->
+      <!-- 3. Detailed Worked Dry Run -->
+      <section id="dry-run-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Detailed Worked Dry Run</h2>
+        <p class="editorial-prose">Tracing ascending Insertion Sort on [9, 5, 1, 4, 3]. Sorted prefix [0..0] starts with [9] and grows by inserting one key per outer iteration.</p>
+        <div class="dry-run-meta-bar">
+          <span><strong>Initial Array:</strong> <code>[9, 5, 1, 4, 3]</code></span>
+          <span><strong>Final Sorted Array:</strong> <code>[1, 3, 4, 5, 9]</code></span>
+        </div>
+        <div class="seo-table-wrap">
+          <table class="seo-table dry-run-table">
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>Operation</th>
+                <th>Cmp</th>
+                <th>Moves</th>
+                <th>Array State</th>
+                <th>Why This Operation Occurs</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+              <tr>
+                <td><strong>i=1, key=5</strong></td>
+                <td>Compare 9 &gt; 5 -&gt; shift 9 right, insert 5 at idx 0</td>
+                <td><code>1</code></td>
+                <td><code>2</code></td>
+                <td><code>[5, 9, 1, 4, 3]</code></td>
+                <td>9 exceeds key 5, so 9 shifts to idx 1 and 5 lands at idx 0.</td>
+              </tr>
+              
+              <tr>
+                <td><strong>i=2, key=1</strong></td>
+                <td>Compare 9 &gt; 1 (shift), 5 &gt; 1 (shift), insert 1 at idx 0</td>
+                <td><code>3</code></td>
+                <td><code>5</code></td>
+                <td><code>[1, 5, 9, 4, 3]</code></td>
+                <td>Key 1 is smaller than both 9 and 5, requiring two shifts before inserting at idx 0.</td>
+              </tr>
+              
+              <tr>
+                <td><strong>i=3, key=4</strong></td>
+                <td>Compare 9 &gt; 4 (shift), 5 &gt; 4 (shift), 1 &gt; 4 false -&gt; insert 4 at idx 1</td>
+                <td><code>6</code></td>
+                <td><code>8</code></td>
+                <td><code>[1, 4, 5, 9, 3]</code></td>
+                <td>Loop stops immediately when encountering 1 &lt;= 4, placing 4 at idx 1.</td>
+              </tr>
+              
+              <tr>
+                <td><strong>i=4, key=3</strong></td>
+                <td>Shift 9, 5, 4 right; 1 &gt; 3 false -&gt; insert 3 at idx 1</td>
+                <td><code>10</code></td>
+                <td><code>12</code></td>
+                <td><code>[1, 3, 4, 5, 9]</code></td>
+                <td>Three shifts make room for 3 right after 1, completing the sort.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="editorial-prose"><strong>Dry-Run Summary:</strong> Total: 10 comparisons, 8 shifts + 4 key placements = 12 array writes.</p>
+      </section>
+      <!-- 4. Complexity Analysis & Derivations -->
       <section id="complexity-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Time &amp; Space Complexity, Stability &amp; Classification</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Time &amp; Space Complexity, Stability &amp; In-Place Analysis</h2>
         <p class="editorial-prose">Best Case: O(n) on already sorted arrays (1 comparison per element, 0 shifts). Average and Worst Case: O(n²) comparisons and shifts. O(1) auxiliary space. In-place memory shifting.</p>
         <div class="complexity-breakdown-grid">
           <div class="complexity-breakdown-card">
             <div class="complexity-breakdown-label"><span>Best-Case Time</span><span class="complexity-breakdown-val">O(n)</span></div>
-            <p class="complexity-breakdown-desc">Array is already sorted. Each key is compared once with the immediately preceding element and placed without shifting.</p>
+            <p class="complexity-breakdown-desc">O(n): On already sorted input, arr[i - 1] &gt; key is immediately false for every i = 1..n-1, performing n - 1 comparisons and 0 shifts.</p>
           </div>
           <div class="complexity-breakdown-card">
             <div class="complexity-breakdown-label"><span>Average-Case Time</span><span class="complexity-breakdown-val">O(n²)</span></div>
-            <p class="complexity-breakdown-desc">Number of shifts is proportional to the number of inversions in the input array (~I + n).</p>
+            <p class="complexity-breakdown-desc">O(n²): A random array has n(n - 1)/4 inversions on average; each inversion causes one shift, yielding Θ(n²) total operations.</p>
           </div>
           <div class="complexity-breakdown-card">
             <div class="complexity-breakdown-label"><span>Worst-Case Time</span><span class="complexity-breakdown-val">O(n²)</span></div>
-            <p class="complexity-breakdown-desc">Array is reverse-sorted. Each element must shift across the entire sorted prefix, requiring n(n - 1) / 2 operations.</p>
+            <p class="complexity-breakdown-desc">O(n²): Reverse-sorted input forces key i to shift across all i preceding elements, totaling 1 + 2 + ... + (n - 1) = n(n - 1)/2 comparisons and shifts.</p>
           </div>
           <div class="complexity-breakdown-card">
-            <div class="complexity-breakdown-label"><span>Auxiliary Space</span><span class="complexity-breakdown-val">O(1) (In-Place)</span></div>
-            <p class="complexity-breakdown-desc">O(1) auxiliary space. Elements are shifted directly within the existing memory buffer.</p>
+            <div class="complexity-breakdown-label"><span>Space Complexity</span><span class="complexity-breakdown-val">O(1)</span></div>
+            <p class="complexity-breakdown-desc">O(1): Uses only scalar variables (i, j, key) while shifting elements inside the input array.</p>
           </div>
           <div class="complexity-breakdown-card">
-            <div class="complexity-breakdown-label"><span>Stability &amp; Adaptivity</span><span class="complexity-breakdown-val">Stable · Adaptive</span></div>
-            <p class="complexity-breakdown-desc">Stable: Elements are shifted strictly when greater than the key, preserving original relative order of equals.</p>
+            <div class="complexity-breakdown-label"><span>Stability</span><span class="complexity-breakdown-val">Stable</span></div>
+            <p class="complexity-breakdown-desc">Stable: The loop condition stops when arr[j] &lt;= key, so an equal key is always inserted strictly to the right of earlier duplicates.</p>
           </div>
           <div class="complexity-breakdown-card">
-            <div class="complexity-breakdown-label"><span>Implementation Notes</span><span class="complexity-breakdown-val">Comparison / Insertion Sort</span></div>
-            <p class="complexity-breakdown-desc">Ideal for nearly-sorted data or small partitions (used as the base case in TimSort and IntroSort).</p>
+            <div class="complexity-breakdown-label"><span>In-Place Characteristic</span><span class="complexity-breakdown-val">In-Place</span></div>
+            <p class="complexity-breakdown-desc">In-place: Requires no auxiliary arrays or recursion stack.</p>
           </div>
         </div>
-        <p class="editorial-prose">Review how stability and auxiliary space bounds affect algorithm selection in the <a href="/learn/" class="inline-text-link">DSA Learning Center</a>.</p>
+        <p class="editorial-prose">Deepen your asymptotic intuition in the <a href="/learn/time-complexity-explained/" class="inline-text-link">Time Complexity Guide</a> and <a href="/learn/stable-and-unstable-sorting/" class="inline-text-link">Stability Guide</a>.</p>
       </section>
 
-      <!-- 4. Pseudocode Reference -->
+      <!-- 5. Pseudocode Reference -->
       <section id="pseudocode-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Insertion Sort Pseudocode</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> Insertion Sort Pseudocode</h2>
         <div class="editorial-code-box">
           <div class="editorial-code-header">
             <span>Algorithmic Pseudocode</span>
@@ -654,9 +740,9 @@
         </div>
       </section>
 
-      <!-- 5. Advantages & Disadvantages -->
-      <section id="tradeoffs-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> Advantages &amp; Disadvantages of Insertion Sort</h2>
+      <!-- 6. Practical Learning: Trade-offs, Applications & Common Mistakes -->
+      <section id="applications-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> Practical Learning: Trade-Offs, Applications &amp; Pitfalls</h2>
         <div class="editorial-tradeoffs-grid">
           <div class="tradeoff-col tradeoff-pros">
             <h3 class="tradeoff-title">✓ Advantages</h3>
@@ -675,28 +761,13 @@
             </ul>
           </div>
         </div>
-      </section>
-
-      <!-- 6. Practical Use Cases & Real-World Examples -->
-      <section id="applications-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> Practical Use Cases &amp; Real-World Examples</h2>
-        <h3 class="learn-subsection-title">When to Use Insertion Sort</h3>
-        <ul class="editorial-list">
-          <li>When arrays are nearly sorted or have few inversions.</li>
-          <li>As the base-case cutoff for small subarrays in hybrid algorithms like TimSort and IntroSort.</li>
-          <li>For streaming data where items arrive incrementally over time.</li>
-        </ul>
-        <h3 class="learn-subsection-title">Real-World Engineering Examples</h3>
+        <h3 class="learn-subsection-title">Real-World Engineering Applications</h3>
         <ul class="editorial-list">
           <li>Small-run extension and base-case sorting inside Tim Sort (Python list.sort, Java object Arrays.sort) and C++ std::sort (Introsort).</li>
           <li>Maintaining sorted order in real-time telemetry or event streams where new timestamps arrive nearly in order.</li>
           <li>Re-sorting small UI tables or scoreboards after a single record changes.</li>
         </ul>
-      </section>
-
-      <!-- 7. Common Pitfalls -->
-      <section id="pitfalls-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Common Mistakes &amp; Edge Cases</h2>
+        <h3 class="learn-subsection-title">Common Mistakes &amp; Edge Cases</h3>
         <ul class="editorial-list">
           <li>Swapping elements inside the inner loop instead of shifting; shifting requires only 1 write per shift rather than 2 writes per swap.</li>
           <li>Off-by-one errors with index j falling below 0.</li>
@@ -704,9 +775,9 @@
         </ul>
       </section>
 
-      <!-- 8. Frequently Asked Questions -->
+      <!-- 7. Interview Questions & Frequently Asked Questions -->
       <section id="faq-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Insertion Sort Frequently Asked Questions</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Insertion Sort Interview &amp; Frequently Asked Questions</h2>
         <div class="editorial-faq-stack">
           
           <div class="editorial-faq-item">
@@ -736,10 +807,10 @@
         </div>
       </section>
 
-      <!-- 9. Related Algorithms & Learning Resources -->
+      <!-- 8. Related Algorithms, Guides & Further Reading -->
       <section id="related-algorithms-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">9</span> Related Algorithms &amp; Learning Guides</h2>
-        <p class="editorial-prose">Compare Insertion Sort against related algorithms or test it side-by-side in the <a href="/compare/" class="inline-text-link">Comparison Laboratory</a> and <a href="/learn/" class="inline-text-link">DSA Learning Center</a>:</p>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Related Algorithms, Guides &amp; Further Reading</h2>
+        <p class="editorial-prose">Compare Insertion Sort against companion algorithms, test it across large inputs in the <a href="/experiment-lab/" class="inline-text-link">Experiment Lab</a>, or inspect side-by-side metrics in the <a href="/compare/" class="inline-text-link">Comparison Laboratory</a>:</p>
         <div class="related-algos-grid">
           
           <a href="/algorithms/shell-sort/" class="related-algo-card">
@@ -766,9 +837,16 @@
             <p class="related-algo-desc">Alternative elementary sort with O(n) best-case detection.</p>
           </a>
         </div>
+        
+        <h3 class="learn-subsection-title" style="margin-top: 22px;">Primary Technical Sources &amp; Further Reading</h3>
+        <ul class="editorial-list">
+          <li><a href="https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" target="_blank" rel="noopener noreferrer" class="inline-text-link">CLRS — Introduction to Algorithms, Section 2.1: Insertion Sort &amp; Loop Invariants ↗</a></li>
+          <li><a href="https://algs4.cs.princeton.edu/21elementary/" target="_blank" rel="noopener noreferrer" class="inline-text-link">Robert Sedgewick &amp; Kevin Wayne — Algorithms, 4th Ed., Section 2.1 ↗</a></li>
+        </ul>
         <div class="contextual-links-bar" style="margin-top: 20px;">
-          <a href="/compare/" class="contextual-link-pill">Benchmark Insertion Sort in Compare Lab</a>
-          <a href="/learn/" class="contextual-link-pill">DSA Stability &amp; Big-O Guide</a>
+          <a href="/experiment-lab/" class="contextual-link-pill">Benchmark Insertion Sort in Experiment Lab</a>
+          <a href="/compare/" class="contextual-link-pill">Compare Insertion Sort Side-by-Side</a>
+          <a href="/learn/" class="contextual-link-pill">DSA Learning Center</a>
           <a href="/compare/insertion-sort-vs-bubble-sort/" class="contextual-link-pill">Insertion Sort vs Bubble Sort</a>
           <a href="/learn/best-sorting-algorithms-for-beginners/" class="contextual-link-pill">Best Sorting Algorithms for Beginners</a>
           <a href="/compare/all-sorting-algorithms/" class="contextual-link-pill">Comparison of All 12 Algorithms</a>
@@ -829,14 +907,19 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>SortingLab</strong> — Understand Sorting. Visualize Every Step.
+        <strong>SortingLab</strong> — Interactive Computer Science &amp; Sorting Laboratory · <a href="mailto:sortinglab.in@gmail.com" class="inline-text-link">sortinglab.in@gmail.com</a>
       </div>
       <div class="footer-links">
         <a href="/">Home</a>
         <a href="/algorithms/">Algorithms</a>
         <a href="/compare/">Compare</a>
+        <a href="/experiment-lab/">Experiment Lab</a>
         <a href="/learn/">Learn</a>
-        <a href="https://github.com/Rashik7877/SortingLab" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/disclaimer/">Disclaimer</a>
       </div>
     </div>
   </footer>

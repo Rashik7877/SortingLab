@@ -44,8 +44,16 @@ for (const [id, q] of Object.entries(QUESTION_BANK)) {
   if (!q.explanation || typeof q.explanation !== 'string') allValidStructure = false;
   if (!q.type) allValidStructure = false;
   if (!q.difficulty) allValidStructure = false;
+  if (!Array.isArray(q.optionReasons) || q.optionReasons.length !== 4 || q.optionReasons.some(r => !r || typeof r !== 'string')) {
+    allValidStructure = false;
+  }
+  if (!q.relatedLesson || !q.relatedLesson.url || !q.relatedLesson.label) {
+    allValidStructure = false;
+  }
 }
-assert(allValidStructure, 'All 100 questions have valid properties (4 options, correctIndex 0-3, explanation)');
+assert(allValidStructure, 'All 100 questions have valid properties (4 options, correctIndex 0-3, explanation, optionReasons, relatedLesson)');
+assert(QUESTION_BANK.q10.correctIndex === 3 && QUESTION_BANK.q10.options[3] === '[11, 12, 25, 22, 64]', 'q10 Selection Sort trace fix verified');
+assert(!QUESTION_BANK.q72.options[1].includes('sys.sort'), 'q72 Python list.sort() fix verified');
 
 // 4. Assert all 12 algorithms have exactly 10 assigned questions
 const requiredAlgos = [

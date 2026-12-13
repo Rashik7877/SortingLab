@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <script>
     (function () {
       try {
@@ -180,7 +180,7 @@
   <link rel="stylesheet" href="/assets/css/algorithm-page.css">
   <link rel="stylesheet" href="/assets/css/responsive.css">
 </head>
-<body>
+<body class="algo-page">
 
   <!-- Navigation -->
   <header class="site-header">
@@ -197,6 +197,7 @@
           <li><a href="/" class="nav-link">Home</a></li>
           <li><a href="/algorithms/" class="nav-link" style="color: var(--color-accent);">Algorithms</a></li>
           <li><a href="/compare/" class="nav-link">Compare</a></li>
+          <li><a href="/experiment-lab/" class="nav-link">Experiment Lab</a></li>
           <li><a href="/learn/" class="nav-link">Learn</a></li>
         </ul>
       </nav>
@@ -229,7 +230,10 @@
         <li><a href="/" class="mobile-nav-link">Home</a></li>
         <li><a href="/algorithms/" class="mobile-nav-link">Algorithms Directory</a></li>
         <li><a href="/compare/" class="mobile-nav-link">Compare Laboratory</a></li>
+        <li><a href="/experiment-lab/" class="mobile-nav-link">Experiment Lab</a></li>
         <li><a href="/learn/" class="mobile-nav-link">Learn DSA</a></li>
+        <li><a href="/about/" class="mobile-nav-link">About</a></li>
+        <li><a href="/contact/" class="mobile-nav-link">Contact</a></li>
         <li><a href="https://github.com/Rashik7877/SortingLab" target="_blank" rel="noopener noreferrer" class="mobile-nav-link">GitHub Source ↗</a></li>
       </ul>
     </div>
@@ -589,16 +593,36 @@
     <!-- Editorial Algorithm Guide & Deep Dive -->
     <section class="algo-editorial-guide">
       <div id="learning-content-container">
-      <!-- 1. What is Shell Sort & How It Works -->
+      <!-- 1. Algorithm Introduction -->
       <section id="overview-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> What Is Shell Sort &amp; How It Works</h2>
-        <p class="editorial-prose">Invented by Donald Shell in 1959, Shell Sort is a generalization of Insertion Sort that eliminates the quadratic bottleneck of moving elements only one position at a time.</p>
-        <p class="editorial-prose">It sorts pairs of elements separated by a gap h. The gap decreases in successive passes according to a chosen gap sequence (such as Knuth’s h = 3h + 1). By the time the gap reduces to 1, the array is nearly sorted, enabling the final Insertion Sort pass to finish in linear time.</p>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Shell Sort Introduction &amp; Purpose</h2>
+        <p class="editorial-prose">Shell Sort generalizes Insertion Sort by sorting elements separated by a diminishing gap h, shrinking h across passes until a final gap = 1 insertion pass finishes the sort.</p>
+        <div class="deep-intro-grid">
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>Why It Exists &amp; Problem Solved</span></div>
+            <p class="complexity-breakdown-desc">Donald Shell invented it in 1959 to fix Insertion Sort’s single-slot movement bottleneck so out-of-place values can leap long distances early. Breaks the O(n²) barrier using strictly iterative loops, zero recursion, and O(1) auxiliary memory.</p>
+          </div>
+          <div class="complexity-breakdown-card">
+            <div class="complexity-breakdown-label"><span>When Useful vs. When Not Suitable</span></div>
+            <p class="complexity-breakdown-desc"><strong>Useful:</strong> Medium-sized arrays in stack-constrained embedded firmware or C subsystems where recursion and heap allocation are disallowed.<br><strong>Not suitable:</strong> Huge datasets where O(n log n) Quick/Merge/Heap Sort scales better, or applications requiring stability.</p>
+          </div>
+        </div>
       </section>
 
-      <!-- 2. Step-by-Step Execution Walkthrough -->
+      <!-- 2. How It Works & Worked Example -->
       <section id="walkthrough-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">2</span> Step-by-Step Execution Walkthrough</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">2</span> How Shell Sort Works</h2>
+        <p class="editorial-prose"><strong>Intuition:</strong> Instead of sliding an out-of-place number one neighbor at a time, jump it across gaps of 13, then 4, then 1—so by the last step almost nothing is far from home.</p>
+        <p class="editorial-prose"><strong>Internal Logic:</strong> Compute the largest Knuth increment h = 3h + 1 &lt;= n / 3 (e.g. 1, 4, 13, 40...). For each gap, perform gapped Insertion Sort comparing arr[j - gap] &gt; temp and shifting by gap. Then set gap = (gap - 1) / 3 until gap == 1 completes a standard Insertion Sort.</p>
+        <p class="editorial-prose"><strong>Worked Example:</strong> On [9, 8, 3, 7, 5, 6], gap = 4 pairs index 0 with 4 (9 and 5 -&gt; swap to [5, 8, 3, 7, 9, 6]) and index 1 with 5 (8 and 6 -&gt; [5, 6, 3, 7, 9, 8]). Now only 3 and 8 are mildly displaced when gap = 1 runs.</p>
+        
+        <h3 class="learn-subsection-title">Key Operations</h3>
+        <ul class="editorial-list">
+          <li>Gap schedule: Knuth sequence h = 3h + 1 prevents odd/even parity isolation.</li>
+          <li>Gapped shift: moves arr[j - gap] -&gt; arr[j], eliminating up to gap inversions per shift.</li>
+          <li>Final gap = 1 pass: guarantees total ordering on a nearly sorted array.</li>
+        </ul>
+        <h3 class="learn-subsection-title">Algorithmic Steps</h3>
         <ol class="editorial-list">
           <li>Determine the initial gap h using a defined sequence (e.g. Knuth: 1, 4, 13, 40...).</li>
           <li>Perform gapped insertion sort: compare and shift elements separated by h.</li>
@@ -608,42 +632,122 @@
         </ol>
       </section>
 
-      <!-- 3. Time & Space Complexity, Stability & Memory -->
+      <!-- 3. Detailed Worked Dry Run -->
+      <section id="dry-run-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Detailed Worked Dry Run</h2>
+        <p class="editorial-prose">Tracing Knuth-gap Shell Sort on [9, 8, 3, 7, 5, 6] (n = 6). Largest Knuth gap &lt;= 6/3 is gap = 4, followed by gap = 1.</p>
+        <div class="dry-run-meta-bar">
+          <span><strong>Initial Array:</strong> <code>[9, 8, 3, 7, 5, 6]</code></span>
+          <span><strong>Final Sorted Array:</strong> <code>[3, 5, 6, 7, 8, 9]</code></span>
+        </div>
+        <div class="seo-table-wrap">
+          <table class="seo-table dry-run-table">
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>Operation</th>
+                <th>Cmp</th>
+                <th>Moves</th>
+                <th>Array State</th>
+                <th>Why This Operation Occurs</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+              <tr>
+                <td><strong>Gap=4, i=4</strong></td>
+                <td>Compare arr[0]=9 &gt; temp=5 -&gt; shift 9 to idx 4, write 5 at idx 0</td>
+                <td><code>1</code></td>
+                <td><code>2</code></td>
+                <td><code>[5, 8, 3, 7, 9, 6]</code></td>
+                <td>Long-distance jump moves 5 four positions left in one step.</td>
+              </tr>
+              
+              <tr>
+                <td><strong>Gap=4, i=5</strong></td>
+                <td>Compare arr[1]=8 &gt; temp=6 -&gt; shift 8 to idx 5, write 6 at idx 1</td>
+                <td><code>2</code></td>
+                <td><code>4</code></td>
+                <td><code>[5, 6, 3, 7, 9, 8]</code></td>
+                <td>Long-distance jump moves 6 four positions left.</td>
+              </tr>
+              
+              <tr>
+                <td><strong>Gap=1, i=1</strong></td>
+                <td>Compare 5 &gt; 6 (false) -&gt; 6 stays at idx 1</td>
+                <td><code>3</code></td>
+                <td><code>4</code></td>
+                <td><code>[5, 6, 3, 7, 9, 8]</code></td>
+                <td>Prefix [5, 6] is already ordered.</td>
+              </tr>
+              
+              <tr>
+                <td><strong>Gap=1, i=2</strong></td>
+                <td>Shift 6 and 5 right -&gt; insert 3 at idx 0</td>
+                <td><code>5</code></td>
+                <td><code>7</code></td>
+                <td><code>[3, 5, 6, 7, 9, 8]</code></td>
+                <td>Key 3 settles at the front.</td>
+              </tr>
+              
+              <tr>
+                <td><strong>Gap=1, i=3..4</strong></td>
+                <td>Compare 6 &gt; 7 (false), 7 &gt; 9 (false) -&gt; no shifts</td>
+                <td><code>7</code></td>
+                <td><code>7</code></td>
+                <td><code>[3, 5, 6, 7, 9, 8]</code></td>
+                <td>7 and 9 are already in sorted relative positions.</td>
+              </tr>
+              
+              <tr>
+                <td><strong>Gap=1, i=5</strong></td>
+                <td>Compare 9 &gt; 8 -&gt; shift 9 right, 7 &gt; 8 false -&gt; insert 8 at idx 4</td>
+                <td><code>9</code></td>
+                <td><code>9</code></td>
+                <td><code>[3, 5, 6, 7, 8, 9]</code></td>
+                <td>Final insertion completes the sorted array.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="editorial-prose"><strong>Dry-Run Summary:</strong> Total: 9 comparisons, 9 array writes—fewer moves than pure Insertion Sort on [9, 8, 3, 7, 5, 6].</p>
+      </section>
+      <!-- 4. Complexity Analysis & Derivations -->
       <section id="complexity-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Time &amp; Space Complexity, Stability &amp; Classification</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Time &amp; Space Complexity, Stability &amp; In-Place Analysis</h2>
         <p class="editorial-prose">Best Case: O(n log n). Average Case: ~O(n^(3/2)) to O(n^(4/3)) with Knuth sequence. Worst Case: O(n^(3/2)). O(1) auxiliary space. In-place modification.</p>
         <div class="complexity-breakdown-grid">
           <div class="complexity-breakdown-card">
             <div class="complexity-breakdown-label"><span>Best-Case Time</span><span class="complexity-breakdown-val">O(n log n)</span></div>
-            <p class="complexity-breakdown-desc">Nearly sorted inputs allow gapped insertion passes to execute with minimal shifts, approaching O(n log n).</p>
+            <p class="complexity-breakdown-desc">O(n log n): Each of the O(log n) gap passes scans n - gap elements once with 0 shifts when already sorted.</p>
           </div>
           <div class="complexity-breakdown-card">
             <div class="complexity-breakdown-label"><span>Average-Case Time</span><span class="complexity-breakdown-val">O(n^(4/3)) - O(n^(3/2))</span></div>
-            <p class="complexity-breakdown-desc">Depends directly on the gap sequence. Knuth’s sequence (h = 3h + 1) achieves ~O(n^(3/2)) or O(n^(4/3)).</p>
+            <p class="complexity-breakdown-desc">O(n^(4/3)) to O(n^(3/2)): Empirical and analytical bounds depend on the chosen gap sequence; Knuth’s 3h + 1 sequence removes multiple inversions per shift.</p>
           </div>
           <div class="complexity-breakdown-card">
             <div class="complexity-breakdown-label"><span>Worst-Case Time</span><span class="complexity-breakdown-val">O(n^(3/2))</span></div>
-            <p class="complexity-breakdown-desc">For Knuth gap sequence, worst case bound is O(n^(3/2)). Ciura/Pratt sequences achieve O(n log² n).</p>
+            <p class="complexity-breakdown-desc">O(n^(3/2)) for Knuth gaps (proven by Pratt/Knuth), whereas Shell’s original n/2 sequence suffers O(n²) because powers of 2 share common factors until gap = 1.</p>
           </div>
           <div class="complexity-breakdown-card">
-            <div class="complexity-breakdown-label"><span>Auxiliary Space</span><span class="complexity-breakdown-val">O(1) (In-Place)</span></div>
-            <p class="complexity-breakdown-desc">O(1) auxiliary storage. Operates directly on the input array by interleaving sublists at gap offsets.</p>
+            <div class="complexity-breakdown-label"><span>Space Complexity</span><span class="complexity-breakdown-val">O(1)</span></div>
+            <p class="complexity-breakdown-desc">O(1): Purely iterative gapped shifts inside the input array.</p>
           </div>
           <div class="complexity-breakdown-card">
-            <div class="complexity-breakdown-label"><span>Stability &amp; Adaptivity</span><span class="complexity-breakdown-val">Unstable · Adaptive</span></div>
-            <p class="complexity-breakdown-desc">Unstable: Long-distance jumping across gap intervals can easily disrupt equal element order.</p>
+            <div class="complexity-breakdown-label"><span>Stability</span><span class="complexity-breakdown-val">Unstable</span></div>
+            <p class="complexity-breakdown-desc">Unstable: Gapped jumps (j - gap) can move an element over an equal key belonging to a different residue class.</p>
           </div>
           <div class="complexity-breakdown-card">
-            <div class="complexity-breakdown-label"><span>Implementation Notes</span><span class="complexity-breakdown-val">Comparison / Diminishing Increment Sort</span></div>
-            <p class="complexity-breakdown-desc">Implements Donald Knuth’s gap sequence h = (3^k - 1) / 2. Shell’s original n/2 sequence yields worse O(n²) bound.</p>
+            <div class="complexity-breakdown-label"><span>In-Place Characteristic</span><span class="complexity-breakdown-val">In-Place</span></div>
+            <p class="complexity-breakdown-desc">In-place: Zero auxiliary buffers or recursion frames.</p>
           </div>
         </div>
-        <p class="editorial-prose">Review how stability and auxiliary space bounds affect algorithm selection in the <a href="/learn/" class="inline-text-link">DSA Learning Center</a>.</p>
+        <p class="editorial-prose">Deepen your asymptotic intuition in the <a href="/learn/time-complexity-explained/" class="inline-text-link">Time Complexity Guide</a> and <a href="/learn/stable-and-unstable-sorting/" class="inline-text-link">Stability Guide</a>.</p>
       </section>
 
-      <!-- 4. Pseudocode Reference -->
+      <!-- 5. Pseudocode Reference -->
       <section id="pseudocode-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">4</span> Shell Sort Pseudocode</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> Shell Sort Pseudocode</h2>
         <div class="editorial-code-box">
           <div class="editorial-code-header">
             <span>Algorithmic Pseudocode</span>
@@ -667,9 +771,9 @@
         </div>
       </section>
 
-      <!-- 5. Advantages & Disadvantages -->
-      <section id="tradeoffs-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">5</span> Advantages &amp; Disadvantages of Shell Sort</h2>
+      <!-- 6. Practical Learning: Trade-offs, Applications & Common Mistakes -->
+      <section id="applications-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> Practical Learning: Trade-Offs, Applications &amp; Pitfalls</h2>
         <div class="editorial-tradeoffs-grid">
           <div class="tradeoff-col tradeoff-pros">
             <h3 class="tradeoff-title">✓ Advantages</h3>
@@ -687,28 +791,13 @@
             </ul>
           </div>
         </div>
-      </section>
-
-      <!-- 6. Practical Use Cases & Real-World Examples -->
-      <section id="applications-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">6</span> Practical Use Cases &amp; Real-World Examples</h2>
-        <h3 class="learn-subsection-title">When to Use Shell Sort</h3>
-        <ul class="editorial-list">
-          <li>In embedded systems where call-stack memory for recursion is non-existent or dangerous.</li>
-          <li>For medium-sized arrays (n &lt; 5,000) where its simple non-recursive loops run fast.</li>
-          <li>In legacy standard C libraries where simplicity and speed were balanced.</li>
-        </ul>
-        <h3 class="learn-subsection-title">Real-World Engineering Examples</h3>
+        <h3 class="learn-subsection-title">Real-World Engineering Applications</h3>
         <ul class="editorial-list">
           <li>Embedded microcontrollers and RTOS firmware (such as legacy uClibc and Linux kernel subsystems) where recursion is avoided to protect small stacks.</li>
           <li>In-place compression preprocessing and medium-sized lookup table initialization in C.</li>
           <li>Teaching how diminishing increments bridge quadratic Insertion Sort to sub-quadratic performance.</li>
         </ul>
-      </section>
-
-      <!-- 7. Common Pitfalls -->
-      <section id="pitfalls-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Common Mistakes &amp; Edge Cases</h2>
+        <h3 class="learn-subsection-title">Common Mistakes &amp; Edge Cases</h3>
         <ul class="editorial-list">
           <li>Using the original Shell gap sequence (n/2, n/4...) which can degrade to O(n²) on certain inputs.</li>
           <li>Off-by-one errors in gapped index stepping (j -= gap).</li>
@@ -716,9 +805,9 @@
         </ul>
       </section>
 
-      <!-- 8. Frequently Asked Questions -->
+      <!-- 7. Interview Questions & Frequently Asked Questions -->
       <section id="faq-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Shell Sort Frequently Asked Questions</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Shell Sort Interview &amp; Frequently Asked Questions</h2>
         <div class="editorial-faq-stack">
           
           <div class="editorial-faq-item">
@@ -748,10 +837,10 @@
         </div>
       </section>
 
-      <!-- 9. Related Algorithms & Learning Resources -->
+      <!-- 8. Related Algorithms, Guides & Further Reading -->
       <section id="related-algorithms-section" class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">9</span> Related Algorithms &amp; Learning Guides</h2>
-        <p class="editorial-prose">Compare Shell Sort against related algorithms or test it side-by-side in the <a href="/compare/" class="inline-text-link">Comparison Laboratory</a> and <a href="/learn/" class="inline-text-link">DSA Learning Center</a>:</p>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">8</span> Related Algorithms, Guides &amp; Further Reading</h2>
+        <p class="editorial-prose">Compare Shell Sort against companion algorithms, test it across large inputs in the <a href="/experiment-lab/" class="inline-text-link">Experiment Lab</a>, or inspect side-by-side metrics in the <a href="/compare/" class="inline-text-link">Comparison Laboratory</a>:</p>
         <div class="related-algos-grid">
           
           <a href="/algorithms/insertion-sort/" class="related-algo-card">
@@ -778,9 +867,16 @@
             <p class="related-algo-desc">Modern hybrid algorithm outperforming classic gap sequences.</p>
           </a>
         </div>
+        
+        <h3 class="learn-subsection-title" style="margin-top: 22px;">Primary Technical Sources &amp; Further Reading</h3>
+        <ul class="editorial-list">
+          <li><a href="https://dl.acm.org/doi/10.1145/368370.368387" target="_blank" rel="noopener noreferrer" class="inline-text-link">Donald L. Shell — A High-Speed Sorting Procedure (Communications of the ACM, 1959) ↗</a></li>
+          <li><a href="https://www-cs-faculty.stanford.edu/~knuth/taocp.html" target="_blank" rel="noopener noreferrer" class="inline-text-link">Donald E. Knuth — TAOCP Vol. 3, Section 5.2.1: Shellsort &amp; Gap Sequences ↗</a></li>
+        </ul>
         <div class="contextual-links-bar" style="margin-top: 20px;">
-          <a href="/compare/" class="contextual-link-pill">Benchmark Shell Sort in Compare Lab</a>
-          <a href="/learn/" class="contextual-link-pill">DSA Stability &amp; Big-O Guide</a>
+          <a href="/experiment-lab/" class="contextual-link-pill">Benchmark Shell Sort in Experiment Lab</a>
+          <a href="/compare/" class="contextual-link-pill">Compare Shell Sort Side-by-Side</a>
+          <a href="/learn/" class="contextual-link-pill">DSA Learning Center</a>
           <a href="/compare/all-sorting-algorithms/" class="contextual-link-pill">Comparison of All 12 Algorithms</a>
           <a href="/compare/insertion-sort-vs-bubble-sort/" class="contextual-link-pill">Insertion Sort vs Bubble Sort</a>
           <a href="/learn/sorting-algorithms-in-java/" class="contextual-link-pill">Sorting Algorithms in Java</a>
@@ -841,14 +937,19 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>SortingLab</strong> — Understand Sorting. Visualize Every Step.
+        <strong>SortingLab</strong> — Interactive Computer Science &amp; Sorting Laboratory · <a href="mailto:sortinglab.in@gmail.com" class="inline-text-link">sortinglab.in@gmail.com</a>
       </div>
       <div class="footer-links">
         <a href="/">Home</a>
         <a href="/algorithms/">Algorithms</a>
         <a href="/compare/">Compare</a>
+        <a href="/experiment-lab/">Experiment Lab</a>
         <a href="/learn/">Learn</a>
-        <a href="https://github.com/Rashik7877/SortingLab" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/disclaimer/">Disclaimer</a>
       </div>
     </div>
   </footer>

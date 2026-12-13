@@ -195,6 +195,36 @@
       "source": "/learn/:slug([^/.]+)",
       "destination": "https://www.sortinglab.in/learn/:slug/",
       "statusCode": 301
+    },
+    {
+      "source": "/experiment-lab",
+      "destination": "https://www.sortinglab.in/experiment-lab/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about",
+      "destination": "https://www.sortinglab.in/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact",
+      "destination": "https://www.sortinglab.in/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "https://www.sortinglab.in/privacy-policy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/terms",
+      "destination": "https://www.sortinglab.in/terms/",
+      "statusCode": 301
+    },
+    {
+      "source": "/disclaimer",
+      "destination": "https://www.sortinglab.in/disclaimer/",
+      "statusCode": 301
     }
   ],
   "rewrites": [
@@ -215,12 +245,36 @@
       "destination": "/compare/:slug/index.html"
     },
     {
+      "source": "/experiment-lab/",
+      "destination": "/experiment-lab/index.html"
+    },
+    {
       "source": "/learn/",
       "destination": "/learn/index.html"
     },
     {
       "source": "/learn/:slug/",
       "destination": "/learn/:slug/index.html"
+    },
+    {
+      "source": "/about/",
+      "destination": "/about/index.html"
+    },
+    {
+      "source": "/contact/",
+      "destination": "/contact/index.html"
+    },
+    {
+      "source": "/privacy-policy/",
+      "destination": "/privacy-policy/index.html"
+    },
+    {
+      "source": "/terms/",
+      "destination": "/terms/index.html"
+    },
+    {
+      "source": "/disclaimer/",
+      "destination": "/disclaimer/index.html"
     }
   ],
   "headers": [
@@ -272,7 +326,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=2592000, stale-while-revalidate=604800"
+          "value": "public, max-age=0, must-revalidate"
         }
       ]
     },

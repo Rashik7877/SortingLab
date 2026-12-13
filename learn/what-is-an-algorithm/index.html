@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sortinglab_theme');
+        document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <title>What Is an Algorithm? Properties &amp; Examples | SortingLab</title>
+  <meta name="description" content="Understand what an algorithm is in computer science: inputs, finiteness, correctness, deterministic steps, worked examples, and how efficiency is measured.">
+  <meta name="theme-color" content="#f8fafc">
+  <link rel="canonical" href="https://www.sortinglab.in/learn/what-is-an-algorithm/">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8449670486875205"
+     crossorigin="anonymous"></script>
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.sortinglab.in/learn/what-is-an-algorithm/">
+  <meta property="og:site_name" content="SortingLab">
+  <meta property="og:title" content="What Is an Algorithm? Properties &amp; Examples | SortingLab">
+  <meta property="og:description" content="Understand what an algorithm is in computer science: inputs, finiteness, correctness, deterministic steps, worked examples, and how efficiency is measured.">
+  <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="What Is an Algorithm? — SortingLab">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://www.sortinglab.in/learn/what-is-an-algorithm/">
+  <meta name="twitter:title" content="What Is an Algorithm? Properties &amp; Examples | SortingLab">
+  <meta name="twitter:description" content="Understand what an algorithm is in computer science: inputs, finiteness, correctness, deterministic steps, worked examples, and how efficiency is measured.">
+  <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.sortinglab.in/learn/what-is-an-algorithm/#webpage",
+        "url": "https://www.sortinglab.in/learn/what-is-an-algorithm/",
+        "name": "What Is an Algorithm? Properties & Examples | SortingLab",
+        "description": "Understand what an algorithm is in computer science: inputs, finiteness, correctness, deterministic steps, worked examples, and how efficiency is measured.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://www.sortinglab.in/#website",
+          "url": "https://www.sortinglab.in/",
+          "name": "SortingLab"
+        },
+        "breadcrumb": {
+          "@id": "https://www.sortinglab.in/learn/what-is-an-algorithm/#breadcrumb"
+        },
+        "mainEntity": {
+          "@id": "https://www.sortinglab.in/learn/what-is-an-algorithm/#article"
+        }
+      },
+      {
+        "@type": [
+          "Article",
+          "LearningResource"
+        ],
+        "@id": "https://www.sortinglab.in/learn/what-is-an-algorithm/#article",
+        "url": "https://www.sortinglab.in/learn/what-is-an-algorithm/",
+        "headline": "What Is an Algorithm?",
+        "name": "What Is an Algorithm?",
+        "description": "Understand what an algorithm is in computer science: inputs, finiteness, correctness, deterministic steps, worked examples, and how efficiency is measured.",
+        "learningResourceType": "Technical Comparison & Educational Guide",
+        "educationalUse": "instruction",
+        "inLanguage": "en",
+        "mainEntityOfPage": {
+          "@id": "https://www.sortinglab.in/learn/what-is-an-algorithm/#webpage"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.sortinglab.in/#organization",
+          "name": "SortingLab",
+          "url": "https://www.sortinglab.in/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.sortinglab.in/learn/what-is-an-algorithm/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.sortinglab.in/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Learn",
+            "item": "https://www.sortinglab.in/learn/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "What Is an Algorithm?",
+            "item": "https://www.sortinglab.in/learn/what-is-an-algorithm/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.sortinglab.in/learn/what-is-an-algorithm/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What makes a set of instructions a true algorithm?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A valid algorithm must satisfy five classic properties (often summarized from Knuth): clearly defined input, clearly defined output, definiteness (unambiguous steps), finiteness (terminates after finite steps), and effectiveness (each step is basic enough to execute)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between an algorithm and a computer program?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "An algorithm is the abstract mathematical procedure; a program is a concrete implementation of that algorithm written in a specific programming language such as Java, C, C++, Python, or JavaScript."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why can two correct algorithms for the same problem perform so differently?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Correctness only guarantees the right output. Efficiency depends on how the number of operations scales with input size n—for instance, Binary Search checks ~20 items out of a million, while Linear Search may check all 1,000,000."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%236366F1%22/><rect x=%2220%22 y=%2250%22 width=%2214%22 height=%2235%22 rx=%224%22 fill=%22%23FFFFFF%22/><rect x=%2243%22 y=%2230%22 width=%2214%22 height=%2255%22 rx=%224%22 fill=%22%23FFFFFF%22/><rect x=%2266%22 y=%2215%22 width=%2214%22 height=%2270%22 rx=%224%22 fill=%22%23FFFFFF%22/></svg>">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/algorithm-page.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <div class="brand-group">
+        <a href="/" style="display: flex; align-items: center; gap: 12px;">
+          <div class="brand-logo-icon">S</div>
+          <div class="brand-wordmark">Sorting<span>Lab</span></div>
+        </a>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="/" class="nav-link">Home</a></li>
+          <li><a href="/algorithms/" class="nav-link">Algorithms</a></li>
+          <li><a href="/compare/" class="nav-link">Compare</a></li>
+          <li><a href="/experiment-lab/" class="nav-link">Experiment Lab</a></li>
+          <li><a href="/learn/" class="nav-link" style="color: var(--color-accent);">Learn</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right-actions">
+        <button type="button" id="btn-theme-toggle" class="btn-theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <span class="theme-toggle-text">Dark</span>
+        </button>
+        <a href="https://github.com/Rashik7877/SortingLab" target="_blank" rel="noopener noreferrer" class="btn-github" title="View Source on GitHub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <a href="/compare/" class="btn-cta">Compare Lab</a>
+
+        <button type="button" class="btn-mobile-menu" id="btn-mobile-menu" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+      <ul class="mobile-nav-links">
+        <li><a href="/" class="mobile-nav-link">Home</a></li>
+        <li><a href="/algorithms/" class="mobile-nav-link">Algorithms Directory</a></li>
+        <li><a href="/compare/" class="mobile-nav-link">Compare Laboratory</a></li>
+        <li><a href="/experiment-lab/" class="mobile-nav-link">Experiment Lab</a></li>
+        <li><a href="/learn/" class="mobile-nav-link">Learn DSA</a></li>
+        <li><a href="/about/" class="mobile-nav-link">About</a></li>
+        <li><a href="/contact/" class="mobile-nav-link">Contact</a></li>
+        <li><a href="https://github.com/Rashik7877/SortingLab" target="_blank" rel="noopener noreferrer" class="mobile-nav-link">GitHub Source ↗</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container workspace-container" style="padding-bottom: 56px;">
+    <div class="workspace-top-bar">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="breadcrumb-sep">/</span>
+        <a href="/learn/">Learn</a>
+        <span class="breadcrumb-sep">/</span>
+        <span class="breadcrumb-current">What Is an Algorithm?</span>
+      </nav>
+    </div>
+
+    <section class="algo-editorial-header" style="padding-top: 12px;">
+      <h1 class="algo-page-title">What Is an Algorithm?</h1>
+      <p class="algo-editorial-subtitle" style="margin-bottom: 0;">An algorithm is a finite, unambiguous, step-by-step procedure that transforms valid inputs into a desired output—independent of programming language or hardware.</p>
+    </section>
+
+    <article class="algo-editorial-guide" style="margin-top: 24px;">
+      
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Core Definition &amp; Five Essential Properties</h2>
+        <p class="editorial-prose">
+          In computer science, an <strong>algorithm</strong> is a finite sequence of well-defined instructions designed to solve a class of computational problems. Unlike a heuristic or rough rule of thumb, an algorithm guarantees that for every valid input instance, it will halt in finite time and return the exact specified output.
+        </p>
+        <ul class="editorial-list">
+          <li><strong>Input:</strong> Zero or more well-typed values supplied before or during execution (for example, an integer array <code>[45, 12, 89]</code>).</li>
+          <li><strong>Output:</strong> At least one result bearing a clear mathematical relationship to the input (such as the non-decreasing permutation <code>[12, 45, 89]</code>).</li>
+          <li><strong>Definiteness:</strong> Every step is unambiguous—there is no guesswork about which comparison or branch executes next.</li>
+          <li><strong>Finiteness:</strong> Every execution path terminates after a finite number of steps (no infinite loops).</li>
+          <li><strong>Effectiveness:</strong> Each operation is elementary enough to be carried out mechanically in finite time.</li>
+        </ul>
+      </section>
+
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">2</span> Worked Example: Finding the Maximum Element</h2>
+        <p class="editorial-prose">
+          Suppose you want to find the largest number in <code>[14, 62, 9, 41, 75, 28]</code>. A valid algorithm initializes <code>maxVal = arr[0]</code> (14), scans each remaining element from index 1 to 5, and updates <code>maxVal</code> whenever <code>arr[i] &gt; maxVal</code>.
+        </p>
+        <p class="editorial-prose">
+          Tracing the scan: <code>62 &gt; 14</code> updates <code>maxVal = 62</code>; <code>9</code> and <code>41</code> do not beat 62; <code>75 &gt; 62</code> updates <code>maxVal = 75</code>; <code>28</code> does not beat 75. After exactly <code>n - 1 = 5</code> comparisons, the loop halts and returns <code>75</code>.
+        </p>
+      </section>
+
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Next Lessons in This Track</h2>
+        <div class="contextual-links-bar">
+          <a href="/learn/time-complexity-explained/" class="contextual-link-pill">Time Complexity Explained →</a>
+          <a href="/learn/space-complexity-explained/" class="contextual-link-pill">Space Complexity Explained →</a>
+          <a href="/learn/big-o-notation/" class="contextual-link-pill">Big-O Notation →</a>
+          <a href="/learn/sorting-algorithms/" class="contextual-link-pill">Sorting Algorithms Overview →</a>
+        </div>
+      </section>
+    
+      
+      <section id="faq-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">FAQ</span> Frequently Asked Questions</h2>
+        <div class="editorial-faq-stack">
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">What makes a set of instructions a true algorithm?</h3>
+            <p class="editorial-faq-a">A valid algorithm must satisfy five classic properties (often summarized from Knuth): clearly defined input, clearly defined output, definiteness (unambiguous steps), finiteness (terminates after finite steps), and effectiveness (each step is basic enough to execute).</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">What is the difference between an algorithm and a computer program?</h3>
+            <p class="editorial-faq-a">An algorithm is the abstract mathematical procedure; a program is a concrete implementation of that algorithm written in a specific programming language such as Java, C, C++, Python, or JavaScript.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Why can two correct algorithms for the same problem perform so differently?</h3>
+            <p class="editorial-faq-a">Correctness only guarantees the right output. Efficiency depends on how the number of operations scales with input size n—for instance, Binary Search checks ~20 items out of a million, while Linear Search may check all 1,000,000.</p>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>SortingLab</strong> — Interactive Computer Science &amp; Sorting Laboratory · <a href="mailto:sortinglab.in@gmail.com" class="inline-text-link">sortinglab.in@gmail.com</a>
+      </div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/algorithms/">Algorithms</a>
+        <a href="/compare/">Compare</a>
+        <a href="/experiment-lab/">Experiment Lab</a>
+        <a href="/learn/">Learn</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/disclaimer/">Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/assets/js/nav.js"></script>
+</body>
+</html>

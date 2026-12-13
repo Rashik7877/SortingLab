@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sortinglab_theme');
+        document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <title>Big-O Notation Explained — Bounds, Omega &amp; Theta | SortingLab</title>
+  <meta name="description" content="Master Big-O, Big-Omega (Ω), and Big-Theta (Θ) asymptotic notation with algebraic rules, dropping constants, and concrete sorting examples.">
+  <meta name="theme-color" content="#f8fafc">
+  <link rel="canonical" href="https://www.sortinglab.in/learn/big-o-notation/">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8449670486875205"
+     crossorigin="anonymous"></script>
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.sortinglab.in/learn/big-o-notation/">
+  <meta property="og:site_name" content="SortingLab">
+  <meta property="og:title" content="Big-O Notation Explained — Bounds, Omega &amp; Theta | SortingLab">
+  <meta property="og:description" content="Master Big-O, Big-Omega (Ω), and Big-Theta (Θ) asymptotic notation with algebraic rules, dropping constants, and concrete sorting examples.">
+  <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Big-O Notation — SortingLab">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://www.sortinglab.in/learn/big-o-notation/">
+  <meta name="twitter:title" content="Big-O Notation Explained — Bounds, Omega &amp; Theta | SortingLab">
+  <meta name="twitter:description" content="Master Big-O, Big-Omega (Ω), and Big-Theta (Θ) asymptotic notation with algebraic rules, dropping constants, and concrete sorting examples.">
+  <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.sortinglab.in/learn/big-o-notation/#webpage",
+        "url": "https://www.sortinglab.in/learn/big-o-notation/",
+        "name": "Big-O Notation Explained — Bounds, Omega & Theta | SortingLab",
+        "description": "Master Big-O, Big-Omega (Ω), and Big-Theta (Θ) asymptotic notation with algebraic rules, dropping constants, and concrete sorting examples.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://www.sortinglab.in/#website",
+          "url": "https://www.sortinglab.in/",
+          "name": "SortingLab"
+        },
+        "breadcrumb": {
+          "@id": "https://www.sortinglab.in/learn/big-o-notation/#breadcrumb"
+        },
+        "mainEntity": {
+          "@id": "https://www.sortinglab.in/learn/big-o-notation/#article"
+        }
+      },
+      {
+        "@type": [
+          "Article",
+          "LearningResource"
+        ],
+        "@id": "https://www.sortinglab.in/learn/big-o-notation/#article",
+        "url": "https://www.sortinglab.in/learn/big-o-notation/",
+        "headline": "Big-O Notation",
+        "name": "Big-O Notation",
+        "description": "Master Big-O, Big-Omega (Ω), and Big-Theta (Θ) asymptotic notation with algebraic rules, dropping constants, and concrete sorting examples.",
+        "learningResourceType": "Technical Comparison & Educational Guide",
+        "educationalUse": "instruction",
+        "inLanguage": "en",
+        "mainEntityOfPage": {
+          "@id": "https://www.sortinglab.in/learn/big-o-notation/#webpage"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.sortinglab.in/#organization",
+          "name": "SortingLab",
+          "url": "https://www.sortinglab.in/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.sortinglab.in/learn/big-o-notation/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.sortinglab.in/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Learn",
+            "item": "https://www.sortinglab.in/learn/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Big-O Notation",
+            "item": "https://www.sortinglab.in/learn/big-o-notation/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.sortinglab.in/learn/big-o-notation/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between O, Ω, and Θ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Big-O (O) gives an asymptotic upper bound (at most), Big-Omega (Ω) gives an asymptotic lower bound (at least), and Big-Theta (Θ) gives a tight bound from both above and below."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do we drop constant coefficients like 1/2 or 2 in Big-O?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because Big-O captures growth rate shape as n -> infinity. Whether an algorithm does n²/2 or 3n² operations, doubling n always quadruples its work—while hardware speed only shifts the constant factor."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is the comparison sorting lower bound written as Ω(n log n) instead of O(n log n)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because Ω(n log n) means any valid comparison sort must perform AT LEAST c · n log n comparisons in the worst case—it is a mathematical floor proved via binary decision trees."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%236366F1%22/><rect x=%2220%22 y=%2250%22 width=%2214%22 height=%2235%22 rx=%224%22 fill=%22%23FFFFFF%22/><rect x=%2243%22 y=%2230%22 width=%2214%22 height=%2255%22 rx=%224%22 fill=%22%23FFFFFF%22/><rect x=%2266%22 y=%2215%22 width=%2214%22 height=%2270%22 rx=%224%22 fill=%22%23FFFFFF%22/></svg>">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/algorithm-page.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <div class="brand-group">
+        <a href="/" style="display: flex; align-items: center; gap: 12px;">
+          <div class="brand-logo-icon">S</div>
+          <div class="brand-wordmark">Sorting<span>Lab</span></div>
+        </a>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="/" class="nav-link">Home</a></li>
+          <li><a href="/algorithms/" class="nav-link">Algorithms</a></li>
+          <li><a href="/compare/" class="nav-link">Compare</a></li>
+          <li><a href="/experiment-lab/" class="nav-link">Experiment Lab</a></li>
+          <li><a href="/learn/" class="nav-link" style="color: var(--color-accent);">Learn</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right-actions">
+        <button type="button" id="btn-theme-toggle" class="btn-theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <span class="theme-toggle-text">Dark</span>
+        </button>
+        <a href="https://github.com/Rashik7877/SortingLab" target="_blank" rel="noopener noreferrer" class="btn-github" title="View Source on GitHub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <a href="/compare/" class="btn-cta">Compare Lab</a>
+
+        <button type="button" class="btn-mobile-menu" id="btn-mobile-menu" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+      <ul class="mobile-nav-links">
+        <li><a href="/" class="mobile-nav-link">Home</a></li>
+        <li><a href="/algorithms/" class="mobile-nav-link">Algorithms Directory</a></li>
+        <li><a href="/compare/" class="mobile-nav-link">Compare Laboratory</a></li>
+        <li><a href="/experiment-lab/" class="mobile-nav-link">Experiment Lab</a></li>
+        <li><a href="/learn/" class="mobile-nav-link">Learn DSA</a></li>
+        <li><a href="/about/" class="mobile-nav-link">About</a></li>
+        <li><a href="/contact/" class="mobile-nav-link">Contact</a></li>
+        <li><a href="https://github.com/Rashik7877/SortingLab" target="_blank" rel="noopener noreferrer" class="mobile-nav-link">GitHub Source ↗</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container workspace-container" style="padding-bottom: 56px;">
+    <div class="workspace-top-bar">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="breadcrumb-sep">/</span>
+        <a href="/learn/">Learn</a>
+        <span class="breadcrumb-sep">/</span>
+        <span class="breadcrumb-current">Big-O Notation</span>
+      </nav>
+    </div>
+
+    <section class="algo-editorial-header" style="padding-top: 12px;">
+      <h1 class="algo-page-title">Big-O Notation</h1>
+      <p class="algo-editorial-subtitle" style="margin-bottom: 0;">Asymptotic notation strips away machine-specific constant factors and low-order terms to classify how resource usage behaves as n grows large.</p>
+    </section>
+
+    <article class="algo-editorial-guide" style="margin-top: 24px;">
+      
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Formal Meaning of O, Ω, and Θ</h2>
+        <p class="editorial-prose">
+          Suppose an algorithm performs <code>T(n) = 3n² + 5n + 2</code> elementary operations on an array of size <code>n</code>. As <code>n</code> grows into the thousands, the <code>n²</code> term completely dominates <code>5n + 2</code>:
+        </p>
+        <ul class="editorial-list">
+          <li><strong>Big-O <code>O(g(n))</code> (Upper Bound):</strong> <code>T(n)</code> grows no faster than a constant multiple of <code>g(n)</code> for sufficiently large <code>n</code>. For example, Quick Sort is <code>O(n²)</code> in its worst case, and Merge Sort is <code>O(n log n)</code>.</li>
+          <li><strong>Big-Omega <code>Ω(g(n))</code> (Lower Bound):</strong> <code>T(n)</code> grows at least as fast as a constant multiple of <code>g(n)</code>. Any comparison sort requires <code>Ω(n log n)</code> comparisons in the worst case.</li>
+          <li><strong>Big-Theta <code>Θ(g(n))</code> (Tight Bound):</strong> <code>T(n)</code> is bounded both above and below by <code>g(n)</code>. Selection Sort always performs <code>n(n - 1)/2 = Θ(n²)</code> comparisons.</li>
+        </ul>
+      </section>
+
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">2</span> Common Big-O Classes Ranked Fastest to Slowest</h2>
+        <div class="seo-table-wrap">
+          <table class="seo-table">
+            <thead><tr><th>Notation</th><th>Name</th><th>Typical Origin</th></tr></thead>
+            <tbody>
+              <tr><td><code>O(1)</code></td><td>Constant</td><td>Array index lookup <code>arr[i]</code>, swapping two elements</td></tr>
+              <tr><td><code>O(log n)</code></td><td>Logarithmic</td><td><a href="/learn/binary-search/" class="inline-text-link">Binary Search</a> halving search space each step</td></tr>
+              <tr><td><code>O(n)</code></td><td>Linear</td><td><a href="/learn/linear-search/" class="inline-text-link">Linear Search</a>, sorted-case <a href="/algorithms/insertion-sort/" class="inline-text-link">Insertion Sort</a></td></tr>
+              <tr><td><code>O(n log n)</code></td><td>Linearithmic</td><td><a href="/algorithms/merge-sort/" class="inline-text-link">Merge Sort</a>, <a href="/algorithms/heap-sort/" class="inline-text-link">Heap Sort</a>, balanced <a href="/algorithms/quick-sort/" class="inline-text-link">Quick Sort</a></td></tr>
+              <tr><td><code>O(n²)</code></td><td>Quadratic</td><td>Nested pairwise loops in <a href="/algorithms/bubble-sort/" class="inline-text-link">Bubble</a> / <a href="/algorithms/selection-sort/" class="inline-text-link">Selection</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    
+      
+      <section id="faq-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">FAQ</span> Frequently Asked Questions</h2>
+        <div class="editorial-faq-stack">
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">What is the difference between O, Ω, and Θ?</h3>
+            <p class="editorial-faq-a">Big-O (O) gives an asymptotic upper bound (at most), Big-Omega (Ω) gives an asymptotic lower bound (at least), and Big-Theta (Θ) gives a tight bound from both above and below.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Why do we drop constant coefficients like 1/2 or 2 in Big-O?</h3>
+            <p class="editorial-faq-a">Because Big-O captures growth rate shape as n -&gt; infinity. Whether an algorithm does n²/2 or 3n² operations, doubling n always quadruples its work—while hardware speed only shifts the constant factor.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Why is the comparison sorting lower bound written as Ω(n log n) instead of O(n log n)?</h3>
+            <p class="editorial-faq-a">Because Ω(n log n) means any valid comparison sort must perform AT LEAST c · n log n comparisons in the worst case—it is a mathematical floor proved via binary decision trees.</p>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>SortingLab</strong> — Interactive Computer Science &amp; Sorting Laboratory · <a href="mailto:sortinglab.in@gmail.com" class="inline-text-link">sortinglab.in@gmail.com</a>
+      </div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/algorithms/">Algorithms</a>
+        <a href="/compare/">Compare</a>
+        <a href="/experiment-lab/">Experiment Lab</a>
+        <a href="/learn/">Learn</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/disclaimer/">Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/assets/js/nav.js"></script>
+</body>
+</html>

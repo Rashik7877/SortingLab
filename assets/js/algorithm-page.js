@@ -721,7 +721,7 @@ export class AlgorithmPageController {
       if (expEl) {
         const rect = expEl.getBoundingClientRect();
         const vh = window.innerHeight || document.documentElement.clientHeight;
-        if (rect.top > vh - 60) {
+        if (rect.top > vh - 120) {
           expEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
       }
@@ -791,8 +791,16 @@ export class AlgorithmPageController {
   }
 }
 
-// Auto-boot on DOM ready
-document.addEventListener('DOMContentLoaded', () => {
+// Auto-boot on DOM ready (handles both loading and already-interactive states)
+function bootAlgorithmPage() {
   const controller = new AlgorithmPageController();
   controller.init();
-});
+}
+
+if (typeof document !== 'undefined') {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootAlgorithmPage);
+  } else {
+    bootAlgorithmPage();
+  }
+}

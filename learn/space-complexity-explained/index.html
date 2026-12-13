@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sortinglab_theme');
+        document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <title>Space Complexity Explained — Auxiliary Memory &amp; Stack | SortingLab</title>
+  <meta name="description" content="Understand total space vs auxiliary space complexity, recursion call stack depth in Quick Sort and Merge Sort, and O(1) in-place sorting trade-offs.">
+  <meta name="theme-color" content="#f8fafc">
+  <link rel="canonical" href="https://www.sortinglab.in/learn/space-complexity-explained/">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8449670486875205"
+     crossorigin="anonymous"></script>
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.sortinglab.in/learn/space-complexity-explained/">
+  <meta property="og:site_name" content="SortingLab">
+  <meta property="og:title" content="Space Complexity Explained — Auxiliary Memory &amp; Stack | SortingLab">
+  <meta property="og:description" content="Understand total space vs auxiliary space complexity, recursion call stack depth in Quick Sort and Merge Sort, and O(1) in-place sorting trade-offs.">
+  <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Space Complexity Explained — SortingLab">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://www.sortinglab.in/learn/space-complexity-explained/">
+  <meta name="twitter:title" content="Space Complexity Explained — Auxiliary Memory &amp; Stack | SortingLab">
+  <meta name="twitter:description" content="Understand total space vs auxiliary space complexity, recursion call stack depth in Quick Sort and Merge Sort, and O(1) in-place sorting trade-offs.">
+  <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.sortinglab.in/learn/space-complexity-explained/#webpage",
+        "url": "https://www.sortinglab.in/learn/space-complexity-explained/",
+        "name": "Space Complexity Explained — Auxiliary Memory & Stack | SortingLab",
+        "description": "Understand total space vs auxiliary space complexity, recursion call stack depth in Quick Sort and Merge Sort, and O(1) in-place sorting trade-offs.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://www.sortinglab.in/#website",
+          "url": "https://www.sortinglab.in/",
+          "name": "SortingLab"
+        },
+        "breadcrumb": {
+          "@id": "https://www.sortinglab.in/learn/space-complexity-explained/#breadcrumb"
+        },
+        "mainEntity": {
+          "@id": "https://www.sortinglab.in/learn/space-complexity-explained/#article"
+        }
+      },
+      {
+        "@type": [
+          "Article",
+          "LearningResource"
+        ],
+        "@id": "https://www.sortinglab.in/learn/space-complexity-explained/#article",
+        "url": "https://www.sortinglab.in/learn/space-complexity-explained/",
+        "headline": "Space Complexity Explained",
+        "name": "Space Complexity Explained",
+        "description": "Understand total space vs auxiliary space complexity, recursion call stack depth in Quick Sort and Merge Sort, and O(1) in-place sorting trade-offs.",
+        "learningResourceType": "Technical Comparison & Educational Guide",
+        "educationalUse": "instruction",
+        "inLanguage": "en",
+        "mainEntityOfPage": {
+          "@id": "https://www.sortinglab.in/learn/space-complexity-explained/#webpage"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.sortinglab.in/#organization",
+          "name": "SortingLab",
+          "url": "https://www.sortinglab.in/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.sortinglab.in/learn/space-complexity-explained/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.sortinglab.in/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Learn",
+            "item": "https://www.sortinglab.in/learn/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Space Complexity Explained",
+            "item": "https://www.sortinglab.in/learn/space-complexity-explained/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.sortinglab.in/learn/space-complexity-explained/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between total space and auxiliary space?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Total space includes the memory occupied by the input itself plus any extra memory created by the algorithm. Auxiliary space measures only the temporary extra memory (buffers, count arrays, recursion stack frames) beyond the input."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does recursion count toward space complexity?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every active nested function call pushes a stack frame holding local variables and return addresses. Balanced Quick Sort uses O(log n) stack space, while unbalanced recursion can reach O(n) stack space."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does Counting Sort sometimes use huge memory even when n is small?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Counting Sort allocates a frequency array of size k = max - min + 1. Sorting just 5 numbers spanning [0, 100000000] requires O(n + k) space dominated by k."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%236366F1%22/><rect x=%2220%22 y=%2250%22 width=%2214%22 height=%2235%22 rx=%224%22 fill=%22%23FFFFFF%22/><rect x=%2243%22 y=%2230%22 width=%2214%22 height=%2255%22 rx=%224%22 fill=%22%23FFFFFF%22/><rect x=%2266%22 y=%2215%22 width=%2214%22 height=%2270%22 rx=%224%22 fill=%22%23FFFFFF%22/></svg>">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/algorithm-page.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <div class="brand-group">
+        <a href="/" style="display: flex; align-items: center; gap: 12px;">
+          <div class="brand-logo-icon">S</div>
+          <div class="brand-wordmark">Sorting<span>Lab</span></div>
+        </a>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="/" class="nav-link">Home</a></li>
+          <li><a href="/algorithms/" class="nav-link">Algorithms</a></li>
+          <li><a href="/compare/" class="nav-link">Compare</a></li>
+          <li><a href="/experiment-lab/" class="nav-link">Experiment Lab</a></li>
+          <li><a href="/learn/" class="nav-link" style="color: var(--color-accent);">Learn</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right-actions">
+        <button type="button" id="btn-theme-toggle" class="btn-theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <span class="theme-toggle-text">Dark</span>
+        </button>
+        <a href="https://github.com/Rashik7877/SortingLab" target="_blank" rel="noopener noreferrer" class="btn-github" title="View Source on GitHub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <a href="/compare/" class="btn-cta">Compare Lab</a>
+
+        <button type="button" class="btn-mobile-menu" id="btn-mobile-menu" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+      <ul class="mobile-nav-links">
+        <li><a href="/" class="mobile-nav-link">Home</a></li>
+        <li><a href="/algorithms/" class="mobile-nav-link">Algorithms Directory</a></li>
+        <li><a href="/compare/" class="mobile-nav-link">Compare Laboratory</a></li>
+        <li><a href="/experiment-lab/" class="mobile-nav-link">Experiment Lab</a></li>
+        <li><a href="/learn/" class="mobile-nav-link">Learn DSA</a></li>
+        <li><a href="/about/" class="mobile-nav-link">About</a></li>
+        <li><a href="/contact/" class="mobile-nav-link">Contact</a></li>
+        <li><a href="https://github.com/Rashik7877/SortingLab" target="_blank" rel="noopener noreferrer" class="mobile-nav-link">GitHub Source ↗</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container workspace-container" style="padding-bottom: 56px;">
+    <div class="workspace-top-bar">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="breadcrumb-sep">/</span>
+        <a href="/learn/">Learn</a>
+        <span class="breadcrumb-sep">/</span>
+        <span class="breadcrumb-current">Space Complexity Explained</span>
+      </nav>
+    </div>
+
+    <section class="algo-editorial-header" style="padding-top: 12px;">
+      <h1 class="algo-page-title">Space Complexity Explained</h1>
+      <p class="algo-editorial-subtitle" style="margin-bottom: 0;">Space complexity quantifies how much working memory an algorithm consumes as input size grows—distinguishing input storage from auxiliary buffers and call-stack frames.</p>
+    </section>
+
+    <article class="algo-editorial-guide" style="margin-top: 24px;">
+      
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Auxiliary Space vs. Input Space</h2>
+        <p class="editorial-prose">
+          When comparing two sorting routines operating on the same <code>n</code>-element array, both receive an input of size <code>O(n)</code>. What separates them is <strong>auxiliary space</strong>: the extra RAM allocated during execution.
+        </p>
+        <ul class="editorial-list">
+          <li><strong><code>O(1)</code> Constant Auxiliary Space:</strong> <a href="/algorithms/insertion-sort/" class="inline-text-link">Insertion Sort</a>, <a href="/algorithms/selection-sort/" class="inline-text-link">Selection Sort</a>, <a href="/algorithms/shell-sort/" class="inline-text-link">Shell Sort</a>, and iterative <a href="/algorithms/heap-sort/" class="inline-text-link">Heap Sort</a> use only a handful of scalar variables regardless of whether <code>n</code> is 10 or 10 million.</li>
+          <li><strong><code>O(log n)</code> Call Stack Space:</strong> <a href="/algorithms/quick-sort/" class="inline-text-link">Quick Sort</a> mutates the array in-place, but recursive calls consume stack frames proportional to recursion tree depth.</li>
+          <li><strong><code>O(n)</code> Buffer Space:</strong> <a href="/algorithms/merge-sort/" class="inline-text-link">Merge Sort</a> and <a href="/algorithms/tim-sort/" class="inline-text-link">Tim Sort</a> allocate temporary merge arrays to combine runs without overwriting unread elements.</li>
+          <li><strong><code>O(n + k)</code> Key-Range Space:</strong> <a href="/algorithms/counting-sort/" class="inline-text-link">Counting Sort</a> and <a href="/algorithms/bucket-sort/" class="inline-text-link">Bucket Sort</a> allocate bins proportional to key range or bucket count <code>k</code>.</li>
+        </ul>
+      </section>
+
+      <section class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">2</span> The Time–Memory Trade-Off</h2>
+        <p class="editorial-prose">
+          Memory and speed frequently trade against one another. Merge Sort spends <code>O(n)</code> extra memory to guarantee both <code>O(n log n)</code> worst-case speed and stability. Heap Sort eliminates that <code>O(n)</code> buffer to stay at <code>O(1)</code> space, but sacrifices stability and sequential cache locality. Explore these memory models further in our <a href="/learn/in-place-algorithms/" class="inline-text-link">In-Place Algorithms lesson</a>.
+        </p>
+      </section>
+    
+      
+      <section id="faq-section" class="editorial-section">
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">FAQ</span> Frequently Asked Questions</h2>
+        <div class="editorial-faq-stack">
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">What is the difference between total space and auxiliary space?</h3>
+            <p class="editorial-faq-a">Total space includes the memory occupied by the input itself plus any extra memory created by the algorithm. Auxiliary space measures only the temporary extra memory (buffers, count arrays, recursion stack frames) beyond the input.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Does recursion count toward space complexity?</h3>
+            <p class="editorial-faq-a">Yes. Every active nested function call pushes a stack frame holding local variables and return addresses. Balanced Quick Sort uses O(log n) stack space, while unbalanced recursion can reach O(n) stack space.</p>
+          </div>
+          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Why does Counting Sort sometimes use huge memory even when n is small?</h3>
+            <p class="editorial-faq-a">Counting Sort allocates a frequency array of size k = max - min + 1. Sorting just 5 numbers spanning [0, 100000000] requires O(n + k) space dominated by k.</p>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>SortingLab</strong> — Interactive Computer Science &amp; Sorting Laboratory · <a href="mailto:sortinglab.in@gmail.com" class="inline-text-link">sortinglab.in@gmail.com</a>
+      </div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/algorithms/">Algorithms</a>
+        <a href="/compare/">Compare</a>
+        <a href="/experiment-lab/">Experiment Lab</a>
+        <a href="/learn/">Learn</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/disclaimer/">Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/assets/js/nav.js"></script>
+</body>
+</html>

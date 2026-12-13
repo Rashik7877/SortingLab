@@ -231,8 +231,8 @@ export class InputManager {
       return { valid: false, error: 'Please enter valid numbers separated by commas.' };
     }
 
-    if (tokens.length < 3) {
-      return { valid: false, error: 'Array must contain at least 3 numbers (current: ' + tokens.length + ').' };
+    if (tokens.length < 1) {
+      return { valid: false, error: 'Array must contain at least 1 integer.' };
     }
 
     const maxAllowed = this.maxLength || 64;

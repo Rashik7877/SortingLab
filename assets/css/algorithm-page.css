@@ -1305,7 +1305,79 @@
   font-size: 13px;
   color: var(--text-secondary);
   line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.challenge-correct-answer-box {
+  font-size: 13px;
+  color: var(--text-primary);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  padding: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.challenge-distractors-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  padding: 10px 14px;
   margin-bottom: 14px;
+}
+
+.challenge-distractors-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.challenge-distractors-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.challenge-distractors-list li {
+  margin-bottom: 5px;
+}
+
+.distractor-opt-label {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.challenge-feedback-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.challenge-lesson-link {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.challenge-lesson-link:hover {
+  color: var(--color-accent-hover);
+}
+
+.review-distractors-box {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.review-lesson-row {
+  margin-top: 8px;
 }
 
 .challenge-next-action {
@@ -1970,6 +2042,36 @@
   color: var(--text-primary);
   margin: 0;
 }
+.deep-intro-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.dry-run-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 10px 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+}
+
+.dry-run-meta-bar code {
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+}
+
+.dry-run-table th,
+.dry-run-table td {
+  font-size: 12.5px;
+}
+
 .exp-sub-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2555,6 +2657,77 @@
   }
   .workspace-secondary-area {
     position: static;
+  }
+}
+
+/* ==========================================================================
+   Phase 9 Mobile Fixed Step Navigation (<= 768px)
+   Desktop (> 768px) remains completely unchanged.
+   ========================================================================== */
+@media (max-width: 768px) {
+  body.algo-page .site-footer {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .step-nav-card {
+    justify-content: space-between;
+  }
+
+  .step-nav-btn-cluster {
+    justify-content: flex-start;
+  }
+
+  #btn-prev-step,
+  #btn-next-step {
+    position: fixed;
+    bottom: max(12px, env(safe-area-inset-bottom, 0px));
+    z-index: 95;
+    min-height: 48px;
+    min-width: 48px;
+    max-width: calc(50vw - 18px);
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    white-space: nowrap;
+  }
+
+  #btn-prev-step {
+    left: max(12px, env(safe-area-inset-left, 0px));
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-focus);
+  }
+
+  #btn-next-step {
+    right: max(12px, env(safe-area-inset-right, 0px));
+  }
+
+  #btn-prev-step:disabled,
+  #btn-prev-step.disabled,
+  #btn-next-step:disabled,
+  #btn-next-step.disabled {
+    opacity: 1;
+    background: var(--bg-secondary);
+    color: var(--text-muted);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-sm);
+    cursor: not-allowed;
+  }
+
+  #btn-reset-vis {
+    min-height: 40px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+  }
+}
+
+@media (max-width: 380px) {
+  #btn-prev-step,
+  #btn-next-step {
+    font-size: 12px;
+    padding: 10px 10px;
+    gap: 4px;
   }
 }
 
