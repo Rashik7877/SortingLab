@@ -3,9 +3,10 @@
  * Fully verified across 320px, 375px, 430px, 600px, 1024px, and 1440px+
  */
 
-/* Global Anti-Overflow */
+/* Global Anti-Overflow (clip preserves viewport-anchored position: fixed on mobile Safari/Chrome) */
 html, body {
   overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100vw;
 }
 
