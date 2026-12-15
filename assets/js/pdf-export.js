@@ -168,15 +168,25 @@ export async function buildExecutionPdfDocument({
     ? tracker.getFinalArray()
     : [...(events[events.length - 1].arraySnapshot || [])];
 
-  doc.setFillColor(59, 95, 226);
+  let reportIcon;
+  let titleInset = 5;
+  try {
+    const icon = new Image();
+    icon.src = '/assets/images/apple-touch-icon.png';
+    await icon.decode();
+    reportIcon = icon;
+    titleInset = 19;
+  } catch { /* Reports still work offline without the image. */ }
+  doc.setFillColor(18, 27, 52);
   doc.roundedRect(marginX, y, maxWidth, 18, 2, 2, 'F');
+  if (reportIcon) doc.addImage(reportIcon, 'PNG', marginX + 3, y + 3, 12, 12);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(14);
   doc.setTextColor(255, 255, 255);
-  doc.text(`SortingLab Execution Report: ${safeName}`, marginX + 5, y + 7.5);
+  doc.text(`SortingLab Execution Report: ${safeName}`, marginX + titleInset, y + 7.5);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9);
-  doc.text(`Order: ${orderLabel}   |   Elements: ${originalArr.length}   |   Total Steps: ${events.length - 1}`, marginX + 5, y + 13.5);
+  doc.text(`Order: ${orderLabel}   |   Elements: ${originalArr.length}   |   Total Steps: ${events.length - 1}`, marginX + titleInset, y + 13.5);
   y += 24;
 
   // --- 2. Summary Metrics & Complexity ---

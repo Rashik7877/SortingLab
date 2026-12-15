@@ -274,31 +274,20 @@ input, select, textarea {
   gap: 10px;
 }
 
-.brand-logo-icon {
-  width: 26px;
-  height: 26px;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-accent);
-  box-shadow: var(--highlight-top);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 600;
-  font-size: 13px;
-  color: #FFFFFF;
+.brand-group a {display:flex; align-items:center; min-height:44px}
+.site-logo, .footer-logo {height:auto; vertical-align:middle}
+.site-logo {width:clamp(122px, 15vw, 158px)}
+.footer-logo {width:125px; margin-right:4px}
+.brand-intro {
+  position:fixed; inset:0; z-index:1000; pointer-events:none;
+  background:#0b1121; display:flex; align-items:center; justify-content:center;
+  gap:min(1.5vw,12px); animation:brand-exit 1.25s ease both;
 }
-
-.brand-wordmark {
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--text-primary);
-}
-
-.brand-wordmark span {
-  color: var(--text-muted);
-  font-weight: 400;
-}
+.brand-intro img:first-child {width:min(14vw,86px)}
+.brand-intro img:last-child {width:min(63vw,390px);transform:translateY(4%);animation:brand-enter .55s ease-out both}
+@keyframes brand-enter {from{opacity:0;translate:12px 0}}
+@keyframes brand-exit {0%,72%{opacity:1}100%{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce),print {.brand-intro{display:none}}
 
 .nav-links {
   display: flex;

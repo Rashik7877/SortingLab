@@ -478,3 +478,10 @@ body canvas{max-width:100%}
 body .algo-jump-bar .jump-link{display:inline-flex;align-items:center;min-height:44px}
 body .status-writing{color:var(--color-accent-text)}
 @media (prefers-reduced-motion:reduce){html:root{scroll-behavior:auto}}
+
+/* Reserve room for the full wordmark on narrow tablets. */
+@media (min-width:769px) and (max-width:940px) {
+  .site-header .btn-cta { display:none }
+  .site-header .nav-links { gap:14px }
+  .site-header .brand-group { margin-right:16px }
+}

@@ -26,7 +26,7 @@ const TRUST_PAGES = [
       <section class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Educational Purpose</h2>
         <p class="editorial-prose">
-          <strong>SortingLab</strong> (<a href="https://www.sortinglab.in/" class="inline-text-link">https://www.sortinglab.in/</a>) is built to help students, self-taught programmers, and software engineers move beyond memorizing Big-O tables. Each sorting algorithm is paired with step-by-step NatureView animations, exact operation counters, worked numerical dry runs, complexity derivations, five-language reference code, and interactive assessments that explain why each answer is right or wrong.
+          <a href="/" aria-label="SortingLab home"><img class="footer-logo" src="/assets/images/sortinglab-logo.png" width="125" height="23" alt="SortingLab"></a> (<a href="https://www.sortinglab.in/" class="inline-text-link">https://www.sortinglab.in/</a>) is built to help students, self-taught programmers, and software engineers move beyond memorizing Big-O tables. Each sorting algorithm is paired with step-by-step NatureView animations, exact operation counters, worked numerical dry runs, complexity derivations, five-language reference code, and interactive assessments that explain why each answer is right or wrong.
         </p>
         <p class="editorial-prose">
           Begin with a prediction. For example, ask which number reaches its final position after a single pass. Step through the array, go back to the comparison that changed your prediction, then explain the result to a classmate. Teachers can share a specific step so everyone starts from the same evidence. No account is required.
@@ -330,7 +330,8 @@ function renderTrustPageHtml(page) {
   </script>
 
   <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%236366F1%22/><rect x=%2220%22 y=%2250%22 width=%2214%22 height=%2235%22 rx=%224%22 fill=%22%23FFFFFF%22/><rect x=%2243%22 y=%2230%22 width=%2214%22 height=%2255%22 rx=%224%22 fill=%22%23FFFFFF%22/><rect x=%2266%22 y=%2215%22 width=%2214%22 height=%2270%22 rx=%224%22 fill=%22%23FFFFFF%22/></svg>">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/sortinglab-mark.svg">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">

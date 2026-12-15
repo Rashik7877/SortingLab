@@ -30,12 +30,12 @@ export const ADSENSE_SCRIPT = `<!-- Google AdSense -->
 
 export function renderHeader(activeNav = '', ctaHref = '/algorithms/', ctaLabel = 'Explore Algorithms') {
   const activeStyle = ' style="color: var(--color-accent);"';
-  return `<header class="site-header">
+  return `<script defer src="/assets/js/brand-intro.js"></script>
+  <header class="site-header">
     <div class="container nav-inner">
       <div class="brand-group">
-        <a href="/" style="display: flex; align-items: center; gap: 12px;">
-          <div class="brand-logo-icon">S</div>
-          <div class="brand-wordmark">Sorting<span>Lab</span></div>
+        <a href="/" aria-label="SortingLab home">
+          <img class="site-logo" src="/assets/images/sortinglab-logo.png" width="158" height="29" alt="SortingLab">
         </a>
       </div>
 
@@ -89,7 +89,7 @@ export function renderFooter() {
   return `<footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>SortingLab</strong> — Interactive Computer Science &amp; Sorting Laboratory · <a href="mailto:sortinglab.in@gmail.com" class="inline-text-link">sortinglab.in@gmail.com</a>
+        <a href="/" aria-label="SortingLab home"><img class="footer-logo" src="/assets/images/sortinglab-logo.png" width="125" height="23" alt="SortingLab"></a> — Interactive Computer Science &amp; Sorting Laboratory · <a href="mailto:sortinglab.in@gmail.com" class="inline-text-link">sortinglab.in@gmail.com</a>
       </div>
       <div class="footer-links">
         <a href="/">Home</a>
