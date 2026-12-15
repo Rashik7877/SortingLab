@@ -1,10 +1,16 @@
-// First visit only. Never hold navigation or interaction for the animation.
+// Play on refresh or the first ordinary visit of a session.
 (() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash || location.search) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const isReload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+  if (!isReload) {
+    if (location.hash || location.search) return;
+    try {
+      if (sessionStorage.getItem('sortinglab-intro')) return;
+    } catch { return; }
+  }
   try {
-    if (sessionStorage.getItem('sortinglab-intro')) return;
     sessionStorage.setItem('sortinglab-intro', '1');
-  } catch { return; }
+  } catch { /* Refresh still works when storage is unavailable. */ }
 
   const intro = document.createElement('div');
   intro.className = 'brand-intro';
