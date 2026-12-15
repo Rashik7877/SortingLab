@@ -130,6 +130,7 @@ export class Visualizer {
     const birdObj = NATURE_BIRDS[this.selectedBird] || NATURE_BIRDS.duck;
     const birdEmoji = birdObj.emoji;
     const birdName = birdObj.name;
+    const previousScroll = this.container.querySelector?.('.visualizer-birds-wrapper')?.scrollLeft || 0;
 
     this.container.innerHTML = '';
     this.currentBars = [];
@@ -209,6 +210,8 @@ export class Visualizer {
       const slot = document.createElement('div');
       slot.className = `bird-slot ${stateClass} bar-slot`;
       slot.setAttribute('data-index', i);
+      slot.setAttribute('aria-label', 'Index ' + i + ', value ' + val + ', ' + stateClass.slice(11));
+      slot.setAttribute('role', 'img');
       slot.setAttribute('title', `Index ${i}: ${birdName} [Value: ${val}]`);
       slot.style.maxWidth = slotMaxWidth;
 
@@ -228,6 +231,15 @@ export class Visualizer {
     }
 
     this.container.appendChild(wrapper);
+    wrapper.scrollLeft = previousScroll;
+    const active = wrapper.querySelector?.('.bird-state-write,.bird-state-pivot,.bird-state-swap,.bird-state-comparing');
+    if (active && wrapper.scrollWidth > wrapper.clientWidth) {
+      const rect = active.getBoundingClientRect();
+      const bounds = wrapper.getBoundingClientRect();
+      if (rect.left < bounds.left || rect.right > bounds.right) {
+        wrapper.scrollLeft += rect.left - bounds.left - (bounds.width - rect.width) / 2;
+      }
+    }
   }
 
   /**

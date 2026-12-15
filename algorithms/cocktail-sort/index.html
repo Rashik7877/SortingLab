@@ -121,6 +121,14 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "Does scanning both ways halve the worst case?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A sweep can settle a boundary while leaving many inversions inside it. Reverse order still requires one adjacent exchange per inversion. Try the same input in Bubble Sort to see where direction matters."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "What is the \"turtle and rabbit\" problem in Bubble Sort?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -254,16 +262,17 @@
       <nav class="algo-jump-bar" aria-label="Page section navigation">
         <a href="#visualizer-section" class="jump-link">Visualizer</a>
         <span class="jump-sep">·</span>
-        <a href="#implementation-section" class="jump-link">Reference Code</a>
+        <a href="#implementation-section" class="jump-link">Code</a>
+        <a href="#replay" class="jump-link">Worked example</a>
         <span class="jump-sep">·</span>
-        <a href="#overview-section" class="jump-link">Editorial Guide</a>
+        <a href="#overview-section" class="jump-link">Study guide</a>
         <span class="jump-sep">·</span>
         <a href="#challenge-section" class="jump-link">Assessment</a>
       </nav>
     </div>
 
     <!-- Interactive Learning Workspace (Centered Balanced 2-Column Layout) -->
-    <section id="visualizer-section" class="workspace-stage-section" aria-label="Algorithm Learning Workspace">
+      <section id="visualizer-section" class="workspace-stage-section" aria-label="Algorithm Learning Workspace">
       <div class="workspace-grid">
 
         <!-- MAIN AREA -->
@@ -324,7 +333,7 @@
               </button>
             </div>
             <div class="step-progress-badge">
-              <span class="step-progress-title">Current Step:</span>
+              <button id="run-steps" type="button">Play</button><select id="step-speed" aria-label="Playback speed"><option value="1800">0.5×</option><option value="900" selected>1×</option><option value="450">2×</option></select>
               <span id="step-counter-label" class="step-counter-text">Step 0 of 0</span>
             </div>
           </div>
@@ -356,7 +365,7 @@
             <div class="exp-header-row">
               <div class="exp-status-cluster">
                 <span id="exp-badge" class="exp-status-pill">READY</span>
-                <h2 id="exp-title" class="exp-title">Initial Ready State</h2>
+                <h2 aria-live="polite" id="exp-title" class="exp-title">Initial Ready State</h2>
               </div>
               <span id="exp-step" class="exp-step-indicator">Step 0 of 0</span>
             </div>
@@ -532,6 +541,11 @@
     </section>
 
     <!-- Verified Reference Implementations (5 Languages) -->
+    <section class="study-card" id="replay">
+    <h2>Watch the smallest key on the return trip</h2><p>The forward sweep makes just one swap, leaving 6 at the right boundary. Starting just inside that boundary, the backward sweep carries 1 past 5, 4, 3 and 2. Both ends can now be excluded.</p>
+    <ol><li><a href="/algorithms/cocktail-sort/?algo=cocktail&amp;array=2,3,4,5,6,1&amp;order=ascending&amp;step=0#visualizer-section">Step 0</a> · <code>[2, 3, 4, 5, 6, 1]</code><br>Initial array ready for Cocktail Sort.</li><li><a href="/algorithms/cocktail-sort/?algo=cocktail&amp;array=2,3,4,5,6,1&amp;order=ascending&amp;step=7#visualizer-section">Step 7</a> · <code>[2, 3, 4, 5, 1, 6]</code><br>Forward pass: Swapped index 4 (6) and index 5 (1).</li><li><a href="/algorithms/cocktail-sort/?algo=cocktail&amp;array=2,3,4,5,6,1&amp;order=ascending&amp;step=13#visualizer-section">Step 13</a> · <code>[2, 3, 1, 4, 5, 6]</code><br>Backward pass: Swapped index 2 (4) and index 3 (1).</li><li><a href="/algorithms/cocktail-sort/?algo=cocktail&amp;array=2,3,4,5,6,1&amp;order=ascending&amp;step=24#visualizer-section">Step 24</a> · <code>[1, 2, 3, 4, 5, 6]</code><br>Cocktail Sort finished.</li></ol>
+    <p>Open any step to load this example in NatureView. Use Previous Step to see what changed.</p>
+  </section>
     <section id="implementation-section" class="reference-impl-section" aria-label="Verified Reference Implementations">
       <div class="impl-header-card">
         <div class="impl-title-block">
@@ -612,7 +626,7 @@
         <div class="deep-intro-grid">
           <div class="complexity-breakdown-card">
             <div class="complexity-breakdown-label"><span>Why It Exists &amp; Problem Solved</span></div>
-            <p class="complexity-breakdown-desc">Standard Bubble Sort suffers from the &quot;turtle problem&quot;: a tiny value near the end moves left only 1 index per outer pass. Reversing direction fixes trailing small outliers immediately. Halves pass counts on inputs with small outliers near the tail while remaining simple, stable, and O(1) in-place.</p>
+            <p class="complexity-breakdown-desc">Standard Bubble Sort suffers from the &quot;turtle problem&quot;: a tiny value near the end moves left only 1 index per outer pass. Reversing direction fixes trailing small outliers immediately. Can reduce the number of passes on inputs with small outliers near the tail while remaining simple, stable, and O(1) in-place.</p>
           </div>
           <div class="complexity-breakdown-card">
             <div class="complexity-breakdown-label"><span>When Useful vs. When Not Suitable</span></div>
@@ -794,27 +808,26 @@
       <section id="faq-section" class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Cocktail Sort Interview &amp; Frequently Asked Questions</h2>
         <div class="editorial-faq-stack">
-          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Does scanning both ways halve the worst case?</h3>
+            <p class="editorial-faq-a">A sweep can settle a boundary while leaving many inversions inside it. Reverse order still requires one adjacent exchange per inversion. Try the same input in Bubble Sort to see where direction matters.</p>
+          </div>
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">What is the &quot;turtle and rabbit&quot; problem in Bubble Sort?</h3>
             <p class="editorial-faq-a">Large elements (&quot;rabbits&quot;) move rapidly to the end in a single pass, but small elements near the end (&quot;turtles&quot;) move only one index left per pass. Cocktail Sort solves this by reversing pass direction.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">How does Cocktail Sort improve upon standard Bubble Sort?</h3>
             <p class="editorial-faq-a">Cocktail Sort shares the same O(n²) worst-case asymptotic bound as Bubble Sort, but its backward pass moves small trailing elements (&quot;turtles&quot;) directly toward the front in each iteration rather than one slot per pass, reducing pass count on inputs with displaced boundary elements.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Is Cocktail Sort stable and in-place?</h3>
             <p class="editorial-faq-a">Yes, Cocktail Sort is strictly stable and in-place. Because it only swaps adjacent elements when one is strictly greater than its neighbor in both forward and backward passes, the relative order of identical elements is preserved with O(1) memory.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">What is the best-case time complexity of Cocktail Sort?</h3>
             <p class="editorial-faq-a">On an already sorted array, Cocktail Sort completes in O(n) time because the first forward pass performs n - 1 comparisons with zero swaps and exits early.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Why does Insertion Sort still outperform Cocktail Sort on nearly sorted data?</h3>
             <p class="editorial-faq-a">Insertion Sort shifts elements directly into place with one write per move instead of swapping pairs back and forth, resulting in fewer memory writes and better cache efficiency.</p>

@@ -1,3 +1,5 @@
+import { AnimationEngine } from '../assets/js/animation.js';
+import { lessons } from '../scripts/data/replay-lessons.js';
 import assert from 'assert';
 import { Visualizer, BIRD_SPECIES } from '../assets/js/visualizer.js';
 import { generateExplanation } from '../assets/js/explanations.js';
@@ -151,5 +153,31 @@ for (const algoId of testAlgos) {
   assert.ok(exp.nextStep, `${algoId} explanation missing nextStep`);
 }
 console.log('✓ Rich explanations validated across all 12 algorithms');
+
+// Replay the same sample that the page generator embeds in each lesson.
+const { ALGORITHMS: registry } = await import('../assets/algorithms/index.js');
+for (const [id, algorithm] of Object.entries(registry)) {
+  const [sample] = lessons[id];
+  const events = algorithm.sort([...sample]).getEvents();
+  assert.deepStrictEqual(events.at(-1).arraySnapshot, [...sample].sort((a,b) => a-b));
+  const player = new AnimationEngine();
+  player.loadEvents(events);
+  assert.strictEqual(player.isPlaying, false);
+  player.play();
+  player.setSpeed(450);
+  player.pause();
+  player.stepForward();
+  player.stepBackward();
+  assert.strictEqual(player.currentIndex, 0);
+  player.jumpToStep(events.length - 2);
+  player.play();
+  player.stepForward();
+  assert.strictEqual(player.isPlaying, false);
+  player.play();
+  assert.strictEqual(player.currentIndex, 0);
+  player.reset();
+  assert.strictEqual(player.isPlaying, false);
+  player.destroy();
+}
 
 console.log('\n🎉 ALL VISUALIZER & STEP TESTS PASSED!');

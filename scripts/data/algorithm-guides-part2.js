@@ -15,7 +15,7 @@ export const DEEP_GUIDES_PART2 = {
     },
     howItWorksDeep: {
       simpleLanguage: 'Instead of sliding an out-of-place number one neighbor at a time, jump it across gaps of 13, then 4, then 1—so by the last step almost nothing is far from home.',
-      internalLogic: 'Compute the largest Knuth increment h = 3h + 1 <= n / 3 (e.g. 1, 4, 13, 40...). For each gap, perform gapped Insertion Sort comparing arr[j - gap] > temp and shifting by gap. Then set gap = (gap - 1) / 3 until gap == 1 completes a standard Insertion Sort.',
+      internalLogic: 'Start at h = 1 and update h to 3h + 1 while h is below floor(n / 3) (e.g. 1, 4, 13, 40...). For each gap, perform gapped Insertion Sort comparing arr[j - gap] > temp and shifting by gap. Then set gap = (gap - 1) / 3 until gap == 1 completes a standard Insertion Sort.',
       workedExample: 'On [9, 8, 3, 7, 5, 6], gap = 4 pairs index 0 with 4 (9 and 5 -> swap to [5, 8, 3, 7, 9, 6]) and index 1 with 5 (8 and 6 -> [5, 6, 3, 7, 9, 8]). Now only 3 and 8 are mildly displaced when gap = 1 runs.',
       keyOperations: [
         'Gap schedule: Knuth sequence h = 3h + 1 prevents odd/even parity isolation.',
@@ -25,7 +25,7 @@ export const DEEP_GUIDES_PART2 = {
     },
     dryRun: {
       initialArray: [9, 8, 3, 7, 5, 6],
-      summary: 'Tracing Knuth-gap Shell Sort on [9, 8, 3, 7, 5, 6] (n = 6). Largest Knuth gap <= 6/3 is gap = 4, followed by gap = 1.',
+      summary: 'Tracing Knuth-gap Shell Sort on [9, 8, 3, 7, 5, 6] (n = 6). The first update takes the gap from 1 to 4, followed by gap = 1.',
       steps: [
         { step: 'Gap=4, i=4', op: 'Compare arr[0]=9 > temp=5 -> shift 9 to idx 4, write 5 at idx 0', cmp: 1, moves: 2, state: '[5, 8, 3, 7, 9, 6]', why: 'Long-distance jump moves 5 four positions left in one step.' },
         { step: 'Gap=4, i=5', op: 'Compare arr[1]=8 > temp=6 -> shift 8 to idx 5, write 6 at idx 1', cmp: 2, moves: 4, state: '[5, 6, 3, 7, 9, 8]', why: 'Long-distance jump moves 6 four positions left.' },
@@ -187,7 +187,7 @@ export const DEEP_GUIDES_PART2 = {
     introDetails: {
       whatItDoes: 'Cocktail Sort (Bidirectional Bubble Sort) alternates left-to-right passes that push large elements right with right-to-left passes that pull small elements left.',
       whyItExists: 'Standard Bubble Sort suffers from the "turtle problem": a tiny value near the end moves left only 1 index per outer pass. Reversing direction fixes trailing small outliers immediately.',
-      problemSolved: 'Halves pass counts on inputs with small outliers near the tail while remaining simple, stable, and O(1) in-place.',
+      problemSolved: 'Can reduce the number of passes on inputs with small outliers near the tail while remaining simple, stable, and O(1) in-place.',
       whenUseful: 'Teaching bidirectional loop invariants or sorting tiny nearly-ordered lists where a single minimum element starts near the right end.',
       whenNotSuitable: 'General-purpose or medium/large sorting (Insertion Sort and O(n log n) sorts remain strictly superior).'
     },

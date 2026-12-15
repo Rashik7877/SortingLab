@@ -412,6 +412,22 @@
     </article>
 
     <!-- Interactive Challenge Mode Section -->
+    <section id="practice" class="study-card">
+      <h2>Sorting interview practice</h2>
+      <p>Give your answer aloud before opening each explanation. A useful answer names the constraint, traces a small example and describes a case where your choice would fail.</p>
+      <details><summary>A queue is sorted by arrival time. How do you group tickets by priority without losing that order?</summary>
+      <p>Use a stable sort on priority alone. For tickets A (low), B (high), C (high), the high-priority group must read B, C. During a merge, take the left record on an equal priority because it appeared earlier. If your sort is unstable, include the original position as a secondary key.</p>
+      <a href="/learn/stable-and-unstable-sorting/">Trace equal keys</a></details>
+      <details><summary>Multiple choice · Which input forces the most shifts in ascending Insertion Sort?</summary>
+      <p>A. [1, 2, 3, 4] &nbsp; B. [4, 3, 2, 1] &nbsp; C. [4, 1, 2, 3]</p>
+      <details><summary>Check the shift count</summary><p>B needs 1 + 2 + 3 = 6 shifts. A needs none. In C only the 4 crosses each incoming key, for three shifts. Count the earlier values greater than each incoming value to predict the work.</p></details></details>
+      <details><summary>Debug a sort that returns [1, 2, 2] for [3, 2, 1]</summary>
+      <p>A neighbour check passes, yet the result has lost 3. Test two properties separately. Adjacent values must be in order and every input value must occur just as often in the result. A set alone misses duplicate counts. Inspect each write for a key overwritten before it was saved.</p></details>
+      <details><summary>Can a sort be linear if comparison sorting requires n log n work?</summary>
+      <p>A comparison tree for distinct keys must distinguish n! orders. A count table uses the key itself as an address. For 1,000 marks from 0 through 100, it needs only 101 bins. For 1,000 arbitrary account numbers, the same allocation strategy can be impractical. Ask about the key range first.</p>
+      <a href="/compare/counting-sort-vs-radix-sort/">Compare integer sorting methods</a></details>
+      <div class="study-actions"><a href="/compare/all-sorting-algorithms/#decisions">Complexity and trade-offs</a><a href="/algorithms/merge-sort/#challenge-section">Take a ten-question quiz</a></div>
+    </section>
     <section class="challenge-section">
       <div class="challenge-top-bar">
         <h2 class="challenge-section-title">

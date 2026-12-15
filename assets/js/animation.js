@@ -1,10 +1,6 @@
-/**
- * SortingLab — Manual Step Controller Engine
- * Purely manual step-by-step navigation.
- * Never automatically advances steps (video/autoplay progression removed).
- */
+// Manual by default. Timed playback uses the same event history.
 
-import { AppState, notify } from './state.js';
+import { AppState } from './state.js';
 
 export class AnimationEngine {
   constructor(options = {}) {
@@ -14,13 +10,15 @@ export class AnimationEngine {
 
     this.events = [];
     this.currentIndex = 0;
-    this.isPlaying = false; // Always manual, no autoplay
+    this.isPlaying = false;
+    this.delay = 900;
 
     // Rapid-click debounce lock
     this._isStepping = false;
   }
 
   loadEvents(events) {
+    this.pause();
     this.events = events || [];
     this.currentIndex = 0;
     this.isPlaying = false;
@@ -31,6 +29,7 @@ export class AnimationEngine {
   }
 
   stop() {
+    this.pause();
     this.currentIndex = 0;
     this.isPlaying = false;
     AppState.isPlaying = false;
@@ -52,6 +51,7 @@ export class AnimationEngine {
         this.currentIndex++;
         this.notifyStep(this.currentIndex);
         if (this.currentIndex === this.events.length - 1) {
+          this.pause();
           this.onComplete();
         }
       }
@@ -75,6 +75,7 @@ export class AnimationEngine {
   }
 
   jumpToStep(targetIndex) {
+    this.pause();
     const clamped = Math.max(0, Math.min(this.events.length - 1, targetIndex));
     this.currentIndex = clamped;
     this.notifyStep(this.currentIndex);
@@ -87,13 +88,35 @@ export class AnimationEngine {
     this.onStepChange(index, event, this.events.length);
   }
 
-  // Deprecated stubs to safely handle any legacy calls without autoplay
-  play() { this.isPlaying = false; }
-  pause() { this.isPlaying = false; }
-  togglePlay() { this.isPlaying = false; }
-  setSpeed() {}
+  play() {
+    if (this.isPlaying || this.events.length < 2) return;
+    if (this.currentIndex === this.events.length - 1) this.reset();
+    this.isPlaying = AppState.isPlaying = true;
+    this.onPlayStateChange(true);
+    this.timer = setInterval(() => this.stepForward(), this.delay);
+  }
+
+  pause() {
+    clearInterval(this.timer);
+    this.isPlaying = AppState.isPlaying = false;
+    this.onPlayStateChange(false);
+  }
+
+  togglePlay() {
+    if (this.isPlaying) this.pause();
+    else this.play();
+  }
+
+  setSpeed(delay) {
+    this.delay = Number(delay) || 900;
+    if (this.isPlaying) {
+      this.pause();
+      this.play();
+    }
+  }
 
   destroy() {
+    this.pause();
     this.events = [];
   }
 }

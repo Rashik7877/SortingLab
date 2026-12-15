@@ -133,16 +133,17 @@
       <nav class="algo-jump-bar" aria-label="Page section navigation">
         <a href="#visualizer-section" class="jump-link">Visualizer</a>
         <span class="jump-sep">·</span>
-        <a href="#implementation-section" class="jump-link">Reference Code</a>
+        <a href="#implementation-section" class="jump-link">Code</a>
+        <a href="#replay" class="jump-link">Worked example</a>
         <span class="jump-sep">·</span>
-        <a href="#overview-section" class="jump-link">Editorial Guide</a>
+        <a href="#overview-section" class="jump-link">Study guide</a>
         <span class="jump-sep">·</span>
         <a href="#challenge-section" class="jump-link">Assessment</a>
       </nav>
     </div>
 
     <!-- Interactive Learning Workspace (Centered Balanced 2-Column Layout) -->
-    <section id="visualizer-section" class="workspace-stage-section" aria-label="Algorithm Learning Workspace">
+      <section id="visualizer-section" class="workspace-stage-section" aria-label="Algorithm Learning Workspace">
       <div class="workspace-grid">
 
         <!-- MAIN AREA -->
@@ -203,7 +204,7 @@
               </button>
             </div>
             <div class="step-progress-badge">
-              <span class="step-progress-title">Current Step:</span>
+              <button id="run-steps" type="button">Play</button><select id="step-speed" aria-label="Playback speed"><option value="1800">0.5×</option><option value="900" selected>1×</option><option value="450">2×</option></select>
               <span id="step-counter-label" class="step-counter-text">Step 0 of 0</span>
             </div>
           </div>
@@ -235,7 +236,7 @@
             <div class="exp-header-row">
               <div class="exp-status-cluster">
                 <span id="exp-badge" class="exp-status-pill">READY</span>
-                <h2 id="exp-title" class="exp-title">Initial Ready State</h2>
+                <h2 aria-live="polite" id="exp-title" class="exp-title">Initial Ready State</h2>
               </div>
               <span id="exp-step" class="exp-step-indicator">Step 0 of 0</span>
             </div>
@@ -411,6 +412,7 @@
     </section>
 
     <!-- Verified Reference Implementations (5 Languages) -->
+    __REPLAY__
     <section id="implementation-section" class="reference-impl-section" aria-label="Verified Reference Implementations">
       <div class="impl-header-card">
         <div class="impl-title-block">

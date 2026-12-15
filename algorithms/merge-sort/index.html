@@ -121,6 +121,14 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "Why copy the remainder without comparing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Once one calendar is empty, the other is already ordered. Copying still costs time. Every merge level writes a total proportional to the input size, even when the halves start ordered."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Why is Merge Sort preferred for Linked Lists instead of Quick Sort?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -254,16 +262,17 @@
       <nav class="algo-jump-bar" aria-label="Page section navigation">
         <a href="#visualizer-section" class="jump-link">Visualizer</a>
         <span class="jump-sep">·</span>
-        <a href="#implementation-section" class="jump-link">Reference Code</a>
+        <a href="#implementation-section" class="jump-link">Code</a>
+        <a href="#replay" class="jump-link">Worked example</a>
         <span class="jump-sep">·</span>
-        <a href="#overview-section" class="jump-link">Editorial Guide</a>
+        <a href="#overview-section" class="jump-link">Study guide</a>
         <span class="jump-sep">·</span>
         <a href="#challenge-section" class="jump-link">Assessment</a>
       </nav>
     </div>
 
     <!-- Interactive Learning Workspace (Centered Balanced 2-Column Layout) -->
-    <section id="visualizer-section" class="workspace-stage-section" aria-label="Algorithm Learning Workspace">
+      <section id="visualizer-section" class="workspace-stage-section" aria-label="Algorithm Learning Workspace">
       <div class="workspace-grid">
 
         <!-- MAIN AREA -->
@@ -324,7 +333,7 @@
               </button>
             </div>
             <div class="step-progress-badge">
-              <span class="step-progress-title">Current Step:</span>
+              <button id="run-steps" type="button">Play</button><select id="step-speed" aria-label="Playback speed"><option value="1800">0.5×</option><option value="900" selected>1×</option><option value="450">2×</option></select>
               <span id="step-counter-label" class="step-counter-text">Step 0 of 0</span>
             </div>
           </div>
@@ -356,7 +365,7 @@
             <div class="exp-header-row">
               <div class="exp-status-cluster">
                 <span id="exp-badge" class="exp-status-pill">READY</span>
-                <h2 id="exp-title" class="exp-title">Initial Ready State</h2>
+                <h2 aria-live="polite" id="exp-title" class="exp-title">Initial Ready State</h2>
               </div>
               <span id="exp-step" class="exp-step-indicator">Step 0 of 0</span>
             </div>
@@ -532,6 +541,11 @@
     </section>
 
     <!-- Verified Reference Implementations (5 Languages) -->
+    <section class="study-card" id="replay">
+    <h2>Merge two appointment lists</h2><p>Think of each half as a calendar in hour order. During the final merge only 8 and 3 can be next. Copy 3, then compare 8 with 9. The original 8 is still available in the temporary left list even after its array slot changes.</p>
+    <ol><li><a href="/algorithms/merge-sort/?algo=merge&amp;array=8,12,15,3,9,14&amp;order=ascending&amp;step=0#visualizer-section">Step 0</a> · <code>[8, 12, 15, 3, 9, 14]</code><br>Initial array ready for Merge Sort.</li><li><a href="/algorithms/merge-sort/?algo=merge&amp;array=8,12,15,3,9,14&amp;order=ascending&amp;step=42#visualizer-section">Step 42</a> · <code>[3, 12, 15, 3, 9, 14]</code><br>Merged 3 from right subarray into index 0.</li><li><a href="/algorithms/merge-sort/?algo=merge&amp;array=8,12,15,3,9,14&amp;order=ascending&amp;step=48#visualizer-section">Step 48</a> · <code>[3, 8, 9, 12, 9, 14]</code><br>Merged 12 from left subarray into index 3.</li><li><a href="/algorithms/merge-sort/?algo=merge&amp;array=8,12,15,3,9,14&amp;order=ascending&amp;step=53#visualizer-section">Step 53</a> · <code>[3, 8, 9, 12, 14, 15]</code><br>Merge Sort finished.</li></ol>
+    <p>Open any step to load this example in NatureView. Use Previous Step to see what changed.</p>
+  </section>
     <section id="implementation-section" class="reference-impl-section" aria-label="Verified Reference Implementations">
       <div class="impl-header-card">
         <div class="impl-title-block">
@@ -821,27 +835,26 @@ function merge(arr, left, mid, right):
       <section id="faq-section" class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Merge Sort Interview &amp; Frequently Asked Questions</h2>
         <div class="editorial-faq-stack">
-          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Why copy the remainder without comparing?</h3>
+            <p class="editorial-faq-a">Once one calendar is empty, the other is already ordered. Copying still costs time. Every merge level writes a total proportional to the input size, even when the halves start ordered.</p>
+          </div>
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Why is Merge Sort preferred for Linked Lists instead of Quick Sort?</h3>
             <p class="editorial-faq-a">Linked lists allow O(1) node pointer rewiring during the merge step without requiring O(n) auxiliary arrays. Furthermore, sequential traversal matches linked list properties, whereas Quick Sort benefits from contiguous random access.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Can Merge Sort be made in-place for arrays?</h3>
             <p class="editorial-faq-a">Yes, in-place merge sort algorithms exist (such as block merge sort), but they add significant implementation complexity and higher constant factors.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">How does the auxiliary space requirement O(n) impact Merge Sort on large datasets?</h3>
             <p class="editorial-faq-a">Merge Sort requires an additional temporary buffer of size n. In memory-constrained environments this increases RAM footprint, though for external sorting on disk its sequential streaming I/O is ideal.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">What makes Merge Sort guaranteed O(n log n) in all cases?</h3>
             <p class="editorial-faq-a">Because Merge Sort always splits the array at the midpoint regardless of element values, the recursion tree always has O(log n) levels and each level performs O(n) linear merging work.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">How can Merge Sort be used to count inversions in an array?</h3>
             <p class="editorial-faq-a">During the merge step, whenever an element from the right subarray is smaller than the current element in the left subarray, it forms inversions with all remaining unmerged elements in the left half, allowing O(n log n) inversion counting.</p>

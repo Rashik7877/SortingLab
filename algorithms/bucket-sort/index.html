@@ -121,6 +121,14 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "When is the linear estimate optimistic?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Expected linear time assumes enough well-balanced buckets. This display caps the count at six. Even uniform data can leave growing sublists, and reverse order inside one crowded bucket costs quadratic time."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Under what condition does Bucket Sort achieve O(n) linear performance?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -254,16 +262,17 @@
       <nav class="algo-jump-bar" aria-label="Page section navigation">
         <a href="#visualizer-section" class="jump-link">Visualizer</a>
         <span class="jump-sep">·</span>
-        <a href="#implementation-section" class="jump-link">Reference Code</a>
+        <a href="#implementation-section" class="jump-link">Code</a>
+        <a href="#replay" class="jump-link">Worked example</a>
         <span class="jump-sep">·</span>
-        <a href="#overview-section" class="jump-link">Editorial Guide</a>
+        <a href="#overview-section" class="jump-link">Study guide</a>
         <span class="jump-sep">·</span>
         <a href="#challenge-section" class="jump-link">Assessment</a>
       </nav>
     </div>
 
     <!-- Interactive Learning Workspace (Centered Balanced 2-Column Layout) -->
-    <section id="visualizer-section" class="workspace-stage-section" aria-label="Algorithm Learning Workspace">
+      <section id="visualizer-section" class="workspace-stage-section" aria-label="Algorithm Learning Workspace">
       <div class="workspace-grid">
 
         <!-- MAIN AREA -->
@@ -324,7 +333,7 @@
               </button>
             </div>
             <div class="step-progress-badge">
-              <span class="step-progress-title">Current Step:</span>
+              <button id="run-steps" type="button">Play</button><select id="step-speed" aria-label="Playback speed"><option value="1800">0.5×</option><option value="900" selected>1×</option><option value="450">2×</option></select>
               <span id="step-counter-label" class="step-counter-text">Step 0 of 0</span>
             </div>
           </div>
@@ -356,7 +365,7 @@
             <div class="exp-header-row">
               <div class="exp-status-cluster">
                 <span id="exp-badge" class="exp-status-pill">READY</span>
-                <h2 id="exp-title" class="exp-title">Initial Ready State</h2>
+                <h2 aria-live="polite" id="exp-title" class="exp-title">Initial Ready State</h2>
               </div>
               <span id="exp-step" class="exp-step-indicator">Step 0 of 0</span>
             </div>
@@ -532,6 +541,11 @@
     </section>
 
     <!-- Verified Reference Implementations (5 Languages) -->
+    <section class="study-card" id="replay">
+    <h2>What if almost every value lands together?</h2><p>Six readings create three buckets. The outlier 99 stretches the range so the five small readings share one bucket. Follow 7 as it moves ahead of 8 in that local insertion sort. Distribution alone has done little of the ordering.</p>
+    <ol><li><a href="/algorithms/bucket-sort/?algo=bucket&amp;array=0,8,7,9,2,99&amp;order=ascending&amp;step=0#visualizer-section">Step 0</a> · <code>[0, 8, 7, 9, 2, 99]</code><br>Initial array ready for Bucket Sort.</li><li><a href="/algorithms/bucket-sort/?algo=bucket&amp;array=0,8,7,9,2,99&amp;order=ascending&amp;step=13#visualizer-section">Step 13</a> · <code>[0, 2, 7, 9, 2, 99]</code><br>Writing element 2 from Bucket 0 to index 1.</li><li><a href="/algorithms/bucket-sort/?algo=bucket&amp;array=0,8,7,9,2,99&amp;order=ascending&amp;step=17#visualizer-section">Step 17</a> · <code>[0, 2, 7, 8, 2, 99]</code><br>Writing element 8 from Bucket 0 to index 3.</li><li><a href="/algorithms/bucket-sort/?algo=bucket&amp;array=0,8,7,9,2,99&amp;order=ascending&amp;step=24#visualizer-section">Step 24</a> · <code>[0, 2, 7, 8, 9, 99]</code><br>Bucket Sort completed.</li></ol>
+    <p>Open any step to load this example in NatureView. Use Previous Step to see what changed.</p>
+  </section>
     <section id="implementation-section" class="reference-impl-section" aria-label="Verified Reference Implementations">
       <div class="impl-header-card">
         <div class="impl-title-block">
@@ -793,27 +807,26 @@
       <section id="faq-section" class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Bucket Sort Interview &amp; Frequently Asked Questions</h2>
         <div class="editorial-faq-stack">
-          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">When is the linear estimate optimistic?</h3>
+            <p class="editorial-faq-a">Expected linear time assumes enough well-balanced buckets. This display caps the count at six. Even uniform data can leave growing sublists, and reverse order inside one crowded bucket costs quadratic time.</p>
+          </div>
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Under what condition does Bucket Sort achieve O(n) linear performance?</h3>
             <p class="editorial-faq-a">When input values are uniformly and independently distributed across the numerical domain, so that the expected number of items in each bucket is small (O(1)).</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">What causes Bucket Sort to degrade to O(n²) worst-case performance?</h3>
             <p class="editorial-faq-a">If input data is severely skewed or contains clustered values that all hash into the same single bucket, the algorithm collapses into sorting that single bucket with the secondary sort (e.g., Insertion Sort), yielding O(n²) quadratic runtime.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">How does Bucket Sort differ from Counting Sort?</h3>
             <p class="editorial-faq-a">Counting Sort tallies exact discrete integer values into precise count bins with zero collisions. Bucket Sort maps continuous or floating-point values into range intervals, requiring each non-empty bucket to be sorted independently before concatenation.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Is Bucket Sort stable and in-place?</h3>
             <p class="editorial-faq-a">Bucket Sort is out-of-place because it requires O(n + k) auxiliary bucket storage. It is stable as long as elements are appended to buckets in input order and each bucket is sorted with a stable algorithm such as Insertion Sort.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Why is Bucket Sort well suited for parallel or distributed systems?</h3>
             <p class="editorial-faq-a">Once elements are partitioned into disjoint value-range buckets, every bucket can be sorted independently on separate CPU threads or cluster worker nodes without synchronization.</p>

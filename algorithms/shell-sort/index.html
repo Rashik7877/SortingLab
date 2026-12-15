@@ -121,6 +121,14 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "Why finish with a gap of one?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Larger gaps impose only partial order. The final insertion pass checks every neighbour. The number of gap passes depends on the sequence, so a bound for halving gaps cannot simply be reused here."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "How does Shell Sort achieve sub-quadratic complexity?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -254,16 +262,17 @@
       <nav class="algo-jump-bar" aria-label="Page section navigation">
         <a href="#visualizer-section" class="jump-link">Visualizer</a>
         <span class="jump-sep">·</span>
-        <a href="#implementation-section" class="jump-link">Reference Code</a>
+        <a href="#implementation-section" class="jump-link">Code</a>
+        <a href="#replay" class="jump-link">Worked example</a>
         <span class="jump-sep">·</span>
-        <a href="#overview-section" class="jump-link">Editorial Guide</a>
+        <a href="#overview-section" class="jump-link">Study guide</a>
         <span class="jump-sep">·</span>
         <a href="#challenge-section" class="jump-link">Assessment</a>
       </nav>
     </div>
 
     <!-- Interactive Learning Workspace (Centered Balanced 2-Column Layout) -->
-    <section id="visualizer-section" class="workspace-stage-section" aria-label="Algorithm Learning Workspace">
+      <section id="visualizer-section" class="workspace-stage-section" aria-label="Algorithm Learning Workspace">
       <div class="workspace-grid">
 
         <!-- MAIN AREA -->
@@ -324,7 +333,7 @@
               </button>
             </div>
             <div class="step-progress-badge">
-              <span class="step-progress-title">Current Step:</span>
+              <button id="run-steps" type="button">Play</button><select id="step-speed" aria-label="Playback speed"><option value="1800">0.5×</option><option value="900" selected>1×</option><option value="450">2×</option></select>
               <span id="step-counter-label" class="step-counter-text">Step 0 of 0</span>
             </div>
           </div>
@@ -356,7 +365,7 @@
             <div class="exp-header-row">
               <div class="exp-status-cluster">
                 <span id="exp-badge" class="exp-status-pill">READY</span>
-                <h2 id="exp-title" class="exp-title">Initial Ready State</h2>
+                <h2 aria-live="polite" id="exp-title" class="exp-title">Initial Ready State</h2>
               </div>
               <span id="exp-step" class="exp-step-indicator">Step 0 of 0</span>
             </div>
@@ -532,6 +541,11 @@
     </section>
 
     <!-- Verified Reference Implementations (5 Languages) -->
+    <section class="study-card" id="replay">
+    <h2>Trace a lane before looking at neighbours</h2><p>The first gap is four. Read indices 0, 4 and 8 as a separate list containing 10, 1 and 9. Gapped insertion puts them in the order 1, 9, 10. The nine still precedes smaller neighbours in other lanes. The gap-one pass connects the lanes.</p>
+    <ol><li><a href="/algorithms/shell-sort/?algo=shell&amp;array=10,2,3,4,1,6,7,8,9&amp;order=ascending&amp;step=0#visualizer-section">Step 0</a> · <code>[10, 2, 3, 4, 1, 6, 7, 8, 9]</code><br>Initial array ready for Shell Sort.</li><li><a href="/algorithms/shell-sort/?algo=shell&amp;array=10,2,3,4,1,6,7,8,9&amp;order=ascending&amp;step=4#visualizer-section">Step 4</a> · <code>[10, 2, 3, 4, 10, 6, 7, 8, 9]</code><br>Shifted 10 from index 0 forward by gap 4 to index 4.</li><li><a href="/algorithms/shell-sort/?algo=shell&amp;array=10,2,3,4,1,6,7,8,9&amp;order=ascending&amp;step=30#visualizer-section">Step 30</a> · <code>[1, 2, 3, 4, 6, 9, 7, 8, 10]</code><br>Placed stored element 6 into gap-sorted index 4.</li><li><a href="/algorithms/shell-sort/?algo=shell&amp;array=10,2,3,4,1,6,7,8,9&amp;order=ascending&amp;step=52#visualizer-section">Step 52</a> · <code>[1, 2, 3, 4, 6, 7, 8, 9, 10]</code><br>Shell Sort finished.</li></ol>
+    <p>Open any step to load this example in NatureView. Use Previous Step to see what changed.</p>
+  </section>
     <section id="implementation-section" class="reference-impl-section" aria-label="Verified Reference Implementations">
       <div class="impl-header-card">
         <div class="impl-title-block">
@@ -613,7 +627,7 @@
       <section id="walkthrough-section" class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">2</span> How Shell Sort Works</h2>
         <p class="editorial-prose"><strong>Intuition:</strong> Instead of sliding an out-of-place number one neighbor at a time, jump it across gaps of 13, then 4, then 1—so by the last step almost nothing is far from home.</p>
-        <p class="editorial-prose"><strong>Internal Logic:</strong> Compute the largest Knuth increment h = 3h + 1 &lt;= n / 3 (e.g. 1, 4, 13, 40...). For each gap, perform gapped Insertion Sort comparing arr[j - gap] &gt; temp and shifting by gap. Then set gap = (gap - 1) / 3 until gap == 1 completes a standard Insertion Sort.</p>
+        <p class="editorial-prose"><strong>Internal Logic:</strong> Start at h = 1 and update h to 3h + 1 while h is below floor(n / 3) (e.g. 1, 4, 13, 40...). For each gap, perform gapped Insertion Sort comparing arr[j - gap] &gt; temp and shifting by gap. Then set gap = (gap - 1) / 3 until gap == 1 completes a standard Insertion Sort.</p>
         <p class="editorial-prose"><strong>Worked Example:</strong> On [9, 8, 3, 7, 5, 6], gap = 4 pairs index 0 with 4 (9 and 5 -&gt; swap to [5, 8, 3, 7, 9, 6]) and index 1 with 5 (8 and 6 -&gt; [5, 6, 3, 7, 9, 8]). Now only 3 and 8 are mildly displaced when gap = 1 runs.</p>
         
         <h3 class="learn-subsection-title">Key Operations</h3>
@@ -635,7 +649,7 @@
       <!-- 3. Detailed Worked Dry Run -->
       <section id="dry-run-section" class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Detailed Worked Dry Run</h2>
-        <p class="editorial-prose">Tracing Knuth-gap Shell Sort on [9, 8, 3, 7, 5, 6] (n = 6). Largest Knuth gap &lt;= 6/3 is gap = 4, followed by gap = 1.</p>
+        <p class="editorial-prose">Tracing Knuth-gap Shell Sort on [9, 8, 3, 7, 5, 6] (n = 6). The first update takes the gap from 1 to 4, followed by gap = 1.</p>
         <div class="dry-run-meta-bar">
           <span><strong>Initial Array:</strong> <code>[9, 8, 3, 7, 5, 6]</code></span>
           <span><strong>Final Sorted Array:</strong> <code>[3, 5, 6, 7, 8, 9]</code></span>
@@ -809,27 +823,26 @@
       <section id="faq-section" class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Shell Sort Interview &amp; Frequently Asked Questions</h2>
         <div class="editorial-faq-stack">
-          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Why finish with a gap of one?</h3>
+            <p class="editorial-faq-a">Larger gaps impose only partial order. The final insertion pass checks every neighbour. The number of gap passes depends on the sequence, so a bound for halving gaps cannot simply be reused here.</p>
+          </div>
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">How does Shell Sort achieve sub-quadratic complexity?</h3>
             <p class="editorial-faq-a">By performing insertion sort over gapped sublists, elements take long leaps toward their sorted positions. When the gap becomes 1, the array is already almost sorted, allowing insertion sort to finish in near-linear time.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Why is Knuth’s gap sequence preferred over n / 2?</h3>
             <p class="editorial-faq-a">Knuth’s sequence h = (3^k - 1) / 2 ensures that elements at odd and even positions mix across passes, preventing worst-case parity separation that causes O(n²) behavior.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Is Shell Sort stable, and does it require recursive call stacks?</h3>
             <p class="editorial-faq-a">Shell Sort is unstable because long-distance gap comparisons can jump equal elements past each other. It requires zero recursion and runs entirely with iterative loops, consuming strict O(1) auxiliary memory.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">What is the time complexity of Shell Sort?</h3>
             <p class="editorial-faq-a">Shell Sort complexity depends on the gap sequence: Knuth gaps give O(n^(3/2)) worst-case time, while best-case performance on nearly sorted data approaches O(n log n).</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">When should you choose Shell Sort instead of Quick Sort?</h3>
             <p class="editorial-faq-a">Choose Shell Sort in constrained embedded systems or firmware where recursive call stacks are disallowed and a compact, iterative, in-place algorithm faster than O(n²) sorts is needed.</p>

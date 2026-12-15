@@ -693,12 +693,15 @@ export class ComparePageController {
 
     summaryContainer.innerHTML = `
       <div class="summary-card">
-        <h3 class="summary-title">Executive Comparison &amp; Decision Insight</h3>
+        <h3 class="summary-title">What changed on this input?</h3>
+        <div class="seo-table-wrap"><table class="seo-table"><thead><tr><th>Algorithm</th><th>Comparisons</th><th>Writes</th></tr></thead><tbody>
+          ${this.benchmarkData.map(row => `<tr><th scope="row">${row.name}</th><td>${row.comparisons}</td><td>${row.writes}</td></tr>`).join("")}
+        </tbody></table></div>
         <p class="summary-text">
           On this <strong>${AppState.originalArray.length}-element</strong> dataset:
           <strong>${lowestCmp.name}</strong> performed the fewest comparisons (<strong>${lowestCmp.comparisons}</strong>),
           <strong>${lowestWrites.name}</strong> performed the fewest array writes (<strong>${lowestWrites.writes}</strong>),
-          and <strong>${fastest.name}</strong> recorded the fastest median JS CPU time (${fastest.measuredMs < 0.01 ? '< 0.01 ms' : `${fastest.measuredMs.toFixed(3)} ms`}).
+          and <strong>${fastest.name}</strong> recorded the shortest median recorded run (${fastest.measuredMs < 0.01 ? '< 0.01 ms' : `${fastest.measuredMs.toFixed(3)} ms`}).
         </p>
         ${fastestTradeoff ? `<p class="summary-note" style="color: var(--text-secondary); margin-top: 8px;"><strong>Why choose ${fastest.name}:</strong> ${fastestTradeoff.whyPreferable}</p>` : ''}
         <p class="summary-note">

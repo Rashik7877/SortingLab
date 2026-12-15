@@ -121,6 +121,14 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "Does doubling the largest key double the work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only crossing a decimal boundary adds a digit pass. Each pass scans the keys and a fixed set of ten bins. Storage includes an output buffer so ties can keep their order."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Why must the digit-sorting subroutine in LSD Radix Sort be stable?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -254,16 +262,17 @@
       <nav class="algo-jump-bar" aria-label="Page section navigation">
         <a href="#visualizer-section" class="jump-link">Visualizer</a>
         <span class="jump-sep">·</span>
-        <a href="#implementation-section" class="jump-link">Reference Code</a>
+        <a href="#implementation-section" class="jump-link">Code</a>
+        <a href="#replay" class="jump-link">Worked example</a>
         <span class="jump-sep">·</span>
-        <a href="#overview-section" class="jump-link">Editorial Guide</a>
+        <a href="#overview-section" class="jump-link">Study guide</a>
         <span class="jump-sep">·</span>
         <a href="#challenge-section" class="jump-link">Assessment</a>
       </nav>
     </div>
 
     <!-- Interactive Learning Workspace (Centered Balanced 2-Column Layout) -->
-    <section id="visualizer-section" class="workspace-stage-section" aria-label="Algorithm Learning Workspace">
+      <section id="visualizer-section" class="workspace-stage-section" aria-label="Algorithm Learning Workspace">
       <div class="workspace-grid">
 
         <!-- MAIN AREA -->
@@ -324,7 +333,7 @@
               </button>
             </div>
             <div class="step-progress-badge">
-              <span class="step-progress-title">Current Step:</span>
+              <button id="run-steps" type="button">Play</button><select id="step-speed" aria-label="Playback speed"><option value="1800">0.5×</option><option value="900" selected>1×</option><option value="450">2×</option></select>
               <span id="step-counter-label" class="step-counter-text">Step 0 of 0</span>
             </div>
           </div>
@@ -356,7 +365,7 @@
             <div class="exp-header-row">
               <div class="exp-status-cluster">
                 <span id="exp-badge" class="exp-status-pill">READY</span>
-                <h2 id="exp-title" class="exp-title">Initial Ready State</h2>
+                <h2 aria-live="polite" id="exp-title" class="exp-title">Initial Ready State</h2>
               </div>
               <span id="exp-step" class="exp-step-indicator">Step 0 of 0</span>
             </div>
@@ -532,6 +541,11 @@
     </section>
 
     <!-- Verified Reference Implementations (5 Languages) -->
+    <section class="study-card" id="replay">
+    <h2>Keep the ones digit in order</h2><p>The units pass groups 21 with 11, then 42 with 12, then 13 with 33. During the tens pass the entries with tens digit 1 must arrive as 11, 12, 13. Reversing the order inside that bin would undo the first pass.</p>
+    <ol><li><a href="/algorithms/radix-sort/?algo=radix&amp;array=42,13,21,12,33,11&amp;order=ascending&amp;step=0#visualizer-section">Step 0</a> · <code>[42, 13, 21, 12, 33, 11]</code><br>Initial array ready for Radix Sort.</li><li><a href="/algorithms/radix-sort/?algo=radix&amp;array=42,13,21,12,33,11&amp;order=ascending&amp;step=16#visualizer-section">Step 16</a> · <code>[11, 13, 21, 12, 33, 11]</code><br>Writing Radix-sorted element 11 to index 0.</li><li><a href="/algorithms/radix-sort/?algo=radix&amp;array=42,13,21,12,33,11&amp;order=ascending&amp;step=20#visualizer-section">Step 20</a> · <code>[11, 12, 13, 12, 33, 11]</code><br>Writing Radix-sorted element 13 to index 2.</li><li><a href="/algorithms/radix-sort/?algo=radix&amp;array=42,13,21,12,33,11&amp;order=ascending&amp;step=29#visualizer-section">Step 29</a> · <code>[11, 12, 13, 21, 33, 42]</code><br>Radix Sort finished.</li></ol>
+    <p>Open any step to load this example in NatureView. Use Previous Step to see what changed.</p>
+  </section>
     <section id="implementation-section" class="reference-impl-section" aria-label="Verified Reference Implementations">
       <div class="impl-header-card">
         <div class="impl-title-block">
@@ -792,27 +806,26 @@
       <section id="faq-section" class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Radix Sort Interview &amp; Frequently Asked Questions</h2>
         <div class="editorial-faq-stack">
-          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Does doubling the largest key double the work?</h3>
+            <p class="editorial-faq-a">Only crossing a decimal boundary adds a digit pass. Each pass scans the keys and a fixed set of ten bins. Storage includes an output buffer so ties can keep their order.</p>
+          </div>
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Why must the digit-sorting subroutine in LSD Radix Sort be stable?</h3>
             <p class="editorial-faq-a">If a subsequent digit sort is not stable, it will scramble the ordering already established by less significant digits, corrupting the final sorted result.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">What is the difference between LSD and MSD Radix Sort?</h3>
             <p class="editorial-faq-a">LSD starts at the least significant digit and processes globally; MSD starts at the most significant digit and requires recursive sub-bucket partitioning.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Can Radix Sort handle floating point numbers or negative integers?</h3>
             <p class="editorial-faq-a">Yes. Negative numbers can be separated into negative and positive partitions or offset. IEEE 754 floating-point numbers can be sorted by mapping their bit representations to monotonic unsigned integer order.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">What is the time and space complexity of Radix Sort?</h3>
             <p class="editorial-faq-a">Radix Sort runs in O(d · (n + b)) time and O(n + b) auxiliary space, where d is the number of digits and b is the radix base (such as 10 or 256).</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">When is Radix Sort slower than Quick Sort?</h3>
             <p class="editorial-faq-a">When datasets are small or keys require many digit passes d relative to log2(n), the memory allocation and pass overhead of Radix Sort can underperform in-place Quick Sort.</p>

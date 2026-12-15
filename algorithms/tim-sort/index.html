@@ -121,6 +121,14 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "Why insist on a strict decrease?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Reversing a run that included equal records would reverse their arrival order. A single ordered run needs just a scan. Many short runs require extension and merging, with temporary storage for the merge."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Why was TimSort adopted by Python and Java as their default sorting algorithm?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -254,16 +262,17 @@
       <nav class="algo-jump-bar" aria-label="Page section navigation">
         <a href="#visualizer-section" class="jump-link">Visualizer</a>
         <span class="jump-sep">·</span>
-        <a href="#implementation-section" class="jump-link">Reference Code</a>
+        <a href="#implementation-section" class="jump-link">Code</a>
+        <a href="#replay" class="jump-link">Worked example</a>
         <span class="jump-sep">·</span>
-        <a href="#overview-section" class="jump-link">Editorial Guide</a>
+        <a href="#overview-section" class="jump-link">Study guide</a>
         <span class="jump-sep">·</span>
         <a href="#challenge-section" class="jump-link">Assessment</a>
       </nav>
     </div>
 
     <!-- Interactive Learning Workspace (Centered Balanced 2-Column Layout) -->
-    <section id="visualizer-section" class="workspace-stage-section" aria-label="Algorithm Learning Workspace">
+      <section id="visualizer-section" class="workspace-stage-section" aria-label="Algorithm Learning Workspace">
       <div class="workspace-grid">
 
         <!-- MAIN AREA -->
@@ -324,7 +333,7 @@
               </button>
             </div>
             <div class="step-progress-badge">
-              <span class="step-progress-title">Current Step:</span>
+              <button id="run-steps" type="button">Play</button><select id="step-speed" aria-label="Playback speed"><option value="1800">0.5×</option><option value="900" selected>1×</option><option value="450">2×</option></select>
               <span id="step-counter-label" class="step-counter-text">Step 0 of 0</span>
             </div>
           </div>
@@ -356,7 +365,7 @@
             <div class="exp-header-row">
               <div class="exp-status-cluster">
                 <span id="exp-badge" class="exp-status-pill">READY</span>
-                <h2 id="exp-title" class="exp-title">Initial Ready State</h2>
+                <h2 aria-live="polite" id="exp-title" class="exp-title">Initial Ready State</h2>
               </div>
               <span id="exp-step" class="exp-step-indicator">Step 0 of 0</span>
             </div>
@@ -532,6 +541,11 @@
     </section>
 
     <!-- Verified Reference Implementations (5 Languages) -->
+    <section class="study-card" id="replay">
+    <h2>Why does a descending run stop at 2?</h2><p>The first four entries decrease strictly. Reversing them gives 2, 5, 7, 9. The next run contains 4 and 8. Merging the two takes advantage of order that was already present. This demonstration uses a small minimum run so the merge is visible.</p>
+    <ol><li><a href="/algorithms/tim-sort/?algo=tim&amp;array=9,7,5,2,4,8&amp;order=ascending&amp;step=0#visualizer-section">Step 0</a> · <code>[9, 7, 5, 2, 4, 8]</code><br>Initial array ready for Tim Sort.</li><li><a href="/algorithms/tim-sort/?algo=tim&amp;array=9,7,5,2,4,8&amp;order=ascending&amp;step=3#visualizer-section">Step 3</a> · <code>[2, 7, 5, 9, 4, 8]</code><br>Reversing descending run element at 0 and 3.</li><li><a href="/algorithms/tim-sort/?algo=tim&amp;array=9,7,5,2,4,8&amp;order=ascending&amp;step=15#visualizer-section">Step 15</a> · <code>[2, 4, 5, 9, 4, 8]</code><br>Merged 5 into index 2.</li><li><a href="/algorithms/tim-sort/?algo=tim&amp;array=9,7,5,2,4,8&amp;order=ascending&amp;step=28#visualizer-section">Step 28</a> · <code>[2, 4, 5, 7, 8, 9]</code><br>Tim Sort completed.</li></ol>
+    <p>Open any step to load this example in NatureView. Use Previous Step to see what changed.</p>
+  </section>
     <section id="implementation-section" class="reference-impl-section" aria-label="Verified Reference Implementations">
       <div class="impl-header-card">
         <div class="impl-title-block">
@@ -826,27 +840,26 @@
       <section id="faq-section" class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Tim Sort Interview &amp; Frequently Asked Questions</h2>
         <div class="editorial-faq-stack">
-          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Why insist on a strict decrease?</h3>
+            <p class="editorial-faq-a">Reversing a run that included equal records would reverse their arrival order. A single ordered run needs just a scan. Many short runs require extension and merging, with temporary storage for the merge.</p>
+          </div>
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Why was TimSort adopted by Python and Java as their default sorting algorithm?</h3>
             <p class="editorial-faq-a">Because real-world data is rarely uniformly random; it typically contains pre-sorted or partially-sorted runs. TimSort exploits this pattern to approach O(n) time on structured data while preserving strict O(n log n) worst-case stability.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">How does TimSort handle strictly descending natural runs?</h3>
             <p class="editorial-faq-a">It detects them and reverses them in-place in linear time before pushing them to the run stack, converting descending sequences to ascending order with minimal comparisons.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">What is the minrun parameter in TimSort and why is it chosen between 32 and 64?</h3>
             <p class="editorial-faq-a">The minrun is calculated so that n / minrun is at or slightly less than a power of 2, ensuring balanced two-way merges on the stack. Between 32 and 64 elements, binary insertion sort operates with strong CPU cache locality.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">What is the space complexity of Tim Sort and is it stable?</h3>
             <p class="editorial-faq-a">Tim Sort is stable and requires O(n) auxiliary space (up to n/2 temporary slots in the worst-case merge) to consolidate runs without breaking relative order.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">How does galloping mode optimize merging in Tim Sort?</h3>
             <p class="editorial-faq-a">When one run repeatedly wins consecutive comparisons during a merge, Tim Sort switches to exponential (galloping) search followed by binary search to copy entire blocks of elements at once.</p>

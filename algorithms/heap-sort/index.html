@@ -121,6 +121,14 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "Why build from the last parent?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Leaves already satisfy the heap rule. Most parents are close to the leaves and can move down only a short distance. This makes construction linear. Repeated extractions account for the logarithmic factor."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Why does bottom-up build-heap take O(n) time instead of O(n log n)?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -254,16 +262,17 @@
       <nav class="algo-jump-bar" aria-label="Page section navigation">
         <a href="#visualizer-section" class="jump-link">Visualizer</a>
         <span class="jump-sep">·</span>
-        <a href="#implementation-section" class="jump-link">Reference Code</a>
+        <a href="#implementation-section" class="jump-link">Code</a>
+        <a href="#replay" class="jump-link">Worked example</a>
         <span class="jump-sep">·</span>
-        <a href="#overview-section" class="jump-link">Editorial Guide</a>
+        <a href="#overview-section" class="jump-link">Study guide</a>
         <span class="jump-sep">·</span>
         <a href="#challenge-section" class="jump-link">Assessment</a>
       </nav>
     </div>
 
     <!-- Interactive Learning Workspace (Centered Balanced 2-Column Layout) -->
-    <section id="visualizer-section" class="workspace-stage-section" aria-label="Algorithm Learning Workspace">
+      <section id="visualizer-section" class="workspace-stage-section" aria-label="Algorithm Learning Workspace">
       <div class="workspace-grid">
 
         <!-- MAIN AREA -->
@@ -324,7 +333,7 @@
               </button>
             </div>
             <div class="step-progress-badge">
-              <span class="step-progress-title">Current Step:</span>
+              <button id="run-steps" type="button">Play</button><select id="step-speed" aria-label="Playback speed"><option value="1800">0.5×</option><option value="900" selected>1×</option><option value="450">2×</option></select>
               <span id="step-counter-label" class="step-counter-text">Step 0 of 0</span>
             </div>
           </div>
@@ -356,7 +365,7 @@
             <div class="exp-header-row">
               <div class="exp-status-cluster">
                 <span id="exp-badge" class="exp-status-pill">READY</span>
-                <h2 id="exp-title" class="exp-title">Initial Ready State</h2>
+                <h2 aria-live="polite" id="exp-title" class="exp-title">Initial Ready State</h2>
               </div>
               <span id="exp-step" class="exp-step-indicator">Step 0 of 0</span>
             </div>
@@ -532,6 +541,11 @@
     </section>
 
     <!-- Verified Reference Implementations (5 Languages) -->
+    <section class="study-card" id="replay">
+    <h2>Read the array as a tree</h2><p>Index 2 holds 8 and has just one child, 10 at index 5. Repair that pair before working up to the root. After construction, 11 is at the top. Exchange it with the final leaf and shrink the active heap before sifting again.</p>
+    <ol><li><a href="/algorithms/heap-sort/?algo=heap&amp;array=3,11,8,1,6,10&amp;order=ascending&amp;step=0#visualizer-section">Step 0</a> · <code>[3, 11, 8, 1, 6, 10]</code><br>Initial array ready for Heap Sort.</li><li><a href="/algorithms/heap-sort/?algo=heap&amp;array=3,11,8,1,6,10&amp;order=ascending&amp;step=3#visualizer-section">Step 3</a> · <code>[3, 11, 10, 1, 6, 8]</code><br>Sift down: Swapped root index 2 with child index 5 to maintain Max-Heap property.</li><li><a href="/algorithms/heap-sort/?algo=heap&amp;array=3,11,8,1,6,10&amp;order=ascending&amp;step=18#visualizer-section">Step 18</a> · <code>[3, 6, 8, 1, 10, 11]</code><br>Extract root: Swapped current top element (10) at root index 0 with position index 4.</li><li><a href="/algorithms/heap-sort/?algo=heap&amp;array=3,11,8,1,6,10&amp;order=ascending&amp;step=34#visualizer-section">Step 34</a> · <code>[1, 3, 6, 8, 10, 11]</code><br>Heap Sort finished.</li></ol>
+    <p>Open any step to load this example in NatureView. Use Previous Step to see what changed.</p>
+  </section>
     <section id="implementation-section" class="reference-impl-section" aria-label="Verified Reference Implementations">
       <div class="impl-header-card">
         <div class="impl-title-block">
@@ -814,27 +828,26 @@
       <section id="faq-section" class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Heap Sort Interview &amp; Frequently Asked Questions</h2>
         <div class="editorial-faq-stack">
-          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Why build from the last parent?</h3>
+            <p class="editorial-faq-a">Leaves already satisfy the heap rule. Most parents are close to the leaves and can move down only a short distance. This makes construction linear. Repeated extractions account for the logarithmic factor.</p>
+          </div>
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Why does bottom-up build-heap take O(n) time instead of O(n log n)?</h3>
             <p class="editorial-faq-a">Most nodes are located near the bottom of the tree (n/2 leaves at height 0, n/4 nodes at height 1). The sum of heights across all nodes converges to O(n) via an arithmetic-geometric series summation.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">What is the main drawback of Heap Sort in practice compared to Quick Sort?</h3>
             <p class="editorial-faq-a">Heap Sort exhibits poor spatial cache locality. Sift-down steps jump across memory by indices 2i+1 and 2i+2, leading to frequent CPU L1/L2 cache misses.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Is Heap Sort stable, and why is it considered strictly in-place?</h3>
             <p class="editorial-faq-a">Heap Sort is unstable because swapping the root maximum element with leaf nodes disrupts the relative order of equal keys. It is strictly in-place because the binary tree structure is mapped directly onto array indices with O(1) extra space.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">How is Heap Sort used inside C++ Introsort?</h3>
             <p class="editorial-faq-a">Introsort begins with Quick Sort for cache speed, but switches to Heap Sort whenever recursion depth exceeds 2 * floor(log2(n)) so worst-case O(n log n) time and bounded stack space are guaranteed.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Can Heap Sort find the k largest elements without sorting the whole array?</h3>
             <p class="editorial-faq-a">Yes. After building a max-heap in O(n) time, extracting the root k times takes O(n + k log n) time, which is faster than a full sort when k is small.</p>

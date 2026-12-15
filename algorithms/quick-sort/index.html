@@ -121,6 +121,14 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "What happens with six equal keys?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No key passes the strict test. The remaining problem shrinks by just one each time, giving 15 pivot comparisons. A three-way partition can finish the equal region in one pass."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "How can you prevent Quick Sort from hitting O(n²) worst case?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -254,16 +262,17 @@
       <nav class="algo-jump-bar" aria-label="Page section navigation">
         <a href="#visualizer-section" class="jump-link">Visualizer</a>
         <span class="jump-sep">·</span>
-        <a href="#implementation-section" class="jump-link">Reference Code</a>
+        <a href="#implementation-section" class="jump-link">Code</a>
+        <a href="#replay" class="jump-link">Worked example</a>
         <span class="jump-sep">·</span>
-        <a href="#overview-section" class="jump-link">Editorial Guide</a>
+        <a href="#overview-section" class="jump-link">Study guide</a>
         <span class="jump-sep">·</span>
         <a href="#challenge-section" class="jump-link">Assessment</a>
       </nav>
     </div>
 
     <!-- Interactive Learning Workspace (Centered Balanced 2-Column Layout) -->
-    <section id="visualizer-section" class="workspace-stage-section" aria-label="Algorithm Learning Workspace">
+      <section id="visualizer-section" class="workspace-stage-section" aria-label="Algorithm Learning Workspace">
       <div class="workspace-grid">
 
         <!-- MAIN AREA -->
@@ -324,7 +333,7 @@
               </button>
             </div>
             <div class="step-progress-badge">
-              <span class="step-progress-title">Current Step:</span>
+              <button id="run-steps" type="button">Play</button><select id="step-speed" aria-label="Playback speed"><option value="1800">0.5×</option><option value="900" selected>1×</option><option value="450">2×</option></select>
               <span id="step-counter-label" class="step-counter-text">Step 0 of 0</span>
             </div>
           </div>
@@ -356,7 +365,7 @@
             <div class="exp-header-row">
               <div class="exp-status-cluster">
                 <span id="exp-badge" class="exp-status-pill">READY</span>
-                <h2 id="exp-title" class="exp-title">Initial Ready State</h2>
+                <h2 aria-live="polite" id="exp-title" class="exp-title">Initial Ready State</h2>
               </div>
               <span id="exp-step" class="exp-step-indicator">Step 0 of 0</span>
             </div>
@@ -532,6 +541,11 @@
     </section>
 
     <!-- Verified Reference Implementations (5 Languages) -->
+    <section class="study-card" id="replay">
+    <h2>Which value can you ignore after partitioning?</h2><p>The final entry, 5, is the pivot. Only 3 and 2 pass the strict smaller-than test. Moving them into the left region reserves index 2 for 5. Neither region needs to be sorted yet. Exclude the pivot from both recursive calls.</p>
+    <ol><li><a href="/algorithms/quick-sort/?algo=quick&amp;array=9,3,7,2,6,5&amp;order=ascending&amp;step=0#visualizer-section">Step 0</a> · <code>[9, 3, 7, 2, 6, 5]</code><br>Initial array ready for Quick Sort.</li><li><a href="/algorithms/quick-sort/?algo=quick&amp;array=9,3,7,2,6,5&amp;order=ascending&amp;step=2#visualizer-section">Step 2</a> · <code>[9, 3, 5, 2, 6, 7]</code><br>Median-of-three pivot selection: moved 7 from index 2 to pivot slot 5.</li><li><a href="/algorithms/quick-sort/?algo=quick&amp;array=9,3,7,2,6,5&amp;order=ascending&amp;step=13#visualizer-section">Step 13</a> · <code>[3, 5, 2, 6, 7, 9]</code><br>Placed pivot 7 into its final sorted position at index 4.</li><li><a href="/algorithms/quick-sort/?algo=quick&amp;array=9,3,7,2,6,5&amp;order=ascending&amp;step=32#visualizer-section">Step 32</a> · <code>[2, 3, 5, 6, 7, 9]</code><br>Quick Sort finished.</li></ol>
+    <p>Open any step to load this example in NatureView. Use Previous Step to see what changed.</p>
+  </section>
     <section id="implementation-section" class="reference-impl-section" aria-label="Verified Reference Implementations">
       <div class="impl-header-card">
         <div class="impl-title-block">
@@ -794,27 +808,26 @@ function partition(arr, low, high):
       <section id="faq-section" class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Quick Sort Interview &amp; Frequently Asked Questions</h2>
         <div class="editorial-faq-stack">
-          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">What happens with six equal keys?</h3>
+            <p class="editorial-faq-a">No key passes the strict test. The remaining problem shrinks by just one each time, giving 15 pivot comparisons. A three-way partition can finish the equal region in one pass.</p>
+          </div>
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">How can you prevent Quick Sort from hitting O(n²) worst case?</h3>
             <p class="editorial-faq-a">Use randomized pivot selection, median-of-three pivot selection, or switch to Heap Sort when recursion depth exceeds 2 * log(n) (Introsort).</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Why is Quick Sort faster than Merge Sort in practice despite both having O(n log n) average time?</h3>
             <p class="editorial-faq-a">Quick Sort operates in-place with strong CPU cache spatial locality, avoids allocating O(n) temporary merge buffers, and executes a compact inner comparison loop.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">What is the difference between Lomuto and Hoare partitioning schemes?</h3>
             <p class="editorial-faq-a">Lomuto partitioning scans from one end and swaps whenever an element is less than the pivot, whereas Hoare partitioning converges two pointers from both ends and swaps only inverted pairs, resulting in fewer swaps on average and better handling of duplicates.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">What is the space complexity of Quick Sort?</h3>
             <p class="editorial-faq-a">Quick Sort partitions in-place without an auxiliary array, but recursion consumes O(log n) call stack space on balanced splits and O(n) in the worst case unless tail-call optimization recurses on the smaller partition first.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Is Quick Sort stable?</h3>
             <p class="editorial-faq-a">Standard in-place Quick Sort is unstable because swapping elements across the pivot partition boundary can change the relative order of duplicate keys.</p>

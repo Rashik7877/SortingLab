@@ -1,3 +1,5 @@
+import { lessons } from './data/replay-lessons.js';
+import { ALGORITHMS } from '../assets/algorithms/index.js';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -196,7 +198,16 @@ for (const slug of ALGORITHM_ORDER) {
   `;
 
   // Pre-render FAQ section
-  const faqList = edu.interviewQuestions || [];
+  const [sample, topic, explanation, q, a] = lessons[algoId];
+  const faqList = [{ q, a }, ...(edu.interviewQuestions || [])];
+  const events = ALGORITHMS[algoId].sort([...sample]).getEvents();
+  const changes = events.filter((e,i) => i && e.arraySnapshot.some((v,j) => v !== events[i-1].arraySnapshot[j]));
+  const checkpoints = [...new Set([events[0], changes[0], changes[Math.floor(changes.length/2)], events.at(-1)])].filter(Boolean);
+  const replay = `<section class="study-card" id="replay">
+    <h2>${escapeHTML(topic)}</h2><p>${escapeHTML(explanation)}</p>
+    <ol>${checkpoints.map(e=>`<li><a href="/algorithms/${slug}/?algo=${algoId}&amp;array=${sample.join(',')}&amp;order=ascending&amp;step=${e.step}#visualizer-section">Step ${e.step}</a> · <code>[${e.arraySnapshot.join(', ')}]</code><br>${escapeHTML(e.message)}</li>`).join('')}</ol>
+    <p>Open any step to load this example in NatureView. Use Previous Step to see what changed.</p>
+  </section>`;
   const deep = DEEP_GUIDES[algoId] || {};
   const intro = deep.introDetails || {};
   const how = deep.howItWorksDeep || {};
@@ -209,8 +220,7 @@ for (const slug of ALGORITHM_ORDER) {
       <section id="faq-section" class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> ${data.name} Interview &amp; Frequently Asked Questions</h2>
         <div class="editorial-faq-stack">
-          ${faqList.map(item => `
-          <div class="editorial-faq-item">
+          ${faqList.map(item => `<div class="editorial-faq-item">
             <h3 class="editorial-faq-q">${escapeHTML(item.q)}</h3>
             <p class="editorial-faq-a">${escapeHTML(item.a)}</p>
           </div>`).join('\n          ')}
@@ -492,6 +502,7 @@ ${relatedHtml}
     .replaceAll('__ALGO_TITLE__', escapeHTML(title))
     .replaceAll('__ALGO_DESCRIPTION__', escapeHTML(description))
     .replaceAll('__ALGO_CANONICAL__', canonicalUrl)
+    .replace('__REPLAY__', replay)
     .replaceAll('__ALGO_NAME__', escapeHTML(data.name))
     .replaceAll('__ALGO_DESC__', escapeHTML(data.shortDesc))
     .replace('__ALGO_JSON_LD__', jsonLd)
@@ -563,7 +574,7 @@ const directoryCardsHtml = ALGORITHM_ORDER.map(slug => {
             <span class="dir-tag ${data.inPlace ? 'tag-blue' : 'tag-muted'}">${data.inPlace ? 'In-Place' : 'Out-of-Place'}</span>
           </div>
           <a href="/algorithms/${slug}/" class="dir-explore-link">
-            <span>Explore</span>
+            <span>Try ${data.name}</span>
             <span>→</span>
           </a>
         </div>

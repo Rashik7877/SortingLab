@@ -120,10 +120,13 @@ export class AlgorithmPageController {
       runtime: document.getElementById('stat-runtime')
     });
 
-    // 8. Initialize Animation Engine (pure manual step controller)
+    // 8. Initialize Animation Engine (manual by default)
     this.animator = new AnimationEngine({
       onStepChange: (stepIndex, event, totalSteps) => {
         this.handleStepChange(stepIndex, event, totalSteps);
+      },
+      onPlayStateChange: playing => {
+        document.getElementById('run-steps').textContent = playing ? 'Pause' : 'Play';
       },
       onComplete: () => {
         this.updateStatusBadge('SORTED');
@@ -132,12 +135,16 @@ export class AlgorithmPageController {
 
     // 9. Bind Step Navigation Controls & Feature Controls (Sound, Share, PDF Export)
     this.bindStepControls();
+    document.getElementById('run-steps').addEventListener('click', () => this.animator.togglePlay());
+    document.getElementById('step-speed').addEventListener('change', e => this.animator.setSpeed(e.target.value));
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) this.animator.pause();
+    });
     this.bindSoundControl();
     this.bindShareControl();
     this.bindPdfExportControl();
 
-    // 10. Bind Section Quick Jump Shortcuts
-    this.bindQuickJumpShortcuts();
+    // 10. Section shortcuts use native fragment navigation.
 
     // 11. Render Complexity Metadata & Sidebar
     this.renderComplexitySection();
@@ -249,7 +256,7 @@ export class AlgorithmPageController {
     const rawCopy = [...AppState.originalArray];
     const order = AppState.sortOrder;
 
-    // Measure independent pure execution runtime
+    // Measure the instrumented sort, including snapshot creation
     const measuredMs = this.statsManager.measureRuntime(this.algo.id, rawCopy, order, 7);
     AppState.measuredRuntimeMs = measuredMs;
 
@@ -307,7 +314,9 @@ export class AlgorithmPageController {
       this.updateStatusBadge('SORTED');
     } else if (event.type === 'compare') {
       this.updateStatusBadge('COMPARING');
-    } else if (event.type === 'swap' || event.type === 'write') {
+    } else if (event.type === 'write') {
+      this.updateStatusBadge('WRITING');
+    } else if (event.type === 'swap') {
       this.updateStatusBadge('SWAPPING');
     } else if (event.type === 'partition' || event.type === 'pivot') {
       this.updateStatusBadge('PARTITIONING');
@@ -350,6 +359,7 @@ export class AlgorithmPageController {
 
     if (prevBtn) {
       prevBtn.addEventListener('click', () => {
+        this.animator.pause();
         this._userTriggeredStep = true;
         this.animator.stepBackward();
       });
@@ -357,6 +367,7 @@ export class AlgorithmPageController {
 
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
+        this.animator.pause();
         this._userTriggeredStep = true;
         this.animator.stepForward();
         this.ensureExplanationVisibleOnMobile();
@@ -443,6 +454,7 @@ export class AlgorithmPageController {
     };
 
     const openModal = (url) => {
+      this.animator.pause();
       if (!modal || !urlInput) return;
       urlInput.value = url;
       setModalFeedback('');
@@ -673,8 +685,8 @@ export class AlgorithmPageController {
     if (!container) return;
 
     const mount = async () => {
-      if (this.challengeEngine) return;
       const { ChallengeEngine } = await import('./challenge.js');
+      if (this.challengeEngine) return;
       const nav = getAlgorithmNav(this.currentSlug);
       const nextUrl = nav.next ? `/algorithms/${nav.next.slug}/` : '/algorithms/';
 
@@ -685,7 +697,10 @@ export class AlgorithmPageController {
       this.challengeEngine.init();
     };
 
-    if (typeof window.IntersectionObserver === 'function') {
+    document.querySelector('a[href="#challenge-section"]')?.addEventListener('click', mount, { once: true });
+    if (location.hash === '#challenge-section') {
+      mount();
+    } else if (typeof window.IntersectionObserver === 'function') {
       const observer = new IntersectionObserver((entries) => {
         if (entries.some(entry => entry.isIntersecting)) {
           observer.disconnect();
@@ -698,22 +713,6 @@ export class AlgorithmPageController {
     }
   }
 
-  bindQuickJumpShortcuts() {
-    const jumpLinks = document.querySelectorAll('.algo-jump-bar .jump-link');
-    jumpLinks.forEach(link => {
-      link.addEventListener('click', (e) => {
-        const href = link.getAttribute('href');
-        if (href && href.startsWith('#')) {
-          const target = document.querySelector(href);
-          if (target) {
-            e.preventDefault();
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            history.pushState(null, null, href);
-          }
-        }
-      });
-    });
-  }
 
   ensureExplanationVisibleOnMobile() {
     if (window.innerWidth < 1024) {
@@ -768,6 +767,7 @@ export class AlgorithmPageController {
   bindKeyboardShortcuts() {
     window.addEventListener('keydown', (e) => {
       // Don't trigger shortcuts if focus is inside an input field or modal
+      if (e.ctrlKey || e.metaKey || e.altKey || document.getElementById('share-modal-backdrop')?.classList.contains('open')) return;
       const activeTag = document.activeElement?.tagName;
       if (['INPUT', 'SELECT', 'TEXTAREA'].includes(activeTag)) {
         return;
@@ -775,11 +775,13 @@ export class AlgorithmPageController {
 
       if (e.code === 'ArrowRight' || e.code === 'KeyN') {
         e.preventDefault();
+        this.animator.pause();
         this._userTriggeredStep = true;
         this.animator.stepForward();
         this.ensureExplanationVisibleOnMobile();
       } else if (e.code === 'ArrowLeft' || e.code === 'KeyP') {
         e.preventDefault();
+        this.animator.pause();
         this._userTriggeredStep = true;
         this.animator.stepBackward();
       } else if (e.code === 'KeyR') {

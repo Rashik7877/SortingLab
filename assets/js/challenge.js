@@ -134,10 +134,21 @@ export class ChallengeEngine {
 
     if (this.isCompleted) {
       this.renderResults();
+      this.focusContent(".results-title");
       return;
     }
 
     this.renderQuestionView();
+    if (this.isAnswerSubmitted) this.focusContent(".challenge-explanation-card");
+    else if (this.selectedOptionIndex === null) this.focusContent(".challenge-question-text");
+    else this.focusContent("#btn-check-answer");
+  }
+
+  focusContent(selector) {
+    const el = this.container.querySelector?.(selector);
+    if (!el?.focus) return;
+    if (el.tagName !== 'BUTTON') el.tabIndex = -1;
+    el.focus();
   }
 
   renderEntryCard() {
@@ -187,7 +198,7 @@ export class ChallengeEngine {
   renderQuestionView() {
     const q = this.questions[this.currentIndex];
     const total = this.questions.length;
-    const progressPct = Math.round(((this.currentIndex) / total) * 100);
+    const progressPct = Math.round(((this.currentIndex + Number(this.isAnswerSubmitted)) / total) * 100);
 
     let codeBlockHtml = '';
     if (q.codeSnippet) {
@@ -292,7 +303,7 @@ export class ChallengeEngine {
           </div>
         </div>
 
-        <div class="challenge-progress-track">
+        <div class="challenge-progress-track" role="progressbar" aria-label="Questions answered" aria-valuenow="${progressPct}">
           <div class="challenge-progress-fill" style="width: ${progressPct}%;"></div>
         </div>
 
@@ -436,6 +447,7 @@ export class ChallengeEngine {
               <span class="results-pct-badge">${pct}% Accuracy</span>
             </div>
             <h3 class="results-title">Assessment Complete: ${this.escapeHTML(this.algoName)}</h3>
+            <p>${this.score === total ? "Try a new input and explain the first three steps without looking at the hints." : "Review the " + (total - this.score) + " missed below. Explain each correction before retrying."}</p>
             <p class="results-desc">${classification.desc}</p>
           </div>
         </div>

@@ -29,7 +29,7 @@ const TRUST_PAGES = [
           <strong>SortingLab</strong> (<a href="https://www.sortinglab.in/" class="inline-text-link">https://www.sortinglab.in/</a>) is built to help students, self-taught programmers, and software engineers move beyond memorizing Big-O tables. Each sorting algorithm is paired with step-by-step NatureView animations, exact operation counters, worked numerical dry runs, complexity derivations, five-language reference code, and interactive assessments that explain why each answer is right or wrong.
         </p>
         <p class="editorial-prose">
-          Every visualization, benchmark experiment, and quiz runs directly inside your browser using client-side JavaScript—no account, login wall, or server-side tracking of your input arrays is required.
+          Begin with a prediction. For example, ask which number reaches its final position after a single pass. Step through the array, go back to the comparison that changed your prediction, then explain the result to a classmate. Teachers can share a specific step so everyone starts from the same evidence. No account is required.
         </p>
       </section>
 
@@ -41,7 +41,7 @@ const TRUST_PAGES = [
         <ul class="editorial-list">
           <li><strong>Algorithmic correctness:</strong> All 12 visualizer engines are tested across random, already-sorted, reverse-sorted, duplicate-heavy, negative, empty, single-element, and extreme integer inputs in both ascending and descending orders.</li>
           <li><strong>Step-history integrity:</strong> Every recorded comparison, swap, write, and partition event is replayed and checked against state invariants so Previous Step and Next Step navigation stay mathematically faithful.</li>
-          <li><strong>Multi-language execution:</strong> All 60 reference implementations (12 algorithms across Java, C, C++, Python, and JavaScript) are compiled and executed in automated tests to verify they sort accurately and match the documented logic.</li>
+          <li><strong>Multi-language execution:</strong> The test suite runs a sample through each of the 60 code examples. A passing example is a starting point. Check the input assumptions and try edge cases in your own environment.</li>
           <li><strong>Experiment methodology:</strong> The <a href="/experiment-lab/" class="inline-text-link">Sorting Experiment Lab</a> and <a href="/compare/" class="inline-text-link">Comparison Laboratory</a> give each algorithm an independent copy of the exact same input array, separate logical operation counts from wall-clock timing, and explicitly disclose browser runtime variability.</li>
         </ul>
       </section>
@@ -94,6 +94,7 @@ const TRUST_PAGES = [
 
       <section class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">2</span> What to Include in a Bug or Content Report</h2>
+        <p class="editorial-prose">Use a small made-up array to reproduce the issue. A useful subject line is “Merge Sort, step 8, unexpected value”. Remove personal details from screenshots and shared links before emailing them.</p>
         <ul class="editorial-list">
           <li><strong>Page URL:</strong> The exact route (for example, <code>/algorithms/quick-sort/</code> or <code>/experiment-lab/</code>).</li>
           <li><strong>Input or Language Tab:</strong> If reporting a visualizer step issue or code issue, include the custom array input, sort order (Asc/Desc), or language tab (Java, C, C++, Python, JavaScript).</li>
@@ -108,7 +109,7 @@ const TRUST_PAGES = [
     title: 'Privacy Policy — Cookies, Advertising & Local Storage | SortingLab',
     description: 'SortingLab Privacy Policy explaining client-side execution, localStorage preferences, Google AdSense advertising cookies, third-party vendors, and user privacy rights.',
     h1: 'Privacy Policy',
-    subtitle: 'Last updated: December 13, 2026. Transparent disclosure of how SortingLab handles browser preferences, analytics-free execution, and Google advertising technologies.',
+    subtitle: 'Last updated: December 15, 2026. Transparent disclosure of how SortingLab handles browser preferences, analytics-free execution, and Google advertising technologies.',
     schemaType: 'WebPage',
     bodyHtml: `
       <section class="editorial-section">
@@ -117,7 +118,7 @@ const TRUST_PAGES = [
           This Privacy Policy explains how <strong>SortingLab</strong> (accessible at <a href="https://www.sortinglab.in/" class="inline-text-link">https://www.sortinglab.in/</a>) handles information when you use our interactive sorting visualizers, benchmarks, assessments, and computer science lessons.
         </p>
         <p class="editorial-prose">
-          SortingLab does not require user registration, accounts, or passwords. All sorting visualizations, custom array inputs, benchmarks, and assessments run locally in your web browser and are not transmitted to a SortingLab backend database.
+          SortingLab does not require user registration, accounts, or passwords. All sorting visualizations, custom array inputs, benchmarks, and assessments run locally in your web browser and are not transmitted to a SortingLab backend database. Shared links include the example values and step in the URL. Anyone with the link can read them, and URLs may appear in browser history and hosting logs. Use fictional data. If you contact us by email, your address and message are visible to the recipient so they can respond.
         </p>
       </section>
 
@@ -139,7 +140,7 @@ const TRUST_PAGES = [
       <section class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Google AdSense, Advertising Cookies &amp; Third-Party Vendors</h2>
         <p class="editorial-prose">
-          SortingLab uses <strong>Google AdSense</strong> (publisher identifier <code>ca-pub-8449670486875205</code>) to support free educational access to the platform.
+          Pages include the Google AdSense script. Loading it can send request information to Google even when no ad appears. Where ads are served, cookie use depends on settings and applicable consent choices.
         </p>
         <ul class="editorial-list">
           <li><strong>Third-party vendors and cookies:</strong> Third-party vendors, including Google, use cookies, web beacons, IP addresses, or device/advertising identifiers to serve ads based on a user's prior visits to SortingLab or other websites on the internet.</li>
@@ -198,7 +199,7 @@ const TRUST_PAGES = [
         </p>
         <ul class="editorial-list">
           <li><strong>Permitted educational use:</strong> Students, educators, and developers may study, copy, and adapt the reference algorithm snippets for learning, coursework, interview preparation, and software projects in accordance with the repository's MIT License.</li>
-          <li><strong>Original attribution &amp; no misrepresentation:</strong> You may not scrape, mirror, or republish SortingLab's entire editorial guides or visual platform as your own standalone site.</li>
+          <li><strong>Intellectual property and attribution:</strong> Respect the license attached to each resource and retain required copyright and license notices. Credit the source of quoted material. Third-party resources remain subject to their own terms.</li>
           <li><strong>Acceptable use:</strong> You agree not to disrupt site availability, bypass security headers, or automate abusive traffic against the hosting infrastructure.</li>
         </ul>
       </section>
@@ -235,7 +236,8 @@ const TRUST_PAGES = [
       </section>
 
       <section class="editorial-section">
-        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">2</span> Benchmark &amp; Runtime Measurement Disclaimer</h2>
+        <h2 class="editorial-sec-heading"><span class="editorial-sec-num">2</span> Reading the timing results</h2>
+        <p class="editorial-prose">The step visualizer records snapshots for replay. Making those copies takes time and memory. Complexity estimates describe the underlying sort and exclude this teaching aid. A short run on six values cannot establish how an algorithm scales.</p>
         <p class="editorial-prose">
           Timing measurements shown in the <a href="/compare/" class="inline-text-link">Comparison Laboratory</a> and <a href="/experiment-lab/" class="inline-text-link">Sorting Algorithm Experiment Lab</a> are recorded in your local browser's JavaScript engine (such as V8, SpiderMonkey, or JavaScriptCore).
         </p>

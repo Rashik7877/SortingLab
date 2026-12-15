@@ -121,6 +121,14 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "Would binary search remove the quadratic case?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It can locate the gap faster. In a reversed array the entire prefix must still move for each insertion. On sorted input a single neighbour check per key is enough."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Why is Insertion Sort preferred for small arrays over Quick Sort or Merge Sort?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -254,16 +262,17 @@
       <nav class="algo-jump-bar" aria-label="Page section navigation">
         <a href="#visualizer-section" class="jump-link">Visualizer</a>
         <span class="jump-sep">·</span>
-        <a href="#implementation-section" class="jump-link">Reference Code</a>
+        <a href="#implementation-section" class="jump-link">Code</a>
+        <a href="#replay" class="jump-link">Worked example</a>
         <span class="jump-sep">·</span>
-        <a href="#overview-section" class="jump-link">Editorial Guide</a>
+        <a href="#overview-section" class="jump-link">Study guide</a>
         <span class="jump-sep">·</span>
         <a href="#challenge-section" class="jump-link">Assessment</a>
       </nav>
     </div>
 
     <!-- Interactive Learning Workspace (Centered Balanced 2-Column Layout) -->
-    <section id="visualizer-section" class="workspace-stage-section" aria-label="Algorithm Learning Workspace">
+      <section id="visualizer-section" class="workspace-stage-section" aria-label="Algorithm Learning Workspace">
       <div class="workspace-grid">
 
         <!-- MAIN AREA -->
@@ -324,7 +333,7 @@
               </button>
             </div>
             <div class="step-progress-badge">
-              <span class="step-progress-title">Current Step:</span>
+              <button id="run-steps" type="button">Play</button><select id="step-speed" aria-label="Playback speed"><option value="1800">0.5×</option><option value="900" selected>1×</option><option value="450">2×</option></select>
               <span id="step-counter-label" class="step-counter-text">Step 0 of 0</span>
             </div>
           </div>
@@ -356,7 +365,7 @@
             <div class="exp-header-row">
               <div class="exp-status-cluster">
                 <span id="exp-badge" class="exp-status-pill">READY</span>
-                <h2 id="exp-title" class="exp-title">Initial Ready State</h2>
+                <h2 aria-live="polite" id="exp-title" class="exp-title">Initial Ready State</h2>
               </div>
               <span id="exp-step" class="exp-step-indicator">Step 0 of 0</span>
             </div>
@@ -532,6 +541,11 @@
     </section>
 
     <!-- Verified Reference Implementations (5 Languages) -->
+    <section class="study-card" id="replay">
+    <h2>Where does the third five belong?</h2><p>The first four entries are already ordered. Save the incoming 5 before shifting 8 right, or that write will destroy the value being inserted. Stop at the second 5. The saved key belongs immediately after it. The temporary pair of eights in memory is expected.</p>
+    <ol><li><a href="/algorithms/insertion-sort/?algo=insertion&amp;array=2,5,5,8,5,9&amp;order=ascending&amp;step=0#visualizer-section">Step 0</a> · <code>[2, 5, 5, 8, 5, 9]</code><br>Initial array ready for Insertion Sort.</li><li><a href="/algorithms/insertion-sort/?algo=insertion&amp;array=2,5,5,8,5,9&amp;order=ascending&amp;step=16#visualizer-section">Step 16</a> · <code>[2, 5, 5, 8, 8, 9]</code><br>Shifted 8 from index 3 to index 4.</li><li><a href="/algorithms/insertion-sort/?algo=insertion&amp;array=2,5,5,8,5,9&amp;order=ascending&amp;step=19#visualizer-section">Step 19</a> · <code>[2, 5, 5, 5, 8, 9]</code><br>Inserted key 5 into position 3.</li><li><a href="/algorithms/insertion-sort/?algo=insertion&amp;array=2,5,5,8,5,9&amp;order=ascending&amp;step=25#visualizer-section">Step 25</a> · <code>[2, 5, 5, 5, 8, 9]</code><br>Insertion Sort finished.</li></ol>
+    <p>Open any step to load this example in NatureView. Use Previous Step to see what changed.</p>
+  </section>
     <section id="implementation-section" class="reference-impl-section" aria-label="Verified Reference Implementations">
       <div class="impl-header-card">
         <div class="impl-title-block">
@@ -779,27 +793,26 @@
       <section id="faq-section" class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Insertion Sort Interview &amp; Frequently Asked Questions</h2>
         <div class="editorial-faq-stack">
-          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Would binary search remove the quadratic case?</h3>
+            <p class="editorial-faq-a">It can locate the gap faster. In a reversed array the entire prefix must still move for each insertion. On sorted input a single neighbour check per key is enough.</p>
+          </div>
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Why is Insertion Sort preferred for small arrays over Quick Sort or Merge Sort?</h3>
             <p class="editorial-faq-a">Insertion Sort has virtually zero function call overhead, strong sequential cache locality, and very few instructions per iteration, making it faster in practice than divide-and-conquer sorts on very small arrays.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">How does Insertion Sort behave on an array with k inversions?</h3>
             <p class="editorial-faq-a">Its runtime is proportional to O(n + k). When the number of inversions k is small (nearly sorted input), Insertion Sort executes in linear O(n) time.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Can Binary Search reduce Insertion Sort comparisons, and does it reduce total runtime?</h3>
             <p class="editorial-faq-a">Binary search reduces comparison count to O(n log n) (Binary Insertion Sort), but shifting elements in a contiguous array still requires O(n²) worst-case data movements.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Is Insertion Sort stable and online?</h3>
             <p class="editorial-faq-a">Yes. Because it shifts elements only when strictly greater than the key, equal keys preserve their original order (stable), and it can sort elements incrementally as they arrive in a stream (online).</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">How is Insertion Sort used inside Tim Sort and Introsort?</h3>
             <p class="editorial-faq-a">Production hybrid engines switch to Insertion Sort (or Binary Insertion Sort) for small subarrays and short natural runs, avoiding recursive partitioning or merge allocation overhead at small sizes.</p>

@@ -229,7 +229,7 @@ class DirectoryController {
             <span class="dir-tag ${algo.inPlace ? 'tag-blue' : 'tag-muted'}">${algo.inPlace ? 'In-Place' : 'Out-of-Place'}</span>
           </div>
           <a href="/algorithms/${algo.slug}/" class="dir-explore-link">
-            <span>Explore</span>
+            <span>Try ${algo.name}</span>
             <span>→</span>
           </a>
         </div>

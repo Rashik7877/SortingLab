@@ -582,6 +582,19 @@ const GUIDES = [
   }
 ];
 
+const decisionGuide = `
+<section class="study-card" id="decisions">
+  <h2>Choose a sort under constraints</h2>
+  <p>Before reading the complexity table, decide what you can spend. A small update, a hard memory limit and a requirement to preserve ties lead to different answers.</p>
+  <h3>Insertion Sort vs Merge Sort</h3>
+  <p>Imagine appending 49 to the ordered scores [10, 20, 30, 40, 50]. Insertion needs one shift and a check against 40. The merge routine still splits and combines the whole list. Now append a batch of low scores. Each new key crosses most of the original list. If both batches are sorted, merge them directly in one linear pass. If neither is sorted, full Merge Sort gives a predictable O(n log n) bound at the cost of a buffer.</p>
+  <div class="study-actions"><a href="/algorithms/insertion-sort/#replay">Follow a shift</a><a href="/algorithms/merge-sort/#replay">Follow a merge</a></div>
+  <h3>Quick Sort vs Heap Sort</h3>
+  <p>Try [1, 2, 3, 4, 5, 6]. Picking the last key as pivot leaves partitions of sizes five and zero. Repeating this pattern costs 15 pivot comparisons. Doubling the input to twelve raises that count to 66. Heap Sort keeps its tree shallow regardless of arrival order. Choose it when the worst-case bound matters and ties may move. With well-balanced partitions, Quick Sort scans contiguous regions, which can help memory locality.</p>
+  <p>Neither method guarantees stable ties. For records that must retain their original order, consider a stable merge or compare a pair consisting of the key and its original index.</p>
+  <div class="study-actions"><a href="/algorithms/quick-sort/?algo=quick&amp;array=1,2,3,4,5,6">Trace ordered pivots</a><a href="/algorithms/heap-sort/?algo=heap&amp;array=1,2,3,4,5,6">Build the same heap</a><a href="/learn/#practice">Practice your answer</a></div>
+</section>`;
+
 function renderGuideHtml(guide) {
   const canonicalUrl = `https://www.sortinglab.in${guide.route}`;
   const jsonLd = {
@@ -735,7 +748,7 @@ function renderGuideHtml(guide) {
     </section>
 
     <article class="algo-editorial-guide" style="margin-top: 24px;">
-      ${guide.bodyHtml}
+      ${guide.route === '/compare/all-sorting-algorithms/' ? decisionGuide : ''}${guide.bodyHtml}
       ${faqHtml}
     </article>
   </main>

@@ -121,6 +121,14 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "Would this work for widely spaced IDs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A dense table pays for every integer between the extremes. The sparse fallback stores occupied keys and orders them separately. That extra ordering work changes the usual linear range analysis."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Why can Counting Sort beat the theoretical lower bound O(n log n)?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -254,16 +262,17 @@
       <nav class="algo-jump-bar" aria-label="Page section navigation">
         <a href="#visualizer-section" class="jump-link">Visualizer</a>
         <span class="jump-sep">·</span>
-        <a href="#implementation-section" class="jump-link">Reference Code</a>
+        <a href="#implementation-section" class="jump-link">Code</a>
+        <a href="#replay" class="jump-link">Worked example</a>
         <span class="jump-sep">·</span>
-        <a href="#overview-section" class="jump-link">Editorial Guide</a>
+        <a href="#overview-section" class="jump-link">Study guide</a>
         <span class="jump-sep">·</span>
         <a href="#challenge-section" class="jump-link">Assessment</a>
       </nav>
     </div>
 
     <!-- Interactive Learning Workspace (Centered Balanced 2-Column Layout) -->
-    <section id="visualizer-section" class="workspace-stage-section" aria-label="Algorithm Learning Workspace">
+      <section id="visualizer-section" class="workspace-stage-section" aria-label="Algorithm Learning Workspace">
       <div class="workspace-grid">
 
         <!-- MAIN AREA -->
@@ -324,7 +333,7 @@
               </button>
             </div>
             <div class="step-progress-badge">
-              <span class="step-progress-title">Current Step:</span>
+              <button id="run-steps" type="button">Play</button><select id="step-speed" aria-label="Playback speed"><option value="1800">0.5×</option><option value="900" selected>1×</option><option value="450">2×</option></select>
               <span id="step-counter-label" class="step-counter-text">Step 0 of 0</span>
             </div>
           </div>
@@ -356,7 +365,7 @@
             <div class="exp-header-row">
               <div class="exp-status-cluster">
                 <span id="exp-badge" class="exp-status-pill">READY</span>
-                <h2 id="exp-title" class="exp-title">Initial Ready State</h2>
+                <h2 aria-live="polite" id="exp-title" class="exp-title">Initial Ready State</h2>
               </div>
               <span id="exp-step" class="exp-step-indicator">Step 0 of 0</span>
             </div>
@@ -532,6 +541,11 @@
     </section>
 
     <!-- Verified Reference Implementations (5 Languages) -->
+    <section class="study-card" id="replay">
+    <h2>Where is the bin for zero?</h2><p>Subtract the minimum, −2, from each key. Zero now uses bin 2. The counts are 2, 0, 1, 2, 0, 1. Empty bins explain why neither −1 nor 2 appears when the keys are written back.</p>
+    <ol><li><a href="/algorithms/counting-sort/?algo=counting&amp;array=-2,1,-2,0,1,3&amp;order=ascending&amp;step=0#visualizer-section">Step 0</a> · <code>[-2, 1, -2, 0, 1, 3]</code><br>Initial array ready for Counting Sort.</li><li><a href="/algorithms/counting-sort/?algo=counting&amp;array=-2,1,-2,0,1,3&amp;order=ascending&amp;step=17#visualizer-section">Step 17</a> · <code>[-2, -2, -2, 0, 1, 3]</code><br>Writing sorted element -2 into index 1.</li><li><a href="/algorithms/counting-sort/?algo=counting&amp;array=-2,1,-2,0,1,3&amp;order=ascending&amp;step=19#visualizer-section">Step 19</a> · <code>[-2, -2, 0, 0, 1, 3]</code><br>Writing sorted element 0 into index 2.</li><li><a href="/algorithms/counting-sort/?algo=counting&amp;array=-2,1,-2,0,1,3&amp;order=ascending&amp;step=28#visualizer-section">Step 28</a> · <code>[-2, -2, 0, 1, 1, 3]</code><br>Counting Sort completed.</li></ol>
+    <p>Open any step to load this example in NatureView. Use Previous Step to see what changed.</p>
+  </section>
     <section id="implementation-section" class="reference-impl-section" aria-label="Verified Reference Implementations">
       <div class="impl-header-card">
         <div class="impl-title-block">
@@ -802,27 +816,26 @@
       <section id="faq-section" class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Counting Sort Interview &amp; Frequently Asked Questions</h2>
         <div class="editorial-faq-stack">
-          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Would this work for widely spaced IDs?</h3>
+            <p class="editorial-faq-a">A dense table pays for every integer between the extremes. The sparse fallback stores occupied keys and orders them separately. That extra ordering work changes the usual linear range analysis.</p>
+          </div>
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Why can Counting Sort beat the theoretical lower bound O(n log n)?</h3>
             <p class="editorial-faq-a">The O(n log n) bound applies strictly to comparison-based sorting models (decision trees). Counting Sort uses direct integer indexing instead of pairwise comparisons.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Why must we iterate in reverse during the placement phase?</h3>
             <p class="editorial-faq-a">To guarantee stability. When duplicate keys exist, iterating backwards ensures that the element appearing last in the input is placed at the highest available prefix slot.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">When does Counting Sort become inefficient compared to comparison sorts?</h3>
             <p class="editorial-faq-a">When the key range k is much larger than n (e.g., k = O(n²)). In that scenario, both runtime O(n + k) and auxiliary count array space become prohibitive compared to O(n log n) comparison sorts.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Can Counting Sort handle negative integers?</h3>
             <p class="editorial-faq-a">Yes. By subtracting the minimum value (index = val - min), negative integers shift cleanly into zero-based array indices over a count array of size max - min + 1.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">How is Counting Sort related to Radix Sort?</h3>
             <p class="editorial-faq-a">LSD Radix Sort relies on Counting Sort (with base b = 10 or 256) as its stable subroutine to sort keys one digit or byte at a time.</p>

@@ -121,6 +121,14 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "Can we keep the names in order?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Lift out the minimum and shift the intervening block right. This stable variant sacrifices the small write count that makes ordinary selection useful. Both versions still inspect every remaining candidate."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Why does Selection Sort perform at most O(n) swaps?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -254,16 +262,17 @@
       <nav class="algo-jump-bar" aria-label="Page section navigation">
         <a href="#visualizer-section" class="jump-link">Visualizer</a>
         <span class="jump-sep">·</span>
-        <a href="#implementation-section" class="jump-link">Reference Code</a>
+        <a href="#implementation-section" class="jump-link">Code</a>
+        <a href="#replay" class="jump-link">Worked example</a>
         <span class="jump-sep">·</span>
-        <a href="#overview-section" class="jump-link">Editorial Guide</a>
+        <a href="#overview-section" class="jump-link">Study guide</a>
         <span class="jump-sep">·</span>
         <a href="#challenge-section" class="jump-link">Assessment</a>
       </nav>
     </div>
 
     <!-- Interactive Learning Workspace (Centered Balanced 2-Column Layout) -->
-    <section id="visualizer-section" class="workspace-stage-section" aria-label="Algorithm Learning Workspace">
+      <section id="visualizer-section" class="workspace-stage-section" aria-label="Algorithm Learning Workspace">
       <div class="workspace-grid">
 
         <!-- MAIN AREA -->
@@ -324,7 +333,7 @@
               </button>
             </div>
             <div class="step-progress-badge">
-              <span class="step-progress-title">Current Step:</span>
+              <button id="run-steps" type="button">Play</button><select id="step-speed" aria-label="Playback speed"><option value="1800">0.5×</option><option value="900" selected>1×</option><option value="450">2×</option></select>
               <span id="step-counter-label" class="step-counter-text">Step 0 of 0</span>
             </div>
           </div>
@@ -356,7 +365,7 @@
             <div class="exp-header-row">
               <div class="exp-status-cluster">
                 <span id="exp-badge" class="exp-status-pill">READY</span>
-                <h2 id="exp-title" class="exp-title">Initial Ready State</h2>
+                <h2 aria-live="polite" id="exp-title" class="exp-title">Initial Ready State</h2>
               </div>
               <span id="exp-step" class="exp-step-indicator">Step 0 of 0</span>
             </div>
@@ -532,6 +541,11 @@
     </section>
 
     <!-- Verified Reference Implementations (5 Languages) -->
+    <section class="study-card" id="replay">
+    <h2>Give the two fours different names</h2><p>Call the first two entries Ada and Ben. The scan remembers the position of 1 without moving either four. Swapping 1 into the first slot puts Ada behind Ben. Even a strict test for a new minimum cannot protect their order.</p>
+    <ol><li><a href="/algorithms/selection-sort/?algo=selection&amp;array=4,4,1,3,2&amp;order=ascending&amp;step=0#visualizer-section">Step 0</a> · <code>[4, 4, 1, 3, 2]</code><br>Initial array ready for Selection Sort.</li><li><a href="/algorithms/selection-sort/?algo=selection&amp;array=4,4,1,3,2&amp;order=ascending&amp;step=7#visualizer-section">Step 7</a> · <code>[1, 4, 4, 3, 2]</code><br>Swapped current minimum (1) at index 2 into sorted position at index 0.</li><li><a href="/algorithms/selection-sort/?algo=selection&amp;array=4,4,1,3,2&amp;order=ascending&amp;step=15#visualizer-section">Step 15</a> · <code>[1, 2, 4, 3, 4]</code><br>Swapped current minimum (2) at index 4 into sorted position at index 1.</li><li><a href="/algorithms/selection-sort/?algo=selection&amp;array=4,4,1,3,2&amp;order=ascending&amp;step=27#visualizer-section">Step 27</a> · <code>[1, 2, 3, 4, 4]</code><br>Selection Sort finished.</li></ol>
+    <p>Open any step to load this example in NatureView. Use Previous Step to see what changed.</p>
+  </section>
     <section id="implementation-section" class="reference-impl-section" aria-label="Verified Reference Implementations">
       <div class="impl-header-card">
         <div class="impl-title-block">
@@ -781,27 +795,26 @@
       <section id="faq-section" class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">7</span> Selection Sort Interview &amp; Frequently Asked Questions</h2>
         <div class="editorial-faq-stack">
-          
+          <div class="editorial-faq-item">
+            <h3 class="editorial-faq-q">Can we keep the names in order?</h3>
+            <p class="editorial-faq-a">Lift out the minimum and shift the intervening block right. This stable variant sacrifices the small write count that makes ordinary selection useful. Both versions still inspect every remaining candidate.</p>
+          </div>
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Why does Selection Sort perform at most O(n) swaps?</h3>
             <p class="editorial-faq-a">In each outer pass, Selection Sort finds the extremum of the unsorted segment and performs at most one swap. Over n passes, it performs at most n - 1 swaps.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Give an example showing that Selection Sort is unstable.</h3>
             <p class="editorial-faq-a">Consider array [4a, 4b, 1]. In the first pass, min is 1 at index 2, which swaps with 4a at index 0. The array becomes [1, 4b, 4a], reversing the original order of 4a and 4b.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Can Selection Sort achieve O(n) best-case time if the array is already sorted?</h3>
             <p class="editorial-faq-a">No. Standard Selection Sort must scan every unsorted element to verify that no smaller element exists, resulting in exactly n(n - 1) / 2 comparisons regardless of initial order.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">When is Selection Sort preferred over Bubble Sort or Insertion Sort?</h3>
             <p class="editorial-faq-a">Selection Sort is preferred when memory writes are significantly more expensive than reads (such as flash or EEPROM storage), because it performs at most n - 1 swaps compared to up to O(n²) writes in Bubble or Insertion Sort.</p>
           </div>
-          
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">What is the space complexity of Selection Sort?</h3>
             <p class="editorial-faq-a">Selection Sort uses O(1) auxiliary space because it tracks only loop counters and the index of the current minimum element within the input array.</p>
