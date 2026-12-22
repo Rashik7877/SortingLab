@@ -225,7 +225,14 @@
     </section>
 
     <article class="algo-editorial-guide" style="margin-top: 24px;">
-      
+      <section class="study-card" id="practice">
+    <h2>Where does the missing 2 live?</h2>
+    <p>Inserting 2 into <code>[3, 6, 9, 2]</code> produces a surprising intermediate state. After copying 9 one slot right, the array reads <code>[3, 6, 9, 9]</code>. The 2 survives in a local variable called the key. Two more shifts make room to write it back at the front.</p>
+    <p>This needs a saved key and a few indices even if the prefix contains a million values. The visualizer keeps snapshots so you can rewind. That extra storage belongs to the teaching tool. Include it if you are estimating the browser tab’s memory use, and exclude it when reasoning about the underlying insertion loop.</p>
+    <details><summary>Does returning the original array prove a sort is in place?</summary>
+      <p>No. A routine can allocate a second array, sort into it, copy everything back and return the original reference. Look at what is alive at the busiest point, including recursive calls. The return value alone cannot tell you the peak space cost.</p>
+    </details>
+    <div class="study-actions"><a href="/algorithms/insertion-sort/?algo=insertion&amp;array=3,6,9,2">Find the pair of nines</a><a href="/learn/space-complexity-explained/">Budget temporary storage</a></div></section>
       <section class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Strict O(1) vs. Logarithmic Stack In-Place</h2>
         <p class="editorial-prose">

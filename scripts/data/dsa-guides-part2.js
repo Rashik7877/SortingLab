@@ -22,7 +22,7 @@ export const DSA_GUIDES_PART2 = [
       },
       {
         q: 'How deep is the recursion stack in Merge Sort vs. Quick Sort?',
-        a: 'Merge Sort always halves the array, bounding stack depth strictly to O(log n). Quick Sort averages O(log n) stack depth, but unbalanced pivots can grow stack depth to O(n) unless tail-call recursion recurses on the smaller slice first.'
+        a: 'Merge Sort always halves the array, bounding stack depth strictly to O(log n). Quick Sort averages O(log n) stack depth, but unbalanced pivots can grow stack depth to O(n) in a direct recursive implementation. The visualizer recurses on the smaller side and loops over the larger side to limit stack depth.'
       }
     ],
     bodyHtml: `
@@ -67,7 +67,7 @@ export const DSA_GUIDES_PART2 = [
       },
       {
         q: 'Which sorting algorithm is best overall?',
-        a: 'There is no single winner for every workload: Quick Sort leads on in-memory primitives, Tim Sort leads on real-world object collections needing stability, Heap Sort leads under strict O(1) memory + O(n log n) guarantees, and Counting/Radix win on bounded integer keys.'
+        a: 'There is no single winner for every workload: the choice depends on the key range, existing order, space budget and what should happen to equal keys.'
       }
     ],
     bodyHtml: `
@@ -94,18 +94,18 @@ export const DSA_GUIDES_PART2 = [
     sectionName: 'Learn',
     sectionUrl: 'https://www.sortinglab.in/learn/',
     activeNav: 'learn',
-    title: 'Searching Algorithms — Linear vs Binary & Pre-Sorting | SortingLab',
-    description: 'Compare searching algorithms: Linear Search O(n) vs Binary Search O(log n), preconditions, break-even analysis for sorting before searching, and key trade-offs.',
-    h1: 'Searching Algorithms',
-    subtitle: 'Understanding how data organization governs lookup speed—and when sorting an array first pays off across repeated searches.',
+    title: 'Linear vs Binary Search — Sorting Cost Calculator | SortingLab',
+    description: 'Enter a list and search targets. Trace linear and binary search, count Merge Sort comparisons and find when sorting first saves checks.',
+    h1: 'Linear vs binary search',
+    subtitle: 'Compare repeated scans with sorting once and searching the sorted copy. Try early hits, missing values and batches of requests.',
     faqs: [
       {
         q: 'When is it worth sorting an array before searching it?',
-        a: 'Sorting takes O(n log n) time once. If you perform k searches, sorting + k Binary Searches costs O(n log n + k log n), which beats k Linear Searches O(k * n) whenever k exceeds roughly log₂ n.'
+        a: 'If a batch saves s probes after sorting, compare that saving with the one-time setup cost. With 17 setup checks and seven saved per batch, three batches are enough. If s is zero or negative, sorting never reduces the count.'
       },
       {
         q: 'What is the precondition for Binary Search?',
-        a: 'The collection must already be sorted in monotonic order and support O(1) random access (such as a contiguous array).'
+        a: 'The entries must be ordered by the key and rule used for searching. Constant-time access to the midpoint gives logarithmic search time. Walking to the midpoint of a linked list can cost much more.'
       }
     ],
     bodyHtml: `
@@ -121,7 +121,7 @@ export const DSA_GUIDES_PART2 = [
           </table>
         </div>
         <p class="editorial-prose">
-          <strong>Break-Even Intuition:</strong> On an unsorted array of 1,000,000 elements, 1 lookup via <a href="/learn/linear-search/" class="inline-text-link">Linear Search</a> takes at most 1,000,000 checks, whereas sorting first (~20,000,000 operations) only pays off once you run more than ~20 lookups. That direct connection is why sorting is a foundational preprocessing step across databases and search indices.
+          A search on an array of one million entries needs at most 20 midpoint visits once the array is ordered. A scan can take a million visits, but it also finds the first entry immediately. A useful estimate therefore needs both the cost of ordering the list and a realistic mix of hits and misses.
         </p>
       </section>
     `
@@ -150,7 +150,7 @@ export const DSA_GUIDES_PART2 = [
       <section class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> The Three Phases: Divide, Conquer, Combine</h2>
         <ol class="editorial-list">
-          <li><strong>Divide:</strong> Split the input problem of size <code>n</code> into smaller subproblems of size ~<code>n / 2</code>.</li>
+          <li><strong>Divide:</strong> Split the input into smaller problems. Merge Sort halves the range, while Quick Sort can produce very unequal parts.</li>
           <li><strong>Conquer:</strong> Solve each subproblem recursively until hitting a base case (size 0 or 1).</li>
           <li><strong>Combine:</strong> Merge subproblem answers into the final solution (if not already combined in-place).</li>
         </ol>
@@ -180,7 +180,7 @@ export const DSA_GUIDES_PART2 = [
     faqs: [
       {
         q: 'Does stability matter when sorting a simple array of plain integers?',
-        a: 'No, because two 5s in an int[] array are indistinguishable. Stability matters when sorting objects, database rows, or tuples where equal keys carry distinct secondary fields (like Name or Timestamp).'
+        a: 'If the output only contains integers, two 5s look identical. Stability matters when sorting objects, database rows, or tuples where equal keys carry distinct secondary fields (like Name or Timestamp).'
       },
       {
         q: 'Can any unstable sorting algorithm be made stable?',

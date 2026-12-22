@@ -233,7 +233,14 @@
     </section>
 
     <article class="algo-editorial-guide" style="margin-top: 24px;">
-      
+      <section class="study-card" id="practice">
+    <h2>Prove a tight bound with two simple inequalities</h2>
+    <p>Selection Sort checks exactly <code>C(n) = n(n − 1) / 2</code> pairs. To prove an upper bound, replace <code>n − 1</code> by the larger <code>n</code>. That gives <code>C(n) ≤ n² / 2</code>. For a lower bound, use <code>n − 1 ≥ n / 2</code> whenever <code>n ≥ 2</code>.</p>
+    <p>Now the count sits between <code>n² / 4</code> and <code>n² / 2</code> for every size from two onward. These fixed multiples are the evidence for Θ(n²). At six items the interval is 9 to 18, and the replay counts 15.</p>
+    <details><summary>Is O(n³) also true?</summary>
+      <p>Yes. For positive n, the same upper bound fits under n³. It gives a looser ceiling. If someone predicts an eightfold increase when the input doubles, compare the exact counts at 6 and 12 items. They rise from 15 to 66.</p>
+    </details>
+    <div class="study-actions"><a href="/compare/bubble-sort-vs-selection-sort/#case-study">Check the bound on two orders →</a></div></section>
       <section class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Formal Meaning of O, Ω, and Θ</h2>
         <p class="editorial-prose">

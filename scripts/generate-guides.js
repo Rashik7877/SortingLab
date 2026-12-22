@@ -4,7 +4,10 @@ import { fileURLToPath } from 'url';
 import { COMPLEXITY_DATA, ALGORITHM_ORDER } from '../assets/js/complexity.js';
 import { CODE_IMPLEMENTATIONS } from '../assets/js/code-implementations.js';
 import { highlightCode } from '../assets/js/syntax-highlighter.js';
-import { renderHeader, renderFooter } from './site-layout.js';
+import { ADSENSE_SCRIPT, renderHeader, renderFooter } from './site-layout.js';
+import { searchLesson } from './data/search-lesson.js';
+import { renderPractice } from './data/practice.js';
+import { renderComparisonStudy } from './data/comparison-studies.js';
 import { DSA_GUIDES_PART1 } from './data/dsa-guides-part1.js';
 import { DSA_GUIDES_PART2 } from './data/dsa-guides-part2.js';
 
@@ -131,7 +134,7 @@ const GUIDES = [
         <div class="contextual-links-bar">
           <a href="/algorithms/bubble-sort/" class="contextual-link-pill">Visualize Bubble Sort →</a>
           <a href="/algorithms/selection-sort/" class="contextual-link-pill">Visualize Selection Sort →</a>
-          <a href="/compare/" class="contextual-link-pill">Run Both in Compare Lab →</a>
+          <a href="/compare/" class="contextual-link-pill">Open Compare Lab →</a>
         </div>
       </section>
 
@@ -177,7 +180,7 @@ const GUIDES = [
       },
       {
         q: 'What is the worst-case time complexity of Quick Sort and how is it avoided?',
-        a: 'Standard Quick Sort degrades to O(n²) if the chosen pivot repeatedly lands at an extreme (such as the last element on already sorted data). Randomized pivots, median-of-three selection, or Introsort’s Heap Sort fallback prevent this.'
+        a: 'Standard Quick Sort degrades to O(n²) if the chosen pivot repeatedly lands at an extreme (such as the last element on already sorted data). Sampling pivots can reduce the risk. A depth limit with a Heap Sort fallback bounds the worst case.'
       },
       {
         q: 'How do their space complexities compare?',
@@ -206,7 +209,7 @@ const GUIDES = [
         <div class="contextual-links-bar">
           <a href="/algorithms/merge-sort/" class="contextual-link-pill">Visualize Merge Sort →</a>
           <a href="/algorithms/quick-sort/" class="contextual-link-pill">Visualize Quick Sort →</a>
-          <a href="/compare/" class="contextual-link-pill">Benchmark Both in Compare Lab →</a>
+          <a href="/compare/" class="contextual-link-pill">Open Compare Lab →</a>
         </div>
       </section>
 
@@ -234,14 +237,14 @@ const GUIDES = [
     sectionName: 'Compare',
     sectionUrl: 'https://www.sortinglab.in/compare/',
     activeNav: 'compare',
-    title: 'Insertion Sort vs Bubble Sort — Why Shifting Wins | SortingLab',
+    title: 'Insertion Sort vs Bubble Sort — Shifts and Swaps | SortingLab',
     description: 'Compare Insertion Sort vs Bubble Sort across memory writes, adaptive O(n) behavior, online streaming support, and hybrid sorting usage.',
     h1: 'Insertion Sort vs Bubble Sort',
-    subtitle: 'Both are stable, in-place O(n²) comparison sorts with O(n) best-case complexity, yet Insertion Sort consistently beats Bubble Sort in practice and powers real-world hybrid sorts.',
+    subtitle: 'Both are stable, in-place O(n²) comparison sorts with O(n) best-case complexity, yet the number of writes depends on which keys are displaced and how far they move.',
     faqs: [
       {
-        q: 'Why is Insertion Sort faster than Bubble Sort even though both are O(n²)?',
-        a: 'Insertion Sort shifts elements directly into place with 1 array write per step, whereas Bubble Sort performs a full 3-assignment swap for every out-of-order adjacent pair and stops scanning only after reaching the unsorted boundary.'
+        q: 'When can Insertion Sort use fewer array writes?',
+        a: 'Moving a key left by three positions costs three shifts and one final placement. Bubble Sort needs three swaps, each writing two array slots. For a move of just one position they tie.'
       },
       {
         q: 'Can Bubble Sort work as an online algorithm like Insertion Sort?',
@@ -268,7 +271,7 @@ const GUIDES = [
               <tr><td><strong>Best-Case Time</strong></td><td><code>O(n)</code></td><td><code>O(n)</code> (with early-exit flag)</td></tr>
               <tr><td><strong>Average-Case Time</strong></td><td><code>O(n²)</code> (~<code>n²/4</code> shifts)</td><td><code>O(n²)</code> (~<code>n²/4</code> swaps)</td></tr>
               <tr><td><strong>Worst-Case Time</strong></td><td><code>O(n²)</code></td><td><code>O(n²)</code></td></tr>
-              <tr><td><strong>Writes per Inversion</strong></td><td>1 shift write (+1 final key placement)</td><td>1 full swap (3 temporary writes)</td></tr>
+              <tr><td><strong>Writes per Inversion</strong></td><td>1 shift write (+1 final key placement)</td><td>1 swap (2 array writes)</td></tr>
               <tr><td><strong>Auxiliary Space</strong></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
               <tr><td><strong>Stability</strong></td><td>Stable</td><td>Stable</td></tr>
               <tr><td><strong>Online Streaming</strong></td><td>Yes</td><td>No</td></tr>
@@ -278,7 +281,7 @@ const GUIDES = [
         <div class="contextual-links-bar">
           <a href="/algorithms/insertion-sort/" class="contextual-link-pill">Visualize Insertion Sort →</a>
           <a href="/algorithms/bubble-sort/" class="contextual-link-pill">Visualize Bubble Sort →</a>
-          <a href="/compare/" class="contextual-link-pill">Run Both in Compare Lab →</a>
+          <a href="/compare/" class="contextual-link-pill">Open Compare Lab →</a>
         </div>
       </section>
 
@@ -349,7 +352,7 @@ const GUIDES = [
         <div class="contextual-links-bar">
           <a href="/algorithms/counting-sort/" class="contextual-link-pill">Visualize Counting Sort →</a>
           <a href="/algorithms/radix-sort/" class="contextual-link-pill">Visualize Radix Sort →</a>
-          <a href="/compare/" class="contextual-link-pill">Compare Both in Compare Lab →</a>
+          <a href="/compare/" class="contextual-link-pill">Open Compare Lab →</a>
         </div>
       </section>
 
@@ -590,12 +593,16 @@ const decisionGuide = `
   <p>Imagine appending 49 to the ordered scores [10, 20, 30, 40, 50]. Insertion needs one shift and a check against 40. The merge routine still splits and combines the whole list. Now append a batch of low scores. Each new key crosses most of the original list. If both batches are sorted, merge them directly in one linear pass. If neither is sorted, full Merge Sort gives a predictable O(n log n) bound at the cost of a buffer.</p>
   <div class="study-actions"><a href="/algorithms/insertion-sort/#replay">Follow a shift</a><a href="/algorithms/merge-sort/#replay">Follow a merge</a></div>
   <h3>Quick Sort vs Heap Sort</h3>
-  <p>Try [1, 2, 3, 4, 5, 6]. Picking the last key as pivot leaves partitions of sizes five and zero. Repeating this pattern costs 15 pivot comparisons. Doubling the input to twelve raises that count to 66. Heap Sort keeps its tree shallow regardless of arrival order. Choose it when the worst-case bound matters and ties may move. With well-balanced partitions, Quick Sort scans contiguous regions, which can help memory locality.</p>
+  <p>Try [4, 4, 4, 4, 4, 4]. The visualizer picks the median of three when it can, then sends only strictly smaller keys to the left. Every split leaves one side empty. This costs 15 pivot comparisons. Doubling the input to twelve raises that count to 66. Heap Sort keeps its tree shallow regardless of arrival order. Choose it when the worst-case bound matters and ties may move. With well-balanced partitions, Quick Sort scans contiguous regions, which can help memory locality.</p>
   <p>Neither method guarantees stable ties. For records that must retain their original order, consider a stable merge or compare a pair consisting of the key and its original index.</p>
-  <div class="study-actions"><a href="/algorithms/quick-sort/?algo=quick&amp;array=1,2,3,4,5,6">Trace ordered pivots</a><a href="/algorithms/heap-sort/?algo=heap&amp;array=1,2,3,4,5,6">Build the same heap</a><a href="/learn/#practice">Practice your answer</a></div>
+  <div class="study-actions"><a href="/algorithms/quick-sort/?algo=quick&amp;array=4,4,4,4,4,4">Trace tied pivots</a><a href="/algorithms/heap-sort/?algo=heap&amp;array=4,4,4,4,4,4">Build the same heap</a><a href="/learn/#practice">Practice your answer</a></div>
 </section>`;
 
 function renderGuideHtml(guide) {
+  const activity = guide.route === '/learn/searching-algorithms/' ? searchLesson
+    : guide.activeNav === 'learn' ? renderPractice(guide.route)
+    : guide.route === '/compare/all-sorting-algorithms/' ? decisionGuide
+    : renderComparisonStudy(guide.route);
   const canonicalUrl = `https://www.sortinglab.in${guide.route}`;
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -688,9 +695,7 @@ function renderGuideHtml(guide) {
   <link rel="canonical" href="${canonicalUrl}">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 
-  <!-- Google AdSense -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8449670486875205"
-     crossorigin="anonymous"></script>
+  ${ADSENSE_SCRIPT}
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="article">
@@ -749,14 +754,14 @@ function renderGuideHtml(guide) {
     </section>
 
     <article class="algo-editorial-guide" style="margin-top: 24px;">
-      ${guide.route === '/compare/all-sorting-algorithms/' ? decisionGuide : ''}${guide.bodyHtml}
+      ${activity}${guide.bodyHtml}
       ${faqHtml}
     </article>
   </main>
 
   ${renderFooter()}
 
-  <script type="module" src="/assets/js/nav.js"></script>
+  <script type="module" src="/assets/js/nav.js"></script>${guide.route === '/learn/searching-algorithms/' ? '\n  <script type="module" src="/assets/js/search-lesson.js"></script>' : ''}
 </body>
 </html>
 `;

@@ -3,7 +3,6 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import {
   ANTI_FOUC_SCRIPT,
-  ADSENSE_SCRIPT,
   renderHeader,
   renderFooter,
   escapeHTML
@@ -48,6 +47,12 @@ const TRUST_PAGES = [
 
       <section class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Open Source &amp; Maintenance</h2>
+        <p class="editorial-prose">
+          <strong>December 22, 2026</strong> · The <a class="inline-text-link" href="/learn/searching-algorithms/#lookup-lab">search calculator</a> now counts the cost of sorting before a lookup. The <a class="inline-text-link" href="/experiment-lab/">Experiment Lab</a> supports repeatable inputs and CSV downloads. We corrected the Quick Sort pivot example and clarified what the timing measurements include.
+        </p>
+        <p class="editorial-prose">
+          To check an example, open its replay and compare the final counters with the guide. The four paired comparison guides calculate their tables from the same JavaScript functions as the live replays when the site is built. The search exercise uses the visualizer’s Merge Sort to count setup comparisons.
+        </p>
         <p class="editorial-prose">
           SortingLab is maintained openly with source code available on <a href="https://github.com/Rashik7877/SortingLab" target="_blank" rel="noopener noreferrer" class="inline-text-link">GitHub</a>. Corrections, bug reports, accessibility improvements, and educational suggestions are welcomed via email at <a href="mailto:sortinglab.in@gmail.com" class="inline-text-link">sortinglab.in@gmail.com</a> or through our <a href="/contact/" class="inline-text-link">Contact page</a>.
         </p>
@@ -109,7 +114,7 @@ const TRUST_PAGES = [
     title: 'Privacy Policy — Cookies, Advertising & Local Storage | SortingLab',
     description: 'SortingLab Privacy Policy explaining client-side execution, localStorage preferences, Google AdSense advertising cookies, third-party vendors, and user privacy rights.',
     h1: 'Privacy Policy',
-    subtitle: 'Last updated: December 15, 2026. Transparent disclosure of how SortingLab handles browser preferences, analytics-free execution, and Google advertising technologies.',
+    subtitle: 'Updated December 22, 2026. How SortingLab handles browser preferences, shared links and Google advertising technologies.',
     schemaType: 'WebPage',
     bodyHtml: `
       <section class="editorial-section">
@@ -140,7 +145,7 @@ const TRUST_PAGES = [
       <section class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">3</span> Google AdSense, Advertising Cookies &amp; Third-Party Vendors</h2>
         <p class="editorial-prose">
-          Pages include the Google AdSense script. Loading it can send request information to Google even when no ad appears. Where ads are served, cookie use depends on settings and applicable consent choices.
+          Learning tools and guides include the Google AdSense script. Loading it can send request information to Google even when no ad appears. Where ads are served, cookie use depends on settings and applicable consent choices. We leave the script off our About, Contact, Privacy Policy, Terms, Disclaimer and error pages.
         </p>
         <ul class="editorial-list">
           <li><strong>Third-party vendors and cookies:</strong> Third-party vendors, including Google, use cookies, web beacons, IP addresses, or device/advertising identifiers to serve ads based on a user's prior visits to SortingLab or other websites on the internet.</li>
@@ -303,8 +308,6 @@ function renderTrustPageHtml(page) {
   <meta name="theme-color" content="#f8fafc">
   <link rel="canonical" href="${canonicalUrl}">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-
-  ${ADSENSE_SCRIPT}
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">

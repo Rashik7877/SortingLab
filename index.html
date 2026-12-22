@@ -493,6 +493,8 @@
       gap: 12px;
       box-shadow: var(--highlight-top);
     }
+    .feature-card:is(:hover, :focus-visible) {border-color: var(--color-accent);}
+    .feature-card .showcase-card-link {margin-top:auto; color:var(--color-accent-text); font-weight:600;}
     .feature-icon-box {
       width: 36px;
       height: 36px;
@@ -505,13 +507,13 @@
       color: var(--text-secondary);
     }
     .feature-title {
-      font-size: 15px;
+      font-size: 18px;
       font-weight: 600;
       color: var(--text-primary);
       margin: 0;
     }
     .feature-desc {
-      font-size: 13px;
+      font-size: 15px;
       color: var(--text-secondary);
       line-height: 1.55;
       margin: 0;
@@ -608,7 +610,7 @@
 
       <div class="home-hero-actions">
         <a href="/algorithms/bubble-sort/" class="btn-hero-primary">Try Bubble Sort →</a>
-        <a href="#showcase-section" class="btn-hero-secondary">Browse all 12</a>
+        <a href="#investigations" class="btn-hero-secondary">Try a guided experiment</a>
       </div>
 
       <!-- Live Interactive NatureView Hero Preview -->
@@ -640,12 +642,38 @@
       </div>
     </section>
 
-    <!-- 2. Algorithm Showcase -->
+    <section class="home-section" id="investigations">
+      <div class="home-section-header">
+        <span class="home-section-kicker">Guided experiments</span>
+        <h2 class="home-section-title">Pick a question to test</h2>
+      </div>
+      <div class="features-grid">
+        <a class="feature-card" href="/learn/searching-algorithms/#lookup-lab">
+          <span class="feature-icon-box">01</span>
+          <h3 class="feature-title">Is it worth sorting first?</h3>
+          <p class="feature-desc">Find ticket 4 in a queue of eight IDs. Change the requests and see when a scan costs less than sorting once.</p>
+          <span class="showcase-card-link">Try the search calculator →</span>
+        </a>
+        <a class="feature-card" href="/compare/insertion-sort-vs-bubble-sort/#case-study">
+          <span class="feature-icon-box">02</span>
+          <h3 class="feature-title">Which way is harder to sort?</h3>
+          <p class="feature-desc">Put 1 at the end or 6 at the front. Both lists have five pairs out of order. Predict which one takes more writes.</p>
+          <span class="showcase-card-link">Compare the two runs →</span>
+        </a>
+        <a class="feature-card" href="/learn/time-complexity-explained/#practice">
+          <span class="feature-icon-box">03</span>
+          <h3 class="feature-title">What changes at 100 items?</h3>
+          <p class="feature-desc">Reverse a sorted list. Count the swaps in Bubble Sort and Selection Sort, then rerun the experiment on your device.</p>
+          <span class="showcase-card-link">Check your prediction →</span>
+        </a>
+      </div>
+    </section>
+
     <section class="home-section" id="showcase-section">
       <div class="home-section-header">
         <span class="home-section-kicker">Algorithm showcase</span>
         <h2 class="home-section-title">Explore 12 Interactive Sorting Algorithms</h2>
-        <p class="home-section-desc">From elementary pairwise exchange to industrial divide-and-conquer and hybrid algorithms.</p>
+        <p class="home-section-desc">Choose a sort to try your own numbers, rewind a step or compare the code in five languages.</p>
       </div>
 
       <div class="showcase-grid">
@@ -655,7 +683,7 @@
             <h3 class="showcase-card-title">Bubble Sort</h3>
             <span class="badge difficulty-easy">Easy</span>
           </div>
-          <p class="showcase-card-desc">Repeatedly steps through the array, compares adjacent pairs, and swaps out-of-order elements with early-exit optimization.</p>
+          <p class="showcase-card-desc">Follow a large value to the end in one pass. How many passes does a small value need to reach the front?</p>
           <div class="showcase-card-metrics">
             <span>Avg: O(n²)</span>
             <span class="showcase-card-link">Launch visualizer →</span>
@@ -668,7 +696,7 @@
             <h3 class="showcase-card-title">Selection Sort</h3>
             <span class="badge difficulty-easy">Easy</span>
           </div>
-          <p class="showcase-card-desc">Divides the array into sorted and unsorted regions, repeatedly finding the minimum element to place at the boundary.</p>
+          <p class="showcase-card-desc">Choose the smallest value in the unsorted region. What happens to two tied records when the minimum jumps to the front?</p>
           <div class="showcase-card-metrics">
             <span>Avg: O(n²)</span>
             <span class="showcase-card-link">Launch visualizer →</span>
@@ -681,7 +709,7 @@
             <h3 class="showcase-card-title">Insertion Sort</h3>
             <span class="badge difficulty-easy">Easy</span>
           </div>
-          <p class="showcase-card-desc">Builds the sorted array one element at a time by shifting larger elements right and inserting keys into sorted prefixes.</p>
+          <p class="showcase-card-desc">Pause while a key is held outside the array. Explain the extra copy you see before the key goes back in.</p>
           <div class="showcase-card-metrics">
             <span>Avg: O(n²) · Best: O(n)</span>
             <span class="showcase-card-link">Launch visualizer →</span>
@@ -694,7 +722,7 @@
             <h3 class="showcase-card-title">Merge Sort</h3>
             <span class="badge difficulty-medium">Medium</span>
           </div>
-          <p class="showcase-card-desc">Divide-and-conquer algorithm that recursively halves the array and stably merges sorted subarrays in guaranteed O(n log n).</p>
+          <p class="showcase-card-desc">Combine two appointment lists. Watch how the next appointment is chosen and when the remaining entries can be copied.</p>
           <div class="showcase-card-metrics">
             <span>Avg: O(n log n)</span>
             <span class="showcase-card-link">Launch visualizer →</span>
@@ -707,7 +735,7 @@
             <h3 class="showcase-card-title">Quick Sort</h3>
             <span class="badge difficulty-medium">Medium</span>
           </div>
-          <p class="showcase-card-desc">Industry-standard divide-and-conquer algorithm. Partitions arrays around pivot elements and sorts partitions in place.</p>
+          <p class="showcase-card-desc">Pick the median of three candidates. Find the pivot’s final position before its neighbours are sorted.</p>
           <div class="showcase-card-metrics">
             <span>Avg: O(n log n)</span>
             <span class="showcase-card-link">Launch visualizer →</span>
@@ -720,7 +748,7 @@
             <h3 class="showcase-card-title">Heap Sort</h3>
             <span class="badge difficulty-medium">Medium</span>
           </div>
-          <p class="showcase-card-desc">Transforms the array into a binary max heap and repeatedly extracts the root to achieve in-place guaranteed O(n log n).</p>
+          <p class="showcase-card-desc">Read array positions as parents and children. Repair the heap each time its largest entry moves to the end.</p>
           <div class="showcase-card-metrics">
             <span>Avg: O(n log n)</span>
             <span class="showcase-card-link">Launch visualizer →</span>
@@ -733,7 +761,7 @@
             <h3 class="showcase-card-title">Shell Sort</h3>
             <span class="badge difficulty-medium">Medium</span>
           </div>
-          <p class="showcase-card-desc">Generalization of Insertion Sort that compares distant elements using diminishing gap sequences to resolve inversions rapidly.</p>
+          <p class="showcase-card-desc">Start four places apart. See which values can reach each other before the final gap closes to one.</p>
           <div class="showcase-card-metrics">
             <span>Avg: O(n^(3/2))</span>
             <span class="showcase-card-link">Launch visualizer →</span>
@@ -746,7 +774,7 @@
             <h3 class="showcase-card-title">Counting Sort</h3>
             <span class="badge difficulty-medium">Medium</span>
           </div>
-          <p class="showcase-card-desc">Non-comparison integer sort operating in linear O(n + k) time by tallying item frequencies within discrete ranges.</p>
+          <p class="showcase-card-desc">Sort negative readings by counting frequencies. Locate zero in a table that starts at the smallest reading.</p>
           <div class="showcase-card-metrics">
             <span>Avg: O(n + k)</span>
             <span class="showcase-card-link">Launch visualizer →</span>
@@ -759,7 +787,7 @@
             <h3 class="showcase-card-title">Radix Sort</h3>
             <span class="badge difficulty-medium">Medium</span>
           </div>
-          <p class="showcase-card-desc">Non-comparison distribution sort processing integer keys digit-by-digit from least-significant to most-significant.</p>
+          <p class="showcase-card-desc">Group keys by their last digit. Watch what happens to that order when the tens digit takes over.</p>
           <div class="showcase-card-metrics">
             <span>Avg: O(d · (n + b))</span>
             <span class="showcase-card-link">Launch visualizer →</span>
@@ -772,7 +800,7 @@
             <h3 class="showcase-card-title">Bucket Sort</h3>
             <span class="badge difficulty-medium">Medium</span>
           </div>
-          <p class="showcase-card-desc">Distributes array elements into discrete buckets, sorts each bucket individually, and concatenates the results.</p>
+          <p class="showcase-card-desc">Move one value far from the others and see how much work falls on a single crowded bucket.</p>
           <div class="showcase-card-metrics">
             <span>Avg: O(n + k)</span>
             <span class="showcase-card-link">Launch visualizer →</span>
@@ -785,7 +813,7 @@
             <h3 class="showcase-card-title">Cocktail Sort</h3>
             <span class="badge difficulty-easy">Easy</span>
           </div>
-          <p class="showcase-card-desc">Bidirectional variation of Bubble Sort that traverses arrays alternatively left-to-right and right-to-left.</p>
+          <p class="showcase-card-desc">Send a small key back across the array on the return sweep. Compare its journey with a one-way scan.</p>
           <div class="showcase-card-metrics">
             <span>Avg: O(n²)</span>
             <span class="showcase-card-link">Launch visualizer →</span>
@@ -814,9 +842,9 @@
     <!-- 3. Interactive Assessment Priority Section (Placed Directly After Algorithm Showcase) -->
     <section class="home-section" id="assessment-section">
       <div class="home-section-header">
-        <span class="home-section-kicker">Knowledge evaluation</span>
+        <span class="home-section-kicker">Practice</span>
         <h2 class="home-section-title">Test Your Sorting Skills</h2>
-        <p class="home-section-desc">Choose an algorithm for a ten-question practice round. Each answer unlocks an explanation and a chance to review the idea.
+        <p class="home-section-desc">Choose an algorithm for a ten-question practice round. Each answer unlocks an explanation and a chance to review the idea.</p>
       </div>
 
       <div class="home-assessment-wrap">
@@ -840,84 +868,6 @@
 
         <div id="home-assessment-mount" class="home-assessment-mount">
           <!-- Rendered dynamically by ChallengeEngine -->
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Remaining Learning Features -->
-    <section class="home-section" id="features-section">
-      <div class="home-section-header">
-        <span class="home-section-kicker">Educational architecture</span>
-        <h2 class="home-section-title">From a single step to the whole algorithm</h2>
-        <p class="home-section-desc">Try the same input in two algorithms. Count the writes, check the code and see where their strategies differ.
-      </div>
-
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-              <path d="M2 17l10 5 10-5"></path>
-              <path d="M2 12l10 5 10-5"></path>
-            </svg>
-          </div>
-          <h3 class="feature-title">NatureView Animations</h3>
-          <p class="feature-desc">Perched animal avatars (Ducks, Doves, Eagles, Owls, Parrots, Penguins, Flamingos) animate comparisons, swaps, and pivots with zero distraction.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="5 4 15 12 5 20 5 4"></polygon>
-              <line x1="19" y1="5" x2="19" y2="19"></line>
-            </svg>
-          </div>
-          <h3 class="feature-title">Manual Step Control</h3>
-          <p class="feature-desc">No video progression or confusing autoplay. Navigate operations at your own pace with prominent Next Step and Previous Step controls.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="16 18 22 12 16 6"></polyline>
-              <polyline points="8 6 2 12 8 18"></polyline>
-            </svg>
-          </div>
-          <h3 class="feature-title">5-Language Verified Code</h3>
-          <p class="feature-desc">Explore syntax-verified reference implementations in Java, C, C++, Python, and JavaScript with instant tab switching and one-click copy.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-            </svg>
-          </div>
-          <h3 class="feature-title">Plain English Reasoning</h3>
-          <p class="feature-desc">Every step explains what happened, why the algorithm performed it, and what happens next based on formal invariants.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="20" x2="18" y2="10"></line>
-              <line x1="12" y1="20" x2="12" y2="4"></line>
-              <line x1="6" y1="20" x2="6" y2="14"></line>
-            </svg>
-          </div>
-          <h3 class="feature-title">Side-by-Side Comparison</h3>
-          <p class="feature-desc">Execute multiple algorithms simultaneously on identical input configurations to contrast comparisons, memory writes, and CPU benchmarks.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              <polyline points="9 12 11 14 15 10"></polyline>
-            </svg>
-          </div>
-          <h3 class="feature-title">10-Question Assessments</h3>
-          <p class="feature-desc">Master theoretical concepts, trace edge cases, and evaluate asymptotic bounds with 10 technically verified challenge questions per algorithm.</p>
         </div>
       </div>
     </section>

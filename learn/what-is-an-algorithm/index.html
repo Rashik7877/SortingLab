@@ -233,11 +233,18 @@
     </section>
 
     <article class="algo-editorial-guide" style="margin-top: 24px;">
-      
+      <section class="study-card" id="practice">
+    <h2>Can a maximum be smaller than zero?</h2>
+    <p>A weather station reports <code>[-9, -4, -7]</code>. A program starts with <code>best = 0</code> and replaces it whenever it sees a larger reading. It terminates, uses one variable and returns a temperature the station never recorded.</p>
+    <p>Write down what should hold after every step. After reading the first <em>i</em> temperatures, <code>best</code> must be one of those readings and at least as large as all of them. Starting with the first reading satisfies both conditions. Keeping the larger of the current best and the next reading preserves them.</p>
+    <details><summary>What should happen on a day with no readings?</summary>
+      <p>There is no first reading. Require a nonempty list or return a distinct missing result. A zero is a valid temperature and would make a broken sensor look like a real measurement. Test a single reading, repeated highs and an all-negative day before measuring speed.</p>
+    </details>
+    <div class="study-actions"><a href="/learn/linear-search/">Change the task from maximum to membership →</a></div></section>
       <section class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Core Definition &amp; Five Essential Properties</h2>
         <p class="editorial-prose">
-          In computer science, an <strong>algorithm</strong> is a finite sequence of well-defined instructions designed to solve a class of computational problems. Unlike a heuristic or rough rule of thumb, an algorithm guarantees that for every valid input instance, it will halt in finite time and return the exact specified output.
+          In computer science, an <strong>algorithm</strong> is a finite sequence of well-defined instructions designed to solve a class of computational problems. To check a proposed solution, specify the valid inputs and acceptable outputs, then explain why each valid input leads to a result in finite time.
         </p>
         <ul class="editorial-list">
           <li><strong>Input:</strong> Zero or more well-typed values supplied before or during execution (for example, an integer array <code>[45, 12, 89]</code>).</li>

@@ -241,7 +241,29 @@
     </section>
 
     <article class="algo-editorial-guide" style="margin-top: 24px;">
-      
+      <section class="study-card" id="case-study">
+    <h2>What disappears from the write counter?</h2>
+    <p>Change just one ID from 13 to 913. A dense counter needs a slot for every integer between the minimum and maximum. Radix Sort reads a decimal digit at a time. Predict which cost changes most.</p>
+    <div class="case-grid"><div>
+      <h3>Nearby IDs</h3>
+      <code>[11, 15, 12, 14, 13]</code>
+      <div class="seo-table-wrap"><table class="seo-table" aria-label="Nearby IDs visualizer counts">
+        <thead><tr><th>Algorithm</th><th>Checks</th><th>Swaps</th><th>Writes</th></tr></thead>
+        <tbody><tr><th scope="row">Counting Sort</th><td>4</td><td>0</td><td>5</td></tr><tr><th scope="row">Radix Sort</th><td>0</td><td>0</td><td>5</td></tr></tbody>
+      </table></div>
+      <div class="study-actions"><a href="/compare/?case=close-ids">Replay nearby ids →</a></div>
+    </div><div>
+      <h3>One distant ID</h3>
+      <code>[11, 15, 12, 14, 913]</code>
+      <div class="seo-table-wrap"><table class="seo-table" aria-label="One distant ID visualizer counts">
+        <thead><tr><th>Algorithm</th><th>Checks</th><th>Swaps</th><th>Writes</th></tr></thead>
+        <tbody><tr><th scope="row">Counting Sort</th><td>4</td><td>0</td><td>5</td></tr><tr><th scope="row">Radix Sort</th><td>0</td><td>0</td><td>5</td></tr></tbody>
+      </table></div>
+      <div class="study-actions"><a href="/compare/?case=distant-id">Replay one distant id →</a></div>
+    </div></div>
+    <p>The frequency table grows from 5 slots to 903, including 898 unused IDs. Radix Sort adds only a hundreds pass. The visualizer reports five writes back to the main array in both cases. Neither number includes the work inside the temporary buffers.</p>
+    <details><summary>Why does the table report four checks for Counting Sort and zero for Radix Sort?</summary><p>The visualizer records one range scan step per remaining ID for Counting Sort. Radix Sort records bucket operations separately from pair comparisons. Zero in that column tells you nothing about how many digits were examined. Open the digit visualizer to see the extra pass.</p></details>
+  </section>
       <section class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Side-by-Side Comparison Table</h2>
         <div class="seo-table-wrap">
@@ -262,7 +284,7 @@
         <div class="contextual-links-bar">
           <a href="/algorithms/counting-sort/" class="contextual-link-pill">Visualize Counting Sort →</a>
           <a href="/algorithms/radix-sort/" class="contextual-link-pill">Visualize Radix Sort →</a>
-          <a href="/compare/" class="contextual-link-pill">Compare Both in Compare Lab →</a>
+          <a href="/compare/" class="contextual-link-pill">Open Compare Lab →</a>
         </div>
       </section>
 

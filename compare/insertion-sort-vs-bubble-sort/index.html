@@ -13,7 +13,7 @@
       }
     })();
   </script>
-  <title>Insertion Sort vs Bubble Sort — Why Shifting Wins | SortingLab</title>
+  <title>Insertion Sort vs Bubble Sort — Shifts and Swaps | SortingLab</title>
   <meta name="description" content="Compare Insertion Sort vs Bubble Sort across memory writes, adaptive O(n) behavior, online streaming support, and hybrid sorting usage.">
   <meta name="theme-color" content="#f8fafc">
   <link rel="canonical" href="https://www.sortinglab.in/compare/insertion-sort-vs-bubble-sort/">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.sortinglab.in/compare/insertion-sort-vs-bubble-sort/">
   <meta property="og:site_name" content="SortingLab">
-  <meta property="og:title" content="Insertion Sort vs Bubble Sort — Why Shifting Wins | SortingLab">
+  <meta property="og:title" content="Insertion Sort vs Bubble Sort — Shifts and Swaps | SortingLab">
   <meta property="og:description" content="Compare Insertion Sort vs Bubble Sort across memory writes, adaptive O(n) behavior, online streaming support, and hybrid sorting usage.">
   <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -37,7 +37,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.sortinglab.in/compare/insertion-sort-vs-bubble-sort/">
-  <meta name="twitter:title" content="Insertion Sort vs Bubble Sort — Why Shifting Wins | SortingLab">
+  <meta name="twitter:title" content="Insertion Sort vs Bubble Sort — Shifts and Swaps | SortingLab">
   <meta name="twitter:description" content="Compare Insertion Sort vs Bubble Sort across memory writes, adaptive O(n) behavior, online streaming support, and hybrid sorting usage.">
   <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
 
@@ -50,7 +50,7 @@
         "@type": "WebPage",
         "@id": "https://www.sortinglab.in/compare/insertion-sort-vs-bubble-sort/#webpage",
         "url": "https://www.sortinglab.in/compare/insertion-sort-vs-bubble-sort/",
-        "name": "Insertion Sort vs Bubble Sort — Why Shifting Wins | SortingLab",
+        "name": "Insertion Sort vs Bubble Sort — Shifts and Swaps | SortingLab",
         "description": "Compare Insertion Sort vs Bubble Sort across memory writes, adaptive O(n) behavior, online streaming support, and hybrid sorting usage.",
         "inLanguage": "en",
         "isPartOf": {
@@ -119,10 +119,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Why is Insertion Sort faster than Bubble Sort even though both are O(n²)?",
+            "name": "When can Insertion Sort use fewer array writes?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Insertion Sort shifts elements directly into place with 1 array write per step, whereas Bubble Sort performs a full 3-assignment swap for every out-of-order adjacent pair and stops scanning only after reaching the unsorted boundary."
+              "text": "Moving a key left by three positions costs three shifts and one final placement. Bubble Sort needs three swaps, each writing two array slots. For a move of just one position they tie."
             }
           },
           {
@@ -237,11 +237,33 @@
 
     <section class="algo-editorial-header" style="padding-top: 12px;">
       <h1 class="algo-page-title">Insertion Sort vs Bubble Sort</h1>
-      <p class="algo-editorial-subtitle" style="margin-bottom: 0;">Both are stable, in-place O(n²) comparison sorts with O(n) best-case complexity, yet Insertion Sort consistently beats Bubble Sort in practice and powers real-world hybrid sorts.</p>
+      <p class="algo-editorial-subtitle" style="margin-bottom: 0;">Both are stable, in-place O(n²) comparison sorts with O(n) best-case complexity, yet the number of writes depends on which keys are displaced and how far they move.</p>
     </section>
 
     <article class="algo-editorial-guide" style="margin-top: 24px;">
-      
+      <section class="study-card" id="case-study">
+    <h2>Five inversions in each list. Will the work match?</h2>
+    <p>An inversion is a pair in the wrong order. Move the smallest number to the end of a sorted list, then try putting the largest at the front instead. Both changes create exactly five inversions.</p>
+    <div class="case-grid"><div>
+      <h3>Smallest last</h3>
+      <code>[2, 3, 4, 5, 6, 1]</code>
+      <div class="seo-table-wrap"><table class="seo-table" aria-label="Smallest last visualizer counts">
+        <thead><tr><th>Algorithm</th><th>Checks</th><th>Swaps</th><th>Writes</th></tr></thead>
+        <tbody><tr><th scope="row">Insertion Sort</th><td>9</td><td>0</td><td>6</td></tr><tr><th scope="row">Bubble Sort</th><td>15</td><td>5</td><td>10</td></tr></tbody>
+      </table></div>
+      <div class="study-actions"><a href="/compare/?case=small-last">Replay smallest last →</a></div>
+    </div><div>
+      <h3>Largest first</h3>
+      <code>[6, 1, 2, 3, 4, 5]</code>
+      <div class="seo-table-wrap"><table class="seo-table" aria-label="Largest first visualizer counts">
+        <thead><tr><th>Algorithm</th><th>Checks</th><th>Swaps</th><th>Writes</th></tr></thead>
+        <tbody><tr><th scope="row">Insertion Sort</th><td>9</td><td>0</td><td>10</td></tr><tr><th scope="row">Bubble Sort</th><td>9</td><td>5</td><td>10</td></tr></tbody>
+      </table></div>
+      <div class="study-actions"><a href="/compare/?case=large-first">Replay largest first →</a></div>
+    </div></div>
+    <p>With 1 at the end, Insertion Sort shifts five values right and writes the saved 1 once. With 6 at the front, it saves a different key on each pass. Each of those five keys needs a shift and a placement. The number of shifts stays at five while total writes rise from six to ten.</p>
+    <details><summary>Why does Bubble Sort inspect fewer pairs in the second run?</summary><p>The left-to-right scan carries 6 all the way to the end in five checks. Four more checks confirm the rest is sorted. In the first run, 1 moves left just once per pass, so the scans take 5 + 4 + 3 + 2 + 1 checks.</p></details>
+  </section>
       <section class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Side-by-Side Comparison Table</h2>
         <div class="seo-table-wrap">
@@ -253,7 +275,7 @@
               <tr><td><strong>Best-Case Time</strong></td><td><code>O(n)</code></td><td><code>O(n)</code> (with early-exit flag)</td></tr>
               <tr><td><strong>Average-Case Time</strong></td><td><code>O(n²)</code> (~<code>n²/4</code> shifts)</td><td><code>O(n²)</code> (~<code>n²/4</code> swaps)</td></tr>
               <tr><td><strong>Worst-Case Time</strong></td><td><code>O(n²)</code></td><td><code>O(n²)</code></td></tr>
-              <tr><td><strong>Writes per Inversion</strong></td><td>1 shift write (+1 final key placement)</td><td>1 full swap (3 temporary writes)</td></tr>
+              <tr><td><strong>Writes per Inversion</strong></td><td>1 shift write (+1 final key placement)</td><td>1 swap (2 array writes)</td></tr>
               <tr><td><strong>Auxiliary Space</strong></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
               <tr><td><strong>Stability</strong></td><td>Stable</td><td>Stable</td></tr>
               <tr><td><strong>Online Streaming</strong></td><td>Yes</td><td>No</td></tr>
@@ -263,7 +285,7 @@
         <div class="contextual-links-bar">
           <a href="/algorithms/insertion-sort/" class="contextual-link-pill">Visualize Insertion Sort →</a>
           <a href="/algorithms/bubble-sort/" class="contextual-link-pill">Visualize Bubble Sort →</a>
-          <a href="/compare/" class="contextual-link-pill">Run Both in Compare Lab →</a>
+          <a href="/compare/" class="contextual-link-pill">Open Compare Lab →</a>
         </div>
       </section>
 
@@ -290,8 +312,8 @@
         <div class="editorial-faq-stack">
           
           <div class="editorial-faq-item">
-            <h3 class="editorial-faq-q">Why is Insertion Sort faster than Bubble Sort even though both are O(n²)?</h3>
-            <p class="editorial-faq-a">Insertion Sort shifts elements directly into place with 1 array write per step, whereas Bubble Sort performs a full 3-assignment swap for every out-of-order adjacent pair and stops scanning only after reaching the unsorted boundary.</p>
+            <h3 class="editorial-faq-q">When can Insertion Sort use fewer array writes?</h3>
+            <p class="editorial-faq-a">Moving a key left by three positions costs three shifts and one final placement. Bubble Sort needs three swaps, each writing two array slots. For a move of just one position they tie.</p>
           </div>
           
           <div class="editorial-faq-item">

@@ -233,7 +233,18 @@
     </section>
 
     <article class="algo-editorial-guide" style="margin-top: 24px;">
-      
+      <section class="study-card" id="practice">
+    <h2>Insert a reading without losing the next one</h2>
+    <p>There are four occupied slots and room for one more. Insert 18 at index 1 of <code>[12, 21, 30, 36, _]</code>. Copying 21 into index 2 immediately destroys 30. Work from the free end so the next value you need is still available.</p>
+    <ol>
+      <li>Copy 36 from index 3 into 4. Index 3 is now safe to overwrite.</li>
+      <li>Copy 30 into 3 and 21 into 2. The temporary state is <code>[12, 21, 21, 30, 36]</code>.</li>
+      <li>Put 18 in index 1. Three shifts and one placement produce <code>[12, 18, 21, 30, 36]</code>.</li>
+    </ol>
+    <details><summary>Could a binary search save those three shifts?</summary>
+      <p>It can find index 1 faster in a long sorted list. The three larger readings still need new slots. A full backing array may also require allocating a larger block and copying the old values first.</p>
+    </details>
+    <div class="study-actions"><a href="/algorithms/insertion-sort/?algo=insertion&amp;array=12,21,30,36,18">Watch 18 move into the gap →</a></div></section>
       <section class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Contiguous Memory &amp; Address Arithmetic</h2>
         <p class="editorial-prose">

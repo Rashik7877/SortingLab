@@ -233,7 +233,14 @@
     </section>
 
     <article class="algo-editorial-guide" style="margin-top: 24px;">
-      
+      <section class="study-card" id="practice">
+    <h2>Predict the next row of the experiment</h2>
+    <p>Choose Bubble Sort and Selection Sort on an ordered list. For 10 items, one clean pass lets Bubble Sort stop after 9 checks. Selection Sort still searches for each successive minimum. Its scans cost <code>9 + 8 + … + 1 = 45</code>.</p>
+    <p>Try 100 items before changing the order. Bubble Sort now needs 99 checks. Selection Sort needs <code>100 × 99 / 2 = 4,950</code>. The input grew tenfold, but the counts grew by factors of 11 and 110. The lower-order terms still matter at these sizes.</p>
+    <details><summary>What changes when you reverse the 100 items?</summary>
+      <p>Both methods reach 4,950 comparisons. Every comparison triggers an exchange for Bubble Sort. Selection Sort swaps the first and last values, then the next pair from each end, for just 50 swaps. An equal comparison count leaves a difference of 9,800 array writes.</p>
+    </details>
+    <div class="study-actions"><a href="/experiment-lab/?algos=bubble,selection&amp;n=100&amp;pattern=sorted&amp;seed=1">Run the ordered input</a><a href="/experiment-lab/?algos=bubble,selection&amp;n=100&amp;pattern=reverse&amp;seed=1">Run it backwards</a></div></section>
       <section class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Counting Operations Instead of Seconds</h2>
         <p class="editorial-prose">

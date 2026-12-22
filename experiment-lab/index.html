@@ -14,7 +14,7 @@
     })();
   </script>
   <title>Sorting Algorithm Experiment Lab — Scale &amp; Pattern Benchmarks | SortingLab</title>
-  <meta name="description" content="Run controlled sorting experiments across 10 to 5,000 elements. Compare comparisons, writes, and repeated median JS execution time on random, sorted, and reverse inputs.">
+  <meta name="description" content="Compare sorting algorithms on 10 to 5,000 items. Repeat the same input with a seed, share your setup and download operation counts and browser timings as CSV.">
   <meta name="theme-color" content="#f8fafc">
   <link rel="canonical" href="https://www.sortinglab.in/experiment-lab/">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -28,7 +28,7 @@
   <meta property="og:url" content="https://www.sortinglab.in/experiment-lab/">
   <meta property="og:site_name" content="SortingLab">
   <meta property="og:title" content="Sorting Algorithm Experiment Lab — Scale &amp; Pattern Benchmarks | SortingLab">
-  <meta property="og:description" content="Run controlled sorting experiments across 10 to 5,000 elements. Compare comparisons, writes, and repeated median JS execution time on random, sorted, and reverse inputs.">
+  <meta property="og:description" content="Compare sorting algorithms on 10 to 5,000 items. Repeat the same input with a seed, share your setup and download operation counts and browser timings as CSV.">
   <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -38,7 +38,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.sortinglab.in/experiment-lab/">
   <meta name="twitter:title" content="Sorting Algorithm Experiment Lab — Scale &amp; Pattern Benchmarks | SortingLab">
-  <meta name="twitter:description" content="Run controlled sorting experiments across 10 to 5,000 elements. Compare comparisons, writes, and repeated median JS execution time on random, sorted, and reverse inputs.">
+  <meta name="twitter:description" content="Compare sorting algorithms on 10 to 5,000 items. Repeat the same input with a seed, share your setup and download operation counts and browser timings as CSV.">
   <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
 
   <!-- Structured Data (JSON-LD) -->
@@ -84,6 +84,15 @@
   <link rel="stylesheet" href="/assets/css/responsive.css">
 
   <style>
+    .exp-charts-grid[hidden] {display:none}
+    .exp-seed {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .exp-seed input {width:114px}
+    .exp-controls-panel button {min-height:42px}
+    .exp-controls-panel .ctrl-btn {padding:10px 20px;border:0;border-radius:8px;background:var(--btn-primary-bg);color:var(--btn-primary-fg);font-weight:600;cursor:pointer}
+    #exp-summary-box {background:var(--bg-card);border-left:4px solid var(--color-accent);padding:20px;border-radius:8px}
+    #exp-summary-box h2 {font-size:18px}
+    #exp-summary-box p {line-height:1.6;margin:10px 0;color:var(--text-secondary);font-size:15px}
+    #exp-summary-box code {white-space:normal;overflow-wrap:anywhere}
     .exp-controls-panel {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -135,7 +144,7 @@
     }
     .exp-charts-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
       gap: 20px;
       margin: 24px 0;
     }
@@ -227,7 +236,7 @@
     <section class="algo-editorial-header" style="padding-top: 24px;">
       <h1 class="algo-page-title">Sorting Algorithm Experiment Lab</h1>
       <p class="algo-editorial-subtitle" style="margin-bottom: 0;">
-        Run controlled empirical experiments across 10 to 5,000 elements. Every selected algorithm sorts an independent copy of the exact same generated input array so you can separate deterministic operation counts from browser-dependent JavaScript execution time.
+        Give every sort the same list of 10 to 5,000 numbers. Use the seed to repeat a random input, share the setup or download your results.
       </p>
     </section>
 
@@ -263,16 +272,26 @@
           </div>
         </div>
 
+      </div>
+      <div class="exp-control-row">
+        <div class="exp-seed">
+          <label for="exp-seed">Input seed</label>
+          <input type="number" id="exp-seed" min="0" max="999999" step="1" required aria-describedby="exp-seed-note">
+          <button type="button" class="exp-pill-btn" id="exp-new-seed">Run with new seed</button>
+        </div>
         <div class="exp-control-group" style="align-self: flex-end;">
           <button type="button" id="btn-run-experiment" class="ctrl-btn primary">Run Experiment</button>
         </div>
       </div>
 
+      <p id="exp-seed-note">Use 0 to 999999. The seed changes random and nearly sorted lists. Ordered and reversed lists depend only on size.</p>
       <div id="exp-validation-msg" class="input-validation-msg" role="alert"></div>
     </section>
 
     <!-- Dynamic Findings Summary -->
-    <div id="exp-summary-box" style="margin-bottom: 24px;"></div>
+    <div id="exp-summary-box" style="margin-bottom: 24px;" aria-live="polite">
+      <p>Enable JavaScript to run the experiment. You can follow the worked example below without it.</p>
+    </div>
 
     <!-- Results Table -->
     <section aria-label="Experiment Results Table">
@@ -283,9 +302,9 @@
             <tr>
               <th>Algorithm</th>
               <th>Theoretical Avg</th>
-              <th>Comparisons (Exact)</th>
-              <th>Swaps (Exact)</th>
-              <th>Array Writes / Moves</th>
+              <th>Recorded checks</th>
+              <th>Swaps</th>
+              <th>Main-array writes</th>
               <th>Median JS Time</th>
               <th>Min – Max Range</th>
             </tr>
@@ -298,7 +317,7 @@
     </section>
 
     <!-- Separate Charts: Operation Counts vs Execution Time -->
-    <section class="exp-charts-grid" aria-label="Experiment Charts">
+    <section class="exp-charts-grid" aria-label="Experiment Charts" hidden>
       <div class="exp-chart-card">
         <div class="exp-chart-title-row">
           <h3 class="exp-chart-title">Deterministic Operation Counts</h3>
@@ -324,24 +343,26 @@
       </div>
     </section>
 
-    <!-- Educational Explanation: Theoretical vs Observed Performance -->
-    <section class="editorial-section">
-      <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Experimental Methodology &amp; Fairness</h2>
-      <p class="editorial-prose">
-        To compare algorithms rigorously, the Experiment Lab generates a single input array of size <code>N</code> and passes an independent copy (<code>[...baseArray]</code>) to each algorithm. Operation counts are recorded separately from wall-clock timing so counter increments never distort millisecond measurements. Before timing, each algorithm executes an untimed warm-up pass, followed by repeated timed runs using <code>performance.now()</code> to report the median, minimum, and maximum observed times.
-      </p>
+    <section class="study-card" id="example">
+      <h2>Can two sorts tie on checks and differ by 9,800 writes?</h2>
+      <p>Start with the numbers 100 down to 1. Bubble Sort makes 99 adjacent exchanges on its first pass, then 98, and so on. All 4,950 exchanges write two slots each. Selection Sort scans the same number of pairs but exchanges opposite ends just 50 times. One run writes 9,900 slots and the other writes 100.</p>
+      <p>Keep the size fixed and change only the order. Selection Sort still scans 4,950 pairs but no longer swaps anything. Bubble Sort can stop after its first 99 checks. This is why a benchmark report needs to include the original order.</p>
+      <div class="study-actions">
+        <a href="/experiment-lab/?algos=bubble,selection&amp;n=100&amp;pattern=reverse&amp;seed=1">Run reversed</a>
+        <a href="/experiment-lab/?algos=bubble,selection&amp;n=100&amp;pattern=sorted&amp;seed=1">Run ordered</a>
+        <a href="/compare/?case=reversed">Step through six items</a>
+      </div>
     </section>
-
     <section class="editorial-section">
-      <h2 class="editorial-sec-heading"><span class="editorial-sec-num">2</span> Theoretical Complexity vs. Observed Browser Performance</h2>
-      <p class="editorial-prose">
-        Notice why SortingLab separates <strong>exact operation counts</strong> from <strong>execution time</strong>:
-      </p>
+      <h2 class="editorial-sec-heading">How to reproduce a run</h2>
+      <p class="editorial-prose">Bookmark the permanent link under the results. It records the selected sorts, size, pattern and seed. Each sort receives a fresh copy of the same list. The CSV includes the counters and every timing sample so you can compare different runs. Random values range from 1 to the larger of 100 and the list length. Duplicates are possible.</p>
+      <p class="editorial-prose">We record the counts once, warm up the same routine, then time it with <code>performance.now()</code>. Copying the input happens outside the timer. The counters still run inside it. We take nine samples for 10 or 100 items, five for 1,000 and three for 5,000. Timer resolution, other tabs and browser optimizations can change the median, even on the same device.</p>
+      <h3 class="learn-subsection-title">What the columns include</h3>
       <ul class="editorial-list">
-        <li><strong>Asymptotic scaling at large N:</strong> Moving from <code>N = 100</code> to <code>N = 5,000</code> (50x input growth) increases <code>O(n²)</code> comparisons by roughly <code>50² = 2,500x</code> on random or reverse inputs, whereas <code>O(n log n)</code> algorithms grow by only ~<code>80x</code>.</li>
-        <li><strong>Small-N constant factors:</strong> At <code>N = 10</code>, Insertion Sort frequently beats Merge Sort and Quick Sort in real milliseconds despite having a worse asymptotic Big-O class, because simple sequential shifts avoid recursion frames and buffer allocations.</li>
-        <li><strong>Hardware cache locality:</strong> Quick Sort often runs faster in milliseconds than Heap Sort at <code>N = 5,000</code> even when comparison counts are similar, because Quick Sort scans contiguous memory sequentially while Heap Sort jumps across indices <code>2i + 1</code>.</li>
-        <li><strong>Browser &amp; device variability:</strong> JavaScript runtime measurements depend directly on your browser engine (V8, SpiderMonkey, JavaScriptCore), CPU speed, JIT tiering, garbage collection, and background load. A single browser timing measurement never represents universal cross-language performance.</li>
+        <li>A check usually compares two keys. Quick Sort counts partition checks and excludes pivot selection. Counting and Bucket Sort count one range check per item after the first. Bucket Sort also counts comparisons inside buckets. Radix Sort reports zero pair checks even though it still examines digits.</li>
+        <li>A swap counts as two main-array writes. Temporary buffers, frequency counters and movements inside buckets are excluded from writes. Algorithms that use those structures can do substantial extra work.</li>
+        <li>The Tim Sort experiment sorts fixed blocks of 32 by insertion and merges them. The <a href="/algorithms/tim-sort/#replay" class="inline-text-link">Tim Sort visualizer</a> detects natural runs. On sorted data the two implementations can give different counts.</li>
+        <li>The logarithmic chart cannot represent zero. Use the table to distinguish a zero from a small count.</li>
       </ul>
       <div class="contextual-links-bar">
         <a href="/compare/" class="contextual-link-pill">Visual Side-by-Side Compare Lab</a>

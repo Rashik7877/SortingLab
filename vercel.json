@@ -6,6 +6,11 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/algorithms/template/",
+      "destination": "/algorithms/",
+      "permanent": true
+    },
+    {
       "source": "/algorithms",
       "has": [
         {
@@ -278,6 +283,12 @@
     }
   ],
   "headers": [
+    {
+      "source": "/scripts/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    },
     {
       "source": "/sitemap.xml",
       "headers": [

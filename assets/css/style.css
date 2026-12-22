@@ -278,15 +278,16 @@ input, select, textarea {
 .site-logo, .footer-logo {height:auto; vertical-align:middle}
 .site-logo {width:clamp(122px, 15vw, 158px)}
 .footer-logo {width:125px; margin-right:4px}
+.brand-group a {position:relative}
 .brand-intro {
-  position:fixed; inset:0; z-index:1000; pointer-events:none;
-  background:#0b1121; display:flex; align-items:center; justify-content:center;
-  gap:min(1.5vw,12px); animation:brand-exit 1.25s ease both;
+  position:absolute; inset:0; display:flex; align-items:center;
+  justify-content:center; pointer-events:none; background:var(--bg-main);
+  animation:brand-exit .85s ease both;
 }
-.brand-intro img:first-child {width:min(14vw,86px)}
-.brand-intro img:last-child {width:min(63vw,390px);transform:translateY(4%);animation:brand-enter .55s ease-out both}
-@keyframes brand-enter {from{opacity:0;translate:12px 0}}
-@keyframes brand-exit {0%,72%{opacity:1}100%{opacity:0;visibility:hidden}}
+.brand-intro img:first-child {width:18%}
+.brand-intro img:last-child {width:82%; animation:brand-enter .4s ease-out both}
+@keyframes brand-enter {from{opacity:0;translate:6px 0}}
+@keyframes brand-exit {0%,65%{opacity:1}100%{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce),print {.brand-intro{display:none}}
 
 .nav-links {

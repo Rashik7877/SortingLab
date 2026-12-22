@@ -543,7 +543,7 @@
 
     <!-- Verified Reference Implementations (5 Languages) -->
     <section class="study-card" id="replay">
-    <h2>Which value can you ignore after partitioning?</h2><p>The final entry, 5, is the pivot. Only 3 and 2 pass the strict smaller-than test. Moving them into the left region reserves index 2 for 5. Neither region needs to be sorted yet. Exclude the pivot from both recursive calls.</p>
+    <h2>Which value can you ignore after partitioning?</h2><p>The candidates are 9, 7 and 5. The visualizer moves their median, 7, to the last slot. Four keys pass the strict smaller-than test. The pivot lands at index 4, with only 9 on its right. The four keys to the left still need sorting.</p>
     <ol><li><a href="/algorithms/quick-sort/?algo=quick&amp;array=9,3,7,2,6,5&amp;order=ascending&amp;step=0#visualizer-section">Step 0</a> · <code>[9, 3, 7, 2, 6, 5]</code><br>Initial array ready for Quick Sort.</li><li><a href="/algorithms/quick-sort/?algo=quick&amp;array=9,3,7,2,6,5&amp;order=ascending&amp;step=2#visualizer-section">Step 2</a> · <code>[9, 3, 5, 2, 6, 7]</code><br>Median-of-three pivot selection: moved 7 from index 2 to pivot slot 5.</li><li><a href="/algorithms/quick-sort/?algo=quick&amp;array=9,3,7,2,6,5&amp;order=ascending&amp;step=13#visualizer-section">Step 13</a> · <code>[3, 5, 2, 6, 7, 9]</code><br>Placed pivot 7 into its final sorted position at index 4.</li><li><a href="/algorithms/quick-sort/?algo=quick&amp;array=9,3,7,2,6,5&amp;order=ascending&amp;step=32#visualizer-section">Step 32</a> · <code>[2, 3, 5, 6, 7, 9]</code><br>Quick Sort finished.</li></ol>
     <p>Open any step to load this example in NatureView. Use Previous Step to see what changed.</p>
   </section>
@@ -631,12 +631,12 @@
       <section id="walkthrough-section" class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">2</span> How Quick Sort Works</h2>
         <p class="editorial-prose"><strong>Intuition:</strong> Pick one element as a divider (the pivot), move everyone smaller to its left and everyone larger to its right, then repeat on the left and right groups independently.</p>
-        <p class="editorial-prose"><strong>Internal Logic:</strong> Using Lomuto partitioning (pivot = arr[high]), pointer i tracks the boundary of elements &lt;= pivot. Scanning j from low to high - 1 swaps any arr[j] &lt;= pivot to index ++i. Finally, swapping arr[i + 1] with arr[high] locks the pivot in its permanent sorted index.</p>
-        <p class="editorial-prose"><strong>Worked Example:</strong> Take [10, 7, 8, 9, 1, 5] with pivot = 5 (idx 5). Only 1 &lt;= 5 swaps to idx 0 -&gt; [1, 7, 8, 9, 10, 5]. Swapping pivot 5 into idx 1 gives [1, 5, 8, 9, 10, 7], locking 5 forever.</p>
+        <p class="editorial-prose"><strong>Internal Logic:</strong> The visualizer samples the first, lower middle and last keys when possible. It moves their median to the last slot and scans the rest. Only a key strictly smaller than the pivot grows the left region. One final exchange places the pivot at the boundary.</p>
+        <p class="editorial-prose"><strong>Worked Example:</strong> In [10, 7, 8, 9, 1, 5] the candidates are 10, 8 and 5. Moving 8 to the end gives [10, 7, 5, 9, 1, 8]. The scan moves 7, 5 and 1 ahead of the pivot. After the final swap the array is [7, 5, 1, 8, 10, 9]. The dry run below shows a different variant with a fixed final pivot.</p>
         
         <h3 class="learn-subsection-title">Key Operations</h3>
         <ul class="editorial-list">
-          <li>Pivot selection: rightmost (Lomuto), two-pointer (Hoare), randomized, or median-of-three.</li>
+          <li>Pivot selection and partitioning are separate choices. This replay combines median-of-three selection with a Lomuto partition.</li>
           <li>In-place partition: rearranges slice [low..high] in a single linear scan.</li>
           <li>Pivot lock: after partition(), the pivot never moves again; recursion only touches [low..pi-1] and [pi+1..high].</li>
         </ul>

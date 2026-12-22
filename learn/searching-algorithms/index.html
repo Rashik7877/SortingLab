@@ -13,8 +13,8 @@
       }
     })();
   </script>
-  <title>Searching Algorithms — Linear vs Binary &amp; Pre-Sorting | SortingLab</title>
-  <meta name="description" content="Compare searching algorithms: Linear Search O(n) vs Binary Search O(log n), preconditions, break-even analysis for sorting before searching, and key trade-offs.">
+  <title>Linear vs Binary Search — Sorting Cost Calculator | SortingLab</title>
+  <meta name="description" content="Enter a list and search targets. Trace linear and binary search, count Merge Sort comparisons and find when sorting first saves checks.">
   <meta name="theme-color" content="#f8fafc">
   <link rel="canonical" href="https://www.sortinglab.in/learn/searching-algorithms/">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -27,18 +27,18 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.sortinglab.in/learn/searching-algorithms/">
   <meta property="og:site_name" content="SortingLab">
-  <meta property="og:title" content="Searching Algorithms — Linear vs Binary &amp; Pre-Sorting | SortingLab">
-  <meta property="og:description" content="Compare searching algorithms: Linear Search O(n) vs Binary Search O(log n), preconditions, break-even analysis for sorting before searching, and key trade-offs.">
+  <meta property="og:title" content="Linear vs Binary Search — Sorting Cost Calculator | SortingLab">
+  <meta property="og:description" content="Enter a list and search targets. Trace linear and binary search, count Merge Sort comparisons and find when sorting first saves checks.">
   <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Searching Algorithms — SortingLab">
+  <meta property="og:image:alt" content="Linear vs binary search — SortingLab">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.sortinglab.in/learn/searching-algorithms/">
-  <meta name="twitter:title" content="Searching Algorithms — Linear vs Binary &amp; Pre-Sorting | SortingLab">
-  <meta name="twitter:description" content="Compare searching algorithms: Linear Search O(n) vs Binary Search O(log n), preconditions, break-even analysis for sorting before searching, and key trade-offs.">
+  <meta name="twitter:title" content="Linear vs Binary Search — Sorting Cost Calculator | SortingLab">
+  <meta name="twitter:description" content="Enter a list and search targets. Trace linear and binary search, count Merge Sort comparisons and find when sorting first saves checks.">
   <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
 
   <!-- Structured Data (JSON-LD) -->
@@ -50,8 +50,8 @@
         "@type": "WebPage",
         "@id": "https://www.sortinglab.in/learn/searching-algorithms/#webpage",
         "url": "https://www.sortinglab.in/learn/searching-algorithms/",
-        "name": "Searching Algorithms — Linear vs Binary & Pre-Sorting | SortingLab",
-        "description": "Compare searching algorithms: Linear Search O(n) vs Binary Search O(log n), preconditions, break-even analysis for sorting before searching, and key trade-offs.",
+        "name": "Linear vs Binary Search — Sorting Cost Calculator | SortingLab",
+        "description": "Enter a list and search targets. Trace linear and binary search, count Merge Sort comparisons and find when sorting first saves checks.",
         "inLanguage": "en",
         "isPartOf": {
           "@type": "WebSite",
@@ -73,9 +73,9 @@
         ],
         "@id": "https://www.sortinglab.in/learn/searching-algorithms/#article",
         "url": "https://www.sortinglab.in/learn/searching-algorithms/",
-        "headline": "Searching Algorithms",
-        "name": "Searching Algorithms",
-        "description": "Compare searching algorithms: Linear Search O(n) vs Binary Search O(log n), preconditions, break-even analysis for sorting before searching, and key trade-offs.",
+        "headline": "Linear vs binary search",
+        "name": "Linear vs binary search",
+        "description": "Enter a list and search targets. Trace linear and binary search, count Merge Sort comparisons and find when sorting first saves checks.",
         "learningResourceType": "Technical Comparison & Educational Guide",
         "educationalUse": "instruction",
         "inLanguage": "en",
@@ -108,7 +108,7 @@
           {
             "@type": "ListItem",
             "position": 3,
-            "name": "Searching Algorithms",
+            "name": "Linear vs binary search",
             "item": "https://www.sortinglab.in/learn/searching-algorithms/"
           }
         ]
@@ -122,7 +122,7 @@
             "name": "When is it worth sorting an array before searching it?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sorting takes O(n log n) time once. If you perform k searches, sorting + k Binary Searches costs O(n log n + k log n), which beats k Linear Searches O(k * n) whenever k exceeds roughly log₂ n."
+              "text": "If a batch saves s probes after sorting, compare that saving with the one-time setup cost. With 17 setup checks and seven saved per batch, three batches are enough. If s is zero or negative, sorting never reduces the count."
             }
           },
           {
@@ -130,7 +130,7 @@
             "name": "What is the precondition for Binary Search?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The collection must already be sorted in monotonic order and support O(1) random access (such as a contiguous array)."
+              "text": "The entries must be ordered by the key and rule used for searching. Constant-time access to the midpoint gives logarithmic search time. Walking to the midpoint of a linked list can cost much more."
             }
           }
         ]
@@ -215,17 +215,47 @@
         <span class="breadcrumb-sep">/</span>
         <a href="/learn/">Learn</a>
         <span class="breadcrumb-sep">/</span>
-        <span class="breadcrumb-current">Searching Algorithms</span>
+        <span class="breadcrumb-current">Linear vs binary search</span>
       </nav>
     </div>
 
     <section class="algo-editorial-header" style="padding-top: 12px;">
-      <h1 class="algo-page-title">Searching Algorithms</h1>
-      <p class="algo-editorial-subtitle" style="margin-bottom: 0;">Understanding how data organization governs lookup speed—and when sorting an array first pays off across repeated searches.</p>
+      <h1 class="algo-page-title">Linear vs binary search</h1>
+      <p class="algo-editorial-subtitle" style="margin-bottom: 0;">Compare repeated scans with sorting once and searching the sorted copy. Try early hits, missing values and batches of requests.</p>
     </section>
 
     <article class="algo-editorial-guide" style="margin-top: 24px;">
       
+<section class="study-card" id="lookup-lab">
+  <h2>How many searches pay for one sort?</h2>
+  <p>A desk receives eight ticket IDs in this order, <code>[8, 3, 5, 2, 7, 1, 6, 4]</code>. Someone asks whether ticket 4 is present. A scan needs eight visits. A binary search would find it on the first try, but only after we sort the IDs.</p>
+  <p>SortingLab’s Merge Sort uses 17 comparisons to order these tickets. Give each merge comparison and each search visit one check. For two requests, scanning costs 16 checks and sorting first costs 19. For three requests, the totals are 24 and 20. <strong>The third request changes the decision.</strong></p>
+  <form id="lookup-form" hidden novalidate>
+    <div class="lookup-fields">
+      <label>Ticket IDs (3–32)<input name="values" value="8, 3, 5, 2, 7, 1, 6, 4" maxlength="256" required></label>
+      <label>Targets per batch (1–8)<input name="targets" value="4" maxlength="64" required></label>
+      <label>Batches<input name="batches" type="number" min="1" max="1000" value="3" required></label>
+      <button type="submit" class="lesson-run">Compare checks</button>
+    </div>
+    <div class="lookup-samples">
+      <span>Try a sample</span>
+      <button type="button" data-targets="4">Last ID</button>
+      <button type="button" data-targets="8">First ID</button>
+      <button type="button" data-targets="0, 9">Two misses</button>
+      <button type="button" data-targets="8, 4, 6">Mixed requests</button>
+    </div>
+    <div id="lookup-error" role="alert"></div>
+  </form>
+  <div id="lookup-results" aria-live="polite" aria-atomic="true"></div>
+  <details>
+    <summary>Why can changing the target reverse the answer?</summary>
+    <p>Ask for 8. It arrives first and a scan finds it immediately. On the ordered copy, binary search visits 4, 6, 7 and 8. Even a free sort would leave that search three visits behind. For a missing ticket, the scan must check every ID.</p>
+  </details>
+  <h3>What this model leaves out</h3>
+  <p>Each batch repeats the same requests against an unchanged list. We assume no cache and ask only whether a ticket exists. If you need the original position of a duplicate, store its original index before sorting. Binary search can return any matching position in the sorted copy.</p>
+  <p>The totals exclude copying, writes and memory access costs. If the list changes after each batch, you may have to pay for sorting again. If everyone asks about the same ticket, saving the answer may be cheaper than either strategy.</p>
+  <div class="study-actions"><a href="/learn/linear-search/">Trace a scan</a><a href="/learn/binary-search/">Check the midpoint rules</a><a href="/algorithms/merge-sort/?algo=merge&amp;array=8,3,5,2,7,1,6,4">Replay the original sort</a></div>
+</section>
       <section class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Comparing Search Strategies</h2>
         <div class="seo-table-wrap">
@@ -238,7 +268,7 @@
           </table>
         </div>
         <p class="editorial-prose">
-          <strong>Break-Even Intuition:</strong> On an unsorted array of 1,000,000 elements, 1 lookup via <a href="/learn/linear-search/" class="inline-text-link">Linear Search</a> takes at most 1,000,000 checks, whereas sorting first (~20,000,000 operations) only pays off once you run more than ~20 lookups. That direct connection is why sorting is a foundational preprocessing step across databases and search indices.
+          A search on an array of one million entries needs at most 20 midpoint visits once the array is ordered. A scan can take a million visits, but it also finds the first entry immediately. A useful estimate therefore needs both the cost of ordering the list and a realistic mix of hits and misses.
         </p>
       </section>
     
@@ -249,12 +279,12 @@
           
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">When is it worth sorting an array before searching it?</h3>
-            <p class="editorial-faq-a">Sorting takes O(n log n) time once. If you perform k searches, sorting + k Binary Searches costs O(n log n + k log n), which beats k Linear Searches O(k * n) whenever k exceeds roughly log₂ n.</p>
+            <p class="editorial-faq-a">If a batch saves s probes after sorting, compare that saving with the one-time setup cost. With 17 setup checks and seven saved per batch, three batches are enough. If s is zero or negative, sorting never reduces the count.</p>
           </div>
           
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">What is the precondition for Binary Search?</h3>
-            <p class="editorial-faq-a">The collection must already be sorted in monotonic order and support O(1) random access (such as a contiguous array).</p>
+            <p class="editorial-faq-a">The entries must be ordered by the key and rule used for searching. Constant-time access to the midpoint gives logarithmic search time. Walking to the midpoint of a linked list can cost much more.</p>
           </div>
         </div>
       </section>
@@ -282,5 +312,6 @@
   </footer>
 
   <script type="module" src="/assets/js/nav.js"></script>
+  <script type="module" src="/assets/js/search-lesson.js"></script>
 </body>
 </html>

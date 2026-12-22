@@ -5,6 +5,10 @@
 import { initMobileNav } from './nav.js';
 import { COMPLEXITY_DATA, ALGORITHM_ORDER } from './complexity.js';
 import {
+  newSeed,
+  readExperimentQuery,
+  experimentLink,
+  experimentCsv,
   runFullExperiment,
   analyzeExperimentResults
 } from './experiment-engine.js';
@@ -24,6 +28,14 @@ export class ExperimentPageController {
 
   init() {
     initMobileNav();
+    const shared = readExperimentQuery(window.location.search);
+    if (shared) {
+      this.selectedAlgos = shared.selectedAlgos;
+      this.arraySize = shared.arraySize;
+      this.pattern = shared.pattern;
+    }
+    this.seedInput = document.getElementById('exp-seed');
+    this.seedInput.value = shared?.seed ?? newSeed();
     this.renderAlgorithmChips();
     this.bindControls();
     this.executeExperiment();
@@ -45,7 +57,7 @@ export class ExperimentPageController {
       const active = this.selectedAlgos.includes(id);
       return `
         <button type="button" class="comp-chip ${active ? 'active' : ''}" data-algo="${id}" aria-pressed="${active ? 'true' : 'false'}">
-          <span class="chip-status">${active ? '✓' : '+'}</span>
+          <span class="chip-status" aria-hidden="true">${active ? '✓' : '+'}</span>
           <span>${meta.name}</span>
         </button>
       `;
@@ -71,27 +83,32 @@ export class ExperimentPageController {
       }
       this.selectedAlgos = this.selectedAlgos.filter(x => x !== id);
     } else {
-      this.selectedAlgos.push(id);
+      this.selectedAlgos = [...this.selectedAlgos, id];
     }
     if (feedback) feedback.style.display = 'none';
     this.renderAlgorithmChips();
+    document.querySelector('#exp-algo-chips [data-algo="' + id + '"]')?.focus();
   }
 
   bindControls() {
-    const sizeBtns = document.querySelectorAll('[data-exp-size]');
-    sizeBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        this.arraySize = parseInt(btn.getAttribute('data-exp-size'), 10);
-        sizeBtns.forEach(b => b.classList.toggle('active', b === btn));
+    const bindGroup = (attribute, property, parse) => {
+      const buttons = document.querySelectorAll(`[${attribute}]`);
+      const sync = () => buttons.forEach(button => {
+        const selected = parse(button.getAttribute(attribute)) === this[property];
+        button.classList.toggle('active', selected);
+        button.setAttribute('aria-pressed', String(selected));
       });
-    });
-
-    const patternBtns = document.querySelectorAll('[data-exp-pattern]');
-    patternBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        this.pattern = btn.getAttribute('data-exp-pattern');
-        patternBtns.forEach(b => b.classList.toggle('active', b === btn));
-      });
+      buttons.forEach(button => button.addEventListener('click', () => {
+        this[property] = parse(button.getAttribute(attribute));
+        sync();
+      }));
+      sync();
+    };
+    bindGroup('data-exp-size', 'arraySize', Number);
+    bindGroup('data-exp-pattern', 'pattern', String);
+    document.getElementById('exp-new-seed').addEventListener('click', () => {
+      this.seedInput.value = newSeed();
+      this.executeExperiment();
     });
 
     const runBtn = document.getElementById('btn-run-experiment');
@@ -109,7 +126,12 @@ export class ExperimentPageController {
   }
 
   executeExperiment() {
+    if (!this.seedInput.reportValidity()) return;
+    const seed = this.seedInput.valueAsNumber;
+    const { selectedAlgos, arraySize, pattern } = this;
     const runBtn = document.getElementById('btn-run-experiment');
+    const newBtn = document.getElementById('exp-new-seed');
+    newBtn.disabled = true;
     if (runBtn) {
       runBtn.disabled = true;
       runBtn.textContent = 'Running Experiment...';
@@ -118,12 +140,13 @@ export class ExperimentPageController {
     // Defer slightly so button state paints before synchronous benchmark work
     setTimeout(() => {
       try {
-        const experiment = runFullExperiment(this.selectedAlgos, this.arraySize, this.pattern);
+        const experiment = runFullExperiment(selectedAlgos, arraySize, pattern, seed);
         this.lastExperiment = experiment;
         this.renderSummary(experiment);
         this.renderTable(experiment);
         this.renderCharts(experiment);
       } finally {
+        newBtn.disabled = false;
         if (runBtn) {
           runBtn.disabled = false;
           runBtn.textContent = 'Run Experiment';
@@ -138,11 +161,17 @@ export class ExperimentPageController {
     const insight = analyzeExperimentResults(experiment, COMPLEXITY_DATA);
     el.innerHTML = `
       <div class="summary-card" style="margin-bottom: 0;">
-        <h3 class="summary-title">Experiment Findings (N = ${experiment.size.toLocaleString()}, Pattern: ${experiment.pattern}, ${experiment.repetitions} Timed Runs + Warmup)</h3>
+        <h2 class="summary-title">Last run · ${experiment.size.toLocaleString()} items · ${experiment.pattern} · Seed ${experiment.seed}</h2>
         <p class="summary-text">${insight}</p>
-        <p class="summary-note">Note: Each algorithm sorted an independent copy of the exact same generated input array. Timing reflects this browser’s current JavaScript engine and CPU load, while operation counts are deterministic.</p>
+        <p class="summary-note">First 10 values &nbsp; <code>[${experiment.input.slice(0, 10).join(', ')}]</code> · ${experiment.repetitions} timed runs after warm-up</p>
+        <div class="study-actions">
+          <a id="exp-replay">Permanent link to this setup</a>
+          <a id="exp-export" download="sortinglab-${experiment.pattern}-${experiment.size}-${experiment.seed}.csv">Download results (CSV)</a>
+        </div>
       </div>
     `;
+    el.querySelector('#exp-replay').href = experimentLink(experiment);
+    el.querySelector('#exp-export').href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(experimentCsv(experiment));
   }
 
   renderTable(experiment) {
@@ -184,6 +213,7 @@ export class ExperimentPageController {
     if (!opsCanvas || !timeCanvas) return;
 
     if (!window.Chart) {
+      document.querySelector('.exp-charts-grid').hidden = true;
       if (!this._pollStarted) {
         this._pollStarted = true;
         let tries = 0;
@@ -200,6 +230,7 @@ export class ExperimentPageController {
       return;
     }
 
+    document.querySelector('.exp-charts-grid').hidden = false;
     const theme = this.getChartColors();
     const labels = experiment.results.map(r => (COMPLEXITY_DATA[r.algoId]?.name || r.algoId).replace(' Sort', ''));
     const cmpData = experiment.results.map(r => r.comparisons);
@@ -226,8 +257,8 @@ export class ExperimentPageController {
       data: {
         labels,
         datasets: [
-          { label: 'Comparisons', data: cmpData, backgroundColor: '#EAB308', borderRadius: 4 },
-          { label: 'Array Writes / Movements', data: writeData, backgroundColor: '#4F75FF', borderRadius: 4 }
+          { label: 'Recorded checks', data: cmpData, backgroundColor: '#EAB308', borderRadius: 4 },
+          { label: 'Main-array writes', data: writeData, backgroundColor: '#4F75FF', borderRadius: 4 }
         ]
       },
       options: {

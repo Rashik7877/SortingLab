@@ -225,7 +225,18 @@
     </section>
 
     <article class="algo-editorial-guide" style="margin-top: 24px;">
-      
+      <section class="study-card" id="practice">
+    <h2>Find the first of three equal scores</h2>
+    <p>Look for 20 in <code>[10, 20, 20, 20, 40, 60]</code>. A search that stops on equality can return index 2. To find the first match, keep a half-open interval <code>[low, high)</code> and start at <code>[0, 6)</code>. Everything before low is too small. Everything from high onward is at least 20.</p>
+    <ol>
+      <li>Index 3 holds 20. Keep it as a possible boundary by setting high to 3.</li>
+      <li>Index 1 also holds 20. Move high to 1.</li>
+      <li>Index 0 holds 10. Move low to 1. The boundaries meet at the first 20.</li>
+    </ol>
+    <details><summary>Where would a missing score of 30 go?</summary>
+      <p>The same rule stops at index 4, just before 40. To turn this insertion point into a membership test, first check that it is below the list length and then test equality. A score above 60 would produce index 6, just outside the array.</p>
+    </details>
+    <div class="study-actions"><a href="/learn/searching-algorithms/#lookup-lab">Test how much a sorted copy saves →</a></div></section>
       <section class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Why Sorting Unlocks O(log n) Search</h2>
         <p class="editorial-prose">

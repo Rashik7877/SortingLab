@@ -1,4 +1,5 @@
 import { lessons } from './data/replay-lessons.js';
+import { ADSENSE_SCRIPT } from './site-layout.js';
 import { ALGORITHMS } from '../assets/algorithms/index.js';
 import fs from 'fs';
 import path from 'path';
@@ -25,8 +26,8 @@ function escapeHTML(str) {
     .replace(/'/g, '&#039;');
 }
 
-const templatePath = path.join(rootDir, 'algorithms', 'template.html');
-const templateHtml = fs.readFileSync(templatePath, 'utf8');
+const templatePath = path.join(__dirname, 'algorithm-template.txt');
+const templateHtml = fs.readFileSync(templatePath, 'utf8').replace(/\r\n/g, '\n');
 
 // Tailored, unique SEO titles (<= 65 chars) and meta descriptions (140-160 chars)
 const ALGORITHM_SEO_METAS = {
@@ -499,6 +500,7 @@ ${relatedHtml}
   const highlightedJava = highlightCode(edu.javaCode || '', 'java');
 
   let customHtml = templateHtml
+    .replace('__ADSENSE_SCRIPT__', ADSENSE_SCRIPT)
     .replaceAll('__ALGO_TITLE__', escapeHTML(title))
     .replaceAll('__ALGO_DESCRIPTION__', escapeHTML(description))
     .replaceAll('__ALGO_CANONICAL__', canonicalUrl)

@@ -122,7 +122,7 @@
             "name": "Does stability matter when sorting a simple array of plain integers?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No, because two 5s in an int[] array are indistinguishable. Stability matters when sorting objects, database rows, or tuples where equal keys carry distinct secondary fields (like Name or Timestamp)."
+              "text": "If the output only contains integers, two 5s look identical. Stability matters when sorting objects, database rows, or tuples where equal keys carry distinct secondary fields (like Name or Timestamp)."
             }
           },
           {
@@ -225,7 +225,17 @@
     </section>
 
     <article class="algo-editorial-guide" style="margin-top: 24px;">
-      
+      <section class="study-card" id="practice">
+    <h2>Audit a tie with three dispatch labels</h2>
+    <p>Parcels arrive in the order <code>4A, 4B, 1C</code>. The digit is a delivery zone. The letter identifies a parcel and never participates in a comparison. Both zone 4 parcels need to leave in arrival order.</p>
+    <ol>
+      <li>Selection Sort swaps the first parcel with the smallest. The queue becomes <code>1C, 4B, 4A</code>. The two fours never had to compare equal and swap directly to lose their order.</li>
+      <li>Insertion Sort saves 1C, shifts 4B and then 4A right, and places 1C at the front. The queue becomes <code>1C, 4A, 4B</code>.</li>
+    </ol>
+    <details><summary>How would you test stability in code?</summary>
+      <p>Attach an arrival index to every record, sort by zone alone, then scan adjacent records. Check that zones never decrease and that arrival indices increase within every tie. Comparing only the numeric outputs would let both implementations pass. A single counterexample disproves stability, while passing one test cannot prove it.</p>
+    </details>
+    <div class="study-actions"><a href="/algorithms/selection-sort/?algo=selection&amp;array=4,4,1">Track the first 4 in Selection Sort</a><a href="/algorithms/insertion-sort/?algo=insertion&amp;array=4,4,1">Compare the shifts</a></div></section>
       <section class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Concrete Multi-Key Example</h2>
         <p class="editorial-prose">
@@ -254,7 +264,7 @@
           
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Does stability matter when sorting a simple array of plain integers?</h3>
-            <p class="editorial-faq-a">No, because two 5s in an int[] array are indistinguishable. Stability matters when sorting objects, database rows, or tuples where equal keys carry distinct secondary fields (like Name or Timestamp).</p>
+            <p class="editorial-faq-a">If the output only contains integers, two 5s look identical. Stability matters when sorting objects, database rows, or tuples where equal keys carry distinct secondary fields (like Name or Timestamp).</p>
           </div>
           
           <div class="editorial-faq-item">

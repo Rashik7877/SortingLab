@@ -138,7 +138,7 @@
             "name": "What is the worst-case time complexity of Quick Sort and how is it avoided?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Standard Quick Sort degrades to O(n²) if the chosen pivot repeatedly lands at an extreme (such as the last element on already sorted data). Randomized pivots, median-of-three selection, or Introsort’s Heap Sort fallback prevent this."
+              "text": "Standard Quick Sort degrades to O(n²) if the chosen pivot repeatedly lands at an extreme (such as the last element on already sorted data). Sampling pivots can reduce the risk. A depth limit with a Heap Sort fallback bounds the worst case."
             }
           },
           {
@@ -241,7 +241,29 @@
     </section>
 
     <article class="algo-editorial-guide" style="margin-top: 24px;">
-      
+      <section class="study-card" id="case-study">
+    <h2>What defeats the median-of-three pivot?</h2>
+    <p>Watch what happens when all eight keys become equal. The Quick Sort visualizer samples the first, lower middle and last keys whenever it has at least three. Its counter records the partition scan, excluding pivot selection.</p>
+    <div class="case-grid"><div>
+      <h3>Distinct keys</h3>
+      <code>[1, 2, 3, 4, 5, 6, 7, 8]</code>
+      <div class="seo-table-wrap"><table class="seo-table" aria-label="Distinct keys visualizer counts">
+        <thead><tr><th>Algorithm</th><th>Checks</th><th>Swaps</th><th>Writes</th></tr></thead>
+        <tbody><tr><th scope="row">Merge Sort</th><td>12</td><td>0</td><td>24</td></tr><tr><th scope="row">Quick Sort</th><td>13</td><td>6</td><td>12</td></tr></tbody>
+      </table></div>
+      <div class="study-actions"><a href="/compare/?case=eight-distinct">Replay distinct keys →</a></div>
+    </div><div>
+      <h3>Equal keys</h3>
+      <code>[4, 4, 4, 4, 4, 4, 4, 4]</code>
+      <div class="seo-table-wrap"><table class="seo-table" aria-label="Equal keys visualizer counts">
+        <thead><tr><th>Algorithm</th><th>Checks</th><th>Swaps</th><th>Writes</th></tr></thead>
+        <tbody><tr><th scope="row">Merge Sort</th><td>12</td><td>0</td><td>24</td></tr><tr><th scope="row">Quick Sort</th><td>28</td><td>13</td><td>26</td></tr></tbody>
+      </table></div>
+      <div class="study-actions"><a href="/compare/?case=eight-equal">Replay equal keys →</a></div>
+    </div></div>
+    <p>With distinct ordered keys the first pivot is 4, leaving groups of three and four. With equal keys the pivot is still 4, but the test for a strictly smaller key never succeeds. Seven keys remain, then six, then five. Adding the scan lengths gives 28 comparisons. A swap between equal values still writes two slots.</p>
+    <details><summary>Why does Merge Sort stay at 12 comparisons?</summary><p>In both lists the left half empties first at every merge. Four comparisons suffice at each of the three levels. Interleave the halves as [1, 3, 5, 7, 2, 4, 6, 8] and the final merge alone needs seven comparisons. A three-way Quick Sort would group all ties together in a single partition.</p></details>
+  </section>
       <section class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Side-by-Side Comparison Table</h2>
         <div class="seo-table-wrap">
@@ -263,7 +285,7 @@
         <div class="contextual-links-bar">
           <a href="/algorithms/merge-sort/" class="contextual-link-pill">Visualize Merge Sort →</a>
           <a href="/algorithms/quick-sort/" class="contextual-link-pill">Visualize Quick Sort →</a>
-          <a href="/compare/" class="contextual-link-pill">Benchmark Both in Compare Lab →</a>
+          <a href="/compare/" class="contextual-link-pill">Open Compare Lab →</a>
         </div>
       </section>
 
@@ -301,7 +323,7 @@
           
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">What is the worst-case time complexity of Quick Sort and how is it avoided?</h3>
-            <p class="editorial-faq-a">Standard Quick Sort degrades to O(n²) if the chosen pivot repeatedly lands at an extreme (such as the last element on already sorted data). Randomized pivots, median-of-three selection, or Introsort’s Heap Sort fallback prevent this.</p>
+            <p class="editorial-faq-a">Standard Quick Sort degrades to O(n²) if the chosen pivot repeatedly lands at an extreme (such as the last element on already sorted data). Sampling pivots can reduce the risk. A depth limit with a Heap Sort fallback bounds the worst case.</p>
           </div>
           
           <div class="editorial-faq-item">

@@ -241,7 +241,29 @@
     </section>
 
     <article class="algo-editorial-guide" style="margin-top: 24px;">
-      
+      <section class="study-card" id="case-study">
+    <h2>Which sort would you choose with a budget of eight writes?</h2>
+    <p>Sort six readings in ascending order. Each exchange changes two array slots. Predict which method can finish both jobs within the budget.</p>
+    <div class="case-grid"><div>
+      <h3>Already ordered</h3>
+      <code>[1, 2, 3, 4, 5, 6]</code>
+      <div class="seo-table-wrap"><table class="seo-table" aria-label="Already ordered visualizer counts">
+        <thead><tr><th>Algorithm</th><th>Checks</th><th>Swaps</th><th>Writes</th></tr></thead>
+        <tbody><tr><th scope="row">Bubble Sort</th><td>5</td><td>0</td><td>0</td></tr><tr><th scope="row">Selection Sort</th><td>15</td><td>0</td><td>0</td></tr></tbody>
+      </table></div>
+      <div class="study-actions"><a href="/compare/?case=in-order">Replay already ordered →</a></div>
+    </div><div>
+      <h3>Reversed</h3>
+      <code>[6, 5, 4, 3, 2, 1]</code>
+      <div class="seo-table-wrap"><table class="seo-table" aria-label="Reversed visualizer counts">
+        <thead><tr><th>Algorithm</th><th>Checks</th><th>Swaps</th><th>Writes</th></tr></thead>
+        <tbody><tr><th scope="row">Bubble Sort</th><td>15</td><td>15</td><td>30</td></tr><tr><th scope="row">Selection Sort</th><td>15</td><td>3</td><td>6</td></tr></tbody>
+      </table></div>
+      <div class="study-actions"><a href="/compare/?case=reversed">Replay reversed →</a></div>
+    </div></div>
+    <p>On the reversed list, moving 6 to the end already costs Bubble Sort five exchanges, or ten writes. Selection Sort sends 1 straight to the front and 6 to its final slot in the same exchange. Two more swaps finish the job. Both sorts still make 15 comparisons.</p>
+    <details><summary>Can Selection Sort always meet this budget on six readings?</summary><p>No. Try [2, 3, 4, 5, 6, 1]. Bringing 1 forward leaves 2 at the back. The same pattern repeats until five swaps have used ten writes. The upper bound of five swaps is enough to plan for ten writes, but eight is a gamble.</p></details>
+  </section>
       <section class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Side-by-Side Comparison Table</h2>
         <div class="seo-table-wrap">
@@ -263,7 +285,7 @@
         <div class="contextual-links-bar">
           <a href="/algorithms/bubble-sort/" class="contextual-link-pill">Visualize Bubble Sort →</a>
           <a href="/algorithms/selection-sort/" class="contextual-link-pill">Visualize Selection Sort →</a>
-          <a href="/compare/" class="contextual-link-pill">Run Both in Compare Lab →</a>
+          <a href="/compare/" class="contextual-link-pill">Open Compare Lab →</a>
         </div>
       </section>
 

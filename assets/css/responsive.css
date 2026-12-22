@@ -448,6 +448,40 @@ body .footer-links,.study-actions{display:flex;flex-wrap:wrap;gap:6px 14px;align
 .study-card ol{padding-left:1.5em}
 .study-card li{margin-bottom:10px}
 .study-card code{color:var(--color-accent-text);white-space:normal}
+.study-card[id], #investigations {scroll-margin-top:90px}
+.study-card li {max-width:76ch}
+.case-grid, .lookup-fields {display:grid;gap:18px;margin:20px 0}
+.case-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.case-grid > div, .lookup-fields > * {min-width:0}
+.case-grid .seo-table-wrap {margin-bottom:0}
+.case-grid .seo-table :is(td,th) {padding:9px}
+.case-grid .seo-table tbody th {white-space:normal}
+.lookup-fields {grid-template-columns:2fr 1.4fr .7fr auto;align-items:end}
+.lookup-fields label, .lookup-samples, .exp-seed {font-size:14px;font-weight:600}
+.lookup-fields input, .exp-seed input, .lookup-samples button, .lesson-run {
+  padding:9px 12px; min-height:44px; font:inherit; color:var(--text-primary);
+  background:var(--bg-input);border:1px solid var(--border-highlight);border-radius:8px;
+}
+.lookup-fields input {display:block;width:100%;margin-top:4px;font-family:var(--font-mono)}
+.lesson-run, .lookup-samples button {cursor:pointer}
+.lesson-run {font-size:14px;font-weight:600;background:var(--btn-primary-bg);color:var(--btn-primary-fg)}
+.lookup-samples {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lookup-samples button:hover {border-color:var(--color-accent)}
+#lookup-error {color:var(--color-error);margin-top:12px}
+#lookup-results {margin-top:20px}
+#lookup-results td {white-space:nowrap}
+.cost-line {display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-variant-numeric:tabular-nums}
+.cost-track {background:var(--bg-secondary);border-radius:6px;overflow:hidden;margin:6px 0 16px}
+.cost-track span {height:12px;display:block;background:var(--color-accent);border-radius:6px}
+.cost-track + .cost-line + .cost-track span {background:var(--color-success)}
+@media(max-width:850px) {
+  .lookup-fields {grid-template-columns:1fr 1fr;gap:12px}
+  .lookup-fields label:first-child, .lesson-run {grid-column:1/-1}
+}
+@media(max-width:480px) {
+  .case-grid .seo-table :is(td,th) {padding:7px 4px;font-size:12px}
+  .case-grid .seo-table thead th {white-space:normal}
+}
 body .workspace-grid>*,body .challenge-card,body .algo-editorial-guide{min-width:0;overflow-wrap:anywhere}
 body .seo-table-wrap,body pre,body .hero-stage-wrap{max-width:100%;overflow-x:auto}
 body .bird-slot:is(.bird-state-comparing,.bird-state-swap,.bird-state-pivot,.bird-state-write) .bird-value-pill{outline:2px solid currentColor;outline-offset:2px;font-weight:800}

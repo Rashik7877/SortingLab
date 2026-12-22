@@ -14,7 +14,7 @@ export const lessons = {
  'Think of each half as a calendar in hour order. During the final merge only 8 and 3 can be next. Copy 3, then compare 8 with 9. The original 8 is still available in the temporary left list even after its array slot changes.',
  'Why copy the remainder without comparing?', 'Once one calendar is empty, the other is already ordered. Copying still costs time. Every merge level writes a total proportional to the input size, even when the halves start ordered.'],
  quick: [[9,3,7,2,6,5], 'Which value can you ignore after partitioning?',
- 'The final entry, 5, is the pivot. Only 3 and 2 pass the strict smaller-than test. Moving them into the left region reserves index 2 for 5. Neither region needs to be sorted yet. Exclude the pivot from both recursive calls.',
+ 'The candidates are 9, 7 and 5. The visualizer moves their median, 7, to the last slot. Four keys pass the strict smaller-than test. The pivot lands at index 4, with only 9 on its right. The four keys to the left still need sorting.',
  'What happens with six equal keys?', 'No key passes the strict test. The remaining problem shrinks by just one each time, giving 15 pivot comparisons. A three-way partition can finish the equal region in one pass.'],
  heap: [[3,11,8,1,6,10], 'Read the array as a tree',
  'Index 2 holds 8 and has just one child, 10 at index 5. Repair that pair before working up to the root. After construction, 11 is at the top. Exchange it with the final leaf and shrink the active heap before sifting again.',

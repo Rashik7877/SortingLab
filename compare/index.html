@@ -14,7 +14,7 @@
     })();
   </script>
   <title>Sorting Algorithm Comparison Laboratory — Benchmarks & Metrics | SortingLab</title>
-  <meta name="description" content="Compare up to 6 sorting algorithms side-by-side on identical input arrays. Analyze exact comparisons, swaps, memory writes, and measured CPU runtime benchmarks.">
+  <meta name="description" content="Compare up to 6 sorting algorithms side-by-side on identical input arrays. Replay the same input, compare swaps and array writes, and see why the counts differ.">
   <meta name="theme-color" content="#f8fafc">
   <link rel="canonical" href="https://www.sortinglab.in/compare/">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -28,7 +28,7 @@
   <meta property="og:url" content="https://www.sortinglab.in/compare/">
   <meta property="og:site_name" content="SortingLab">
   <meta property="og:title" content="Sorting Algorithm Comparison Laboratory — Benchmarks & Metrics | SortingLab">
-  <meta property="og:description" content="Compare up to 6 sorting algorithms side-by-side on identical input arrays. Analyze exact comparisons, swaps, memory writes, and measured CPU runtime benchmarks.">
+  <meta property="og:description" content="Compare up to 6 sorting algorithms side-by-side on identical input arrays. Replay the same input, compare swaps and array writes, and see why the counts differ.">
   <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -38,7 +38,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.sortinglab.in/compare/">
   <meta name="twitter:title" content="Sorting Algorithm Comparison Laboratory — Benchmarks & Metrics | SortingLab">
-  <meta name="twitter:description" content="Compare up to 6 sorting algorithms side-by-side on identical input arrays. Analyze exact comparisons, swaps, memory writes, and measured CPU runtime benchmarks.">
+  <meta name="twitter:description" content="Compare up to 6 sorting algorithms side-by-side on identical input arrays. Replay the same input, compare swaps and array writes, and see why the counts differ.">
   <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
 
   <!-- Structured Data (JSON-LD) -->
@@ -51,7 +51,7 @@
         "@id": "https://www.sortinglab.in/compare/#webpage",
         "url": "https://www.sortinglab.in/compare/",
         "name": "Sorting Algorithm Comparison Laboratory — Benchmarks & Metrics | SortingLab",
-        "description": "Compare up to 6 sorting algorithms side-by-side on identical input arrays. Analyze exact comparisons, swaps, memory writes, and measured CPU runtime benchmarks.",
+        "description": "Compare up to 6 sorting algorithms side-by-side on identical input arrays. Replay the same input, compare swaps and array writes, and see why the counts differ.",
         "isPartOf": {
           "@type": "WebSite",
           "@id": "https://www.sortinglab.in/#website",
@@ -116,43 +116,6 @@
   <style>
     .comp-chip-bar {
       margin-bottom: 24px;
-    }
-    .comp-chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-    }
-    .comp-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      font-size: 13px;
-      font-weight: 500;
-      border-radius: var(--radius-sm);
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      box-shadow: var(--highlight-top);
-      cursor: pointer;
-      transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
-    }
-    .comp-chip:hover {
-      border-color: var(--border-focus);
-      color: var(--text-primary);
-      background-color: var(--bg-card-hover);
-    }
-    .comp-chip.active {
-      background-color: var(--bg-card-hover);
-      border-color: var(--color-accent);
-      color: var(--text-primary);
-      font-weight: 500;
-    }
-    .chip-status {
-      font-size: 11px;
-      font-family: var(--font-mono);
-      font-weight: 500;
     }
     .summary-card {
       background-color: var(--bg-card);
@@ -249,7 +212,7 @@
     <section class="algo-header-section" style="padding-top: 48px;">
       <h1 class="algo-page-title">Sorting Algorithm Comparison Laboratory</h1>
       <p class="algo-page-desc">
-        Execute 2 to 6 algorithms side-by-side using an identical input array. Observe live differences in comparisons, swaps, memory writes, and measured CPU benchmark speed.
+        Run two to six sorts on the same list. Try <a class="inline-text-link" href="/compare/?case=small-last">a small number at the end</a> or <a class="inline-text-link" href="/compare/?case=eight-equal">eight equal keys</a>. Predict which sort will make fewer comparisons.
       </p>
     </section>
 
@@ -387,7 +350,7 @@
 
     <!-- Fairness Methodology Note -->
     <div class="benchmark-methodology-note" style="margin-bottom: 32px;">
-      <strong>Fairness &amp; Methodology Note:</strong> Each algorithm operates on an independent, identical copy of the current original array. Measured runtime is determined via median CPU execution time using high-precision <code>performance.now()</code> timers across repeated runs. For small inputs (N &lt; 20), CPU measurements reflect browser scheduling noise, whereas logical operation counters (comparisons, swaps, writes) provide mathematically exact comparisons. Want to benchmark <strong>N = 10 to 5,000</strong> elements across distributions? Open the <a href="/experiment-lab/" class="inline-text-link">Sorting Algorithm Experiment Lab →</a>
+      <strong>How to read the runs</strong> &nbsp; Each sort gets a fresh copy of the input. We time seven runs after a warm-up and show the median time to create a replay, including snapshots and explanations. Animation time is excluded. A tiny difference can come from the timer or other browser work. For larger lists without snapshots, use the <a href="/experiment-lab/" class="inline-text-link">Sorting Algorithm Experiment Lab →</a>
     </div>
 
     <!-- Side-by-Side Architectural & Trade-Off Comparison -->

@@ -13,7 +13,9 @@ SortingLab is an interactive, multi-page educational laboratory for exploring, v
 | `/` | **Home** | Clean landing page with popular featured algorithms, platform highlights, interactive workflow, and direct CTAs. |
 | `/algorithms/` | **Directory** | Complete sorting algorithms directory with instant text search, difficulty filters, time complexity filters, stability filters, and sorting. |
 | `/algorithms/:slug/` | **Algorithm Laboratory** | Dedicated visualization page for each of the 12 algorithms with input pattern laboratory, deterministic playback, natural-language explanation, live statistics, complexity analysis, verified Java code, and sequence navigation. |
-| `/compare/` | **Comparison Lab** | Dedicated laboratory to execute 2 to 6 algorithms concurrently on identical input copies with live metrics and Chart.js comparison graphs. |
+| `/compare/` | **Comparison Lab** | Replay two to six algorithms on identical copies. The four paired guides link to eight named inputs with counts calculated during the build. |
+| `/experiment-lab/` | **Experiment Lab** | Compare seeded lists of 10 to 5,000 numbers. Bookmark the setup and export the counters and timing samples as CSV. |
+| `/learn/searching-algorithms/` | **Search calculator** | Compare repeated scans with a one-time Merge Sort and binary lookups. Inspect every search probe and replay the setup sort. |
 | `/learn/` | **Learning Center** | In-depth DSA conceptual guides (Stability, Memory efficiency, Decision tree bounds) and interactive **Challenge Mode** with instant feedback and score tracking. |
 
 ### Dedicated Algorithm URLs
@@ -40,23 +42,24 @@ SortingLab is an interactive, multi-page educational laboratory for exploring, v
 - **Algorithm-Aware Workspaces**: Specialized visual representations for Merge partitions, Counting frequency arrays, Radix digit buckets, Bucket sort containers, Heap tree relations, and Tim sort run stacks.
 - **Input Pattern Laboratory**: Experiment with `🎲 Random`, `↗ Sorted`, `↘ Reverse Sorted`, `〰 Nearly Sorted`, `➿ Duplicate-Heavy`, `🔢 Few Unique`, and `∓ Mixed (±)` numbers.
 - **Interactive Challenge Mode**: Test sorting comprehension with multiple-choice questions, instant explanations, and persistent session scoring.
-- **True Measured Benchmarks**: Separates visual animation delay from CPU execution time using isolated `performance.now()` measurements across repeated runs.
+- **Timing** measures elapsed time in the browser. Compare includes the cost of creating snapshots. Experiment Lab uses lighter routines that still increment counters. Neither times the animation.
 - **10-Part Comprehensive Learning Guides**: Includes verified, beginner-friendly Java implementations, pseudocode, working examples, pros, cons, when to use, common pitfalls, and technical interview questions.
 
 ---
 
-## 🧪 Automated Testing
+## Maintaining lessons
 
-SortingLab includes 207 automated tests verifying algorithm correctness, stability, operation history determinism, and comparison fairness:
+Edit the lesson sources in `scripts/data/` before rebuilding. The shared visualizer template is `scripts/algorithm-template.txt`. Keep draft HTML outside public routes. To change a paired experiment, edit `assets/js/comparison-cases.js` and check the interpretation in `scripts/data/comparison-studies.js` against both replays. Keep the sample IDs stable so saved links continue to work.
+
+Run these commands with Node.js, Python, GCC, G++ and a JDK available on the path.
 
 ```bash
+npm run build
 npm test
+npm run seo:audit
 ```
 
-Test breakdown:
-- `tests/sorting-tests.js`: 192 tests across 8 edge-case datasets in both ascending and descending order.
-- `tests/operation-tests.js`: 12 tests verifying operation history snapshots and state reconstruction.
-- `tests/comparison-tests.js`: 3 tests verifying input immutability, metric validity, and identical outputs.
+Commit regenerated pages and the sitemap with their sources. The tests check sorting, replays, the five language examples, lesson links, experiment exports and publisher settings. Recheck changed examples on a phone and desktop. Document meaningful corrections on the About page when they ship.
 
 ---
 

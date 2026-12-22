@@ -130,7 +130,7 @@
             "name": "How deep is the recursion stack in Merge Sort vs. Quick Sort?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Merge Sort always halves the array, bounding stack depth strictly to O(log n). Quick Sort averages O(log n) stack depth, but unbalanced pivots can grow stack depth to O(n) unless tail-call recursion recurses on the smaller slice first."
+              "text": "Merge Sort always halves the array, bounding stack depth strictly to O(log n). Quick Sort averages O(log n) stack depth, but unbalanced pivots can grow stack depth to O(n) in a direct recursive implementation. The visualizer recurses on the smaller side and loops over the larger side to limit stack depth."
             }
           }
         ]
@@ -225,7 +225,14 @@
     </section>
 
     <article class="algo-editorial-guide" style="margin-top: 24px;">
-      
+      <section class="study-card" id="practice">
+    <h2>Count the calls that are alive together</h2>
+    <p>Trace Merge Sort on five cards <code>[7, 2, 9, 1, 6]</code>. Label each call by its inclusive index range. The first descent goes through <code>0…4 → 0…2 → 0…1 → 0…0</code>. At this point four calls are active. Each parent is waiting for a child to return.</p>
+    <p>When <code>0…0</code> returns, its frame disappears before <code>1…1</code> starts. The parent combines 7 and 2, then returns <code>[2, 7]</code>. Only after the entire left branch finishes does the root start the right half, <code>3…4</code>.</p>
+    <details><summary>How can nine calls fit into four frames?</summary>
+      <p>There are five single-card calls and four calls that merge. Sibling calls use the stack at different times. Count every node to measure total calls and the longest active path to measure peak depth. The temporary merge arrays are a separate memory cost.</p>
+    </details>
+    <div class="study-actions"><a href="/algorithms/merge-sort/?algo=merge&amp;array=7,2,9,1,6">Trace the five cards</a><a href="/learn/divide-and-conquer/">Count the merge work</a></div></section>
       <section class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Anatomy of a Recursive Function</h2>
         <p class="editorial-prose">
@@ -261,7 +268,7 @@
           
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">How deep is the recursion stack in Merge Sort vs. Quick Sort?</h3>
-            <p class="editorial-faq-a">Merge Sort always halves the array, bounding stack depth strictly to O(log n). Quick Sort averages O(log n) stack depth, but unbalanced pivots can grow stack depth to O(n) unless tail-call recursion recurses on the smaller slice first.</p>
+            <p class="editorial-faq-a">Merge Sort always halves the array, bounding stack depth strictly to O(log n). Quick Sort averages O(log n) stack depth, but unbalanced pivots can grow stack depth to O(n) in a direct recursive implementation. The visualizer recurses on the smaller side and loops over the larger side to limit stack depth.</p>
           </div>
         </div>
       </section>

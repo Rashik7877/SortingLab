@@ -1,12 +1,22 @@
 /**
  * SortingLab — Sorting Algorithm Experiment Engine
  * Provides lightweight instrumented operation counters (without snapshot memory overhead)
- * and pure uninstrumented timing benchmarks for sizes up to 5,000+ elements.
+ * and repeatable inputs for browser timing with the same counters enabled.
  */
 
-export function generateExperimentArray(size, pattern = 'random') {
-  const n = Math.max(2, Math.min(10000, Number(size) || 100));
+export function newSeed() {
+  return Math.floor(Math.random() * 1000000);
+}
+
+export function generateExperimentArray(size, pattern = 'random', seed = newSeed()) {
+  const n = Math.max(2, Math.min(10000, Math.trunc(Number(size)) || 100));
   const arr = new Array(n);
+  // 32-bit linear congruential generator for reproducible teaching examples.
+  let state = seed;
+  function random() {
+    state = (Math.imul(1664525, state) + 1013904223) >>> 0;
+    return state / 4294967296;
+  }
 
   if (pattern === 'sorted') {
     for (let i = 0; i < n; i++) arr[i] = i + 1;
@@ -23,7 +33,7 @@ export function generateExperimentArray(size, pattern = 'random') {
     // Swap ~5% of adjacent/local pairs (at least 1 swap)
     const swaps = Math.max(1, Math.floor(n * 0.05));
     for (let s = 0; s < swaps; s++) {
-      const idx = Math.floor(Math.random() * (n - 1));
+      const idx = Math.floor(random() * (n - 1));
       const tmp = arr[idx];
       arr[idx] = arr[idx + 1];
       arr[idx + 1] = tmp;
@@ -34,7 +44,7 @@ export function generateExperimentArray(size, pattern = 'random') {
   // Random integers in [1, Math.max(100, n)]
   const maxVal = Math.max(100, n);
   for (let i = 0; i < n; i++) {
-    arr[i] = Math.floor(Math.random() * maxVal) + 1;
+    arr[i] = Math.floor(random() * maxVal) + 1;
   }
   return arr;
 }
@@ -305,7 +315,7 @@ function instrRadix(a) {
         const d = Math.floor(items[i] / exp) % 10;
         out[--count[d]] = items[i];
       }
-      for (let i = 0; i < items.length; i++) { items[i] = out[i]; wrt++; }
+      for (let i = 0; i < items.length; i++) items[i] = out[i];
     }
   }
 
@@ -339,7 +349,6 @@ function instrBucket(a) {
     if (bIdx >= k) bIdx = k - 1;
     if (bIdx < 0) bIdx = 0;
     buckets[bIdx].push(a[i]);
-    wrt++;
   }
 
   let writeIdx = 0;
@@ -349,10 +358,10 @@ function instrBucket(a) {
       let j = i - 1;
       while (j >= 0) {
         cmp++;
-        if (b[j] > key) { b[j + 1] = b[j]; wrt++; j--; }
+        if (b[j] > key) { b[j + 1] = b[j]; j--; }
         else break;
       }
-      b[j + 1] = key; wrt++;
+      b[j + 1] = key;
     }
     for (let i = 0; i < b.length; i++) { a[writeIdx++] = b[i]; wrt++; }
   }
@@ -470,7 +479,8 @@ export function runExperimentForAlgorithm(algoId, baseArray, repetitions = 5) {
   const sortedSamples = [...samples].sort((x, y) => x - y);
   const minMs = sortedSamples[0];
   const maxMs = sortedSamples[sortedSamples.length - 1];
-  const medianMs = sortedSamples[Math.floor(sortedSamples.length / 2)];
+  const mid = Math.floor(sortedSamples.length / 2);
+  const medianMs = reps % 2 ? sortedSamples[mid] : (sortedSamples[mid - 1] + sortedSamples[mid]) / 2;
   const meanMs = samples.reduce((s, v) => s + v, 0) / samples.length;
 
   return {
@@ -491,8 +501,8 @@ export function runExperimentForAlgorithm(algoId, baseArray, repetitions = 5) {
   };
 }
 
-export function runFullExperiment(algoIds, size, pattern) {
-  const baseArray = generateExperimentArray(size, pattern);
+export function runFullExperiment(algoIds, size, pattern, seed = newSeed()) {
+  const baseArray = generateExperimentArray(size, pattern, seed);
   // Use fewer repetitions at N >= 5000 so O(n^2) sorts stay responsive
   const reps = size >= 5000 ? 3 : size >= 1000 ? 5 : 9;
 
@@ -500,6 +510,8 @@ export function runFullExperiment(algoIds, size, pattern) {
   return {
     size: baseArray.length,
     pattern,
+    seed,
+    input: baseArray,
     repetitions: reps,
     results
   };
@@ -509,27 +521,48 @@ export function analyzeExperimentResults(experiment, algoMetaMap) {
   const { size, pattern, results } = experiment;
   if (!results || results.length === 0) return '';
 
-  const byCmp = [...results].sort((a, b) => a.comparisons - b.comparisons);
-  const byWrites = [...results].sort((a, b) => a.writes - b.writes);
-  const byTime = [...results].sort((a, b) => a.timing.medianMs - b.timing.medianMs);
+  const minimum = key => {
+    const count = Math.min(...results.map(r => r[key]));
+    const names = results.filter(r => r[key] === count)
+      .map(r => algoMetaMap[r.algoId]?.name || r.algoId);
+    return `${names.join(', ')} (${count.toLocaleString()})`;
+  };
+  const patterns = {
+    sorted: 'A single pass can confirm the order. Look for a count of n − 1 checks and zero writes.',
+    reverse: 'There are ' + (size * (size - 1) / 2).toLocaleString() + ' inverted pairs. Each adjacent swap removes just one.',
+    'nearly-sorted': 'The generator swaps adjacent entries about once per 20 items. A position can be picked twice, undoing an earlier swap.',
+    random: 'Values can repeat. Change the seed to see how sensitive your results are to the draw.'
+  };
+  return `For ${size.toLocaleString()} items in ${pattern} order, the lowest recorded check count came from ${minimum('comparisons')}. The fewest main-array writes came from ${minimum('writes')}. ${patterns[pattern]}`;
+}
 
-  const lowestCmp = byCmp[0];
-  const lowestWrites = byWrites[0];
-  const fastest = byTime[0];
-  const slowest = byTime[byTime.length - 1];
+export function readExperimentQuery(query) {
+  const params = new URLSearchParams(query);
+  const ids = [...new Set((params.get('algos') || '').split(','))];
+  const pattern = params.get('pattern');
+  const size = Number(params.get('n'));
+  const seed = params.get('seed');
+  if (ids.length < 2 || ids.some(id => !Object.hasOwn(INSTRUMENTED_RUNNERS, id)) ||
+      ![10, 100, 1000, 5000].includes(size) ||
+      !['random', 'sorted', 'reverse', 'nearly-sorted'].includes(pattern) ||
+      !/^\d{1,6}$/.test(seed)) return null;
+  return { selectedAlgos: ids, arraySize: size, pattern, seed: Number(seed) };
+}
 
-  const nameOf = (id) => (algoMetaMap[id] && algoMetaMap[id].name) || id;
+export function experimentLink({ results, size, pattern, seed }) {
+  const params = new URLSearchParams({
+    algos: results.map(r => r.algoId).join(','), n: size, pattern, seed
+  });
+  return '/experiment-lab/?' + params;
+}
 
-  let patternInsight = '';
-  if (pattern === 'sorted') {
-    patternInsight = 'Because the input is already sorted, adaptive algorithms (Bubble with early exit, Insertion, Cocktail, and Tim Sort) detect sortedness in O(n) comparisons and near-zero writes, while non-adaptive sorts like Selection Sort and Heap Sort still execute their full O(n²) or O(n log n) work.';
-  } else if (pattern === 'reverse') {
-    patternInsight = 'Reverse-sorted input maximizes inversions to n(n - 1)/2. Quadratic algorithms (Bubble, Insertion, Selection, Cocktail) surge dramatically as N grows, while O(n log n) algorithms (Merge, Quick with median-of-three, Heap, Tim) and non-comparison sorts maintain tight scaling.';
-  } else if (pattern === 'nearly-sorted') {
-    patternInsight = 'With ~5% local inversions, Insertion Sort and Tim Sort exploit existing order with minimal shifts, whereas Selection Sort and Heap Sort gain no advantage from partial order.';
-  } else {
-    patternInsight = 'On uniformly random integers, asymptotic scaling separates O(n²) comparison sorts from O(n log n) divide-and-conquer/heap sorts and linear non-comparison sorts (Counting and Radix).';
-  }
-
-  return `On N = ${size.toLocaleString()} (${pattern}) elements: ${nameOf(lowestCmp.algoId)} performed the fewest comparisons (${lowestCmp.comparisons.toLocaleString()}), ${nameOf(lowestWrites.algoId)} performed the fewest array writes (${lowestWrites.writes.toLocaleString()}), and ${nameOf(fastest.algoId)} recorded the lowest median JS runtime (${fastest.timing.medianMs.toFixed(3)} ms vs ${slowest.timing.medianMs.toFixed(3)} ms for ${nameOf(slowest.algoId)}). ${patternInsight}`;
+export function experimentCsv({ results, size, pattern, seed }) {
+  const rows = results.map(r => [
+    r.algoId, size, pattern, seed, r.comparisons, r.swaps, r.writes,
+    r.timing.repetitions, r.timing.minMs, r.timing.medianMs, r.timing.maxMs,
+    ...r.timing.samples
+  ]);
+  const header = ['algorithm','size','pattern','seed','checks','swaps','main_array_writes',
+    'runs','min_ms','median_ms','max_ms', ...results[0].timing.samples.map((_, i) => 'run_' + (i + 1) + '_ms')];
+  return [header, ...rows].map(row => row.join(',')).join('\r\n') + '\r\n';
 }

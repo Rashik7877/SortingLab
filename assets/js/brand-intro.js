@@ -24,6 +24,6 @@
   for (const event of ['pointerdown', 'keydown', 'wheel', 'pagehide']) {
     window.addEventListener(event, dismiss, { signal: controller.signal, passive: true });
   }
-  document.body.append(intro);
+  document.querySelector('.brand-group a')?.append(intro);
   setTimeout(dismiss, 1300);
 })();

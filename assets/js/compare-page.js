@@ -8,6 +8,7 @@ import { ALGORITHMS, getAllAlgorithms } from '../algorithms/index.js';
 import { getComplexity } from './complexity.js';
 import { COMPARE_TRADEOFFS } from './compare-tradeoffs.js';
 import { AppState, setOriginalArray, setSortOrder, subscribe } from './state.js';
+import { comparisonPreset } from './comparison-cases.js';
 import { InputManager } from './input.js';
 import { initMobileNav } from './nav.js';
 
@@ -43,6 +44,13 @@ export class ComparePageController {
     };
 
     this.inputManager.init(inputElements);
+
+    const preset = comparisonPreset(new URLSearchParams(window.location.search).get('case'));
+    if (preset) {
+      this.selectedAlgos = preset.algorithms;
+      setSortOrder('asc');
+      this.inputManager.setArray(preset.array);
+    }
 
     // 2. Render Selection Chips
     this.renderAlgorithmChips();
@@ -85,8 +93,8 @@ export class ComparePageController {
       return `
         <button type="button" 
                 class="comp-chip ${isSelected ? 'active' : ''}" 
-                data-id="${algo.id}">
-          <span class="chip-status">${isSelected ? '✓' : '+'}</span>
+                aria-pressed="${isSelected}" data-id="${algo.id}">
+          <span class="chip-status" aria-hidden="true">${isSelected ? '✓' : '+'}</span>
           <span>${algo.name}</span>
         </button>
       `;
@@ -116,6 +124,7 @@ export class ComparePageController {
     }
 
     this.renderAlgorithmChips();
+    document.querySelector('#comparison-algo-chips [data-id="' + id + '"]')?.focus();
     this.setupComparisonRun();
   }
 
@@ -202,7 +211,7 @@ export class ComparePageController {
             <strong class="metric-val">${events.length}</strong>
           </div>
           <div class="metric-row highlight">
-            <span>Measured Runtime:</span>
+            <span>Median trace time:</span>
             <strong class="metric-val">${measuredMs < 0.01 ? '< 0.01 ms' : `${measuredMs.toFixed(3)} ms`}</strong>
           </div>
           <div class="metric-row">
@@ -680,30 +689,18 @@ export class ComparePageController {
     const summaryContainer = document.getElementById('comparison-summary-container');
     if (!summaryContainer || !this.benchmarkData.length) return;
 
-    // Find lowest comparisons and fastest runtime
-    const sortedByCmp = [...this.benchmarkData].sort((a, b) => a.comparisons - b.comparisons);
-    const sortedByTime = [...this.benchmarkData].sort((a, b) => a.measuredMs - b.measuredMs);
-
-    const lowestCmp = sortedByCmp[0];
-    const lowestWrites = [...this.benchmarkData].sort((a, b) => a.writes - b.writes)[0];
-    const fastest = sortedByTime[0];
     const stableWinner = this.selectedAlgos.find(id => getComplexity(id).stable);
     const inPlaceWinner = this.selectedAlgos.find(id => getComplexity(id).inPlace);
-    const fastestTradeoff = COMPARE_TRADEOFFS[fastest.id];
 
     summaryContainer.innerHTML = `
       <div class="summary-card">
         <h3 class="summary-title">What changed on this input?</h3>
-        <div class="seo-table-wrap"><table class="seo-table"><thead><tr><th>Algorithm</th><th>Comparisons</th><th>Writes</th></tr></thead><tbody>
-          ${this.benchmarkData.map(row => `<tr><th scope="row">${row.name}</th><td>${row.comparisons}</td><td>${row.writes}</td></tr>`).join("")}
+        <div class="seo-table-wrap"><table class="seo-table"><thead><tr><th>Algorithm</th><th>Comparisons</th><th>Swaps</th><th>Writes</th></tr></thead><tbody>
+          ${this.benchmarkData.map(row => `<tr><th scope="row">${row.name}</th><td>${row.comparisons}</td><td>${row.swaps}</td><td>${row.writes}</td></tr>`).join("")}
         </tbody></table></div>
         <p class="summary-text">
-          On this <strong>${AppState.originalArray.length}-element</strong> dataset:
-          <strong>${lowestCmp.name}</strong> performed the fewest comparisons (<strong>${lowestCmp.comparisons}</strong>),
-          <strong>${lowestWrites.name}</strong> performed the fewest array writes (<strong>${lowestWrites.writes}</strong>),
-          and <strong>${fastest.name}</strong> recorded the shortest median recorded run (${fastest.measuredMs < 0.01 ? '< 0.01 ms' : `${fastest.measuredMs.toFixed(3)} ms`}).
+          These totals cover the whole run. Step through the cards above to see when each count changes. A swap writes two array slots. Temporary storage and digit passes can add work that these counters miss.
         </p>
-        ${fastestTradeoff ? `<p class="summary-note" style="color: var(--text-secondary); margin-top: 8px;"><strong>Why choose ${fastest.name}:</strong> ${fastestTradeoff.whyPreferable}</p>` : ''}
         <p class="summary-note">
           ${stableWinner ? `Need stability? <strong>${getComplexity(stableWinner).name}</strong> preserves equal-key order. ` : 'None of the currently selected algorithms is stable. '}
           ${inPlaceWinner ? `Need O(1) / O(log n) in-place RAM? <strong>${getComplexity(inPlaceWinner).name}</strong> avoids extra array buffers.` : ''}

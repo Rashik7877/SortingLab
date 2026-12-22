@@ -138,7 +138,7 @@
             "name": "Why does Counting Sort sometimes use huge memory even when n is small?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Counting Sort allocates a frequency array of size k = max - min + 1. Sorting just 5 numbers spanning [0, 100000000] requires O(n + k) space dominated by k."
+              "text": "Counting Sort allocates a frequency array of size k = max - min + 1. For five numbers spanning [0, 100000000], a dense implementation needs 100000001 slots. The visualizer switches to a sparse table for large ranges."
             }
           }
         ]
@@ -233,7 +233,14 @@
     </section>
 
     <article class="algo-editorial-guide" style="margin-top: 24px;">
-      
+      <section class="study-card" id="practice">
+    <h2>Budget the peak memory for six sensor readings</h2>
+    <p>Imagine a dense Counting Sort on <code>[40, 42, 41, 42, 40, 43]</code>. Give each value and counter four bytes. The input occupies 24 bytes. During placement, the four counters and the six output slots must coexist, adding 16 + 24 = 40 bytes. Peak payload is 64 bytes.</p>
+    <p>Replace 43 with 4,043. The input still occupies 24 bytes, but the range now covers 4,004 integers. Counting alone needs 16,016 bytes. A reusable Merge Sort buffer for six values still takes 24 bytes. This calculation excludes stack frames, object headers and the visualizer’s replay history.</p>
+    <details><summary>Would moving every reading up by 4,000 have the same effect?</summary>
+      <p>No. Shifting all the keys leaves the gap between the largest and smallest values unchanged. Subtract the minimum to get the same four counter indices. The range and the number of records are independent inputs to your estimate.</p>
+    </details>
+    <div class="study-actions"><a href="/compare/counting-sort-vs-radix-sort/#case-study">Change one ID in a counting experiment →</a></div></section>
       <section class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Auxiliary Space vs. Input Space</h2>
         <p class="editorial-prose">
@@ -271,7 +278,7 @@
           
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Why does Counting Sort sometimes use huge memory even when n is small?</h3>
-            <p class="editorial-faq-a">Counting Sort allocates a frequency array of size k = max - min + 1. Sorting just 5 numbers spanning [0, 100000000] requires O(n + k) space dominated by k.</p>
+            <p class="editorial-faq-a">Counting Sort allocates a frequency array of size k = max - min + 1. For five numbers spanning [0, 100000000], a dense implementation needs 100000001 slots. The visualizer switches to a sparse table for large ranges.</p>
           </div>
         </div>
       </section>

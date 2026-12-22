@@ -195,10 +195,10 @@ export const DEEP_GUIDES_PART1 = {
     },
     howItWorksDeep: {
       simpleLanguage: 'Pick one element as a divider (the pivot), move everyone smaller to its left and everyone larger to its right, then repeat on the left and right groups independently.',
-      internalLogic: 'Using Lomuto partitioning (pivot = arr[high]), pointer i tracks the boundary of elements <= pivot. Scanning j from low to high - 1 swaps any arr[j] <= pivot to index ++i. Finally, swapping arr[i + 1] with arr[high] locks the pivot in its permanent sorted index.',
-      workedExample: 'Take [10, 7, 8, 9, 1, 5] with pivot = 5 (idx 5). Only 1 <= 5 swaps to idx 0 -> [1, 7, 8, 9, 10, 5]. Swapping pivot 5 into idx 1 gives [1, 5, 8, 9, 10, 7], locking 5 forever.',
+      internalLogic: 'The visualizer samples the first, lower middle and last keys when possible. It moves their median to the last slot and scans the rest. Only a key strictly smaller than the pivot grows the left region. One final exchange places the pivot at the boundary.',
+      workedExample: 'In [10, 7, 8, 9, 1, 5] the candidates are 10, 8 and 5. Moving 8 to the end gives [10, 7, 5, 9, 1, 8]. The scan moves 7, 5 and 1 ahead of the pivot. After the final swap the array is [7, 5, 1, 8, 10, 9]. The dry run below shows a different variant with a fixed final pivot.',
       keyOperations: [
-        'Pivot selection: rightmost (Lomuto), two-pointer (Hoare), randomized, or median-of-three.',
+        'Pivot selection and partitioning are separate choices. This replay combines median-of-three selection with a Lomuto partition.',
         'In-place partition: rearranges slice [low..high] in a single linear scan.',
         'Pivot lock: after partition(), the pivot never moves again; recursion only touches [low..pi-1] and [pi+1..high].'
       ]

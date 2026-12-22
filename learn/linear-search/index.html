@@ -14,7 +14,7 @@
     })();
   </script>
   <title>Linear Search Algorithm — Logic, Trace &amp; Complexity | SortingLab</title>
-  <meta name="description" content="Learn Linear Search step-by-step: sequential checking on unsorted arrays, O(1) best vs O(n) worst case, worked trace, and Java/Python implementations.">
+  <meta name="description" content="Learn Linear Search step-by-step: sequential checking on unsorted arrays, O(1) best vs O(n) worst case, a worked trace, a Java implementation and a ticket queue exercise.">
   <meta name="theme-color" content="#f8fafc">
   <link rel="canonical" href="https://www.sortinglab.in/learn/linear-search/">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -28,7 +28,7 @@
   <meta property="og:url" content="https://www.sortinglab.in/learn/linear-search/">
   <meta property="og:site_name" content="SortingLab">
   <meta property="og:title" content="Linear Search Algorithm — Logic, Trace &amp; Complexity | SortingLab">
-  <meta property="og:description" content="Learn Linear Search step-by-step: sequential checking on unsorted arrays, O(1) best vs O(n) worst case, worked trace, and Java/Python implementations.">
+  <meta property="og:description" content="Learn Linear Search step-by-step: sequential checking on unsorted arrays, O(1) best vs O(n) worst case, a worked trace, a Java implementation and a ticket queue exercise.">
   <meta property="og:image" content="https://www.sortinglab.in/assets/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -38,7 +38,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.sortinglab.in/learn/linear-search/">
   <meta name="twitter:title" content="Linear Search Algorithm — Logic, Trace &amp; Complexity | SortingLab">
-  <meta name="twitter:description" content="Learn Linear Search step-by-step: sequential checking on unsorted arrays, O(1) best vs O(n) worst case, worked trace, and Java/Python implementations.">
+  <meta name="twitter:description" content="Learn Linear Search step-by-step: sequential checking on unsorted arrays, O(1) best vs O(n) worst case, a worked trace, a Java implementation and a ticket queue exercise.">
   <meta name="twitter:image" content="https://www.sortinglab.in/assets/images/og-image.png">
 
   <!-- Structured Data (JSON-LD) -->
@@ -51,7 +51,7 @@
         "@id": "https://www.sortinglab.in/learn/linear-search/#webpage",
         "url": "https://www.sortinglab.in/learn/linear-search/",
         "name": "Linear Search Algorithm — Logic, Trace & Complexity | SortingLab",
-        "description": "Learn Linear Search step-by-step: sequential checking on unsorted arrays, O(1) best vs O(n) worst case, worked trace, and Java/Python implementations.",
+        "description": "Learn Linear Search step-by-step: sequential checking on unsorted arrays, O(1) best vs O(n) worst case, a worked trace, a Java implementation and a ticket queue exercise.",
         "inLanguage": "en",
         "isPartOf": {
           "@type": "WebSite",
@@ -75,7 +75,7 @@
         "url": "https://www.sortinglab.in/learn/linear-search/",
         "headline": "Linear Search",
         "name": "Linear Search",
-        "description": "Learn Linear Search step-by-step: sequential checking on unsorted arrays, O(1) best vs O(n) worst case, worked trace, and Java/Python implementations.",
+        "description": "Learn Linear Search step-by-step: sequential checking on unsorted arrays, O(1) best vs O(n) worst case, a worked trace, a Java implementation and a ticket queue exercise.",
         "learningResourceType": "Technical Comparison & Educational Guide",
         "educationalUse": "instruction",
         "inLanguage": "en",
@@ -130,7 +130,7 @@
             "name": "What are the best-case and worst-case time complexities of Linear Search?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Best case is O(1) when the target sits at index 0. Average and worst cases are O(n), occurring when the target is at the end or absent from the array."
+              "text": "Best case is O(1) when the target sits at index 0. A last-position hit or a miss costs n visits. If every position is equally likely and the key occurs once, the mean is (n + 1) / 2 visits."
             }
           }
         ]
@@ -225,7 +225,14 @@
     </section>
 
     <article class="algo-editorial-guide" style="margin-top: 24px;">
-      
+      <section class="study-card" id="practice">
+    <h2>The cost of a popular request</h2>
+    <p>Search a queue of ticket IDs <code>[8, 3, 5, 2, 7, 1, 6, 4]</code>. A request for 8 takes one visit, a request for 4 takes eight, and a missing 9 also takes eight. If six visitors ask for 8, three ask for 4 and one asks for 9, the ten requests cost <code>6 × 1 + 3 × 8 + 8 = 38</code> visits.</p>
+    <p>The mean is 3.8 visits. The familiar average of 4.5 for eight items assumes every position is equally likely and the key is present. Neither condition holds here. Measure the pattern of requests before rearranging the queue.</p>
+    <details><summary>What if two tickets both have ID 8?</summary>
+      <p>The loop below returns the first occurrence. To collect every match, keep scanning after each hit. Even a hit in slot zero then requires visiting the whole list. Reordering a queue can also change which ticket counts as first.</p>
+    </details>
+    <div class="study-actions"><a href="/learn/searching-algorithms/#lookup-lab">Compare early hits and missing tickets →</a></div></section>
       <section class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> How Linear Search Works &amp; Worked Trace</h2>
         <p class="editorial-prose">
@@ -267,7 +274,7 @@
           
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">What are the best-case and worst-case time complexities of Linear Search?</h3>
-            <p class="editorial-faq-a">Best case is O(1) when the target sits at index 0. Average and worst cases are O(n), occurring when the target is at the end or absent from the array.</p>
+            <p class="editorial-faq-a">Best case is O(1) when the target sits at index 0. A last-position hit or a miss costs n visits. If every position is equally likely and the key occurs once, the mean is (n + 1) / 2 visits.</p>
           </div>
         </div>
       </section>

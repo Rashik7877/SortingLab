@@ -130,7 +130,7 @@
             "name": "Which sorting algorithm is best overall?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "There is no single winner for every workload: Quick Sort leads on in-memory primitives, Tim Sort leads on real-world object collections needing stability, Heap Sort leads under strict O(1) memory + O(n log n) guarantees, and Counting/Radix win on bounded integer keys."
+              "text": "There is no single winner for every workload: the choice depends on the key range, existing order, space budget and what should happen to equal keys."
             }
           }
         ]
@@ -225,7 +225,14 @@
     </section>
 
     <article class="algo-editorial-guide" style="margin-top: 24px;">
-      
+      <section class="study-card" id="practice">
+    <h2>Choose a strategy for a late batch of results</h2>
+    <p>A teacher has published scores <code>[41, 59, 73, 88]</code> in ascending order. A late score of 72 arrives. Insert it after 59 by shifting 88 and 73 right. Now suppose a second class delivers an ordered batch <code>[40, 59, 90]</code> instead.</p>
+    <p>Read only the front of each list. Take 40, then 41, then the first class’s 59 before the second class’s 59. Take 73 and 88 and copy the remaining 90. Six decisions and seven output writes are enough. Sorting the combined list from scratch would discard information both teachers already supplied.</p>
+    <details><summary>What if the only deliverable is a histogram of scores from 0 to 100?</summary>
+      <p>Increment one of 101 counters per score. You can read the distribution directly without producing an ordered list of students. If the report later needs names within each score, keep the records too. Frequency counts alone cannot recover them.</p>
+    </details>
+    <div class="study-actions"><a href="/algorithms/insertion-sort/?algo=insertion&amp;array=41,59,73,88,72">Insert 72</a><a href="/learn/stable-and-unstable-sorting/">Protect the tie at 59</a></div></section>
       <section class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Taxonomy of the 12 Sorting Algorithms</h2>
         <ul class="editorial-list">
@@ -254,7 +261,7 @@
           
           <div class="editorial-faq-item">
             <h3 class="editorial-faq-q">Which sorting algorithm is best overall?</h3>
-            <p class="editorial-faq-a">There is no single winner for every workload: Quick Sort leads on in-memory primitives, Tim Sort leads on real-world object collections needing stability, Heap Sort leads under strict O(1) memory + O(n log n) guarantees, and Counting/Radix win on bounded integer keys.</p>
+            <p class="editorial-faq-a">There is no single winner for every workload: the choice depends on the key range, existing order, space budget and what should happen to equal keys.</p>
           </div>
         </div>
       </section>

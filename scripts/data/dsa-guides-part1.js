@@ -33,7 +33,7 @@ export const DSA_GUIDES_PART1 = [
       <section class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> Core Definition &amp; Five Essential Properties</h2>
         <p class="editorial-prose">
-          In computer science, an <strong>algorithm</strong> is a finite sequence of well-defined instructions designed to solve a class of computational problems. Unlike a heuristic or rough rule of thumb, an algorithm guarantees that for every valid input instance, it will halt in finite time and return the exact specified output.
+          In computer science, an <strong>algorithm</strong> is a finite sequence of well-defined instructions designed to solve a class of computational problems. To check a proposed solution, specify the valid inputs and acceptable outputs, then explain why each valid input leads to a result in finite time.
         </p>
         <ul class="editorial-list">
           <li><strong>Input:</strong> Zero or more well-typed values supplied before or during execution (for example, an integer array <code>[45, 12, 89]</code>).</li>
@@ -151,7 +151,7 @@ export const DSA_GUIDES_PART1 = [
       },
       {
         q: 'Why does Counting Sort sometimes use huge memory even when n is small?',
-        a: 'Counting Sort allocates a frequency array of size k = max - min + 1. Sorting just 5 numbers spanning [0, 100000000] requires O(n + k) space dominated by k.'
+        a: 'Counting Sort allocates a frequency array of size k = max - min + 1. For five numbers spanning [0, 100000000], a dense implementation needs 100000001 slots. The visualizer switches to a sparse table for large ranges.'
       }
     ],
     bodyHtml: `
@@ -294,7 +294,7 @@ export const DSA_GUIDES_PART1 = [
     sectionUrl: 'https://www.sortinglab.in/learn/',
     activeNav: 'learn',
     title: 'Linear Search Algorithm — Logic, Trace & Complexity | SortingLab',
-    description: 'Learn Linear Search step-by-step: sequential checking on unsorted arrays, O(1) best vs O(n) worst case, worked trace, and Java/Python implementations.',
+    description: 'Learn Linear Search step-by-step: sequential checking on unsorted arrays, O(1) best vs O(n) worst case, a worked trace, a Java implementation and a ticket queue exercise.',
     h1: 'Linear Search',
     subtitle: 'Linear Search sequentially inspects elements from index 0 to n - 1 until the target key is found or the collection ends—requiring zero sorting preconditions.',
     faqs: [
@@ -304,7 +304,7 @@ export const DSA_GUIDES_PART1 = [
       },
       {
         q: 'What are the best-case and worst-case time complexities of Linear Search?',
-        a: 'Best case is O(1) when the target sits at index 0. Average and worst cases are O(n), occurring when the target is at the end or absent from the array.'
+        a: 'Best case is O(1) when the target sits at index 0. A last-position hit or a miss costs n visits. If every position is equally likely and the key occurs once, the mean is (n + 1) / 2 visits.'
       }
     ],
     bodyHtml: `

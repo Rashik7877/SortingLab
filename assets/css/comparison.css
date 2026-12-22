@@ -246,3 +246,43 @@
   border-radius: var(--radius-sm);
   border-left: 3px solid var(--border-subtle);
 }
+
+/* Shared controls for the visual comparison and the experiment lab. */
+.comp-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.comp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  min-height: 42px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  box-shadow: var(--highlight-top);
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+}
+.comp-chip:hover {
+  border-color: var(--border-focus);
+  color: var(--text-primary);
+  background-color: var(--bg-card-hover);
+}
+.comp-chip.active {
+  background-color: var(--color-accent-subtle);
+  border-color: var(--color-accent);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+.chip-status {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+}

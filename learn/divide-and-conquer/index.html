@@ -225,11 +225,18 @@
     </section>
 
     <article class="algo-editorial-guide" style="margin-top: 24px;">
-      
+      <section class="study-card" id="practice">
+    <h2>Same split, different merge cost</h2>
+    <p>Start with two sorted halves <code>[1, 2, 3, 4]</code> and <code>[5, 6, 7, 8]</code>. Four decisions empty the left half. Copy the other four keys unchanged. Now try <code>[1, 3, 5, 7]</code> and <code>[2, 4, 6, 8]</code>. The two heads alternate until only 8 remains. That takes seven decisions.</p>
+    <p>In both examples the bottom two levels cost eight comparisons in total. The final merge changes the whole run from 12 to 15 comparisons. Every level still writes eight keys, so both runs write 24. Even a perfectly balanced recursion tree leaves room for different costs.</p>
+    <details><summary>What single test could skip the first final merge?</summary>
+      <p>Compare the last key of the left half with the first key of the right. If the left key is no larger, the combined region is already ordered. The visualizer always performs the merge so you can see which work that extra test would save.</p>
+    </details>
+    <div class="study-actions"><a href="/algorithms/merge-sort/?algo=merge&amp;array=1,2,3,4,5,6,7,8">Separated halves</a><a href="/algorithms/merge-sort/?algo=merge&amp;array=1,3,5,7,2,4,6,8">Interleaved halves</a></div></section>
       <section class="editorial-section">
         <h2 class="editorial-sec-heading"><span class="editorial-sec-num">1</span> The Three Phases: Divide, Conquer, Combine</h2>
         <ol class="editorial-list">
-          <li><strong>Divide:</strong> Split the input problem of size <code>n</code> into smaller subproblems of size ~<code>n / 2</code>.</li>
+          <li><strong>Divide:</strong> Split the input into smaller problems. Merge Sort halves the range, while Quick Sort can produce very unequal parts.</li>
           <li><strong>Conquer:</strong> Solve each subproblem recursively until hitting a base case (size 0 or 1).</li>
           <li><strong>Combine:</strong> Merge subproblem answers into the final solution (if not already combined in-place).</li>
         </ol>
